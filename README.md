@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.8.23-brightgreen)
+![Version](https://img.shields.io/badge/version-v0.8.24-brightgreen)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -22,11 +22,11 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Latest release — 0.8.23
+## Latest release — 0.8.24
 
-### LMS buy-back stays saved
+### LMS result refresh restored
 
-Once a Round 1 buy-back is confirmed, Football Hub records it on the player and skips that losing Round 1 result on later checks. An older shared snapshot cannot remove the buy-back. From Round 2 onward, each new pick is checked normally.
+Check results now retains previously fetched final scores when the provider sends a shorter fixture list. If a league cannot be refreshed, Football Hub shows an error instead of silently checking incomplete scores. The shared score service uses a backup source for English Premier League, Championship, League One and League Two when its main source is unavailable.
 
 ---
 

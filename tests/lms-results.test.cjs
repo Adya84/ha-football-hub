@@ -849,3 +849,14 @@ test('a Round 1 bought-back player is ignored by the result check, but not a lat
   assert.equal(player.alive, false);
   assert.equal(player.results[2], 'eliminated');
 });
+
+test('LMS result refresh retains finished fixtures missing from the latest provider response', async () => {
+  const { panel } = setup('private');
+  const older = { id: 'older', home_team: 'Chelsea', away_team: 'Everton', timestamp: 1789240000,
+    status_short: 'FT', home_goals: 2, away_goals: 0 };
+  panel._lmsLeagueCache.premier_league = { teams: ['Chelsea', 'Everton'], fixtures: [older] };
+  await panel._refreshLmsRoundFixtures();
+  assert.equal(panel._lmsLeagueCache.premier_league.fixtures.length, 3);
+  assert.equal(panel._lmsLeagueCache.premier_league.fixtures.find((fixture) => fixture.id === 'older').home_goals, 2);
+  assert.equal(panel._lmsResultsRefreshError, '');
+});

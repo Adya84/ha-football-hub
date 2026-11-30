@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.23";
+const PANEL_VERSION = "0.8.24";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -1669,22 +1669,37 @@ class FootballHubPanel extends HTMLElement {
   async _refreshLmsRoundFixtures() {
     const competition = this._lmsCompetition;
     if (!competition || !LMS_SHARE_SERVICE) return;
+    const failures = [];
     await Promise.all((competition.leagues || []).map(async (league) => {
       try {
         const response = await fetch(`${LMS_SHARE_SERVICE}/api/football-data?league=${encodeURIComponent(league.key)}&fresh=1`, { cache: "no-store" });
-        if (!response.ok) return;
+        if (!response.ok) { failures.push(league.name || league.key); return; }
         const data = await response.json();
-        if (!Array.isArray(data.fixtures) || !data.fixtures.length) return;
+        if (!Array.isArray(data.fixtures) || !data.fixtures.length) { failures.push(league.name || league.key); return; }
+        const previous = this._lmsLeagueCache[league.key] || {};
+        const fixtures = new Map();
+        const isFinal = (item) => ["FT", "AET", "PEN"].includes(String(item.status_short || item.status || "").toUpperCase())
+          && item.home_goals != null && item.away_goals != null;
+        for (const item of [...(previous.fixtures || []), ...data.fixtures]) {
+          const key = `${String(item.home_team || "").toLowerCase()}|${String(item.away_team || "").toLowerCase()}|${this._lmsFixtureTimestamp(item)}`;
+          const old = fixtures.get(key);
+          if (old && isFinal(old) && !isFinal(item)) continue;
+          fixtures.set(key, { ...old, ...item });
+        }
         this._lmsLeagueCache[league.key] = {
-          teams: Array.isArray(data.teams) ? data.teams : [],
-          fixtures: data.fixtures,
+          teams: [...new Set([...(previous.teams || []), ...(Array.isArray(data.teams) ? data.teams : [])])],
+          fixtures: [...fixtures.values()],
           updated: Date.now(),
         };
       } catch (error) {
+        failures.push(league.name || league.key);
         console.warn(`Football Hub LMS fixture refresh failed for ${league.key}`, error);
       }
     }));
     localStorage.setItem("football_hub_lms_league_cache", JSON.stringify(this._lmsLeagueCache));
+    if (failures.length) {
+      this._lmsResultsRefreshError = `Results could not be refreshed for ${failures.join(", ")}. Existing scores may be incomplete.`;
+    } else this._lmsResultsRefreshError = "";
   }
 
   async _maybeAutoSettleLmsRound() {
@@ -1725,7 +1740,13 @@ class FootballHubPanel extends HTMLElement {
     if (competition.completed && (automatic || !repairPendingFinal)) return;
     if (automatic && Number(competition.manualRoundHold || 0) === Number(competition.round || 0)) return;
     if (!automatic) delete competition.manualRoundHold;
-    if (!automatic) await this._refreshLmsRoundFixtures();
+    if (!automatic) {
+      await this._refreshLmsRoundFixtures();
+      if (this._lmsResultsRefreshError) {
+        window.alert(this._lmsResultsRefreshError);
+        return;
+      }
+    }
     if (competition.mode === "global") {
       this._settleGlobalLmsRound();
       return;
