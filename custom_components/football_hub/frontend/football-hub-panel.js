@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.25";
+const PANEL_VERSION = "0.8.26";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -5709,6 +5709,7 @@ class FootballHubPanel extends HTMLElement {
       :host {
         display: block;
         height: 100vh;
+        height: 100dvh;
         min-height: 0;
         overflow-y: auto;
         overflow-x: hidden;
@@ -7209,6 +7210,8 @@ class FootballHubPanel extends HTMLElement {
       .view-mode-picker select { min-width:104px; min-height:42px; padding:0 34px 0 12px; border:1px solid var(--fh-border); border-radius:12px; background:rgba(2,12,24,.78); color:#fff; font:inherit; font-size:.76rem; text-transform:none; letter-spacing:0; }
 
       /* World Cup-style remembered tablet mode. */
+      .app-shell.view-tablet { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+      .app-shell.view-tablet main { flex:1 0 auto; width:100%; }
       .app-shell.view-tablet main { max-width:1180px; padding:18px; }
       .app-shell.view-tablet .hero { min-height:138px; padding:22px 28px; }
       .app-shell.view-tablet .hero h1 { font-size:clamp(2rem,5vw,3.2rem); }
@@ -7385,6 +7388,7 @@ class FootballHubPanel extends HTMLElement {
         grid-template-columns:174px minmax(0,1fr);
         grid-template-rows:auto auto 1fr auto;
         min-height:100vh;
+        min-height:100dvh;
         background:
           radial-gradient(circle at 70% 0%, rgba(0,132,255,.16), transparent 32%),
           repeating-linear-gradient(135deg,transparent 0 72px,rgba(0,183,255,.025) 73px 74px,transparent 75px 144px),
@@ -7583,6 +7587,18 @@ class FootballHubPanel extends HTMLElement {
 
       /* Landscape tablets have limited height after Home Assistant's own chrome. */
       @media (min-width:701px) and (max-width:1280px) and (max-height:900px) {
+        .app-shell.view-desktop .tabs {
+          gap:2px;
+          padding:7px 7px;
+          align-content:start;
+        }
+        .app-shell.view-desktop .tabs button {
+          min-height:32px;
+          padding:5px 8px;
+          font-size:.77rem;
+        }
+        .app-shell.view-desktop .tabs button ha-icon { --mdc-icon-size:18px; }
+        .app-shell.view-tablet .tabs button { min-height:44px; padding:0 10px; }
         .app-shell.view-desktop .hero, .app-shell.view-tablet .hero {
           display:grid;
           grid-template-columns:minmax(0,1fr);
