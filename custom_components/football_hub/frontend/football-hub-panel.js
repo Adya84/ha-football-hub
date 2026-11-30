@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.24";
+const PANEL_VERSION = "0.8.25";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -7579,6 +7579,44 @@ class FootballHubPanel extends HTMLElement {
         .lms-admin-unlock, .lms-remote-login { grid-template-columns:1fr; align-items:stretch; }
         .lms-league-switch { align-items:stretch; flex-direction:column; }
         .lms-form input, .lms-add-player input { min-width:0; width:100%; }
+      }
+
+      /* Landscape tablets have limited height after Home Assistant's own chrome. */
+      @media (min-width:701px) and (max-width:1280px) and (max-height:900px) {
+        .app-shell.view-desktop .hero, .app-shell.view-tablet .hero {
+          display:grid;
+          grid-template-columns:minmax(0,1fr);
+          align-items:center;
+          gap:8px;
+          min-height:0;
+          padding:10px 14px;
+        }
+        .app-shell.view-desktop .panel-back-button, .app-shell.view-tablet .panel-back-button {
+          position:absolute;
+          top:13px;
+          left:12px;
+          margin:0;
+          min-width:36px;
+          padding:7px;
+        }
+        .app-shell.view-tablet .panel-back-button span { display:none; }
+        .app-shell.view-desktop .hero-brand, .app-shell.view-tablet .hero-brand { margin-left:42px; gap:9px; }
+        .app-shell.view-desktop .brand-ball, .app-shell.view-tablet .brand-ball { width:54px; height:54px; min-height:54px; }
+        .app-shell.view-desktop .hero h1, .app-shell.view-tablet .hero h1 { font-size:1.65rem; margin:2px 0; }
+        .app-shell.view-desktop .hero p, .app-shell.view-tablet .hero p { margin-top:2px; }
+        .app-shell.view-desktop .hero-actions, .app-shell.view-tablet .hero-actions { justify-content:flex-start; gap:7px; }
+        .app-shell.view-desktop .hero-live-status, .app-shell.view-tablet .hero-live-status { min-height:36px; padding:5px 8px; }
+        .app-shell.view-desktop .view-mode-picker select, .app-shell.view-tablet .view-mode-picker select,
+        .app-shell.view-desktop .competition-picker select, .app-shell.view-tablet .competition-picker select { min-height:36px; padding-block:5px; }
+        .app-shell.view-desktop .competition-picker, .app-shell.view-tablet .competition-picker { padding:3px 5px; }
+        .app-shell.view-desktop .header-beer-link, .app-shell.view-tablet .header-beer-link { width:48px; height:48px; min-height:48px; margin-left:auto; }
+        .app-shell.view-desktop .donation-kicker, .app-shell.view-tablet .donation-kicker,
+        .app-shell.view-desktop .beer-copy, .app-shell.view-tablet .beer-copy { display:none; }
+        .app-shell .league-live-ticker { min-height:42px; }
+        .app-shell.view-desktop main, .app-shell.view-tablet main { padding:10px 12px 16px; }
+        .app-shell .live-controls-panel { margin:8px 0; }
+        .app-shell .live-toolbar { padding-top:8px; gap:8px; }
+        .app-shell .live-utility-grid.compact { margin:6px 0 8px; }
       }
     `;
   }
