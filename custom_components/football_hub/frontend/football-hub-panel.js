@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.26";
+const PANEL_VERSION = "0.8.27";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -5708,8 +5708,7 @@ class FootballHubPanel extends HTMLElement {
     return `
       :host {
         display: block;
-        height: 100vh;
-        height: 100dvh;
+        height: 100%;
         min-height: 0;
         overflow-y: auto;
         overflow-x: hidden;
@@ -6064,7 +6063,7 @@ class FootballHubPanel extends HTMLElement {
       button, select { font: inherit; }
 
       .app-shell {
-        min-height: 100vh;
+        min-height: 100%;
         background:
           linear-gradient(180deg, rgba(2, 10, 20, .18) 0%, rgba(2, 10, 20, .38) 42%, rgba(2, 10, 20, .56) 100%),
           url("/football_hub/football-hub-background.png?v=0.2.3") center top / cover fixed no-repeat,
@@ -7210,7 +7209,7 @@ class FootballHubPanel extends HTMLElement {
       .view-mode-picker select { min-width:104px; min-height:42px; padding:0 34px 0 12px; border:1px solid var(--fh-border); border-radius:12px; background:rgba(2,12,24,.78); color:#fff; font:inherit; font-size:.76rem; text-transform:none; letter-spacing:0; }
 
       /* World Cup-style remembered tablet mode. */
-      .app-shell.view-tablet { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+      .app-shell.view-tablet { min-height:100%; display:flex; flex-direction:column; }
       .app-shell.view-tablet main { flex:1 0 auto; width:100%; }
       .app-shell.view-tablet main { max-width:1180px; padding:18px; }
       .app-shell.view-tablet .hero { min-height:138px; padding:22px 28px; }
@@ -7387,8 +7386,7 @@ class FootballHubPanel extends HTMLElement {
         display:grid;
         grid-template-columns:174px minmax(0,1fr);
         grid-template-rows:auto auto 1fr auto;
-        min-height:100vh;
-        min-height:100dvh;
+        min-height:100%;
         background:
           radial-gradient(circle at 70% 0%, rgba(0,132,255,.16), transparent 32%),
           repeating-linear-gradient(135deg,transparent 0 72px,rgba(0,183,255,.025) 73px 74px,transparent 75px 144px),

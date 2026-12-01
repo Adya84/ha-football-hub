@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.8.26-brightgreen)
+![Version](https://img.shields.io/badge/version-v0.8.27-brightgreen)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -22,11 +22,11 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Latest release — 0.8.26
+## Latest release — 0.8.27
 
-### Full-height tablet layout
+### Tablet panel sizing
 
-Football Hub now fills the available tablet height across all pages. The vertical menu is more compact on landscape tablets so its lower items fit on screen, while tablet view stretches the page content to the bottom. Long lists of matches still scroll.
+Football Hub now sizes itself to the Home Assistant panel instead of the browser viewport. This addresses the blank band reported at the bottom of landscape tablets. The compact vertical menu from the previous update is retained. Long tables and match lists still scroll when their content exceeds the screen height.
 
 ---
 
