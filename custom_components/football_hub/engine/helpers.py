@@ -115,6 +115,7 @@ def clean_fixture(match: dict[str, Any] | None) -> dict[str, Any]:
         "timezone": fixture.get("timezone"),
         "status": status.get("long") or STATUS_NAMES.get(short, short),
         "status_short": short,
+        "awaiting_live_api_data": bool(match.get("awaiting_live_api_data")),
         "elapsed": status.get("elapsed"),
         "league": league.get("name"),
         "league_id": league.get("id"),

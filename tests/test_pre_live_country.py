@@ -20,7 +20,7 @@ NAMESPACE = {
     "copy": copy,
     "Any": Any,
     "PRE_LIVE_WINDOW": timedelta(minutes=5),
-    "PRE_LIVE_PROMOTION_END": timedelta(minutes=20),
+    "PRE_LIVE_PROMOTION_END": timedelta(hours=2, minutes=15),
 }
 exec(CODE, NAMESPACE)
 
@@ -43,3 +43,21 @@ class PreLiveCountryTests(unittest.TestCase):
 
         self.assertEqual(matches[0]["league"]["country"], "England")
         self.assertIsNone(fixture["league"]["country"])
+
+    def test_match_still_awaits_live_data_after_twenty_minutes(self):
+        fixture = {
+            "fixture": {
+                "date": (datetime.now(timezone.utc) - timedelta(minutes=30)).isoformat(),
+                "status": {"short": "NS"},
+            },
+            "league": {"name": "Premier League", "country": "England"},
+        }
+        coordinator = SimpleNamespace(
+            _cache={"fixtures": [fixture]},
+            competition={"name": "Premier League", "country": "England"},
+        )
+
+        matches = NAMESPACE["_pre_live_matches"](coordinator)
+
+        self.assertEqual(len(matches), 1)
+        self.assertTrue(matches[0]["awaiting_live_api_data"])

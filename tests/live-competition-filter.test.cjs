@@ -97,6 +97,18 @@ test("an active-league live match with missing country remains visible under Eng
   assert.match(markup, /England/);
 });
 
+test("matches awaiting live data are labelled pending instead of showing a match minute", () => {
+  const panel = makePanel({
+    primary: {},
+    liveMatches: [{ ...blockedMatch, awaiting_live_api_data: true }],
+    hiddenCompetitions: [],
+  });
+  panel._enabledLiveAlerts = new Set();
+  panel._mutedLiveAlerts = new Set();
+
+  assert.match(panel._livePage(), /DATA PENDING/);
+});
+
 test("live match cards show a glowing LIVE timer pill", () => {
   const source = fs.readFileSync(path.join(__dirname, "../custom_components/football_hub/frontend/football-hub-panel.js"), "utf8");
 

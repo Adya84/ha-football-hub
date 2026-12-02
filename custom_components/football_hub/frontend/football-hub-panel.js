@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.28";
+const PANEL_VERSION = "0.8.29b1";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -4243,7 +4243,7 @@ class FootballHubPanel extends HTMLElement {
         <div>${games.map((match, index) => {
           const id = matchId(match, index);
           const minuteValue = String(match.elapsed ?? "").replace(/'+$/, "");
-          const minute = minuteValue ? `${minuteValue}'` : (match.status_short || "LIVE");
+          const minute = match.awaiting_live_api_data ? "DATA PENDING" : minuteValue ? `${minuteValue}'` : (match.status_short || "LIVE");
           return `<div class="country-live-row ${id === selectedId ? "active" : ""}" role="button" tabindex="0" data-live-score="${this._escape(id)}">
             <span class="country-live-minute">${this._escape(minute)}</span>
             <span class="country-live-team home">${this._escape(match.home_team)}${this._logo(match.home_logo, match.home_team, "24")}</span>

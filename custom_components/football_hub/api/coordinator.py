@@ -54,7 +54,7 @@ NUVIO_CATALOGUE_TTL = 2 * 60
 LIVE_RATE_LIMIT_BACKOFF = 30
 PRE_LIVE_WINDOW = timedelta(minutes=5)
 POST_LIVE_WINDOW = timedelta(hours=3, minutes=15)
-PRE_LIVE_PROMOTION_END = timedelta(minutes=20)
+PRE_LIVE_PROMOTION_END = timedelta(hours=2, minutes=15)
 
 
 class FootballHubCoordinator(DataUpdateCoordinator):
@@ -770,13 +770,27 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             if failures and "player_leaderboards" not in self._cache:
                 self._store("player_leaderboards", {})
 
+        live_feed = self._cache.get("live_feed", []) or []
         raw_live = [
-            item for item in (self._cache.get("live_feed", []) or [])
+            item for item in live_feed
             if (((item or {}).get("fixture") or {}).get("status") or {}).get("short")
             in {"1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"}
         ]
-        if not raw_live:
-            raw_live = self._pre_live_matches()
+        known_live_ids = {str((item.get("fixture") or {}).get("id")) for item in raw_live}
+        finished_ids = {
+            str((item.get("fixture") or {}).get("id")) for item in live_feed
+            if (((item or {}).get("fixture") or {}).get("status") or {}).get("short")
+            in {"FT", "AET", "PEN", "CANC", "PST", "ABD", "AWD", "WO"}
+        }
+        for item in [*(self._cache.get("fixtures", []) or []), *self._pre_live_matches()]:
+            fixture = (item or {}).get("fixture") or {}
+            fixture_id = str(fixture.get("id"))
+            status = (fixture.get("status") or {}).get("short")
+            if fixture_id in known_live_ids or fixture_id in finished_ids:
+                continue
+            if status in {"1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"}:
+                raw_live.append(item)
+                known_live_ids.add(fixture_id)
         nuvio_events = self._cache.get("nuvio_events", []) or []
         nuvio_links = self._nuvio_watch_links(
             [*raw_live, *(self._cache.get("fixtures", []) or [])],
