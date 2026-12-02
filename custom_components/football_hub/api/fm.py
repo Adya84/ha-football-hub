@@ -1,8 +1,7 @@
-"""FM-only trial provider for Football Hub v0.3.0.
+"""Football data provider with an ESPN fallback for UK live scores.
 
-This provider keeps the coordinator-facing method names unchanged, allowing the
-existing sensors and frontend to run without ESPN. Data is persisted in Home
-Assistant storage to minimise requests and survive restarts.
+Data is persisted in Home Assistant storage to minimise requests and survive
+restarts.
 """
 from __future__ import annotations
 
@@ -23,6 +22,18 @@ from .all_wales_sport import ALL_WALES_COMPETITIONS, fetch_competition
 _LOGGER = logging.getLogger(__name__)
 
 FM_BASE = "https://www.fotmob.com"
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
+ESPN_UK_LEAGUES = {
+    "700": (39, "Premier League", "England", "ENG"),
+    "3914": (40, "Championship", "England", "ENG"),
+    "3915": (41, "League One", "England", "ENG"),
+    "3916": (42, "League Two", "England", "ENG"),
+    "3917": (43, "National League", "England", "ENG"),
+    "735": (179, "Scottish Premiership", "Scotland", "SCO"),
+    "3940": (180, "Scottish Championship", "Scotland", "SCO"),
+    "3941": (181, "Scottish League One", "Scotland", "SCO"),
+    "3942": (182, "Scottish League Two", "Scotland", "SCO"),
+}
 STORE_VERSION = 1
 STORE_KEY = "football_hub_fm_v3"
 
@@ -815,10 +826,65 @@ class FMProvider:
         return is_selected_country or is_uefa_club_competition or is_international
 
     async def get_live_feed(self, league_id, season):
-        """Return every match in FotMob's worldwide feed for today."""
-        matches = await self._matches_for_date(dt_util.now())
+        """Return today's matches, using UK scores if FM denies access."""
+        try:
+            matches = await self._matches_for_date(dt_util.now())
+        except FMProviderError as err:
+            if "HTTP 401" not in str(err) and "HTTP 403" not in str(err):
+                raise
+            _LOGGER.warning("FM live feed rejected the request; using ESPN UK scores")
+            return await self._espn_uk_scores(dt_util.now())
         await self._remember_finished_friendlies(matches)
         return matches
+
+    @staticmethod
+    def _espn_fixture(event: dict) -> dict | None:
+        """Convert a UK scoreboard event to the normal fixture shape."""
+        league_id = re.search(r"~l:(\d+)~", str(event.get("uid") or ""))
+        league = ESPN_UK_LEAGUES.get(league_id.group(1)) if league_id else None
+        competition = (event.get("competitions") or [{}])[0]
+        competitors = competition.get("competitors") or []
+        home = next((item for item in competitors if item.get("homeAway") == "home"), None)
+        away = next((item for item in competitors if item.get("homeAway") == "away"), None)
+        if not league or not home or not away or not event.get("id"):
+            return None
+        try:
+            kickoff = datetime.fromisoformat(str(event.get("date")).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            return None
+        status = (event.get("status") or {}).get("type") or {}
+        state = status.get("state")
+        name = str(status.get("name") or "").upper()
+        short = "FT" if state == "post" else "NS" if state == "pre" else "HT" if "HALF_TIME" in name else "2H" if "SECOND" in name else "1H"
+        detail = str(status.get("shortDetail") or "")
+        elapsed = int(detail.rstrip("'")) if detail.rstrip("'").isdigit() else None
+        def team(item):
+            data = item.get("team") or {}
+            return {"id": f"espn:{data.get('id')}", "name": data.get("displayName") or data.get("name"), "logo": data.get("logo")}
+        def score(item):
+            value = item.get("score")
+            return int(value) if str(value).isdigit() else None
+        return {
+            "fixture": {"id": f"espn:{event['id']}", "date": kickoff.isoformat(), "timestamp": int(kickoff.timestamp()), "status": {"short": short, "long": status.get("description") or short, "elapsed": elapsed}},
+            "league": {"id": league[0], "name": league[1], "country": league[2], "country_code": league[3]},
+            "teams": {"home": team(home), "away": team(away)},
+            "goals": {"home": score(home), "away": score(away)},
+        }
+
+    async def _espn_uk_scores(self, date: datetime) -> list[dict]:
+        """Use one scoreboard request for UK leagues when FM blocks live data."""
+        try:
+            async with self.session.get(
+                ESPN_SCOREBOARD,
+                params={"dates": date.strftime("%Y%m%d")},
+                timeout=aiohttp.ClientTimeout(total=20),
+            ) as response:
+                if response.status >= 400:
+                    raise FMProviderError(f"ESPN returned HTTP {response.status}")
+                data = await response.json(content_type=None)
+        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            raise FMProviderError(f"ESPN live feed failed: {err}") from err
+        return [fixture for event in data.get("events", []) if (fixture := self._espn_fixture(event))]
 
     async def get_live(self, league_id, season):
         feed = await self.get_live_feed(league_id, season)

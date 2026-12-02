@@ -776,9 +776,18 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             if (((item or {}).get("fixture") or {}).get("status") or {}).get("short")
             in {"1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"}
         ]
+        def team_pair(item):
+            teams = (item or {}).get("teams") or {}
+            return tuple(str((teams.get(side) or {}).get("name") or "").casefold() for side in ("home", "away"))
         known_live_ids = {str((item.get("fixture") or {}).get("id")) for item in raw_live}
+        known_live_pairs = {team_pair(item) for item in raw_live}
         finished_ids = {
             str((item.get("fixture") or {}).get("id")) for item in live_feed
+            if (((item or {}).get("fixture") or {}).get("status") or {}).get("short")
+            in {"FT", "AET", "PEN", "CANC", "PST", "ABD", "AWD", "WO"}
+        }
+        finished_pairs = {
+            team_pair(item) for item in live_feed
             if (((item or {}).get("fixture") or {}).get("status") or {}).get("short")
             in {"FT", "AET", "PEN", "CANC", "PST", "ABD", "AWD", "WO"}
         }
@@ -786,11 +795,13 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             fixture = (item or {}).get("fixture") or {}
             fixture_id = str(fixture.get("id"))
             status = (fixture.get("status") or {}).get("short")
-            if fixture_id in known_live_ids or fixture_id in finished_ids:
+            pair = team_pair(item)
+            if fixture_id in known_live_ids or fixture_id in finished_ids or pair in known_live_pairs or pair in finished_pairs:
                 continue
             if status in {"1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"}:
                 raw_live.append(item)
                 known_live_ids.add(fixture_id)
+                known_live_pairs.add(pair)
         nuvio_events = self._cache.get("nuvio_events", []) or []
         nuvio_links = self._nuvio_watch_links(
             [*raw_live, *(self._cache.get("fixtures", []) or [])],
@@ -853,6 +864,8 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         if detail_fixture_ids and monotonic() >= self._live_rate_limited_until:
             detail_requests: list[tuple[str, int, str, Awaitable[Any]]] = []
             for fixture_id in detail_fixture_ids:
+                if str(fixture_id).startswith("espn:"):
+                    continue
                 event_key = f"live_events:{fixture_id}"
                 stats_key = f"live_statistics:{fixture_id}"
                 lineup_key = f"live_lineups:{fixture_id}"
@@ -888,6 +901,8 @@ class FootballHubCoordinator(DataUpdateCoordinator):
 
         live_details: dict[str, dict[str, Any]] = {}
         for fixture_id in detail_fixture_ids:
+            if str(fixture_id).startswith("espn:"):
+                continue
             live_details[str(fixture_id)] = {
                 **(self._cache.get(f"live_info:{fixture_id}", {}) or {}),
                 "events": self._cache.get(f"live_events:{fixture_id}", []),
