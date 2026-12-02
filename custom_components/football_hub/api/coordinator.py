@@ -310,6 +310,9 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             if not kickoff - PRE_LIVE_WINDOW <= now <= kickoff + PRE_LIVE_PROMOTION_END:
                 continue
             promoted = copy.deepcopy(item)
+            promoted_league = promoted.setdefault("league", {})
+            if not promoted_league.get("country"):
+                promoted_league["country"] = self.competition.get("country")
             promoted_fixture = promoted.setdefault("fixture", {})
             promoted_fixture["status"] = {
                 "short": "LIVE",

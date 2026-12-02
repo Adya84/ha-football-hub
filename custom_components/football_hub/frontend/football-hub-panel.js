@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.27";
+const PANEL_VERSION = "0.8.28";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -4292,7 +4292,11 @@ class FootballHubPanel extends HTMLElement {
       };
       return aliases[raw.toLowerCase()] || raw;
     };
-    const countryName = (match) => normaliseLiveCountry(match.country_code || match.country || match.league?.country_code || match.league?.country);
+    const countryName = (match) => {
+      const country = match.country_code || match.country || match.league?.country_code || match.league?.country;
+      const active = this._statusInfo();
+      return normaliseLiveCountry(country || (competitionName(match) === active.competition ? active.country : ""));
+    };
     const genderName = (match) => {
       const explicit = String(match.gender || match.league?.gender || match.competition_gender || "").trim().toLowerCase();
       if (["female", "women", "women's", "womens", "f"].includes(explicit)) return "Women's";

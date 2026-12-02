@@ -41,7 +41,7 @@ function makePanel({ primary, liveMatches, hiddenCompetitions, favouriteClubs = 
     competition_catalogue: { competitions: providerCatalogue },
     standings: { table: [] },
   }[name] || {});
-  panel._statusInfo = () => ({ favourite_clubs: favouriteClubs, state: "Online", last_updated: Date.now() });
+  panel._statusInfo = () => ({ favourite_clubs: favouriteClubs, state: "Online", competition: "Premier League", country: "England", last_updated: Date.now() });
   return panel;
 }
 
@@ -78,6 +78,23 @@ test("Live Centre fallback shows the number of visible live matches", () => {
   const markup = panel._livePage();
 
   assert.match(markup, /<div class="live-count"><strong>1<\/strong><span>Live now<\/span><\/div>/);
+});
+
+test("an active-league live match with missing country remains visible under England", () => {
+  const match = {
+    ...blockedMatch,
+    id: "premier-match", fixture_id: "premier-match",
+    country: null, country_code: null, league: "Premier League", competition: "Premier League",
+  };
+  const panel = makePanel({ primary: {}, liveMatches: [match], hiddenCompetitions: [] });
+  panel._hiddenLiveCountries = new Set(["International"]);
+  panel._enabledLiveAlerts = new Set();
+  panel._mutedLiveAlerts = new Set();
+
+  const markup = panel._livePage();
+
+  assert.match(markup, /<div class="live-count"><strong>1<\/strong><span>Live now<\/span><\/div>/);
+  assert.match(markup, /England/);
 });
 
 test("live match cards show a glowing LIVE timer pill", () => {
