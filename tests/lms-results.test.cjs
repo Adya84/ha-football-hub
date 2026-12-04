@@ -575,6 +575,38 @@ test('a new LMS round skips an isolated postponed fixture for the next full matc
   assert.deepEqual(Array.from(fixtures, (fixture) => fixture.id), ['next-1', 'next-2']);
 });
 
+test('LMS keeps Saturday and Sunday Premier League fixtures in one round when fallback fixtures have no round label', () => {
+  const { panel } = setup('private');
+  const saturday = Math.floor(Date.parse('2026-12-05T15:00:00Z') / 1000);
+  const sunday = Math.floor(Date.parse('2026-12-06T14:00:00Z') / 1000);
+  panel._lmsCompetition.roundStarted = saturday - 86400;
+  panel._lmsLeagueCache.premier_league = { fixtures: [
+    ...Array.from({ length: 7 }, (_, index) => ({ id: `sat-${index}`, home_team: `Saturday ${index}`, away_team: `Opponent ${index}`, timestamp: saturday, league_id: 39, status_short: 'NS' })),
+    ...Array.from({ length: 3 }, (_, index) => ({ id: `sun-${index}`, home_team: `Sunday ${index}`, away_team: `Visitor ${index}`, timestamp: sunday, league_id: 47, round: '15', status_short: 'NS' })),
+  ] };
+
+  const fixtures = panel._lmsRoundFixtureGroups()[0].roundFixtures;
+
+  assert.equal(fixtures.length, 10);
+  assert.equal(fixtures.filter((fixture) => fixture.id.startsWith('sat-')).length, 7);
+  assert.equal(fixtures.filter((fixture) => fixture.id.startsWith('sun-')).length, 3);
+});
+
+test('LMS cache merges the same match from different fixture providers', () => {
+  const { panel } = setup('private');
+  const kickoff = Math.floor(Date.parse('2026-12-06T14:00:00Z') / 1000);
+  panel._lmsLeagueCache.premier_league = { teams: [], fixtures: [
+    { fixture_id: 'fm-1', home_team: 'Sunderland', away_team: 'Arsenal', timestamp: kickoff, status_short: 'NS' },
+  ] };
+  panel._attrs = () => ({ fixtures: [
+    { fixture_id: 'espn:1', home_team: 'Sunderland', away_team: 'Arsenal', timestamp: kickoff, league_id: 39, status_short: 'NS' },
+  ] });
+
+  panel._captureLmsLeagueData();
+
+  assert.equal(panel._lmsLeagueCache.premier_league.fixtures.length, 1);
+});
+
 test('an isolated early fixture cannot close the next full LMS matchweek or eliminate its unpicked players', () => {
   const { panel } = setup('private');
   const competition = panel._lmsCompetition;

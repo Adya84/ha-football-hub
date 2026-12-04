@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.29b2";
+const PANEL_VERSION = "0.8.29b3";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -1084,7 +1084,8 @@ class FootballHubPanel extends HTMLElement {
     const isFinal = (fixture) => ["FT", "AET", "PEN"].includes(String(fixture?.status_short || fixture?.status || "").toUpperCase())
       && fixture.home_goals != null && fixture.away_goals != null;
     for (const fixture of [...(cached.fixtures || []), ...incomingFixtures]) {
-      const key = String(fixture.fixture_id ?? fixture.id ?? `${fixture.home_team}-${fixture.away_team}-${this._lmsFixtureTimestamp(fixture)}`);
+      const teamKey = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const key = `${teamKey(fixture.home_team)}|${teamKey(fixture.away_team)}|${Math.floor(this._lmsFixtureTimestamp(fixture) / 86400)}`;
       const previous = fixtureMap.get(key);
       // A sensor can still hold the pre-match copy after Check results has
       // fetched the final score. Keep that final result and full round metadata.
@@ -1148,7 +1149,14 @@ class FootballHubPanel extends HTMLElement {
         }
         group.fixtures.push(fixture);
       }
-      const roundFixtures = (groups.find((group) => group.fixtures.length >= 2) || groups[0]).fixtures;
+      const selectedGroup = groups.find((group) => group.fixtures.length >= 2) || groups[0];
+      // One matchweek may be split between provider round labels and date-only
+      // fallback fixtures. Include adjacent days so Saturday and Sunday stay together.
+      const roundFixtures = groups
+        .filter((group) => group === selectedGroup || (Math.abs(group.firstTimestamp - selectedGroup.firstTimestamp) <= 2 * 86400
+          && group.fixtures.some((fixture) => !["FT", "AET", "PEN", "CANC", "PST", "ABD"].includes(String(fixture.status_short || fixture.status || "").toUpperCase()))))
+        .flatMap((group) => group.fixtures)
+        .sort((a, b) => this._lmsFixtureTimestamp(a) - this._lmsFixtureTimestamp(b));
       return { ...league, roundFixtures };
     });
   }
@@ -2200,7 +2208,12 @@ class FootballHubPanel extends HTMLElement {
     };
     const expectedLeagueId = providerLeagueIds[String(competition?.key || "")];
     const fixtureLeagueId = Number(fixture?.league_id ?? fixture?.league?.id);
-    if (expectedLeagueId && Number.isFinite(fixtureLeagueId)) return fixtureLeagueId === expectedLeagueId;
+    const internalLeagueIds = { premier_league: 39, championship: 40, league_one: 41, league_two: 42, national_league: 43,
+      scottish_premiership: 179, scottish_championship: 180, scottish_league_one: 181, scottish_league_two: 182 };
+    if (Number.isFinite(fixtureLeagueId)) {
+      const internalId = internalLeagueIds[String(competition?.key || "")];
+      if (expectedLeagueId || internalId) return fixtureLeagueId === expectedLeagueId || fixtureLeagueId === internalId;
+    }
     const rawLabel = fixture.competition || fixture.competition_name || fixture.league_name || fixture.league?.name || (typeof fixture.league === "string" ? fixture.league : "");
     const clean = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const label = clean(rawLabel), target = clean(competition?.name);

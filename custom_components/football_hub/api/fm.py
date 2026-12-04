@@ -34,6 +34,10 @@ ESPN_UK_LEAGUES = {
     "3941": (181, "Scottish League One", "Scotland", "SCO"),
     "3942": (182, "Scottish League Two", "Scotland", "SCO"),
 }
+ESPN_UK_SLUGS = {
+    39: "eng.1", 40: "eng.2", 41: "eng.3", 42: "eng.4", 43: "eng.5",
+    179: "sco.1", 180: "sco.2", 181: "sco.3", 182: "sco.4",
+}
 STORE_VERSION = 1
 STORE_KEY = "football_hub_fm_v3"
 
@@ -886,6 +890,36 @@ class FMProvider:
             raise FMProviderError(f"ESPN live feed failed: {err}") from err
         return [fixture for event in data.get("events", []) if (fixture := self._espn_fixture(event))]
 
+    async def _espn_league_schedule(self, league_id: int) -> list[dict]:
+        """Read this and next month's UK fixtures when FM is incomplete."""
+        slug = ESPN_UK_SLUGS[league_id]
+        now = dt_util.now()
+        months = [(now.year, now.month)]
+        next_month = now.replace(day=28) + timedelta(days=4)
+        months.append((next_month.year, next_month.month))
+        fixtures: dict[str, dict] = {}
+        for year, month in months:
+            key = f"espn-schedule:{slug}:{year}{month:02d}"
+            data = self._cache_get(key, 60 * 60)
+            if data is None:
+                try:
+                    async with self.session.get(
+                        f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard",
+                        params={"dates": f"{year}{month:02d}", "limit": 200},
+                        timeout=aiohttp.ClientTimeout(total=20),
+                    ) as response:
+                        if response.status >= 400:
+                            raise FMProviderError(f"ESPN schedule returned HTTP {response.status}")
+                        data = await response.json(content_type=None)
+                except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+                    raise FMProviderError(f"ESPN schedule failed: {err}") from err
+                self._cache_put(key, data)
+            for event in data.get("events", []):
+                fixture = self._espn_fixture(event)
+                if fixture and fixture["league"]["id"] == league_id:
+                    fixtures[str(fixture["fixture"]["id"])] = fixture
+        return sorted(fixtures.values(), key=lambda item: item["fixture"]["timestamp"])
+
     async def get_live(self, league_id, season):
         feed = await self.get_live_feed(league_id, season)
         return [
@@ -900,7 +934,12 @@ class FMProvider:
                 data.get("fixtures", []), data.get("teams", [])
             )
         fm_id = self._league_id(league_id)
-        data = await self._league_data(league_id)
+        try:
+            data = await self._league_data(league_id)
+        except FMProviderError as err:
+            if int(league_id) in ESPN_UK_SLUGS and ("HTTP 401" in str(err) or "HTTP 403" in str(err)):
+                return await self._espn_league_schedule(int(league_id))
+            raise
         output: dict[str, dict] = {}
 
         # FM league responses have changed shape over time; detect match objects
@@ -930,7 +969,13 @@ class FMProvider:
                     output[fixture_key] = item
 
         # Include today's matches so live/new fixtures are not missed.
-        for item in await self._matches_for_date(dt_util.now()):
+        try:
+            today_matches = await self._matches_for_date(dt_util.now())
+        except FMProviderError as err:
+            if int(league_id) not in ESPN_UK_SLUGS or ("HTTP 401" not in str(err) and "HTTP 403" not in str(err)):
+                raise
+            today_matches = []
+        for item in today_matches:
             if (item.get("league") or {}).get("id") in (fm_id, str(fm_id)):
                 output[str((item.get("fixture") or {}).get("id"))] = item
 
@@ -956,6 +1001,25 @@ class FMProvider:
             output.values(),
             key=lambda item: ((item.get("fixture") or {}).get("timestamp") or 0),
         )
+        if int(league_id) in ESPN_UK_SLUGS:
+            try:
+                extra_fixtures = await self._espn_league_schedule(int(league_id))
+                present = {
+                    (self._norm(((item.get("teams") or {}).get("home") or {}).get("name")),
+                     self._norm(((item.get("teams") or {}).get("away") or {}).get("name")),
+                     ((item.get("fixture") or {}).get("timestamp") or 0) // 86400)
+                    for item in fixtures
+                }
+                for item in extra_fixtures:
+                    key = (self._norm(item["teams"]["home"]["name"]),
+                           self._norm(item["teams"]["away"]["name"]),
+                           item["fixture"]["timestamp"] // 86400)
+                    if key not in present:
+                        fixtures.append(item)
+                        present.add(key)
+                fixtures.sort(key=lambda item: ((item.get("fixture") or {}).get("timestamp") or 0))
+            except FMProviderError as err:
+                _LOGGER.warning("ESPN schedule supplement failed: %s", err)
         if int(league_id) in FM_CUP_LEAGUES:
             now = datetime.now(timezone.utc)
             current_season_year = now.year if now.month >= 7 else now.year - 1
