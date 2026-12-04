@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.29b3";
+const PANEL_VERSION = "0.8.29b4";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -956,12 +956,25 @@ class FootballHubPanel extends HTMLElement {
     return Number.isFinite(parsed) ? Math.floor(parsed / 1000) : 0;
   }
 
+  _lmsEffectiveRoundStarted() {
+    // A current round cannot start in the future. Older releases could save
+    // the last fixture of the next matchweek as this timestamp, hiding earlier games.
+    const started = Number(this._lmsCompetition?.roundStarted || 0);
+    const now = Math.floor(Date.now() / 1000);
+    if (started > now) {
+      this._lmsCompetition.roundStarted = now;
+      this._saveLms();
+      return now;
+    }
+    return started;
+  }
+
   _ensureLmsDeadline() {
     const competition = this._lmsCompetition;
     if (!competition) return 0;
     const roundKey = String(competition.round || 1);
     competition.deadlines = competition.deadlines || {};
-    const roundStarted = Number(competition.roundStarted || 0);
+    const roundStarted = this._lmsEffectiveRoundStarted();
     const savedDeadline = Number(competition.deadlines[roundKey] || 0);
     // The deadline must come from the same matchweek offered for this round.
     // An isolated postponed fixture must not lock picks for the next full week.
@@ -1121,7 +1134,7 @@ class FootballHubPanel extends HTMLElement {
   _lmsRoundFixtureGroups() {
     const competition = this._lmsCompetition;
     if (!competition) return [];
-    const roundStarted = Number(competition.roundStarted || 0);
+    const roundStarted = this._lmsEffectiveRoundStarted();
     return this._lmsTeamGroups().map((league) => {
       const candidates = (league.fixtures || [])
         .filter((fixture) => {
@@ -1813,7 +1826,7 @@ class FootballHubPanel extends HTMLElement {
         waiting = true;
         continue;
       }
-      const roundStarted = Number(competition.roundStarted || 0);
+      const roundStarted = this._lmsEffectiveRoundStarted();
       const candidates = fixtures
         .filter((item) => (item.home_team === pick || item.away_team === pick) && this._lmsFixtureTimestamp(item) >= roundStarted)
         .sort((a, b) => this._lmsFixtureTimestamp(a) - this._lmsFixtureTimestamp(b));
@@ -1850,8 +1863,7 @@ class FootballHubPanel extends HTMLElement {
     const unresolved = competition.players.some((player) => player.alive && player.picks?.[roundKey] && !player.results?.[roundKey]);
     if (!waiting && !unresolved) {
       const survivors = competition.players.filter((player) => player.alive);
-      const completedRoundEnds = fixtures.map((fixture) => this._lmsFixtureTimestamp(fixture)).filter(Boolean);
-      const nextRoundStartsAfter = completedRoundEnds.length ? Math.max(...completedRoundEnds) + 300 : Math.floor(Date.now() / 1000);
+      const nextRoundStartsAfter = Math.floor(Date.now() / 1000);
       if (LMS_AUTOMATIC_EMAILS_ENABLED && !competition.resultsEmailSent?.[roundKey]) {
         competition.resultsEmailSent = competition.resultsEmailSent || {};
         competition.resultsEmailSent[roundKey] = Math.floor(Date.now() / 1000);
@@ -1890,7 +1902,7 @@ class FootballHubPanel extends HTMLElement {
       && (competition.players || []).some((player) => player.results?.[roundKey] === "eliminated-no-pick");
     if (competition.completed && !prematureAllOut) return buyBackRestored || manualThroughRestored;
     if (prematureAllOut) competition.completed = false;
-    const roundStarted = Number(competition.roundStarted || 0);
+    const roundStarted = this._lmsEffectiveRoundStarted();
     const fixtures = this._lmsRoundFixtureGroups().flatMap((league) => league.roundFixtures || []);
     let changed = Boolean(prematureAllOut);
     for (const player of competition.players || []) {
@@ -1960,14 +1972,12 @@ class FootballHubPanel extends HTMLElement {
     if (!window.confirm(`Start the next round now? Round ${roundKey} results will be locked.`)) return;
     competition.lastManualEndSnapshot = undoSnapshot;
     const survivors = (competition.players || []).filter((player) => player.alive);
-    const fixtures = this._lmsRoundFixtureGroups().flatMap((league) => league.roundFixtures || []);
-    const fixtureTimes = fixtures.map((fixture) => this._lmsFixtureTimestamp(fixture)).filter(Boolean);
     if (survivors.length <= 1 && competition.players.length > 0) {
       competition.completed = true;
       competition.winnerId = survivors[0]?.id || "";
     } else {
       competition.round = Number(competition.round || 1) + 1;
-      competition.roundStarted = (fixtureTimes.length ? Math.max(...fixtureTimes) : Math.floor(Date.now() / 1000)) + 300;
+      competition.roundStarted = Math.floor(Date.now() / 1000);
     }
     this._saveLms();
     this._render();

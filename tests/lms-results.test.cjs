@@ -607,6 +607,24 @@ test('LMS cache merges the same match from different fixture providers', () => {
   assert.equal(panel._lmsLeagueCache.premier_league.fixtures.length, 1);
 });
 
+test('LMS repairs a future round start that hides Saturday fixtures', () => {
+  const { panel } = setup('private');
+  const now = Math.floor(Date.now() / 1000);
+  const saturday = now + 86400;
+  const sunday = now + 2 * 86400;
+  panel._lmsCompetition.roundStarted = saturday + 3600;
+  panel._lmsCompetition.deadlines = { 1: sunday };
+  panel._lmsLeagueCache.premier_league = { fixtures: [
+    ...Array.from({ length: 7 }, (_, index) => ({ id: `sat-${index}`, home_team: `Sat ${index}`, away_team: `Away ${index}`, timestamp: saturday, league_id: 39, status_short: 'NS' })),
+    ...Array.from({ length: 3 }, (_, index) => ({ id: `sun-${index}`, home_team: `Sun ${index}`, away_team: `Visitor ${index}`, timestamp: sunday, league_id: 39, status_short: 'NS' })),
+  ] };
+
+  assert.equal(panel._lmsRoundFixtureGroups()[0].roundFixtures.length, 10);
+  assert.equal(panel._lmsEffectiveRoundStarted(), now);
+  delete panel._ensureLmsDeadline;
+  assert.equal(panel._ensureLmsDeadline(), saturday);
+});
+
 test('an isolated early fixture cannot close the next full LMS matchweek or eliminate its unpicked players', () => {
   const { panel } = setup('private');
   const competition = panel._lmsCompetition;
