@@ -6,6 +6,9 @@ restarts.
 from __future__ import annotations
 
 import asyncio
+import base64
+import hashlib
+import json
 import logging
 import re
 from datetime import datetime, timedelta, timezone
@@ -13,6 +16,7 @@ from time import monotonic, time
 from typing import Any
 
 import aiohttp
+from yarl import URL
 from homeassistant.util import dt as dt_util
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.storage import Store
@@ -193,6 +197,9 @@ class FMProvider:
         self._match_locks: dict[str, asyncio.Lock] = {}
         self._team_names: dict[str, str] = {}
         self._fixture_context: dict[str, dict] = {}
+        self._mas_config: tuple[str, str, str] | None = None
+        self._mas_config_until = 0.0
+        self._mas_lock = asyncio.Lock()
 
     async def _ensure_loaded(self) -> None:
         if self._loaded:
@@ -272,32 +279,71 @@ class FMProvider:
         await self._save()
         return value
 
-    async def _get(self, path: str, params: dict[str, Any] | None = None) -> Any:
-        url = f"{FM_BASE}/{path.lstrip('/')}"
-        try:
-            async with self.session.get(
-                url,
-                params=params or {},
-                headers={
-                    "Accept": "application/json",
-                    "Accept-Language": "en-GB,en;q=0.9",
-                    "Referer": "https://www.fotmob.com/",
-                    "User-Agent": (
-                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                        "AppleWebKit/537.36 (KHTML, like Gecko) "
-                        "Chrome/120.0.0.0 Safari/537.36"
-                    ),
-                },
-                timeout=aiohttp.ClientTimeout(total=30),
-            ) as response:
-                if response.status == 429:
-                    raise FMProviderError("FM request limit reached")
+    async def _mas_parameters(self, *, refresh: bool = False) -> tuple[str, str, str]:
+        """Read the current public web client build used to sign FM requests."""
+        if not refresh and self._mas_config and monotonic() < self._mas_config_until:
+            return self._mas_config
+        async with self._mas_lock:
+            if not refresh and self._mas_config and monotonic() < self._mas_config_until:
+                return self._mas_config
+            async with self.session.get(f"{FM_BASE}/en", timeout=aiohttp.ClientTimeout(total=20)) as response:
                 if response.status >= 400:
-                    raise FMProviderError(f"FM returned HTTP {response.status}")
-                data = await response.json(content_type=None)
-                if not isinstance(data, (dict, list)):
-                    raise FMProviderError("Invalid FM response")
-                return data
+                    raise FMProviderError(f"FM web client returned HTTP {response.status}")
+                page = await response.text()
+            match = re.search(r'https://static\.fotmob\.com/_next/static/[^"\s]*?/pages/_app-[^"\s]+?\.js', page)
+            if not match:
+                raise FMProviderError("FM web client script not found")
+            async with self.session.get(match.group(0), timeout=aiohttp.ClientTimeout(total=20)) as response:
+                if response.status >= 400:
+                    raise FMProviderError(f"FM web client script returned HTTP {response.status}")
+                script = await response.text()
+            values = re.search(r'foo:"([^"]+)",buildTime:"([^"]+)"\},o=u\(`\$\{JSON\.stringify\(n\)\}([0-9a-f]+)`\)', script)
+            if not values:
+                raise FMProviderError("FM web client request format changed")
+            self._mas_config = values.groups()
+            self._mas_config_until = monotonic() + 3600
+            return self._mas_config
+
+    @staticmethod
+    def _mas_header(path: str, config: tuple[str, str, str]) -> str:
+        build, build_time, salt = config
+        body = {"url": path, "code": int(time() * 1000), "foo": build, "buildTime": build_time}
+        compact = json.dumps(body, separators=(",", ":"), ensure_ascii=False)
+        signature = hashlib.md5(f"{compact}{salt}".encode()).hexdigest().upper()
+        payload = json.dumps({"body": body, "signature": signature}, separators=(",", ":"), ensure_ascii=False)
+        return base64.b64encode(payload.encode()).decode()
+
+    async def _get(self, path: str, params: dict[str, Any] | None = None) -> Any:
+        url = URL(f"{FM_BASE}/{path.lstrip('/')}").with_query(params or {})
+        relative = url.raw_path_qs
+        try:
+            for attempt in range(2):
+                config = await self._mas_parameters(refresh=bool(attempt))
+                async with self.session.get(
+                    url,
+                    headers={
+                        "Accept": "application/json",
+                        "Accept-Language": "en-GB,en;q=0.9",
+                        "Referer": "https://www.fotmob.com/",
+                        "x-mas": self._mas_header(relative, config),
+                        "User-Agent": (
+                            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                            "AppleWebKit/537.36 (KHTML, like Gecko) "
+                            "Chrome/120.0.0.0 Safari/537.36"
+                        ),
+                    },
+                    timeout=aiohttp.ClientTimeout(total=30),
+                ) as response:
+                    if response.status == 401 and attempt == 0 and response.headers.get("x-mas-rejected"):
+                        continue
+                    if response.status == 429:
+                        raise FMProviderError("FM request limit reached")
+                    if response.status >= 400:
+                        raise FMProviderError(f"FM returned HTTP {response.status}")
+                    data = await response.json(content_type=None)
+                    if not isinstance(data, (dict, list)):
+                        raise FMProviderError("Invalid FM response")
+                    return data
         except asyncio.TimeoutError as err:
             raise FMProviderError("FM request timed out") from err
         except aiohttp.ClientError as err:
