@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.8.28-brightgreen)
+![Version](https://img.shields.io/badge/version-v0.8.29-brightgreen)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -22,11 +22,13 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Latest release — 0.8.28
+## Latest release — 0.8.29
 
-### Live match country filter
+### Live data and LMS fixtures
 
-Premier League matches awaiting live API data now keep their country, so selecting England and Premier League shows them in the Live Centre. The panel also recognises existing active-league match records whose country is missing.
+Football Hub now sends a fresh request header using FotMob's current web client format. This restores live matches and match details after FotMob began rejecting requests with HTTP 401. UK scores and fixture schedules retain their ESPN fallback if FotMob rejects a request.
+
+LMS repairs a future round start saved by an older release, so Saturday and Sunday fixtures appear together and the pick deadline follows the first kickoff.
 
 ---
 
