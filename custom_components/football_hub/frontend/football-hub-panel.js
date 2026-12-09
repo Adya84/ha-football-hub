@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.29";
+const PANEL_VERSION = "0.8.30b1";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -1244,7 +1244,7 @@ class FootballHubPanel extends HTMLElement {
   _setLmsPick(playerId, team) {
     const competition = this._lmsCompetition;
     if (!this._isLmsAdmin()) return;
-    const player = competition?.players?.find((item) => item.id === playerId);
+    const player = competition?.players?.find((item) => String(item.id) === String(playerId));
     if (!player) return;
     const roundKey = String(competition.round);
     const adminRecovery = player.results?.[roundKey] === "eliminated-no-pick";
@@ -1265,7 +1265,7 @@ class FootballHubPanel extends HTMLElement {
   _setLmsEarlyPick(playerId, team) {
     const competition = this._lmsCompetition;
     if (!competition || competition.completed || !this._isLmsAdmin()) return;
-    const player = competition.players?.find((item) => item.id === playerId);
+    const player = competition.players?.find((item) => String(item.id) === String(playerId));
     const currentRound = String(competition.round);
     const nextRound = String(Number(competition.round) + 1);
     if (!player?.alive || player.results?.[currentRound] !== "survived") return;
@@ -1280,7 +1280,7 @@ class FootballHubPanel extends HTMLElement {
 
   async _toggleLmsPaid(playerId) {
     if (!this._isLmsAdmin()) return;
-    const player = this._lmsCompetition?.players?.find((item) => item.id === playerId);
+    const player = this._lmsCompetition?.players?.find((item) => String(item.id) === String(playerId));
     if (!player) return;
     const previous = Boolean(player.paid);
     player.paid = !previous;
@@ -1319,7 +1319,7 @@ class FootballHubPanel extends HTMLElement {
 
   _editLmsPlayerEmail(playerId) {
     if (!this._isLmsAdmin()) return;
-    const player = this._lmsCompetition?.players?.find((item) => item.id === playerId);
+    const player = this._lmsCompetition?.players?.find((item) => String(item.id) === String(playerId));
     if (!player) return;
     const entered = window.prompt(`Email address for ${player.name}:`, player.email || "");
     if (entered === null) return;
@@ -1336,10 +1336,10 @@ class FootballHubPanel extends HTMLElement {
   _removeLmsPlayer(playerId) {
     if (!this._isLmsAdmin()) return;
     const competition = this._lmsCompetition;
-    const player = competition?.players?.find((item) => item.id === playerId);
+    const player = competition?.players?.find((item) => String(item.id) === String(playerId));
     if (!competition || !player) return;
     if (!window.confirm(`Remove ${player.name} from this competition? Their picks, results and payment record will also be removed.`)) return;
-    competition.players = competition.players.filter((item) => item.id !== playerId);
+    competition.players = competition.players.filter((item) => String(item.id) !== String(playerId));
     this._saveLms();
     this._render();
   }
@@ -1434,7 +1434,7 @@ class FootballHubPanel extends HTMLElement {
   _buyBackLmsPlayer(playerId) {
     const competition = this._lmsCompetition;
     if (!competition || !this._isLmsAdmin()) return;
-    const player = competition.players?.find((item) => item.id === playerId);
+    const player = competition.players?.find((item) => String(item.id) === String(playerId));
     if (!this._canLmsBuyBack(player)) return;
     const fee = Number(competition.entryFee ?? 5);
     if (!window.confirm(`Buy ${player.name} back into the competition for £${fee.toFixed(2)}? Their first team will remain used.`)) return;

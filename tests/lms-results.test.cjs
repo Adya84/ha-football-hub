@@ -802,6 +802,14 @@ test('Mark Through repairs Round 3 without closing the open Round 4 or reusing t
   assert.equal(player.picks['4'], undefined, 'a team used in Round 2 cannot be picked again');
 });
 
+test('LMS picks save for players whose numeric IDs arrive from a select element as text', () => {
+  const { panel } = setup('private');
+  panel._lmsCompetition.players = [{ id: 42, name: 'Ian', alive: true, picks: {}, results: {} }];
+  panel._lmsDeadlineState = () => ({ locked: false });
+  panel._setLmsPick('42', 'Arsenal');
+  assert.equal(panel._lmsCompetition.players[0].picks['1'], 'Arsenal');
+});
+
 test('an already saved Round 4 Through override moves back to Round 3 on reload', () => {
   const { panel } = setup('private');
   const competition = panel._lmsCompetition;

@@ -8,6 +8,8 @@
 
 Football Hub is a football dashboard and private competition manager for Home Assistant. Follow live scores, fixtures, results, tables, teams, cups, players, news, TV listings and transfers in one football-themed interface.
 
+**Beta 0.8.30b1:** Fixes LMS picks and player actions for older players whose numeric IDs are sent as text by the Home Assistant panel. Enable pre-releases in Marketplace to test it; 0.8.29 remains the stable release.
+
 It also includes Last Man Standing (LMS) and Acca League tools, with private player links, automatic fixture checking, payments, reminders and shared public pages.
 
 ---
