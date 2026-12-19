@@ -57,6 +57,23 @@ test('a cache belonging to another competition is not retained', () => {
   assert.equal(panel._doublePickCache.championship.fixtures.length, 0);
 });
 
+test('Acca settles picks when an old scheduled fixture and a finished provider fixture have different IDs', () => {
+  const panel = Object.create(Panel.prototype);
+  const kickoff = 1797087600;
+  const stale = { ...match('old-liverpool', 'Liverpool', 'Leeds United'), timestamp: kickoff, status_short: 'NS', home_goals: null, away_goals: null };
+  const final = { ...stale, id: 'new-liverpool', status_short: 'FT', home_goals: 0, away_goals: 0 };
+  panel._doublePickGame = { round: 19, pickCount: 1, players: [{ id: 'ady', name: 'Ady', points: 0 }], competitions: [{ key: 'premier_league', name: 'Premier League' }], rounds: { '19': { number: 19, startDate: '2026-12-12', endDate: '2026-12-12', picks: { ady: ['premier_league|||Liverpool'] }, results: {}, settled: false } } };
+  panel._doublePickCache = { premier_league: { competitionKey: 'premier_league', fixtures: [stale, final] } };
+  panel._doublePickRoundCompetitions = () => panel._doublePickGame.competitions;
+  panel._doublePickFreshResultFixtures = [];
+  panel._saveDoublePickGame = () => {};
+  panel._render = () => {};
+  const result = panel._settleDoublePickRound(panel._doublePickGame.rounds['19'], true);
+  assert.equal(result.settled, true);
+  assert.equal(panel._doublePickGame.rounds['19'].results.ady[0].score, '0-0');
+  assert.equal(panel._doublePickRoundFixtures().length, 1);
+});
+
 test('Acca sync adopts corrected completed-round payers returned by the shared game', async () => {
   const panel = Object.create(Panel.prototype);
   panel._doublePickGame = {

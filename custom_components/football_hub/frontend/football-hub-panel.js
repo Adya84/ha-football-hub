@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.30b1";
+const PANEL_VERSION = "0.8.30b2";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -2192,7 +2192,7 @@ class FootballHubPanel extends HTMLElement {
       const existing = this._doublePickCache[competition.key];
       const cachedFixtures = existing?.competitionKey === competition.key ? existing.fixtures || [] : [];
       const combinedFixtures = [...cachedFixtures, ...normalizedFixtures];
-      const uniqueFixtures = [...new Map(combinedFixtures.map((fixture, index) => [String(fixture.fixture_id ?? fixture.id ?? `${fixture.home_team}-${fixture.away_team}-${fixture.timestamp || index}`), fixture])).values()];
+      const uniqueFixtures = this._mergeDoublePickFixtures(combinedFixtures);
       teams.push(...uniqueFixtures.flatMap((fixture) => [fixture.home_team, fixture.away_team]));
       this._doublePickCache[competition.key] = { competitionKey: competition.key, teams: [...new Set(teams.filter(Boolean))].sort((a, b) => a.localeCompare(b)), fixtures: uniqueFixtures, updated: Date.now() };
       localStorage.setItem("football_hub_double_pick_cache", JSON.stringify(this._doublePickCache));
@@ -2239,6 +2239,28 @@ class FootballHubPanel extends HTMLElement {
       "uefa conference league": ["uefa conference league", "conference league"],
     };
     return (aliases[target] || [target]).some((name) => label === name || label.includes(name));
+  }
+
+  _mergeDoublePickFixtures(fixtures) {
+    const merged = new Map();
+    const finished = new Set(["FT", "AET", "PEN", "AWD", "WO", "FINISHED", "FULL TIME", "FULL-TIME", "FULLTIME"]);
+    const rank = (fixture) => {
+      const status = String(fixture.status_short || fixture.status || "").toUpperCase();
+      if (finished.has(status) && fixture.home_goals != null && fixture.away_goals != null) return 3;
+      if (!["", "NS", "TBD", "PST"].includes(status)) return 2;
+      return 1;
+    };
+    for (const [index, fixture] of (fixtures || []).entries()) {
+      const kickoff = this._lmsFixtureTimestamp(fixture);
+      const home = String(fixture.home_team || "").trim().toLowerCase();
+      const away = String(fixture.away_team || "").trim().toLowerCase();
+      const key = kickoff && home && away
+        ? `${kickoff}:${home}:${away}`
+        : String(fixture.fixture_id ?? fixture.id ?? `unknown:${index}`);
+      const previous = merged.get(key);
+      if (!previous || rank(fixture) >= rank(previous)) merged.set(key, fixture);
+    }
+    return [...merged.values()];
   }
 
   _loadDoublePickCompetition(key) {
@@ -2374,10 +2396,7 @@ class FootballHubPanel extends HTMLElement {
         })));
         const existing = this._doublePickCache?.[competition.key] || { competitionKey: competition.key, teams: [], fixtures: [] };
         const combined = [...(existing.fixtures || []), ...data.fixtures];
-        const fixtures = [...new Map(combined.map((fixture, index) => [
-          String(fixture.fixture_id ?? fixture.id ?? `${fixture.home_team}-${fixture.away_team}-${fixture.timestamp || index}`),
-          fixture,
-        ])).values()];
+        const fixtures = this._mergeDoublePickFixtures(combined);
         this._doublePickCache[competition.key] = {
           ...existing,
           competitionKey: competition.key,
@@ -2453,7 +2472,7 @@ class FootballHubPanel extends HTMLElement {
     return this._doublePickRoundCompetitions(round).flatMap((competition) => {
       const cache = this._doublePickCache?.[competition.key];
       if (!cache || cache.competitionKey !== competition.key) return [];
-      return (cache.fixtures || [])
+      return this._mergeDoublePickFixtures(cache.fixtures || [])
         .filter((fixture) => { const timestamp = this._lmsFixtureTimestamp(fixture); return timestamp >= start && timestamp <= end; })
         .map((fixture) => ({ ...fixture, competitionKey: competition.key, competitionName: competition.name, country: competition.country }));
     }
@@ -2531,6 +2550,7 @@ class FootballHubPanel extends HTMLElement {
             const bDistance = bTime < start ? start - bTime : bTime > end ? bTime - end : 0;
             if (aDistance !== bDistance) return aDistance - bDistance;
             if (aTime !== bTime) return bTime - aTime;
+            if (isCompletedFixture(a) !== isCompletedFixture(b)) return isCompletedFixture(a) ? -1 : 1;
             return 0;
           })[0];
         const status = String(match?.status_short || match?.status || "").toUpperCase();
