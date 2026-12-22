@@ -29,9 +29,11 @@ def fixture(event, league_id, league_name, country):
     minute = re.fullmatch(r"(\d+)(?:\+(\d+))?'?", raw)
     short = raw if raw in {"NS", "FT", "HT", "AET", "PEN", "PST", "CANC", "ABD", "SUSP"} else "UNKNOWN"
     elapsed = None
+    if short == "UNKNOWN":
+        short = {1: "NS", 6: "FT"}.get(_number(event.get("Esid")), "UNKNOWN")
     if minute:
         elapsed = int(minute.group(1))
-        short = "1H" if elapsed <= 45 else "2H" if elapsed <= 90 else "ET"
+        short = "2H" if _number(event.get("Esid")) == 3 else "1H" if elapsed <= 45 else "2H" if elapsed <= 90 else "ET"
     return {"fixture": {"id": "ls:" + str(event["Eid"]), "date": kickoff.isoformat(),
                         "timestamp": int(kickoff.timestamp()),
                         "status": {"short": short, "long": raw, "elapsed": elapsed}},
@@ -53,7 +55,7 @@ def standings(payload):
     for stage in payload.get("Stages", []):
         for group in stage.get("LeagueTable", {}).get("L", []):
             for table in group.get("Tables", []):
-                if table.get("LTT") != 1:
+                if _number(table.get("LTT")) != 1:
                     continue
                 rows = []
                 for item in table.get("team", []):
