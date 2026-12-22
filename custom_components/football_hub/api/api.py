@@ -165,3 +165,86 @@ class FootballHubAPI(FMProvider):
     async def get_live(self, league_id, season):
         return [row for row in await self.get_live_feed(league_id, season)
                 if row["fixture"]["status"]["short"] in {"LIVE", "1H", "HT", "2H", "ET", "BT", "P"}]
+
+    async def _ls_match(self, fixture_id, section):
+        return await self.ls.match(str(fixture_id).split(":", 1)[1], section)
+
+    async def get_fixture_events(self, fixture_id):
+        if not str(fixture_id).startswith("ls:"):
+            return await super().get_fixture_events(fixture_id)
+        from .ls_mapping import _team
+        board = await self._ls_match(fixture_id, "scoreboard")
+        payload = await self._ls_match(fixture_id, "incidents")
+        output = []
+        def player(item):
+            return {"id": "ls:" + str(item["Aid"]) if item.get("Aid") else None,
+                    "name": item.get("Snm") or " ".join(filter(None, [item.get("Fn"), item.get("Ln")]))}
+        for period in payload.get("Incs", {}).values():
+            for group in period:
+                items = group.get("Incs") or [group]
+                assist = next((p for p in items if p.get("IT") == 63), {})
+                for item in items:
+                    code = item.get("IT")
+                    if code not in (36, 43):
+                        continue
+                    team = (board.get("T" + str(item.get("Nm"))) or [{}])[0]
+                    output.append({"time": {"elapsed": item.get("Min"), "extra": None},
+                                   "team": _team(team) if team.get("ID") else {},
+                                   "player": player(item), "assist": player(assist) if code == 36 else {},
+                                   "type": "Goal" if code == 36 else "Card",
+                                   "detail": "Normal Goal" if code == 36 else "Yellow Card"})
+        return output
+
+    async def get_fixture_details(self, fixture_id):
+        if not str(fixture_id).startswith("ls:"):
+            return await super().get_fixture_details(fixture_id)
+        board = await self._ls_match(fixture_id, "scoreboard")
+        info = await self._ls_match(fixture_id, "info")
+        row = fixture(board, 0, "", "")
+        status = row["fixture"]["status"] if row else {}
+        return {"elapsed": status.get("elapsed"), "status_short": status.get("short"),
+                "status": status.get("long"), "referee": (info.get("Refs") or [{}])[0].get("Nm"),
+                "stadium": info.get("Vnm"), "city": info.get("Vcy"), "capacity": info.get("Vsp")}
+
+    async def get_fixture_statistics(self, fixture_id):
+        if not str(fixture_id).startswith("ls:"):
+            return await super().get_fixture_statistics(fixture_id)
+        from .ls_mapping import _team
+        board = await self._ls_match(fixture_id, "scoreboard")
+        payload = await self._ls_match(fixture_id, "statistics")
+        names = {"Fls": "Fouls", "Ofs": "Offsides", "Ycs": "Yellow Cards", "Rcs": "Red Cards",
+                 "Shon": "Shots on Target", "Shof": "Shots off Target", "Shbl": "Blocked Shots",
+                 "Pss": "Ball Possession", "Cos": "Corner Kicks", "Xg": "Expected Goals"}
+        output = []
+        for raw in payload.get("Stat", []):
+            team = (board.get("T" + str(raw.get("Tnb"))) or [{}])[0]
+            if team.get("ID"):
+                output.append({"team": _team(team), "statistics": [
+                    {"type": label, "value": str(raw[key]) + "%" if key == "Pss" else raw[key], "group": None}
+                    for key, label in names.items() if key in raw]})
+        return output
+
+    async def get_fixture_lineups(self, fixture_id):
+        if not str(fixture_id).startswith("ls:"):
+            return await super().get_fixture_lineups(fixture_id)
+        from .ls_mapping import _team
+        board = await self._ls_match(fixture_id, "scoreboard")
+        payload = await self._ls_match(fixture_id, "lineups")
+        output = []
+        for raw in payload.get("Lu", []):
+            team = (board.get("T" + str(raw.get("Tnb"))) or [{}])[0]
+            if not team.get("ID"):
+                continue
+            starters, subs = [], []
+            for p in raw.get("Ps", []):
+                pos = p.get("Pos")
+                if pos not in (1, 2, 3, 4, 5):
+                    continue
+                entry = {"player": {"id": "ls:" + str(p["Aid"]) if p.get("Aid") else None,
+                                    "name": p.get("Snm") or " ".join(filter(None, [p.get("Fn"), p.get("Ln")])),
+                                    "number": p.get("Snu"), "pos": p.get("Pon"), "grid": p.get("Fp"),
+                                    "photo": None, "rating": None}}
+                (subs if pos == 5 else starters).append(entry)
+            output.append({"team": _team(team), "formation": "-".join(map(str, raw.get("Fo") or [])),
+                           "startXI": starters, "substitutes": subs})
+        return output
