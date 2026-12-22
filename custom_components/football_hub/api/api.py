@@ -8,7 +8,7 @@ from .ls_mapping import competition_fixtures, standings, fixture
 from homeassistant.util import dt as dt_util
 
 _LOGGER = logging.getLogger(__name__)
-LS_COMPETITIONS = {39: (65, "England", "Premier League")}
+LS_COMPETITIONS = {39: (65, "England", "Premier League"), 41: (71, "England", "League One"), 94: (79, "Portugal", "Primeira Liga")}
 LS_NAMES = {
     "39": "Premier League",
     "40": "Championship",
@@ -146,12 +146,12 @@ class FootballHubAPI(FMProvider):
             reverse = {str(value[0]): (key, value) for key, value in self._ls_competitions.items()}
             rows = {}
             for section in payload.get("Sctns", []):
-                for stage in section.get("Stages", []):
+                for stage in [section.get("Ts", {})]:
                     match = reverse.get(str(stage.get("CompId")))
                     if not match:
                         continue
                     key, (_, country, name) = match
-                    for event in stage.get("Events", []):
+                    for event in stage.get("Evs", []):
                         row = fixture(event, key, name, country)
                         if row:
                             row["league"]["country_code"] = FM_COUNTRY_CODES.get(key, "")
