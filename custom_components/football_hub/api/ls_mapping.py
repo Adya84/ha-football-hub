@@ -34,12 +34,19 @@ def fixture(event, league_id, league_name, country):
     if minute:
         elapsed = int(minute.group(1))
         short = "2H" if _number(event.get("Esid")) == 3 else "1H" if elapsed <= 45 else "2H" if elapsed <= 90 else "ET"
+    # Future events cannot be completed results, even if the feed has stale status.
+    if kickoff > datetime.now(timezone.utc) and short in {"FT", "AET", "PEN"}:
+        short, elapsed = "NS", None
+    if short == "NS":
+        raw = "Not started"
+    home_goals = None if short == "NS" else _number(event.get("Tr1"))
+    away_goals = None if short == "NS" else _number(event.get("Tr2"))
     return {"fixture": {"id": "ls:" + str(event["Eid"]), "date": kickoff.isoformat(),
                         "timestamp": int(kickoff.timestamp()),
                         "status": {"short": short, "long": raw, "elapsed": elapsed}},
-            "league": {"id": league_id, "name": league_name, "country": country},
+            "league": {"id": league_id, "name": league_name, "country": country, "round": event.get("ErnInf")},
             "teams": {"home": home, "away": away},
-            "goals": {"home": _number(event.get("Tr1")), "away": _number(event.get("Tr2"))}}
+            "goals": {"home": home_goals, "away": away_goals}}
 
 def competition_fixtures(payload, league_id, country):
     result = {}
