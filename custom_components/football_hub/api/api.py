@@ -289,7 +289,7 @@ class FootballHubAPI(FMProvider):
         if not raw.get("ID") or not raw.get("Nm"):
             return []
         team = _team(raw)
-        team.update({"code": raw.get("Abr"), "country": raw.get("CoNm"), "founded": None})
+        team.update({"code": raw.get("Abr"), "country": None, "founded": None})
         self._team_names[str(team_id)] = team["name"]
         return [{"team": team, "venue": {}}]
 
@@ -310,3 +310,25 @@ class FootballHubAPI(FMProvider):
         ids = {str(team_id), str(opponent_id)}
         return [row for row in rows if row["fixture"]["status"]["short"] == "FT"
                 and {str(t["id"]) for t in row["teams"].values()} == ids][-10:]
+
+    async def get_coach(self, team_id):
+        if not str(team_id).startswith("ls:"):
+            return await super().get_coach(team_id)
+        try:
+            raw = await self.ls.team(str(team_id).split(":", 1)[1])
+        except LSError:
+            return []
+        if not raw.get("CoNm"):
+            return []
+        return [{"id": "ls:" + str(raw["CoId"]) if raw.get("CoId") else None,
+                 "name": raw["CoNm"], "career": [], "photo": None}]
+
+    async def get_team_history(self, team_id):
+        if not str(team_id).startswith("ls:"):
+            return await super().get_team_history(team_id)
+        try:
+            raw = await self.ls.team(str(team_id).split(":", 1)[1])
+        except LSError:
+            raw = {}
+        return {"trophies": [], "league_history": [], "coach_history": [],
+                "team_colours": {key: raw[key] for key in ("firstColor", "secondColor") if raw.get(key)}}
