@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import time
 from datetime import date
 from typing import Any
 
@@ -24,9 +25,23 @@ class LSClient:
     def __init__(self, hass):
         self.session = async_get_clientsession(hass)
         self._limit = asyncio.Semaphore(3)
+        self._cache = {}
+        self._locks = {}
 
     async def _get(self, url: str, **params: Any) -> dict:
         params.setdefault("locale", "en")
+        key = (url, tuple(sorted(params.items())))
+        ttl = 15 if "/scoreboard/" in url or "/incidents/" in url or "/statistics/" in url or "/date/" in url else 300
+        lock = self._locks.setdefault(key, asyncio.Lock())
+        async with lock:
+            cached = self._cache.get(key)
+            if cached and time.monotonic() - cached[0] < ttl:
+                return cached[1]
+            data = await self._request(url, params)
+            self._cache[key] = (time.monotonic(), data)
+            return data
+
+    async def _request(self, url, params):
         try:
             async with self._limit:
                 async with self.session.get(
