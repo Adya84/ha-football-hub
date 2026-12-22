@@ -4222,6 +4222,7 @@ class FootballHubPanel extends HTMLElement {
     if (!lineups.length) return `<div class="empty">Line-ups not available yet.</div>`;
     return `<div class="lineup-grid">${lineups.map((lineup) => {
       const starters = lineup.startXI || lineup.start_xi || lineup.starting_xi || [];
+      const substitutes = lineup.substitutes || lineup.subs || [];
       const lineupTeam = lineup.team?.name || lineup.team || "Team";
       const lineupLogo = lineup.team?.logo || lineup.logo;
       return `<div class="team-sheet">
@@ -4230,6 +4231,7 @@ class FootballHubPanel extends HTMLElement {
           const player = entry.player || entry;
           return `<div><span>${this._escape(player.number ?? "–")}</span><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape(player.pos || player.position || "")}</small></div>`;
         }).join("")}</div>
+        ${substitutes.length ? `<h3>Substitutes</h3><div class="starting-xi">${substitutes.map((entry) => { const player = entry.player || entry; return `<div><span>${this._escape(player.number ?? "–")}</span><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape(player.pos || player.position || "")}</small></div>`; }).join("")}</div>` : ""}
       </div>`;
     }).join("")}</div>`;
   }
