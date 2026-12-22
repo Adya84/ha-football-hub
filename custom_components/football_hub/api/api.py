@@ -169,7 +169,11 @@ class FootballHubAPI(FMProvider):
                 if row["fixture"]["status"]["short"] in {"LIVE", "1H", "HT", "2H", "ET", "BT", "P"}]
 
     async def _ls_match(self, fixture_id, section):
-        return await self.ls.match(str(fixture_id).split(":", 1)[1], section)
+        try:
+            return await self.ls.match(str(fixture_id).split(":", 1)[1], section)
+        except LSError as exc:
+            _LOGGER.debug("LS match section %s unavailable: %s", section, exc)
+            return {}
 
     async def get_fixture_events(self, fixture_id):
         if not str(fixture_id).startswith("ls:"):
@@ -278,7 +282,12 @@ class FootballHubAPI(FMProvider):
         if not str(team_id).startswith("ls:"):
             return await super().get_team(team_id, league_id)
         from .ls_mapping import _team
-        raw = await self.ls.team(str(team_id).split(":", 1)[1])
+        try:
+            raw = await self.ls.team(str(team_id).split(":", 1)[1])
+        except LSError:
+            return []
+        if not raw.get("ID") or not raw.get("Nm"):
+            return []
         team = _team(raw)
         team.update({"code": raw.get("Abr"), "country": raw.get("CoNm"), "founded": None})
         self._team_names[str(team_id)] = team["name"]
