@@ -3854,9 +3854,11 @@ class FootballHubPanel extends HTMLElement {
     }
     // My Club follows the active competition. Include cups here as well as
     // domestic leagues so a club can be followed in Europe and cup ties.
+    const competitionOrder = ["premier_league", "championship", "league_one", "league_two", "national_league", "scottish_premiership", "scottish_championship", "scottish_league_one", "scottish_league_two", "scottish_highland_lowland", "cymru_premier", "cymru_north", "cymru_south", "mls", "usl_championship", "usl_league_one", "mls_next_pro", "nisa", "nwsl", "champions_league", "europa_league", "conference_league", "fa_cup", "efl_cup", "community_shield"];
+    const rank = (item) => { const index = competitionOrder.indexOf(item.key); return index < 0 ? 999 : index; };
     const countryCompetitions = catalogue
       .filter((item) => item.country === this._selectedCountry)
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => Number(a.type === "cup") - Number(b.type === "cup") || rank(a) - rank(b) || a.name.localeCompare(b.name));
     const pendingLeague = catalogue.find((item) => item.key === this._pendingCompetition);
     const activeCompetition = pendingLeague || {
       name: status.competition,
