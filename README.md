@@ -1,14 +1,14 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.8.29-brightgreen)
+![Stable](https://img.shields.io/badge/stable-v0.8.29-brightgreen)
+![Beta](https://img.shields.io/badge/beta-v0.2.0--beta.6-orange)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
 
 Football Hub is a football dashboard and private competition manager for Home Assistant. Follow live scores, fixtures, results, tables, teams, cups, players, news, TV listings and transfers in one football-themed interface.
 
-**Beta 0.8.30b4:** Adds ESPN backup fixtures, results, tables, teams and goal/assist leaders for supported competitions when FotMob rejects requests with HTTP 401 or 403. FotMob remains the first choice. Other FotMob-only data may remain unavailable during a provider block. This beta also includes the LMS and Acca fixes from earlier 0.8.30 betas. Enable pre-releases in Marketplace to test it; 0.8.29 remains the stable release.
 
 It also includes Last Man Standing (LMS) and Acca League tools, with private player links, automatic fixture checking, payments, reminders and shared public pages.
 
@@ -16,6 +16,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
+- [Public beta](#public-beta--new-football-data-service-v020-beta6)
 - [Install Football Hub](#install-football-hub)
 - [First-time setup](#first-time-setup)
 - [Updating Football Hub](#updating-football-hub)
@@ -24,13 +25,34 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Latest release — 0.8.29
+## Public beta — new football data service (v0.2.0-beta.6)
 
-### Live data and LMS fixtures
+Football Hub is transitioning to a new football data service following reliability issues with the previous service. The new implementation is available as an optional public beta while development and testing continue.
 
-Football Hub now sends a fresh request header using FotMob's current web client format. This restores live matches and match details after FotMob began rejecting requests with HTTP 401. UK scores and fixture schedules retain their ESPN fallback if FotMob rejects a request.
+**No API key is required.** The stable release remains available for users who prefer not to participate in testing.
 
-LMS repairs a future round start saved by an older release, so Saturday and Sunday fixtures appear together and the pick deadline follows the first kickoff.
+### Working and tested
+
+- Live scores, match timers, team badges and country flags in tested competitions.
+- Fixtures, kickoff times, completed results and league tables in tested domestic leagues.
+- Competition ordering and corrected postponed-match handling.
+- Historical match details, including goals, assists, yellow cards, statistics, stadium, referee and starting line-ups.
+- Substitute benches and the match-details loading indicator.
+- Leading goalscorers and assists, with limited coverage.
+
+### Known issues and ongoing development
+
+- My Club information is incomplete; switching clubs may display incorrect or stale information. Do not rely on this section until corrected.
+- Completed matches opened from the Live tab may not retrieve their full details.
+- Player photos and ratings are not yet displayed reliably.
+- Video highlights links, complete substitution/card timelines and additional player statistics are still being developed.
+- Coverage varies by competition. Existing news, transfers, TV listings, LMS and Acca features have not undergone full regression testing with the new service.
+
+### Join the beta
+
+Enable pre-releases in Marketplace or HACS, select the public beta from [GitHub releases](https://github.com/Adya84/ha-football-hub/releases), restart Home Assistant and hard-refresh the dashboard. Back up your Home Assistant configuration before updating. If necessary, reinstall the stable release.
+
+Please report issues through the [GitHub issue tracker](https://github.com/Adya84/ha-football-hub/issues), including the beta version, Home Assistant version, competition, affected match or club, screenshots and relevant redacted logs. Development is ongoing and reported issues will help prioritise fixes.
 
 ---
 
