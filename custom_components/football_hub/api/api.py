@@ -289,7 +289,7 @@ class FootballHubAPI(FMProvider):
         if not raw.get("ID") or not raw.get("Nm"):
             return []
         team = _team(raw)
-        team.update({"code": raw.get("Abr"), "country": None, "founded": None})
+        team.update({"code": raw.get("Abr"), "country": raw.get("CoNm"), "founded": None})
         self._team_names[str(team_id)] = team["name"]
         return [{"team": team, "venue": {}}]
 
@@ -318,10 +318,8 @@ class FootballHubAPI(FMProvider):
             raw = await self.ls.team(str(team_id).split(":", 1)[1])
         except LSError:
             return []
-        if not raw.get("CoNm"):
-            return []
-        return [{"id": "ls:" + str(raw["CoId"]) if raw.get("CoId") else None,
-                 "name": raw["CoNm"], "career": [], "photo": None}]
+        # Country metadata is not coach information.
+        return []
 
     async def get_team_history(self, team_id):
         if not str(team_id).startswith("ls:"):
