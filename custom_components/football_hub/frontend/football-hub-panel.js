@@ -5316,6 +5316,7 @@ class FootballHubPanel extends HTMLElement {
         this._selectedMatchDetailsId = button.dataset.matchDetails || "";
         this._selectedMatchDetails = this._matchDetailsCache.get(this._selectedMatchDetailsId) || null;
         this._render();
+        this._hass?.callService("football_hub", "select_live_match", { fixture_id: this._selectedMatchDetailsId }).catch((error) => console.warn("Football Hub match details request failed", error));
         requestAnimationFrame(() => this.shadowRoot.querySelector("#football-hub-match-details")?.scrollIntoView({ behavior: "smooth", block: "start" }));
       });
     });
