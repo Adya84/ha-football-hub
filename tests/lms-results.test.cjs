@@ -592,6 +592,22 @@ test('LMS keeps Saturday and Sunday Premier League fixtures in one round when fa
   assert.equal(fixtures.filter((fixture) => fixture.id.startsWith('sun-')).length, 3);
 });
 
+test('LMS stops the Boxing Day round before midweek fixtures reuse its teams', () => {
+  const { panel } = setup('private');
+  const saturday = Math.floor(Date.parse('2026-12-26T12:30:00Z') / 1000);
+  const sunday = Math.floor(Date.parse('2026-12-27T14:00:00Z') / 1000);
+  const tuesday = Math.floor(Date.parse('2026-12-29T19:30:00Z') / 1000);
+  panel._lmsCompetition.roundStarted = saturday - 86400;
+  panel._lmsLeagueCache.premier_league = { fixtures: [
+    ...Array.from({ length: 7 }, (_, index) => ({ id: `sat-${index}`, home_team: `Home ${index}`, away_team: `Away ${index}`, timestamp: saturday, league_id: 47, status_short: 'NS' })),
+    ...Array.from({ length: 3 }, (_, index) => ({ id: `sun-${index}`, home_team: `Sunday ${index}`, away_team: `Visitor ${index}`, timestamp: sunday, league_id: 47, status_short: 'NS' })),
+    { id: 'midweek', home_team: 'Home 0', away_team: 'Away 1', timestamp: tuesday, league_id: 47, status_short: 'NS' },
+  ] };
+  const fixtures = panel._lmsRoundFixtureGroups()[0].roundFixtures;
+  assert.equal(fixtures.length, 10);
+  assert.ok(!fixtures.some((fixture) => fixture.id === 'midweek'));
+});
+
 test('LMS cache merges the same match from different fixture providers', () => {
   const { panel } = setup('private');
   const kickoff = Math.floor(Date.parse('2026-12-06T14:00:00Z') / 1000);

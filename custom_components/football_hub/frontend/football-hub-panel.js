@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.8.30b2";
+const PANEL_VERSION = "0.8.30b3";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -1153,20 +1153,24 @@ class FootballHubPanel extends HTMLElement {
       for (const fixture of candidates) {
         const value = fixtureRound(fixture);
         const timestamp = this._lmsFixtureTimestamp(fixture);
+        const fixtureTeams = [fixture.home_team, fixture.away_team].map((team) => String(team || "").trim().toLowerCase()).filter(Boolean);
         let group = value !== undefined && value !== null && value !== ""
           ? groups.find((item) => item.key === `round:${String(value)}`)
-          : groups.find((item) => item.key.startsWith("date:") && timestamp <= item.firstTimestamp + (4 * 86400));
+          : groups.find((item) => item.key.startsWith("date:") && timestamp <= item.firstTimestamp + (4 * 86400)
+            && !fixtureTeams.some((team) => item.teams.has(team)));
         if (!group) {
-          group = { key: value !== undefined && value !== null && value !== "" ? `round:${String(value)}` : `date:${timestamp}`, firstTimestamp: timestamp, fixtures: [] };
+          group = { key: value !== undefined && value !== null && value !== "" ? `round:${String(value)}` : `date:${timestamp}`, firstTimestamp: timestamp, fixtures: [], teams: new Set() };
           groups.push(group);
         }
         group.fixtures.push(fixture);
+        fixtureTeams.forEach((team) => group.teams.add(team));
       }
       const selectedGroup = groups.find((group) => group.fixtures.length >= 2) || groups[0];
       // One matchweek may be split between provider round labels and date-only
       // fallback fixtures. Include adjacent days so Saturday and Sunday stay together.
       const roundFixtures = groups
         .filter((group) => group === selectedGroup || (Math.abs(group.firstTimestamp - selectedGroup.firstTimestamp) <= 2 * 86400
+          && !group.fixtures.some((fixture) => [fixture.home_team, fixture.away_team].some((team) => selectedGroup.teams.has(String(team || "").trim().toLowerCase())))
           && group.fixtures.some((fixture) => !["FT", "AET", "PEN", "CANC", "PST", "ABD"].includes(String(fixture.status_short || fixture.status || "").toUpperCase()))))
         .flatMap((group) => group.fixtures)
         .sort((a, b) => this._lmsFixtureTimestamp(a) - this._lmsFixtureTimestamp(b));
