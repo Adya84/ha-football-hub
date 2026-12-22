@@ -26,10 +26,11 @@ def fixture(event, league_id, league_name, country):
     except (KeyError, TypeError, ValueError, OverflowError, OSError):
         return None
     raw = str(event.get("Eps") or "").strip().upper()
+    raw = {"POSTPONED": "PST", "POSTP": "PST", "PP": "PST", "PPD": "PST", "CANCELLED": "CANC", "CANCELED": "CANC", "ABANDONED": "ABD", "SUSPENDED": "SUSP"}.get(raw, raw)
     minute = re.fullmatch(r"(\d+)(?:\+(\d+))?'?", raw)
     short = raw if raw in {"NS", "FT", "HT", "AET", "PEN", "PST", "CANC", "ABD", "SUSP"} else "UNKNOWN"
     elapsed = None
-    if short == "UNKNOWN":
+    if short == "UNKNOWN" and not raw:
         short = {1: "NS", 6: "FT"}.get(_number(event.get("Esid")), "UNKNOWN")
     if minute:
         elapsed = int(minute.group(1))
@@ -39,7 +40,7 @@ def fixture(event, league_id, league_name, country):
         short, elapsed = "NS", None
     if short == "NS":
         raw = "Not started"
-    home_goals = None if short == "NS" else _number(event.get("Tr1"))
+    home_goals = None if short in {"NS", "PST", "CANC", "ABD", "UNKNOWN"} else _number(event.get("Tr1"))
     away_goals = None if short == "NS" else _number(event.get("Tr2"))
     return {"fixture": {"id": "ls:" + str(event["Eid"]), "date": kickoff.isoformat(),
                         "timestamp": int(kickoff.timestamp()),
