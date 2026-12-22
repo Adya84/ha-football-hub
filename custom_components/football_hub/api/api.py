@@ -292,3 +292,21 @@ class FootballHubAPI(FMProvider):
         team.update({"code": raw.get("Abr"), "country": raw.get("CoNm"), "founded": None})
         self._team_names[str(team_id)] = team["name"]
         return [{"team": team, "venue": {}}]
+
+    async def _team_data(self, team_id, tab=None):
+        """Never send LS identifiers to the legacy provider."""
+        if str(team_id).startswith("ls:"):
+            return {}
+        return await super()._team_data(team_id, tab)
+
+    async def get_head_to_head(self, team_id, opponent_id):
+        if not str(team_id).startswith("ls:"):
+            return await super().get_head_to_head(team_id, opponent_id)
+        try:
+            raw = await self.ls.team(str(team_id).split(":", 1)[1])
+        except LSError:
+            return []
+        rows = competition_fixtures(raw, 0, raw.get("CoNm", ""))
+        ids = {str(team_id), str(opponent_id)}
+        return [row for row in rows if row["fixture"]["status"]["short"] == "FT"
+                and {str(t["id"]) for t in row["teams"].values()} == ids][-10:]
