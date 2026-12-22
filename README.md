@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
 ![Stable](https://img.shields.io/badge/stable-v0.8.29-brightgreen)
-![Beta](https://img.shields.io/badge/beta-v0.2.0--beta.6-orange)
+![Beta](https://img.shields.io/badge/beta-v0.9.0b1-orange)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -16,7 +16,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
-- [Public beta](#public-beta--new-football-data-service-v020-beta6)
+- [Public beta](#public-beta--new-football-data-service-v090b1)
 - [Install Football Hub](#install-football-hub)
 - [First-time setup](#first-time-setup)
 - [Updating Football Hub](#updating-football-hub)
@@ -25,7 +25,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Public beta — new football data service (v0.2.0-beta.6)
+## Public beta — new football data service (v0.9.0b1)
 
 Football Hub is transitioning to a new football data service following reliability issues with the previous service. The new implementation is available as an optional public beta while development and testing continue.
 
