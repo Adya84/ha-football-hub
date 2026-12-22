@@ -625,7 +625,11 @@ class FMProvider:
         except (TypeError, ValueError):
             pass
 
-        if status.get("cancelled"):
+        if "postpon" in status_text:
+            short = "PST"
+        elif "abandon" in status_text:
+            short = "ABD"
+        elif status.get("cancelled"):
             short = "CANC"
         elif status.get("finished"):
             short = "FT"
@@ -953,6 +957,13 @@ class FMProvider:
         state = status.get("state")
         name = str(status.get("name") or "").upper()
         short = "FT" if state == "post" else "NS" if state == "pre" else "HT" if "HALF_TIME" in name else "2H" if "SECOND" in name else "1H"
+        status_text = " ".join(str(status.get(k) or "").upper() for k in ("name", "description", "detail", "shortDetail"))
+        if "POSTPON" in status_text:
+            short = "PST"
+        elif "CANCEL" in status_text:
+            short = "CANC"
+        elif "ABANDON" in status_text:
+            short = "ABD"
         detail = str(status.get("shortDetail") or "")
         elapsed = int(detail.rstrip("'")) if detail.rstrip("'").isdigit() else None
         def team(item):
@@ -965,7 +976,7 @@ class FMProvider:
             "fixture": {"id": f"espn:{event['id']}", "date": kickoff.isoformat(), "timestamp": int(kickoff.timestamp()), "status": {"short": short, "long": status.get("description") or short, "elapsed": elapsed}},
             "league": {"id": league[0], "name": league[1], "country": league[2], "country_code": league[3]},
             "teams": {"home": team(home), "away": team(away)},
-            "goals": {"home": score(home), "away": score(away)},
+            "goals": {"home": score(home) if short not in {"NS", "PST", "CANC", "ABD"} else None, "away": score(away) if short not in {"NS", "PST", "CANC", "ABD"} else None},
         }
 
     async def _espn_uk_scores(self, date: datetime) -> list[dict]:
