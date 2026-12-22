@@ -4,7 +4,8 @@ from __future__ import annotations
 import logging
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
 from .ls import LSClient, LSError
-from .ls_mapping import competition_fixtures, standings
+from .ls_mapping import competition_fixtures, standings, fixture
+from homeassistant.util import dt as dt_util
 
 _LOGGER = logging.getLogger(__name__)
 LS_COMPETITIONS = {39: (65, "England", "Premier League")}
@@ -136,3 +137,31 @@ class FootballHubAPI(FMProvider):
             except LSError as exc:
                 _LOGGER.warning("LS standings unavailable: %s", exc)
         return await super().get_standings(league_id, season)
+
+    async def get_live_feed(self, league_id, season):
+        """Return LS daily matches for resolved competitions."""
+        try:
+            await self._ls_competition(league_id)
+            payload = await self.ls.daily_matches(dt_util.now().date())
+            reverse = {str(value[0]): (key, value) for key, value in self._ls_competitions.items()}
+            rows = {}
+            for section in payload.get("Sctns", []):
+                for stage in section.get("Stages", []):
+                    match = reverse.get(str(stage.get("CompId")))
+                    if not match:
+                        continue
+                    key, (_, country, name) = match
+                    for event in stage.get("Events", []):
+                        row = fixture(event, key, name, country)
+                        if row:
+                            row["league"]["country_code"] = FM_COUNTRY_CODES.get(key, "")
+                            rows[row["fixture"]["id"]] = row
+            if rows:
+                return list(rows.values())
+        except LSError as exc:
+            _LOGGER.warning("LS daily feed unavailable: %s", exc)
+        return await super().get_live_feed(league_id, season)
+
+    async def get_live(self, league_id, season):
+        return [row for row in await self.get_live_feed(league_id, season)
+                if row["fixture"]["status"]["short"] in {"LIVE", "1H", "HT", "2H", "ET", "BT", "P"}]
