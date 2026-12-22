@@ -1,0 +1,69 @@
+"""Pure conversion helpers for the experimental LS provider."""
+from datetime import datetime, timezone
+import re
+
+def _number(value):
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return None
+
+def _team(item):
+    image = item.get("Img")
+    return {"id": "ls:" + str(item["ID"]), "name": item["Nm"],
+            "logo": "https://storage.lsmedia1.com/images/team/medium/" + image if image else None}
+
+def fixture(event, league_id, league_name, country):
+    """Convert a captured daily or competition event to Football Hub format."""
+    if not event.get("Eid") or not event.get("T1") or not event.get("T2"):
+        return None
+    try:
+        if event.get("Est") is not None:
+            kickoff = datetime.fromtimestamp(int(event["Est"]), timezone.utc)
+        else:
+            kickoff = datetime.strptime(str(event["Esd"]), "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+        home, away = _team(event["T1"][0]), _team(event["T2"][0])
+    except (KeyError, TypeError, ValueError, OverflowError, OSError):
+        return None
+    raw = str(event.get("Eps") or "").strip().upper()
+    minute = re.fullmatch(r"(\d+)(?:\+(\d+))?'?", raw)
+    short = raw if raw in {"NS", "FT", "HT", "AET", "PEN", "PST", "CANC", "ABD", "SUSP"} else "UNKNOWN"
+    elapsed = None
+    if minute:
+        elapsed = int(minute.group(1))
+        short = "1H" if elapsed <= 45 else "2H" if elapsed <= 90 else "ET"
+    return {"fixture": {"id": "ls:" + str(event["Eid"]), "date": kickoff.isoformat(),
+                        "timestamp": int(kickoff.timestamp()),
+                        "status": {"short": short, "long": raw, "elapsed": elapsed}},
+            "league": {"id": league_id, "name": league_name, "country": country},
+            "teams": {"home": home, "away": away},
+            "goals": {"home": _number(event.get("Tr1")), "away": _number(event.get("Tr2"))}}
+
+def competition_fixtures(payload, league_id, country):
+    result = {}
+    for stage in payload.get("Stages", []):
+        for event in stage.get("Events", []):
+            item = fixture(event, league_id, payload.get("CompN", ""), country)
+            if item:
+                result[item["fixture"]["id"]] = item
+    return sorted(result.values(), key=lambda item: item["fixture"]["timestamp"])
+
+def standings(payload):
+    groups = []
+    for stage in payload.get("Stages", []):
+        for group in stage.get("LeagueTable", {}).get("L", []):
+            for table in group.get("Tables", []):
+                if table.get("LTT") != 1:
+                    continue
+                rows = []
+                for item in table.get("team", []):
+                    if not item.get("Tid") or not item.get("Tnm"):
+                        continue
+                    rows.append({"rank": item.get("rnk"), "team": _team({"ID": item["Tid"], "Nm": item["Tnm"], "Img": item.get("Img")}),
+                                 "points": _number(item.get("pts")), "goalsDiff": _number(item.get("gd")),
+                                 "all": {"played": _number(item.get("pld")), "win": _number(item.get("win")),
+                                         "draw": _number(item.get("drw")), "lose": _number(item.get("lst")),
+                                         "goals": {"for": _number(item.get("gf")), "against": _number(item.get("ga"))}}})
+                if rows:
+                    groups.append(rows)
+    return [{"league": {"standings": groups}}] if groups else []
