@@ -73,7 +73,13 @@ def favourite_fixture_kickoff_attributes(match: dict[str, Any] | None) -> dict[s
 
 def is_finished(match: dict[str, Any]) -> bool:
     """Return true if fixture is finished."""
-    return status_short(match) in FINISHED_STATUS
+    status = str(status_long(match) or "").casefold()
+    if any(word in status for word in ("postpon", "cancel", "abandon")):
+        return False
+    return (status_short(match) in FINISHED_STATUS
+            and fixture_timestamp(match) <= now_timestamp()
+            and get_path(match, "goals", "home") is not None
+            and get_path(match, "goals", "away") is not None)
 
 
 def is_not_started(match: dict[str, Any]) -> bool:
