@@ -41,7 +41,7 @@ def fixture(event, league_id, league_name, country):
     if short == "NS":
         raw = "Not started"
     home_goals = None if short in {"NS", "PST", "CANC", "ABD", "UNKNOWN"} else _number(event.get("Tr1"))
-    away_goals = None if short == "NS" else _number(event.get("Tr2"))
+    away_goals = None if short in {"NS", "PST", "CANC", "ABD", "UNKNOWN"} else _number(event.get("Tr2"))
     return {"fixture": {"id": "ls:" + str(event["Eid"]), "date": kickoff.isoformat(),
                         "timestamp": int(kickoff.timestamp()),
                         "status": {"short": short, "long": raw, "elapsed": elapsed}},
