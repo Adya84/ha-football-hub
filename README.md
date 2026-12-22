@@ -1,14 +1,13 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.8.29-brightgreen)
+![Version](https://img.shields.io/badge/version-v0.9.0-brightgreen)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
 
 Football Hub is a football dashboard and private competition manager for Home Assistant. Follow live scores, fixtures, results, tables, teams, cups, players, news, TV listings and transfers in one football-themed interface.
 
-**Beta 0.8.30b4:** Adds ESPN backup fixtures, results, tables, teams and goal/assist leaders for supported competitions when FotMob rejects requests with HTTP 401 or 403. FotMob remains the first choice. Other FotMob-only data may remain unavailable during a provider block. This beta also includes the LMS and Acca fixes from earlier 0.8.30 betas. Enable pre-releases in Marketplace to test it; 0.8.29 remains the stable release.
 
 It also includes Last Man Standing (LMS) and Acca League tools, with private player links, automatic fixture checking, payments, reminders and shared public pages.
 
@@ -16,6 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
+- [New data service](#release--new-football-data-service-v090)
 - [Install Football Hub](#install-football-hub)
 - [First-time setup](#first-time-setup)
 - [Updating Football Hub](#updating-football-hub)
@@ -24,13 +24,34 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Latest release — 0.8.29
+## Release — new football data service (v0.9.0)
 
-### Live data and LMS fixtures
+Football Hub is transitioning to a new football data service following reliability issues with the previous service. Version 0.9.0 is a regular release introducing the new data service. The service itself remains in beta while development and testing continue.
 
-Football Hub now sends a fresh request header using FotMob's current web client format. This restores live matches and match details after FotMob began rejecting requests with HTTP 401. UK scores and fixture schedules retain their ESPN fallback if FotMob rejects a request.
+**No API key is required.** Previous release 0.8.29 remains available for users who prefer to roll back.
 
-LMS repairs a future round start saved by an older release, so Saturday and Sunday fixtures appear together and the pick deadline follows the first kickoff.
+### Working and tested
+
+- Live scores, match timers, team badges and country flags in tested competitions.
+- Fixtures, kickoff times, completed results and league tables in tested domestic leagues.
+- Competition ordering and corrected postponed-match handling.
+- Historical match details, including goals, assists, yellow cards, statistics, stadium, referee and starting line-ups, tested in earlier development builds; final-build regression testing remains incomplete.
+- Substitute benches and the match-details loading indicator.
+- Leading goalscorers and assists, with limited coverage.
+
+### Known issues and ongoing development
+
+- My Club information is incomplete; switching clubs may display incorrect or stale information. Do not rely on this section until corrected.
+- Completed matches opened from the Live tab may not retrieve their full details.
+- Player photos and ratings are not yet displayed reliably.
+- Video highlights links, complete substitution/card timelines and additional player statistics are still being developed.
+- Coverage varies by competition. Existing news, transfers, TV listings, LMS and Acca features have not undergone full regression testing with the new service.
+
+### Update to 0.9.0
+
+Install version 0.9.0 through Marketplace or HACS, or download it from [GitHub releases](https://github.com/Adya84/ha-football-hub/releases), restart Home Assistant and hard-refresh the dashboard. Back up your Home Assistant configuration before updating. If necessary, reinstall version 0.8.29.
+
+Please report issues through the [GitHub issue tracker](https://github.com/Adya84/ha-football-hub/issues), including the installed version, Home Assistant version, competition, affected match or club, screenshots and relevant redacted logs. Development is ongoing and reported issues will help prioritise fixes.
 
 ---
 
@@ -44,7 +65,7 @@ LMS repairs a future round start saved by an older release, so Saturday and Sund
 4. Open **Football Hub** in the Marketplace list and select **Install**. Complete the setup flow if it opens.
 5. Open **Football Hub** from the Home Assistant sidebar. If setup did not open automatically, follow [First-time setup](#first-time-setup).
 
-Football Hub is currently added as a custom repository. Choose the normal **Install** option for the latest stable release; pre-releases are optional.
+Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.0 once published; enabling pre-releases is not required.
 
 ### Home Assistant 2026.10 or older — HACS
 
@@ -98,6 +119,8 @@ After any update, hard-refresh the Football Hub browser page with **Ctrl+F5** (W
 ## What Football Hub includes
 
 ### Live Centre
+
+> **0.9.0 known issue:** Completed matches opened from Live may not load full details. Try the Results page instead.
 
 - Worldwide live scores grouped by country and competition
 - Country flags, match timers, goals, cards, substitutions and score updates
@@ -185,6 +208,8 @@ Check these in order:
 The Sports Streams manifest can contain a token in its URL. Treat it like a private credential. Football Hub needs the URL for catalogue matching, but you should redact the token before sharing diagnostics publicly.
 
 ### My Club
+
+> **0.9.0 known issue:** Club information can be missing or belong to a previously selected club. Verify the club identity before relying on this section.
 
 Follow up to five favourite clubs across countries and competitions. Club pages can show profile information, league position, upcoming fixtures, results, squad, injuries, suspensions, transfers, club records and trophies.
 
