@@ -89,6 +89,8 @@ class FootballHubAPI(FMProvider):
         league_id = int(league_id)
         if league_id in self._ls_competitions:
             return self._ls_competitions[league_id]
+        countries = {"ENG":"England","SCO":"Scotland","WAL":"Wales","NIR":"Northern Ireland","IRL":"Ireland","USA":"USA","ESP":"Spain","GER":"Germany","ITA":"Italy","FRA":"France","NED":"Netherlands","POR":"Portugal","BEL":"Belgium","TUR":"Turkey","GRE":"Greece"}
+        expected_country = countries.get(FM_COUNTRY_CODES.get(league_id))
         name = LS_NAMES.get(str(league_id))
         if not name:
             return None
@@ -99,7 +101,7 @@ class FootballHubAPI(FMProvider):
                 title = stage.get("Snm") or stage.get("CompN") or stage.get("Nm") or ""
                 country = stage.get("Cnm") or ""
                 cid = stage.get("CompId")
-                if cid and self._norm(title) == self._norm(name):
+                if cid and self._norm(title) == self._norm(name) and (not expected_country or self._norm(country) == self._norm(expected_country)):
                     candidates[str(cid)] = (int(cid), country, name)
             if len(candidates) == 1:
                 result = next(iter(candidates.values()))
@@ -248,3 +250,36 @@ class FootballHubAPI(FMProvider):
             output.append({"team": _team(team), "formation": "-".join(map(str, raw.get("Fo") or [])),
                            "startXI": starters, "substitutes": subs})
         return output
+
+    async def get_teams(self, league_id, season):
+        competition = await self._ls_competition(league_id)
+        if competition:
+            try:
+                cid, country, name = competition
+                rows = standings(await self.ls.standings(cid))
+                found = {}
+                for result in rows:
+                    for group in result["league"]["standings"]:
+                        for row in group:
+                            team = row["team"]
+                            found[team["id"]] = {"team": team, "venue": {}}
+                if not found:
+                    for row in competition_fixtures(await self.ls.fixtures(cid), int(league_id), country):
+                        for team in row["teams"].values():
+                            found[team["id"]] = {"team": team, "venue": {}}
+                if found:
+                    self._team_names.update({key: item["team"]["name"] for key, item in found.items()})
+                    return sorted(found.values(), key=lambda item: item["team"]["name"].casefold())
+            except LSError as exc:
+                _LOGGER.warning("LS teams unavailable: %s", exc)
+        return await super().get_teams(league_id, season)
+
+    async def get_team(self, team_id, league_id):
+        if not str(team_id).startswith("ls:"):
+            return await super().get_team(team_id, league_id)
+        from .ls_mapping import _team
+        raw = await self.ls.team(str(team_id).split(":", 1)[1])
+        team = _team(raw)
+        team.update({"code": raw.get("Abr"), "country": raw.get("CoNm"), "founded": None})
+        self._team_names[str(team_id)] = team["name"]
+        return [{"team": team, "venue": {}}]
