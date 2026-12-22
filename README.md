@@ -35,7 +35,7 @@ Football Hub is transitioning to a new football data service following reliabili
 - Live scores, match timers, team badges and country flags in tested competitions.
 - Fixtures, kickoff times, completed results and league tables in tested domestic leagues.
 - Competition ordering and corrected postponed-match handling.
-- Historical match details, including goals, assists, yellow cards, statistics, stadium, referee and starting line-ups.
+- Historical match details, including goals, assists, yellow cards, statistics, stadium, referee and starting line-ups, tested in earlier development builds; final-build regression testing remains incomplete.
 - Substitute benches and the match-details loading indicator.
 - Leading goalscorers and assists, with limited coverage.
 
@@ -65,7 +65,7 @@ Please report issues through the [GitHub issue tracker](https://github.com/Adya8
 4. Open **Football Hub** in the Marketplace list and select **Install**. Complete the setup flow if it opens.
 5. Open **Football Hub** from the Home Assistant sidebar. If setup did not open automatically, follow [First-time setup](#first-time-setup).
 
-Football Hub is currently added as a custom repository. Choose the normal **Install** option for the latest stable release; pre-releases are optional.
+Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.0 once published; enabling pre-releases is not required.
 
 ### Home Assistant 2026.10 or older — HACS
 
@@ -119,6 +119,8 @@ After any update, hard-refresh the Football Hub browser page with **Ctrl+F5** (W
 ## What Football Hub includes
 
 ### Live Centre
+
+> **0.9.0 known issue:** Completed matches opened from Live may not load full details. Try the Results page instead.
 
 - Worldwide live scores grouped by country and competition
 - Country flags, match timers, goals, cards, substitutions and score updates
@@ -206,6 +208,8 @@ Check these in order:
 The Sports Streams manifest can contain a token in its URL. Treat it like a private credential. Football Hub needs the URL for catalogue matching, but you should redact the token before sharing diagnostics publicly.
 
 ### My Club
+
+> **0.9.0 known issue:** Club information can be missing or belong to a previously selected club. Verify the club identity before relying on this section.
 
 Follow up to five favourite clubs across countries and competitions. Club pages can show profile information, league position, upcoming fixtures, results, squad, injuries, suspensions, transfers, club records and trophies.
 
