@@ -1,8 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Stable](https://img.shields.io/badge/stable-v0.8.29-brightgreen)
-![Beta](https://img.shields.io/badge/beta-v0.9.0b1-orange)
+![Version](https://img.shields.io/badge/version-v0.9.0-brightgreen)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -16,7 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
-- [Public beta](#public-beta--new-football-data-service-v090b1)
+- [New data service](#release--new-football-data-service-v090)
 - [Install Football Hub](#install-football-hub)
 - [First-time setup](#first-time-setup)
 - [Updating Football Hub](#updating-football-hub)
@@ -25,11 +24,11 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Public beta — new football data service (v0.9.0b1)
+## Release — new football data service (v0.9.0)
 
-Football Hub is transitioning to a new football data service following reliability issues with the previous service. The new implementation is available as an optional public beta while development and testing continue.
+Football Hub is transitioning to a new football data service following reliability issues with the previous service. Version 0.9.0 is a regular release introducing the new data service. The service itself remains in beta while development and testing continue.
 
-**No API key is required.** The stable release remains available for users who prefer not to participate in testing.
+**No API key is required.** Previous release 0.8.29 remains available for users who prefer to roll back.
 
 ### Working and tested
 
@@ -48,11 +47,11 @@ Football Hub is transitioning to a new football data service following reliabili
 - Video highlights links, complete substitution/card timelines and additional player statistics are still being developed.
 - Coverage varies by competition. Existing news, transfers, TV listings, LMS and Acca features have not undergone full regression testing with the new service.
 
-### Join the beta
+### Update to 0.9.0
 
-Enable pre-releases in Marketplace or HACS, select the public beta from [GitHub releases](https://github.com/Adya84/ha-football-hub/releases), restart Home Assistant and hard-refresh the dashboard. Back up your Home Assistant configuration before updating. If necessary, reinstall the stable release.
+Install version 0.9.0 through Marketplace or HACS, or download it from [GitHub releases](https://github.com/Adya84/ha-football-hub/releases), restart Home Assistant and hard-refresh the dashboard. Back up your Home Assistant configuration before updating. If necessary, reinstall version 0.8.29.
 
-Please report issues through the [GitHub issue tracker](https://github.com/Adya84/ha-football-hub/issues), including the beta version, Home Assistant version, competition, affected match or club, screenshots and relevant redacted logs. Development is ongoing and reported issues will help prioritise fixes.
+Please report issues through the [GitHub issue tracker](https://github.com/Adya84/ha-football-hub/issues), including the installed version, Home Assistant version, competition, affected match or club, screenshots and relevant redacted logs. Development is ongoing and reported issues will help prioritise fixes.
 
 ---
 
