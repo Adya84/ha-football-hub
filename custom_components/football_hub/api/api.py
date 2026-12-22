@@ -183,22 +183,22 @@ class FootballHubAPI(FMProvider):
         payload = await self._ls_match(fixture_id, "incidents")
         output = []
         def player(item):
-            return {"id": "ls:" + str(item["Aid"]) if item.get("Aid") else None,
-                    "name": item.get("Snm") or " ".join(filter(None, [item.get("Fn"), item.get("Ln")]))}
+            return {"id": "ls:" + str(item.get("Aid") or item["ID"]) if item.get("Aid") or item.get("ID") else None,
+                    "name": item.get("Snm") or " ".join(filter(None, [item.get("Fn"), item.get("Ln")])) or item.get("Pn") or None}
         for period in payload.get("Incs", {}).values():
             for group in period:
                 items = group.get("Incs") or [group]
                 assist = next((p for p in items if p.get("IT") == 63), {})
                 for item in items:
                     code = item.get("IT")
-                    if code not in (36, 43):
+                    if code not in (36, 43, 62) or (code == 62 and item.get("IR") != "no_goal"):
                         continue
                     team = (board.get("T" + str(item.get("Nm"))) or [{}])[0]
-                    output.append({"time": {"elapsed": item.get("Min"), "extra": None},
+                    output.append({"time": {"elapsed": item.get("Min"), "extra": item.get("MinEx")},
                                    "team": _team(team) if team.get("ID") else {},
                                    "player": player(item), "assist": player(assist) if code == 36 else {},
-                                   "type": "Goal" if code == 36 else "Card",
-                                   "detail": "Normal Goal" if code == 36 else "Yellow Card"})
+                                   "type": "Goal" if code == 36 else "Var" if code == 62 else "Card",
+                                   "detail": "Normal Goal" if code == 36 else "Goal cancelled" if code == 62 else "Yellow Card"})
         return output
 
     async def get_fixture_details(self, fixture_id):
