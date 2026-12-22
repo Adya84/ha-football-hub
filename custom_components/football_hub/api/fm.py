@@ -42,6 +42,38 @@ ESPN_UK_SLUGS = {
     39: "eng.1", 40: "eng.2", 41: "eng.3", 42: "eng.4", 43: "eng.5",
     179: "sco.1", 180: "sco.2", 181: "sco.3", 182: "sco.4",
 }
+ESPN_LEAGUES = {
+    **ESPN_UK_SLUGS,
+    61: "fra.1", 140: "esp.1", 78: "ger.1", 135: "ita.1",
+    88: "ned.1", 94: "por.1", 144: "bel.1", 203: "tur.1",
+    2400: "gre.1", 357: "irl.1", 408: "nir.1", 110: "wal.1",
+    3010: "usa.1", 3015: "usa.nwsl",
+    1001: "uefa.champions", 1002: "uefa.europa",
+    1003: "uefa.europa.conf", 1101: "eng.fa",
+    1102: "eng.league_cup", 1901: "fra.coupe_de_france",
+}
+ESPN_LEAGUE_DETAILS = {
+    61: ("Ligue 1", "France", "FRA"),
+    140: ("LaLiga", "Spain", "ESP"),
+    78: ("Bundesliga", "Germany", "GER"),
+    135: ("Serie A", "Italy", "ITA"),
+    88: ("Eredivisie", "Netherlands", "NED"),
+    94: ("Primeira Liga", "Portugal", "POR"),
+    144: ("Pro League", "Belgium", "BEL"),
+    203: ("Super Lig", "Türkiye", "TUR"),
+    2400: ("Super League 1", "Greece", "GRE"),
+    357: ("Premier Division", "Ireland", "IRL"),
+    408: ("Premiership", "Northern Ireland", "NIR"),
+    110: ("Cymru Premier", "Wales", "WAL"),
+    3010: ("MLS", "United States", "USA"),
+    3015: ("NWSL", "United States", "USA"),
+    1001: ("Champions League", "Europe", "UEFA"),
+    1002: ("Europa League", "Europe", "UEFA"),
+    1003: ("Conference League", "Europe", "UEFA"),
+    1101: ("FA Cup", "England", "ENG"),
+    1102: ("EFL Cup", "England", "ENG"),
+    1901: ("Coupe de France", "France", "FRA"),
+}
 STORE_VERSION = 1
 STORE_KEY = "football_hub_fm_v3"
 
@@ -314,6 +346,8 @@ class FMProvider:
         return base64.b64encode(payload.encode()).decode()
 
     async def _get(self, path: str, params: dict[str, Any] | None = None) -> Any:
+        if getattr(self, "_fm_denied_until", 0) > monotonic():
+            raise FMProviderError("FM returned HTTP 403")
         url = URL(f"{FM_BASE}/{path.lstrip('/')}").with_query(params or {})
         relative = url.raw_path_qs
         try:
@@ -338,6 +372,8 @@ class FMProvider:
                         continue
                     if response.status == 429:
                         raise FMProviderError("FM request limit reached")
+                    if response.status == 403:
+                        self._fm_denied_until = monotonic() + 300
                     if response.status >= 400:
                         raise FMProviderError(f"FM returned HTTP {response.status}")
                     data = await response.json(content_type=None)
@@ -882,16 +918,27 @@ class FMProvider:
         except FMProviderError as err:
             if "HTTP 401" not in str(err) and "HTTP 403" not in str(err):
                 raise
-            _LOGGER.warning("FM live feed rejected the request; using ESPN UK scores")
-            return await self._espn_uk_scores(dt_util.now())
+            _LOGGER.warning("FM live feed rejected the request; using ESPN scores")
+            today = dt_util.now()
+            matches = await self._espn_uk_scores(today)
+            if int(league_id) in ESPN_LEAGUES:
+                try:
+                    selected = await self._espn_league_scores(int(league_id), today)
+                    known = {str((item.get("fixture") or {}).get("id")) for item in matches}
+                    matches.extend(item for item in selected if str((item.get("fixture") or {}).get("id")) not in known)
+                except FMProviderError as fallback_err:
+                    _LOGGER.warning("ESPN selected league live feed failed: %s", fallback_err)
+            return matches
         await self._remember_finished_friendlies(matches)
         return matches
 
     @staticmethod
-    def _espn_fixture(event: dict) -> dict | None:
-        """Convert a UK scoreboard event to the normal fixture shape."""
+    def _espn_fixture(event: dict, competition_id: int | None = None) -> dict | None:
+        """Convert an ESPN scoreboard event to the normal fixture shape."""
         league_id = re.search(r"~l:(\d+)~", str(event.get("uid") or ""))
         league = ESPN_UK_LEAGUES.get(league_id.group(1)) if league_id else None
+        if competition_id is not None and competition_id in ESPN_LEAGUE_DETAILS:
+            league = (competition_id, *ESPN_LEAGUE_DETAILS[competition_id])
         competition = (event.get("competitions") or [{}])[0]
         competitors = competition.get("competitors") or []
         home = next((item for item in competitors if item.get("homeAway") == "home"), None)
@@ -936,17 +983,36 @@ class FMProvider:
             raise FMProviderError(f"ESPN live feed failed: {err}") from err
         return [fixture for event in data.get("events", []) if (fixture := self._espn_fixture(event))]
 
+    async def _espn_league_scores(self, league_id: int, date: datetime) -> list[dict]:
+        """Read today's matches for the selected league when FM blocks live data."""
+        slug = ESPN_LEAGUES[league_id]
+        try:
+            async with self.session.get(
+                f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard",
+                params={"dates": date.strftime("%Y%m%d"), "limit": 200},
+                timeout=aiohttp.ClientTimeout(total=20),
+            ) as response:
+                if response.status >= 400:
+                    raise FMProviderError(f"ESPN scoreboard returned HTTP {response.status}")
+                data = await response.json(content_type=None)
+        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            raise FMProviderError(f"ESPN scoreboard failed: {err}") from err
+        return [fixture for event in data.get("events", [])
+                if (fixture := self._espn_fixture(event, league_id))]
+
     async def _espn_league_schedule(self, league_id: int) -> list[dict]:
-        """Read this and next month's UK fixtures when FM is incomplete."""
-        slug = ESPN_UK_SLUGS[league_id]
+        """Read nearby months of fixtures and results when FM is unavailable."""
+        slug = ESPN_LEAGUES[league_id]
         now = dt_util.now()
-        months = [(now.year, now.month)]
+        previous_month = now.replace(day=1) - timedelta(days=1)
+        months = [(previous_month.year, previous_month.month), (now.year, now.month)]
         next_month = now.replace(day=28) + timedelta(days=4)
         months.append((next_month.year, next_month.month))
         fixtures: dict[str, dict] = {}
         for year, month in months:
             key = f"espn-schedule:{slug}:{year}{month:02d}"
-            data = self._cache_get(key, 60 * 60)
+            ttl = 5 * 60 if (year, month) == (now.year, now.month) else 60 * 60
+            data = self._cache_get(key, ttl)
             if data is None:
                 try:
                     async with self.session.get(
@@ -961,10 +1027,54 @@ class FMProvider:
                     raise FMProviderError(f"ESPN schedule failed: {err}") from err
                 self._cache_put(key, data)
             for event in data.get("events", []):
-                fixture = self._espn_fixture(event)
+                fixture = self._espn_fixture(event, league_id)
                 if fixture and fixture["league"]["id"] == league_id:
                     fixtures[str(fixture["fixture"]["id"])] = fixture
         return sorted(fixtures.values(), key=lambda item: item["fixture"]["timestamp"])
+
+    async def _espn_standings(self, league_id: int) -> list[dict]:
+        """Build the usual table shape from ESPN when FM rejects league data."""
+        slug = ESPN_LEAGUES[league_id]
+        key = f"espn-standings:{slug}"
+        data = self._cache_get(key, 60 * 60)
+        if data is None:
+            try:
+                async with self.session.get(
+                    f"https://site.api.espn.com/apis/v2/sports/soccer/{slug}/standings",
+                    timeout=aiohttp.ClientTimeout(total=20),
+                ) as response:
+                    if response.status >= 400:
+                        raise FMProviderError(f"ESPN standings returned HTTP {response.status}")
+                    data = await response.json(content_type=None)
+            except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+                raise FMProviderError(f"ESPN standings failed: {err}") from err
+            self._cache_put(key, data)
+        rows = []
+        for section in data.get("children", []):
+            for entry in (section.get("standings") or {}).get("entries", []):
+                team = entry.get("team") or {}
+                if not team.get("id") or not team.get("displayName"):
+                    continue
+                stats = {item.get("name"): item.get("value") for item in entry.get("stats", [])}
+                number = lambda name: int(stats.get(name) or 0)
+                team_id = f"espn:{team['id']}"
+                team_name = team["displayName"]
+                self._team_names[team_id] = team_name
+                logos = team.get("logos") or []
+                rows.append({
+                    "rank": number("rank") or len(rows) + 1,
+                    "team": {"id": team_id, "name": team_name,
+                             "logo": logos[0].get("href") if logos else None},
+                    "points": number("points"),
+                    "goalsDiff": number("pointDifferential"),
+                    "all": {
+                        "played": number("gamesPlayed"), "win": number("wins"),
+                        "draw": number("ties"), "lose": number("losses"),
+                        "goals": {"for": number("pointsFor"),
+                                  "against": number("pointsAgainst")},
+                    },
+                })
+        return [{"league": {"standings": [rows]}}] if rows else []
 
     async def get_live(self, league_id, season):
         feed = await self.get_live_feed(league_id, season)
@@ -983,7 +1093,7 @@ class FMProvider:
         try:
             data = await self._league_data(league_id)
         except FMProviderError as err:
-            if int(league_id) in ESPN_UK_SLUGS and ("HTTP 401" in str(err) or "HTTP 403" in str(err)):
+            if int(league_id) in ESPN_LEAGUES and ("HTTP 401" in str(err) or "HTTP 403" in str(err)):
                 return await self._espn_league_schedule(int(league_id))
             raise
         output: dict[str, dict] = {}
@@ -1118,7 +1228,12 @@ class FMProvider:
         if int(league_id) in ALL_WALES_COMPETITIONS:
             return (await self._all_wales_data(league_id)).get("standings", [])
         fm_id = self._league_id(league_id)
-        data = await self._league_data(league_id)
+        try:
+            data = await self._league_data(league_id)
+        except FMProviderError as err:
+            if int(league_id) in ESPN_LEAGUES and ("HTTP 401" in str(err) or "HTTP 403" in str(err)):
+                return await self._espn_standings(int(league_id))
+            raise
         rows = []
 
         table_rows = []
@@ -1257,7 +1372,22 @@ class FMProvider:
                 if team.get("id") is not None and team.get("name"):
                     self._team_names[str(team["id"])] = team["name"]
             return teams
-        data = await self._league_data(league_id)
+        try:
+            data = await self._league_data(league_id)
+        except FMProviderError as err:
+            if int(league_id) in ESPN_LEAGUES and ("HTTP 401" in str(err) or "HTTP 403" in str(err)):
+                standings = await self._espn_standings(int(league_id))
+                rows = standings[0]["league"]["standings"][0] if standings else []
+                if rows:
+                    return [{"team": row["team"], "venue": {}} for row in rows]
+                fixtures = await self._espn_league_schedule(int(league_id))
+                teams = {}
+                for fixture in fixtures:
+                    for team in (fixture.get("teams") or {}).values():
+                        if team.get("id") and team.get("name"):
+                            teams[str(team["id"])] = {"team": team, "venue": {}}
+                return sorted(teams.values(), key=lambda item: item["team"]["name"].casefold())
+            raise
         found: dict[str, dict] = {}
 
         for node in self._walk(data):
@@ -1634,8 +1764,55 @@ class FMProvider:
     async def _league_players(self, league_id, wanted: str):
         if int(league_id) in ALL_WALES_COMPETITIONS:
             return []
-        data = await self._league_data(league_id)
+        try:
+            data = await self._league_data(league_id)
+        except FMProviderError as err:
+            if int(league_id) in ESPN_LEAGUES and ("HTTP 401" in str(err) or "HTTP 403" in str(err)):
+                return (await self._espn_leaderboards(int(league_id))).get(wanted, [])
+            raise
         return self._league_players_from_data(data, wanted)
+
+    async def _espn_leaderboards(self, league_id: int) -> dict[str, list[dict]]:
+        """Read the goal and assist leaders ESPN exposes for a league."""
+        slug = ESPN_LEAGUES[league_id]
+        key = f"espn-leaders:{slug}"
+        data = self._cache_get(key, 60 * 60)
+        if data is None:
+            try:
+                async with self.session.get(
+                    f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/statistics",
+                    timeout=aiohttp.ClientTimeout(total=20),
+                ) as response:
+                    if response.status >= 400:
+                        raise FMProviderError(f"ESPN leaders returned HTTP {response.status}")
+                    data = await response.json(content_type=None)
+            except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+                raise FMProviderError(f"ESPN leaders failed: {err}") from err
+            self._cache_put(key, data)
+        result = {"goals": [], "assists": []}
+        for group in data.get("stats", []):
+            wanted = {"goalsLeaders": "goals", "assistsLeaders": "assists"}.get(group.get("name"))
+            if not wanted:
+                continue
+            for leader in group.get("leaders", [])[:25]:
+                athlete = leader.get("athlete") or {}
+                team = athlete.get("team") or {}
+                if not athlete.get("id") or not athlete.get("displayName"):
+                    continue
+                logos = team.get("logos") or []
+                value = int(leader.get("value") or 0)
+                result[wanted].append({
+                    "player": {"id": f"espn:{athlete['id']}", "name": athlete["displayName"],
+                               "photo": None},
+                    "statistics": [{
+                        "team": {"id": f"espn:{team['id']}" if team.get("id") else None,
+                                 "name": team.get("displayName") or team.get("name"),
+                                 "logo": logos[0].get("href") if logos else None},
+                        "goals": {"total": value if wanted == "goals" else 0,
+                                  "assists": value if wanted == "assists" else 0},
+                    }],
+                })
+        return result
 
     def _league_players_from_data(self, data: dict, wanted: str):
         """Extract one leaderboard from an already cached league response."""
@@ -1722,7 +1899,17 @@ class FMProvider:
                 "top_appearances": [],
                 "top_minutes": [],
             }
-        data = await self._league_data(league_id)
+        try:
+            data = await self._league_data(league_id)
+        except FMProviderError as err:
+            if int(league_id) in ESPN_LEAGUES and ("HTTP 401" in str(err) or "HTTP 403" in str(err)):
+                leaders = await self._espn_leaderboards(int(league_id))
+                return {
+                    "top_scorers": leaders["goals"], "top_assists": leaders["assists"],
+                    "top_yellow_cards": [], "top_red_cards": [],
+                    "top_ratings": [], "top_appearances": [], "top_minutes": [],
+                }
+            raise
         return {
             "top_scorers": self._league_players_from_data(data, "goals"),
             "top_assists": self._league_players_from_data(data, "assists"),
