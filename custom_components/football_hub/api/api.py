@@ -249,7 +249,7 @@ class FootballHubAPI(FMProvider):
                 entry = {"player": {"id": "ls:" + str(p["Aid"]) if p.get("Aid") else None,
                                     "name": p.get("Snm") or " ".join(filter(None, [p.get("Fn"), p.get("Ln")])),
                                     "number": p.get("Snu"), "pos": p.get("Pon"), "grid": p.get("Fp"),
-                                    "photo": None, "rating": None}}
+                                    "photo": p.get("imageUrl"), "rating": None}}
                 (subs if pos == 5 else starters).append(entry)
             output.append({"team": _team(team), "formation": "-".join(map(str, raw.get("Fo") or [])),
                            "startXI": starters, "substitutes": subs})
