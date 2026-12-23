@@ -1155,6 +1155,55 @@
       "full_name": "Sean Longstaff",
       "nationality": "England",
       "date_of_birth": "1997-10-30"
+    },
+    "ls:18207": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/261359e8a56591a90a8e7020a1b69363.jpg",
+      "secondary_player_id": "34178104",
+      "full_name": "Femi Azeez",
+      "nationality": "England",
+      "date_of_birth": "2001-06-05"
+    },
+    "ls:21168": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/06fwnr1772017425.jpg",
+      "secondary_player_id": "34147678",
+      "full_name": "Jason Steele",
+      "nationality": "England",
+      "date_of_birth": "1990-08-18"
+    },
+    "ls:21193": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a750c66e7dac9c4b900bf8790032a05f.jpg",
+      "secondary_player_id": "34196408",
+      "full_name": "Evan Ferguson",
+      "nationality": "Ireland",
+      "date_of_birth": "2004-10-19"
+    },
+    "ls:38343": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/89dc4611cd861261ec358c15eaf3e1cf.jpg",
+      "secondary_player_id": "34174799",
+      "full_name": "Jaouen Hadjam",
+      "nationality": "Algeria",
+      "date_of_birth": "2003-03-26"
+    },
+    "ls:3862": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e3f088dcdc65a604663c7122bfff5115.jpg",
+      "secondary_player_id": "34208394",
+      "full_name": "Yasin Ayari",
+      "nationality": "Sweden",
+      "date_of_birth": "2003-10-06"
+    },
+    "ls:55381": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5b8hhq1772017380.jpg",
+      "secondary_player_id": "34219492",
+      "full_name": "Yankuba Minteh",
+      "nationality": "Gambia",
+      "date_of_birth": "2004-07-22"
+    },
+    "ls:60269": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/45969ec3042187051001e9e7c7497c5f.jpg",
+      "secondary_player_id": "34219274",
+      "full_name": "Jack Hinshelwood",
+      "nationality": "England",
+      "date_of_birth": "2005-04-11"
     }
   }
 }
