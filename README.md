@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.1b22-orange)
+![Version](https://img.shields.io/badge/version-v0.9.1-brightgreen)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -15,7 +15,8 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
-- [New data service](#release--new-football-data-service-v090)
+- [What's new in v0.9.1](#whats-new-in-v091)
+- [Player photographs and shared database](#player-photographs-and-shared-database)
 - [Install Football Hub](#install-football-hub)
 - [First-time setup](#first-time-setup)
 - [Updating Football Hub](#updating-football-hub)
@@ -24,48 +25,31 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Release — new football data service (v0.9.0)
+## What's new in v0.9.1
 
-### v0.9.1b22 test build
+This regular release brings together the improvements developed throughout the 0.9.1 beta series. No API key is required for normal setup.
 
-Team names in scores, fixtures, results, tables and player leaderboards open a team detail view without adding that team to favourites. The detail view hides sections when the source has no data. Favourite clubs show their current league positions, highlights have a clearer YouTube button, and available manager data is loaded with the squad. This remains a beta build; check club identity and competition when opening teams from worldwide matches.
+- Improved club identity checks and club selection, including teams opened directly from scores, fixtures, results, tables and player leaderboards without adding favourites.
+- Expanded club views with current league position, surrounding standings, expandable full tables, squads and manager information where available.
+- Responsive, compact card layouts and automatic hiding of unavailable sections.
+- Improved completed-match detail retrieval, video highlights links and player leaderboards.
+- Background player and manager photograph retrieval, persistent caching, improved name matching and prioritisation of viewed and favourite clubs.
+- Additional player profile information where available, including nationality, date of birth, height and weight.
+- Shared player database with background synchronisation and offline caching.
 
-### v0.9.1b2 test build
+### Coverage and known limitations
 
-The club page can now find a selected club when its fixtures have not populated yet, and it loads the available squad. Completed-match details show a highlights link when the match media feed supplies a verified video. The Players page now loads goals, assists, yellow cards and red cards where available; a club badge is shown when no player photograph is available. Club stadium details, player photographs and rating leaderboards are still being mapped.
+Photographs and player information depend on source coverage and matching accuracy. Some players have no available image; others may take time to resolve. Rate limits can delay retrieval and shared database verification. Match details, ratings, highlights and competition coverage vary. Full regression testing of every competition and existing feature remains incomplete.
 
-### v0.9.1b1 test build
+### Player photographs and shared database
 
-This pre-release clears saved club snapshots from the previous data service, rejects a club profile when its name or ID belongs to another team, and lets the Live page fetch details for a selected match after full time. It also aligns the dashboard cache version with the installed integration version.
+Photographs are retrieved in the background, with up to 12 lookups per minute. Successful local matches are cached across restarts. The shared database is checked in the background approximately daily after a successful sync, with retries after failures. Previously downloaded records remain available offline. Database updates do not require a new integration release.
 
-Club enrichment, player photos and ratings, and competition coverage still need testing. To try the beta, enable pre-releases for Football Hub in Marketplace or HACS, install v0.9.1b1, restart Home Assistant, and refresh the dashboard. Report any wrong club identity or missing completed-match details with the club or match name and a redacted log.
+Optional contribution uploads remain a maintainer test, disabled by default. When explicitly enabled, only player identifiers, image URLs and available name, nationality and birth-date fields are submitted to the shared service. No Home Assistant credentials or raw cache are uploaded. Submissions are subject to verification before publication; availability and processing speed are not guaranteed.
 
-Football Hub is transitioning to a new football data service following reliability issues with the previous service. Version 0.9.0 is a regular release introducing the new data service. The service itself remains in beta while development and testing continue.
+### Updating to v0.9.1
 
-**No API key is required.** Previous release 0.8.29 remains available for users who prefer to roll back.
-
-### Working and tested
-
-- Live scores, match timers, team badges and country flags in tested competitions.
-- Fixtures, kickoff times, completed results and league tables in tested domestic leagues.
-- Competition ordering and corrected postponed-match handling.
-- Historical match details, including goals, assists, yellow cards, statistics, stadium, referee and starting line-ups, tested in earlier development builds; final-build regression testing remains incomplete.
-- Substitute benches and the match-details loading indicator.
-- Leading goalscorers and assists, with limited coverage.
-
-### Known issues and ongoing development
-
-- My Club information is incomplete; switching clubs may display incorrect or stale information. Do not rely on this section until corrected.
-- Completed matches opened from the Live tab may not retrieve their full details.
-- Player photos and ratings are not yet displayed reliably.
-- Video highlights links, complete substitution/card timelines and additional player statistics are still being developed.
-- Coverage varies by competition. Existing news, transfers, TV listings, LMS and Acca features have not undergone full regression testing with the new service.
-
-### Update to 0.9.0
-
-Install version 0.9.0 through Marketplace or HACS, or download it from [GitHub releases](https://github.com/Adya84/ha-football-hub/releases), restart Home Assistant and hard-refresh the dashboard. Back up your Home Assistant configuration before updating. If necessary, reinstall version 0.8.29.
-
-Please report issues through the [GitHub issue tracker](https://github.com/Adya84/ha-football-hub/issues), including the installed version, Home Assistant version, competition, affected match or club, screenshots and relevant redacted logs. Development is ongoing and reported issues will help prioritise fixes.
+Back up your Home Assistant configuration, install the regular release through Marketplace or HACS, restart Home Assistant and hard-refresh the dashboard. Report problems with the installed version, competition, club or match and redacted logs.
 
 ---
 
@@ -79,7 +63,7 @@ Please report issues through the [GitHub issue tracker](https://github.com/Adya8
 4. Open **Football Hub** in the Marketplace list and select **Install**. Complete the setup flow if it opens.
 5. Open **Football Hub** from the Home Assistant sidebar. If setup did not open automatically, follow [First-time setup](#first-time-setup).
 
-Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.0 once published; enabling pre-releases is not required.
+Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.1; enabling pre-releases is not required.
 
 ### Home Assistant 2026.10 or older — HACS
 
@@ -134,7 +118,7 @@ After any update, hard-refresh the Football Hub browser page with **Ctrl+F5** (W
 
 ### Live Centre
 
-> **0.9.0 known issue:** Completed matches opened from Live may not load full details. Try the Results page instead.
+Completed-match details are available where supplied; if a match cannot be loaded from Live, try Results.
 
 - Worldwide live scores grouped by country and competition
 - Country flags, match timers, goals, cards, substitutions and score updates
@@ -223,7 +207,7 @@ The Sports Streams manifest can contain a token in its URL. Treat it like a priv
 
 ### My Club
 
-> **0.9.0 known issue:** Club information can be missing or belong to a previously selected club. Verify the club identity before relying on this section.
+Open team names throughout Football Hub to view club details without changing your favourites. Club information and photographs populate as data becomes available.
 
 Follow up to five favourite clubs across countries and competitions. Club pages can show profile information, league position, upcoming fixtures, results, squad, injuries, suspensions, transfers, club records and trophies.
 
