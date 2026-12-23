@@ -5210,6 +5210,40 @@ class FootballHubPanel extends HTMLElement {
       });
     }
 
+    // Pack variable-height card groups into independent vertical columns.
+    const masonryGrids = [...this.shadowRoot.querySelectorAll(".adaptive-data-grid.two-column, .adaptive-data-grid.three-column")];
+    const packCards = () => {
+      masonryGrids.forEach((grid) => {
+        if (!grid.isConnected || grid.hidden) return;
+        const style = getComputedStyle(grid);
+        if (style.display !== "grid") return;
+        const columns = style.gridTemplateColumns.split(" ").filter(Boolean).length;
+        const gap = 0;
+        const cards = [...grid.children].filter((child) => !child.hidden && !child.classList.contains("no-data"));
+        if (!cards.length || !cards.every((child) => child.matches("article.page-card, .club-flow-wide"))) return;
+        grid.classList.remove("masonry-packed");
+        cards.forEach((card) => { card.style.removeProperty("grid-row-end"); });
+        if (columns < 2) return;
+        grid.classList.add("masonry-packed");
+        cards.forEach((card) => {
+          const height = card.getBoundingClientRect().height;
+          const margin = parseFloat(getComputedStyle(card).marginBottom) || 0;
+          card.style.gridRowEnd = "span " + Math.max(1, Math.ceil((height + margin + gap) / (4 + gap)));
+        });
+      });
+    };
+    // Recalculate after images load, expandable tables change and viewport resizes.
+    this._masonryObserver?.disconnect();
+    if (typeof ResizeObserver !== "undefined") {
+      this._masonryObserver = new ResizeObserver(() => {
+        if (this._masonryFrame) cancelAnimationFrame(this._masonryFrame);
+        this._masonryFrame = requestAnimationFrame(packCards);
+      });
+      masonryGrids.forEach((grid) => [...grid.children].forEach((card) => this._masonryObserver.observe(card)));
+    }
+    if (this._masonryFrame) cancelAnimationFrame(this._masonryFrame);
+    this._masonryFrame = requestAnimationFrame(packCards);
+
     // Preserve every expandable section across sensor updates and re-renders.
     this.shadowRoot.querySelectorAll("details").forEach((details, index) => {
       if (details.id === "ticker-leagues-filter") {
@@ -7710,6 +7744,8 @@ class FootballHubPanel extends HTMLElement {
       .club-flow-grid > article { min-width:0; }
       main [hidden], main .no-data { display:none !important; }
       .adaptive-data-grid { grid-auto-flow:row dense; }
+      .adaptive-data-grid.masonry-packed { grid-auto-rows:4px; align-items:start; row-gap:0; }
+      .adaptive-data-grid.masonry-packed > * { margin-bottom:16px; align-self:start; }
       .adaptive-data-grid > * { min-width:0; }
       .adaptive-data-grid:not(.club-flow-grid) > :only-child { grid-column:1 / -1; }
       .no-data { display:none; }
