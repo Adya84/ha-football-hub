@@ -124,7 +124,7 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 6)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 7)})
                     self._photo_queue.update(stored.get('queue', {}))
                     self._photo_teams.update(stored.get('teams', {}))
                     self._photo_profiles.update(stored.get('profiles', {}))
@@ -133,7 +133,7 @@ class FootballHubAPI(FMProvider):
             self._photo_loaded = True
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 6, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 7, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
@@ -153,7 +153,7 @@ class FootballHubAPI(FMProvider):
             if player.get('photo') and key in self._photo_profiles:
                 continue
             old = self._photo_queue.get(key)
-            record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name')}
+            record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name'), 'number': player.get('number')}
             if old and old['priority'] < priority:
                 continue
             if old != record:
@@ -253,6 +253,18 @@ class FootballHubAPI(FMProvider):
                     names = {self._photo_normalize(candidate.get('strPlayer')), self._photo_normalize(candidate.get('strPlayerAlternate'))}
                     if (name in names or (full_name and full_name in names)) and (not nationality or self._photo_country(candidate.get('strNationality')) == nationality):
                         roster_matches.append(candidate)
+                if not roster_matches and person.get('number') is not None:
+                    number = str(person['number']).strip()
+                    if number.isdigit() and int(number) > 0:
+                        for candidate in roster:
+                            shirt = str(candidate.get('strNumber') or '').strip()
+                            if not shirt.isdigit() or int(shirt) != int(number):
+                                continue
+                            if nationality and self._photo_country(candidate.get('strNationality')) != nationality:
+                                continue
+                            names = [self._photo_normalize(candidate.get(field)) for field in ('strPlayer', 'strPlayerAlternate')]
+                            if any(name == alias or (len(tokens) == 1 and name in alias.split()) or (full_name and full_name == alias) for alias in names):
+                                roster_matches.append(candidate)
                 if len(roster_matches) == 1:
                     candidate = roster_matches[0]
                     photo = candidate.get('strThumb') or candidate.get('strCutout')
