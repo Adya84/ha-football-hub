@@ -735,6 +735,76 @@
       "full_name": "Matthijs de Ligt",
       "nationality": "The Netherlands",
       "date_of_birth": "1999-08-12"
+    },
+    "ls:30521": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/y0jgbw1723749600.jpg",
+      "secondary_player_id": "34246547",
+      "full_name": "Tommi O'Reilly",
+      "nationality": "United Kingdom",
+      "date_of_birth": "2003-12-15"
+    },
+    "ls:58519": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/qphjmf1791127531.jpg",
+      "secondary_player_id": "34294470",
+      "full_name": "Bayley Mccann",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2005-12-08"
+    },
+    "ls:81441": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mu1clb1727787181.jpg",
+      "secondary_player_id": "34223950",
+      "full_name": "Jay McGrath",
+      "nationality": "England",
+      "date_of_birth": "2003-04-15"
+    },
+    "ls:44": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c5181bc62ae7fdad419b755b9bc4cf02.jpg",
+      "secondary_player_id": "34217682",
+      "full_name": "Neill Byrne",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1993-02-02"
+    },
+    "ls:49104": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4g7jth1677753920.jpg",
+      "secondary_player_id": "34203631",
+      "full_name": "Harry Clifton",
+      "nationality": "England",
+      "date_of_birth": "1998-06-12"
+    },
+    "ls:60796": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kdun6w1771428273.jpg",
+      "secondary_player_id": "34193141",
+      "full_name": "Andrey Santos",
+      "nationality": "Brazil",
+      "date_of_birth": "2004-05-03"
+    },
+    "ls:30262": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/i6dznr1772199837.jpg",
+      "secondary_player_id": "34146093",
+      "full_name": "Karl Darlow",
+      "nationality": "Wales",
+      "date_of_birth": "1990-10-08"
+    },
+    "ls:27777": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/rb4hx61669799682.jpg",
+      "secondary_player_id": "34160943",
+      "full_name": "Marcus Rashford",
+      "nationality": "England",
+      "date_of_birth": "1997-10-31"
+    },
+    "ls:29937": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ls60ix1706526080.jpg",
+      "secondary_player_id": "34169813",
+      "full_name": "Mason Mount",
+      "nationality": "England",
+      "date_of_birth": "1999-01-10"
+    },
+    "ls:27776": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0rv14y1706525697.jpg",
+      "secondary_player_id": "34163536",
+      "full_name": "Diogo Dalot",
+      "nationality": "Portugal",
+      "date_of_birth": "1999-03-18"
     }
   }
 }
