@@ -174,4 +174,4 @@ class CombinedNews:
     async def get(self):
         async with self._lock:
             fm, ls = await asyncio.gather(self._source("FM", self.fm_fetch), self._source("LS", self._fetch_ls))
-            return merge_news(fm, ls)
+            return merge_news(fm, ls)[:40]
