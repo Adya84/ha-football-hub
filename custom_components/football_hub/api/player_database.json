@@ -1,4 +1,341 @@
 {
   "schema_version": 1,
-  "players": {}
+  "players": {
+    "ls:28465": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9f63f358a839705b47d49250a083a134.jpg",
+      "full_name": "Joško Gvardiol",
+      "nationality": "Croatia",
+      "date_of_birth": "2002-01-23",
+      "secondary_player_id": "34172387"
+    },
+    "ls:42312": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c800794fd42012efeea02a09247a7aee.jpg",
+      "full_name": "Elliot Junior Anderson",
+      "nationality": "England",
+      "date_of_birth": "2002-11-06",
+      "secondary_player_id": "34175393"
+    },
+    "ls:2307": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/65d812ea04f2b923ad1ecca0d8778a2c.jpg",
+      "full_name": "Rayan Cherki",
+      "nationality": "France",
+      "date_of_birth": "2003-08-17",
+      "secondary_player_id": "34172185"
+    },
+    "ls:24704": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/59cm7k1771427301.jpg",
+      "full_name": "Enzo Jeremías Fernández",
+      "nationality": "Argentina",
+      "date_of_birth": "2001-01-17",
+      "secondary_player_id": "34198448"
+    },
+    "ls:3266": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c623d7d53812c2d29c914c2106baef36.jpg",
+      "full_name": "Josh Wilson-Esbrand",
+      "nationality": "England",
+      "date_of_birth": "2002-12-26",
+      "secondary_player_id": "34200939"
+    },
+    "ls:54118": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d533fc74f763d155252ab3890e587cd3.jpg",
+      "full_name": "Rico Lewis",
+      "nationality": "England",
+      "date_of_birth": "2004-11-21",
+      "secondary_player_id": "34200185"
+    },
+    "ls:67467": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7d709926fdc873ce31c72ad7f6ebe911.jpg",
+      "full_name": "Nico O'Reilly",
+      "nationality": "England",
+      "date_of_birth": "2005-03-21",
+      "secondary_player_id": "34244585"
+    },
+    "ls:63398": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/32c1a3ed268b2140ba861856dfb27906.jpg",
+      "full_name": "Абдуқодир Ҳикматжон ўғли Хусанов",
+      "nationality": "Uzbekistan",
+      "date_of_birth": "2004-02-29",
+      "secondary_player_id": "34220551"
+    },
+    "ls:77210": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8a30b8f75bb68c519fe6cf3313630219.jpg",
+      "full_name": "أيوب بوعدي",
+      "nationality": "Morocco",
+      "date_of_birth": "2007-10-02",
+      "secondary_player_id": "34222398"
+    },
+    "ls:78284": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/07fa05ceeed16aec73aeaa3986961b51.jpg",
+      "full_name": "Vitor Reis",
+      "nationality": "Brazil",
+      "date_of_birth": "2006-01-12",
+      "secondary_player_id": "34245023"
+    },
+    "ls:86112": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1hyw331769183124.jpg",
+      "full_name": "Ryan McAidoo",
+      "nationality": "England",
+      "date_of_birth": "2008-06-24",
+      "secondary_player_id": "34433758"
+    },
+    "ls:29924": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3fb54f3783a29c26524cfc7e26967f43.jpg",
+      "full_name": "Mateo Kovačić",
+      "nationality": "Croatia",
+      "date_of_birth": "1994-05-06",
+      "secondary_player_id": "34147074"
+    },
+    "ls:18508": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e4dbcfa66bdcdfb053c5bb5792deed01.jpg",
+      "full_name": "Gerónimo Rulli",
+      "nationality": "Argentina",
+      "date_of_birth": "1992-05-20",
+      "secondary_player_id": "34149700"
+    },
+    "ls:29931": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ee5b90c4163e993b5501dd4a39170c62.jpg",
+      "full_name": "Marcus Bettinelli",
+      "nationality": "England",
+      "date_of_birth": "1992-05-24",
+      "secondary_player_id": "34148610"
+    },
+    "ls:3250": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9kws2w1684833492.jpg",
+      "full_name": "Rúben Dias",
+      "nationality": "Portugal",
+      "date_of_birth": "1997-05-14",
+      "secondary_player_id": "34162490"
+    },
+    "ls:2139": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9c91e81eff18f58940555bc1d72f6462.jpg",
+      "full_name": "Gianluigi Donnarumma",
+      "nationality": "Italy",
+      "date_of_birth": "1999-02-25",
+      "secondary_player_id": "34162303"
+    },
+    "ls:15419": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bb1agj1727415216.jpg",
+      "full_name": "Erling Braut Håland",
+      "nationality": "Norway",
+      "date_of_birth": "2000-07-21",
+      "secondary_player_id": "34169116"
+    },
+    "ls:3255": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/354f67947a1d1dd6acec1f14308003e7.jpg",
+      "full_name": "Phil Foden",
+      "nationality": "England",
+      "date_of_birth": "2000-05-28",
+      "secondary_player_id": "34163136"
+    },
+    "ls:32355": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wqgmpl1609183670.jpg",
+      "full_name": "Marc Guéhi",
+      "nationality": "England",
+      "date_of_birth": "2000-07-13",
+      "secondary_player_id": "34173574"
+    },
+    "ls:37399": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/00ff39784fa2fbff3a447e3a8c4ca65f.jpg",
+      "full_name": "Antoine Serlom Semenyo",
+      "nationality": "Ghana",
+      "date_of_birth": "2000-01-07",
+      "secondary_player_id": "34163719"
+    },
+    "ls:9286": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5cec3a8f593bcabd6cdba0b192011729.jpg",
+      "full_name": "Rayan Aït-Nouri",
+      "nationality": "Algeria",
+      "date_of_birth": "2001-06-06",
+      "secondary_player_id": "34168127"
+    },
+    "ls:2574": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/w37jy41703326117.jpg",
+      "full_name": "Jérémy Doku",
+      "nationality": "Belgium",
+      "date_of_birth": "2002-05-27",
+      "secondary_player_id": "34172198"
+    },
+    "ls:21219": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/477fe8f279727e2b7a0feb69ca8994ee.jpg",
+      "full_name": "Matheus Nunes",
+      "nationality": "Portugal",
+      "date_of_birth": "1998-08-27",
+      "secondary_player_id": "34191413"
+    },
+    "ls:1707": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mewy8h1628334209.jpg",
+      "full_name": "Iliman Ndiaye",
+      "nationality": "Senegal",
+      "date_of_birth": "2000-03-06",
+      "secondary_player_id": "34178338"
+    },
+    "ls:70541": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gclale1689775058.jpg",
+      "full_name": "Enzo Maresca",
+      "nationality": "Italy",
+      "date_of_birth": "1980-02-10",
+      "secondary_player_id": "34219798"
+    },
+    "ls:21158": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0i8psc1772032943.jpg",
+      "full_name": "Toti Gomes",
+      "nationality": "Portugal",
+      "date_of_birth": "1999-01-16",
+      "secondary_player_id": "34195947"
+    },
+    "ls:2347": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/683be4d82222422c1e0076fe530de341.jpg",
+      "full_name": "Boubacar Traoré",
+      "nationality": "Mali",
+      "date_of_birth": "2001-08-20",
+      "secondary_player_id": "34173477"
+    },
+    "ls:24258": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a000e40b4aa609779cc680938dc700af.jpg",
+      "full_name": "Tawanda Chirewa",
+      "nationality": "Zimbabwe",
+      "date_of_birth": "2003-10-11",
+      "secondary_player_id": "34227093"
+    },
+    "ls:21163": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a963rn1772032196.jpg",
+      "full_name": "Hugo Bueno",
+      "nationality": "Spain",
+      "date_of_birth": "2002-09-18",
+      "secondary_player_id": "34201921"
+    },
+    "ls:3382": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ikj7bm1674732925.jpg",
+      "full_name": "Rafiki Saïd",
+      "nationality": "Comoros",
+      "date_of_birth": "2000-03-15",
+      "secondary_player_id": "34194986"
+    },
+    "ls:21126": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/m7wq4t1725563532.jpg",
+      "full_name": "Rodrigo Gomes",
+      "nationality": "Portugal",
+      "date_of_birth": "2003-07-07",
+      "secondary_player_id": "34196324"
+    },
+    "ls:21159": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/iygv581772032682.jpg",
+      "full_name": "Yerson Mosquera",
+      "nationality": "Colombia",
+      "date_of_birth": "2001-05-02",
+      "secondary_player_id": "34216475"
+    },
+    "ls:19495": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xpn3ko1772032874.jpg",
+      "full_name": "Jackson Tchatchoua",
+      "nationality": "Belgium",
+      "date_of_birth": "2001-09-14",
+      "secondary_player_id": "34226047"
+    },
+    "ls:13301": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3ec4a6507aab34f091ead91781e7e8d4.jpg",
+      "full_name": "Nasser Djiga",
+      "nationality": "Burkina Faso",
+      "date_of_birth": "2002-11-15",
+      "secondary_player_id": "34220751"
+    },
+    "ls:58461": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1okxcn1707998888.jpg",
+      "full_name": "Nathan Fraser",
+      "nationality": "England",
+      "date_of_birth": "2005-02-22",
+      "secondary_player_id": "34228067"
+    },
+    "ls:44808": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cce59ada5353e269a19777d4f019042e.jpg",
+      "full_name": "Jordan James",
+      "nationality": "Wales",
+      "date_of_birth": "2004-07-02",
+      "secondary_player_id": "34195018"
+    },
+    "ls:78314": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/586d0eb6505fea49841c063cb91fb1b8.jpg",
+      "full_name": "Sean Neave",
+      "nationality": "England",
+      "date_of_birth": "2007-05-27",
+      "secondary_player_id": "34295061"
+    },
+    "ls:97275": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/l1wog81771502834.jpg",
+      "full_name": "Tom Edozie",
+      "nationality": "England",
+      "date_of_birth": "2006-05-18",
+      "secondary_player_id": "34294690"
+    },
+    "ls:101077": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6k6fih1767871174.jpg",
+      "full_name": "Mateus Mane",
+      "nationality": "Portugal",
+      "date_of_birth": "2007-09-16",
+      "secondary_player_id": "34420393"
+    },
+    "ls:30257": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e0q0vh1663611495.jpg",
+      "full_name": "Kieran Trippier",
+      "nationality": "England",
+      "date_of_birth": "1990-09-19",
+      "secondary_player_id": "34146030"
+    },
+    "ls:21145": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hfzefq1772025775.jpg",
+      "full_name": "Raúl Jiménez",
+      "nationality": "Mexico",
+      "date_of_birth": "1991-05-05",
+      "secondary_player_id": "34159237"
+    },
+    "ls:30497": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1satyp1772030222.jpg",
+      "full_name": "Bertrand Traore",
+      "nationality": "Burkina Faso",
+      "date_of_birth": "1995-09-06",
+      "secondary_player_id": "34155785"
+    },
+    "ls:21138": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5ik0w41770797390.jpg",
+      "full_name": "John Ruddy",
+      "nationality": "England",
+      "date_of_birth": "1986-10-24",
+      "secondary_player_id": "34147799"
+    },
+    "ls:31868": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/708944b922bfb1a96071d8797b6299c7.jpg",
+      "full_name": "Adam Armstrong",
+      "nationality": "England",
+      "date_of_birth": "1997-02-10",
+      "secondary_player_id": "34146086"
+    },
+    "ls:3047": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gtjiz91640623227.jpg",
+      "full_name": "Ghislain Konan",
+      "nationality": "Ivory Coast",
+      "date_of_birth": "1995-12-27",
+      "secondary_player_id": "34163303"
+    },
+    "ls:2606": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4raydv1772032154.jpg",
+      "full_name": "Jean-Ricner Bellegarde",
+      "nationality": "Haiti",
+      "date_of_birth": "1998-06-27",
+      "secondary_player_id": "34173557"
+    },
+    "ls:3053": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gi9bf51608647382.jpg",
+      "full_name": "Marshall Munetsi",
+      "nationality": "Zimbabwe",
+      "date_of_birth": "1996-06-22",
+      "secondary_player_id": "34173338"
+    },
+    "ls:21212": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/luc4tc1630096616.jpg",
+      "full_name": "João Virginia",
+      "nationality": "Portugal",
+      "date_of_birth": "1999-10-10",
+      "secondary_player_id": "34178467"
+    }
+  }
 }
