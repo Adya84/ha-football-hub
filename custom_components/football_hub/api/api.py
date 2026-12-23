@@ -94,6 +94,8 @@ class FootballHubAPI(FMProvider):
         self._photo_cache = {}
         self._photo_store = Store(hass, 1, 'football_hub.player_photos')
         self._photo_loaded = False
+        self._photo_queue = {}
+        self._photo_worker_running = False
         self._photo_lock = asyncio.Lock()
         self._photo_next = 0.0
         self._photo_budget = 12
@@ -103,57 +105,96 @@ class FootballHubAPI(FMProvider):
     def _photo_normalize(value):
         return ' '.join(''.join(c for c in unicodedata.normalize('NFKD', str(value or '').casefold()) if not unicodedata.combining(c)).split())
 
-    async def _fill_photos(self, players, club=None):
+    def _photo_key(self, player, club=None):
+        return json.dumps(['player', str(player['id'])] if player.get('id') else ['name', self._photo_normalize(player.get('name')), self._photo_normalize(player.get('nationality')), self._photo_normalize(club)], ensure_ascii=False)
+
+    async def _load_photos(self):
+        if self._photo_loaded:
+            return
+        async with self._photo_lock:
+            if self._photo_loaded:
+                return
+            try:
+                stored = await self._photo_store.async_load()
+                if isinstance(stored, dict):
+                    self._photo_cache.update(stored.get('cache', stored))
+                    self._photo_queue.update(stored.get('queue', {}))
+            except Exception as err:
+                _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
+            self._photo_loaded = True
+
+    def _save_photos(self):
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue)}, 10)
+
+    async def _fill_photos(self, players, club=None, priority=0):
+        await self._load_photos()
+        changed = False
         for player in players:
-            if player.get('photo') or not player.get('name'):
+            if player.get('photo') or len(self._photo_normalize(player.get('name')).split()) < 2:
                 continue
-            name = self._photo_normalize(player['name'])
-            if len(name.split()) < 2:
+            key = self._photo_key(player, club)
+            cached = self._photo_cache.get(key)
+            if cached and cached[1] and cached[0] > time.time():
+                player['photo'] = cached[1]
                 continue
-            nationality = self._photo_normalize(player.get('nationality'))
-            team = self._photo_normalize(club)
-            key = json.dumps(['player', str(player['id'])] if player.get('id') else ['name', name, nationality, team], ensure_ascii=False)
-            async with self._photo_lock:
-                if not self._photo_loaded:
-                    try:
-                        stored = await self._photo_store.async_load()
-                        if isinstance(stored, dict):
-                            self._photo_cache.update(stored)
-                    except Exception as err:
-                        _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
-                    self._photo_loaded = True
-                now = time.monotonic()
+            old = self._photo_queue.get(key)
+            record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority}
+            if old != record:
+                self._photo_queue[key] = record
+                changed = True
+        if changed:
+            self._save_photos()
+
+    async def process_photo_queue(self):
+        await self._load_photos()
+        if self._photo_worker_running:
+            return
+        self._photo_worker_running = True
+        try:
+            now = time.monotonic()
+            if now >= self._photo_budget_reset:
+                self._photo_budget = 12
+                self._photo_budget_reset = now + 60
+            if now < self._photo_next:
+                return
+            for key, person in sorted(list(self._photo_queue.items()), key=lambda pair: (pair[1]['priority'], bool(self._photo_cache.get(pair[0])))):
+                if not self._photo_budget:
+                    break
                 cached = self._photo_cache.get(key)
                 if cached and cached[0] > time.time():
-                    player['photo'] = cached[1]
-                    continue
-                if now >= self._photo_budget_reset:
-                    self._photo_budget = 12
-                    self._photo_budget_reset = now + 60
-                if not self._photo_budget or now < self._photo_next:
+                    if cached[1]:
+                        self._photo_queue.pop(key, None)
                     continue
                 self._photo_budget -= 1
+                photo = None
                 try:
-                    async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php', params={'p': player['name']}, timeout=5) as response:
+                    async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php', params={'p': person['name']}, timeout=5) as response:
+                        if response.status == 429:
+                            self._photo_next = time.monotonic() + 60
+                            break
                         if response.status != 200:
-                            self._photo_next = time.monotonic() + 300
-                            continue
+                            self._photo_next = time.monotonic() + 60
+                            break
                         data = await response.json()
+                    name = self._photo_normalize(person['name'])
+                    nationality = self._photo_normalize(person.get('nationality'))
+                    team = self._photo_normalize(person.get('club'))
                     matches = [p for p in (data.get('player') or []) if self._photo_normalize(p.get('strPlayer')) == name and p.get('strSport') == 'Soccer' and (not nationality or self._photo_normalize(p.get('strNationality')) == nationality)]
                     if team and len(matches) > 1:
                         matches = [p for p in matches if self._photo_normalize(p.get('strTeam')) == team]
-                    photo = None
                     if len(matches) == 1:
                         photo = matches[0].get('strThumb') or matches[0].get('strCutout')
                         if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
                             photo = None
-                    self._photo_cache[key] = (time.time() + (30 * 86400 if photo else 3600), photo)
-                    self._photo_store.async_delay_save(lambda: dict(self._photo_cache), 10)
-                    player['photo'] = photo
                 except Exception as err:
-                    self._photo_next = time.monotonic() + 300
                     _LOGGER.debug('Optional photo lookup unavailable: %s', type(err).__name__)
-
+                failures = 0 if photo else ((cached[2] if cached and len(cached) > 2 else 0) % 3) + 1
+                self._photo_cache[key] = (time.time() + (30 * 86400 if photo else 3600 if failures == 3 else 60), photo, failures)
+                if photo:
+                    self._photo_queue.pop(key, None)
+                self._save_photos()
+        finally:
+            self._photo_worker_running = False
 
     async def find_team_id(self, name: str, league_id: int):
         """Resolve a club only when its name and country identify one team."""
@@ -171,7 +212,7 @@ class FootballHubAPI(FMProvider):
                    and team.get("ID")]
         return f"ls:{matches[0]['ID']}" if len(matches) == 1 else None
 
-    async def get_squad(self, team_id):
+    async def get_squad(self, team_id, photo_priority=0):
         if not str(team_id).startswith("ls:"):
             return await super().get_squad(team_id)
         try:
@@ -192,7 +233,7 @@ class FootballHubAPI(FMProvider):
                             "name": name, "number": item.get("Snu"),
                             "position": {1: "Goalkeeper", 2: "Defender", 3: "Midfielder", 4: "Forward"}[position],
                             "nationality": item.get("CoNm"), "photo": None})
-        await self._fill_photos(players, raw.get("Nm"))
+        await self._fill_photos(players, raw.get("Nm"), photo_priority)
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
