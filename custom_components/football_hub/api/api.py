@@ -92,6 +92,8 @@ class FootballHubAPI(FMProvider):
         self._ls_competitions = dict(LS_COMPETITIONS)
         self._photo_session = async_get_clientsession(hass)
         self._photo_cache = {}
+        self._photo_teams = {}
+        self._photo_profiles = {}
         self._photo_store = Store(hass, 1, 'football_hub.player_photos')
         self._photo_loaded = False
         self._photo_queue = {}
@@ -122,25 +124,33 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 5)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 6)})
                     self._photo_queue.update(stored.get('queue', {}))
+                    self._photo_teams.update(stored.get('teams', {}))
+                    self._photo_profiles.update(stored.get('profiles', {}))
             except Exception as err:
                 _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
             self._photo_loaded = True
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 5}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 6, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
         changed = False
         for player in players:
-            if player.get('photo') or not self._photo_normalize(player.get('name')):
+            if not self._photo_normalize(player.get('name')):
                 continue
             key = self._photo_key(player, club)
             cached = self._photo_cache.get(key)
             if cached and cached[1] and cached[0] > time.time():
                 player['photo'] = cached[1]
+            profile = self._photo_profiles.get(key)
+            if profile:
+                for field in ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'biography', 'secondary_player_id'):
+                    if not player.get(field) and profile.get(field):
+                        player[field] = profile[field]
+            if player.get('photo') and key in self._photo_profiles:
                 continue
             old = self._photo_queue.get(key)
             record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name')}
@@ -151,6 +161,57 @@ class FootballHubAPI(FMProvider):
                 changed = True
         if changed:
             self._save_photos()
+
+    def _remember_photo_profile(self, key, candidate):
+        fields = {'nationality': 'strNationality', 'full_name': 'strPlayerAlternate',
+                  'date_of_birth': 'dateBorn', 'height': 'strHeight', 'weight': 'strWeight',
+                  'biography': 'strDescriptionEN', 'secondary_player_id': 'idPlayer'}
+        profile = {field: candidate.get(source) for field, source in fields.items() if candidate.get(source)}
+        profile.setdefault('full_name', candidate.get('strPlayer'))
+        self._photo_profiles[key] = profile
+
+    async def _photo_team_roster(self, club):
+        team = self._photo_normalize(club)
+        if not team or not self._photo_budget:
+            return []
+        stored = self._photo_teams.get(team, {})
+        if stored.get('expires', 0) > time.time():
+            return stored.get('players', [])
+        try:
+            team_id = stored.get('id')
+            if not team_id:
+                self._photo_budget -= 1
+                async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchteams.php', params={'t': club}, timeout=5) as response:
+                    if response.status == 429:
+                        self._photo_next = time.monotonic() + 60
+                        return []
+                    if response.status != 200:
+                        raise ValueError('Team lookup failed')
+                    data = await response.json()
+                teams = [t for t in (data.get('teams') or []) if t.get('strSport') == 'Soccer' and self._photo_normalize(t.get('strTeam')) == team and t.get('idTeam')]
+                if len(teams) != 1:
+                    raise ValueError('Team not uniquely matched')
+                team_id = teams[0]['idTeam']
+                self._photo_teams[team] = {'id': team_id}
+            if not self._photo_budget:
+                return []
+            self._photo_budget -= 1
+            async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php', params={'id': team_id}, timeout=5) as response:
+                if response.status == 429:
+                    self._photo_next = time.monotonic() + 60
+                    return []
+                if response.status != 200:
+                    raise ValueError('Roster lookup failed')
+                data = await response.json()
+            players = [p for p in (data.get('player') or []) if p.get('strSport') == 'Soccer' and str(p.get('idTeam')) == str(team_id)]
+            self._photo_teams[team] = {'id': team_id, 'players': players, 'expires': time.time() + (7 * 86400 if players else 3600)}
+            self._save_photos()
+            return players
+        except Exception as err:
+            self._photo_teams[team] = {'id': self._photo_teams.get(team, {}).get('id'), 'expires': time.time() + 3600}
+            self._save_photos()
+            _LOGGER.debug('Optional team roster lookup failed: %s', type(err).__name__)
+            return []
 
     async def process_photo_queue(self):
         await self._load_photos()
@@ -169,7 +230,7 @@ class FootballHubAPI(FMProvider):
                 if not self._photo_budget:
                     break
                 cached = self._photo_cache.get(key)
-                if cached and cached[0] > time.time():
+                if cached and cached[0] > time.time() and (not cached[1] or key in self._photo_profiles):
                     if cached[1]:
                         self._photo_queue.pop(key, None)
                     continue
@@ -184,8 +245,23 @@ class FootballHubAPI(FMProvider):
                     queries.append(person['full_name'])
                 if len(tokens) > 1 and team and nationality:
                     queries.append(tokens[-1])
+                roster = await self._photo_team_roster(person.get('club'))
+                if time.monotonic() < self._photo_next:
+                    break
+                roster_matches = []
+                for candidate in roster:
+                    names = {self._photo_normalize(candidate.get('strPlayer')), self._photo_normalize(candidate.get('strPlayerAlternate'))}
+                    if (name in names or (full_name and full_name in names)) and (not nationality or self._photo_country(candidate.get('strNationality')) == nationality):
+                        roster_matches.append(candidate)
+                if len(roster_matches) == 1:
+                    candidate = roster_matches[0]
+                    photo = candidate.get('strThumb') or candidate.get('strCutout')
+                    if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
+                        photo = None
+                    if photo:
+                        self._remember_photo_profile(key, candidate)
                 deferred = False
-                for query in queries:
+                for query in ([] if photo else queries):
                     if not self._photo_budget:
                         deferred = True
                         break
@@ -224,12 +300,18 @@ class FootballHubAPI(FMProvider):
                             if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
                                 photo = None
                         if photo:
+                            self._remember_photo_profile(key, matches[0])
                             break
                     except Exception as err:
                         _LOGGER.debug('Optional photo lookup unavailable: %s', type(err).__name__)
                 if deferred:
                     break
                 failures = 0 if photo else ((cached[2] if cached and len(cached) > 2 else 0) % 3) + 1
+                if not photo and cached and cached[1]:
+                    self._photo_queue.pop(key, None)
+                    self._photo_profiles.setdefault(key, {})
+                    self._save_photos()
+                    continue
                 self._photo_cache[key] = (time.time() + (30 * 86400 if photo else 3600 if failures == 3 else 60), photo, failures)
                 if photo:
                     found += 1
