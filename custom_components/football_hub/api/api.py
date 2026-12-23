@@ -383,14 +383,46 @@ class FootballHubAPI(FMProvider):
     async def get_coach(self, team_id):
         if not str(team_id).startswith("ls:"):
             return await super().get_coach(team_id)
+        from .ls_mapping import competition_fixtures
+        def coaches(items):
+            output = []
+            for item in items:
+                if str(item.get("PosA")) != "10" and str(item.get("Pos")) != "10" and str(item.get("Pon", "")).upper() != "COACH":
+                    continue
+                name = item.get("Pnm") or " ".join(filter(None, (item.get("Fn"), item.get("Ln")))) or item.get("Snm")
+                if name:
+                    output.append({"id": f"ls:{item['Aid']}" if item.get("Aid") else None,
+                                   "name": name, "nationality": item.get("Cn") or item.get("CoNm"),
+                                   "photo": None, "career": []})
+            return output
+        raw_id = str(team_id).split(":", 1)[1]
         try:
-            raw = await self.ls.squad(str(team_id).split(":", 1)[1])
+            raw = await self.ls.squad(raw_id)
+            if str(raw.get("ID")) == raw_id:
+                found = coaches(raw.get("Ps", []))
+                if found:
+                    return found
+        except LSError:
+            pass
+        try:
+            raw = await self.ls.team(raw_id)
         except LSError:
             return []
-        return [{"id": f"ls:{item['Aid']}" if item.get("Aid") else None,
-                 "name": item.get("Pnm") or " ".join(filter(None, (item.get("Fn"), item.get("Ln")))),
-                 "nationality": item.get("CoNm"), "photo": None, "career": []}
-                for item in raw.get("Ps", []) if item.get("PosA") == 10 and item.get("Pnm")]
+        rows = competition_fixtures(raw, 0, raw.get("CoNm", ""))
+        recent = [row for row in rows if row["fixture"]["status"]["short"] in {"FT", "AET", "PEN"}
+                  and any(str(t.get("id")) == str(team_id) for t in row["teams"].values())]
+        recent.sort(key=lambda row: row["fixture"].get("date") or "", reverse=True)
+        for row in recent[:3]:
+            fixture_id = row["fixture"]["id"]
+            board = await self._ls_match(fixture_id, "scoreboard")
+            payload = await self._ls_match(fixture_id, "lineups")
+            for lineup in payload.get("Lu", []):
+                team = (board.get("T" + str(lineup.get("Tnb"))) or [{}])[0]
+                if str(team.get("ID")) == raw_id:
+                    found = coaches(lineup.get("Ps", []))
+                    if found:
+                        return found
+        return []
 
     async def get_team_history(self, team_id):
         if not str(team_id).startswith("ls:"):
