@@ -1053,6 +1053,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                             candidates.setdefault(str(row["team_id"]), 3)
             async def photo_cycle():
                 try:
+                    await self.api.process_photo_queue()
                     # Discover at most one additional squad per minute.
                     for candidate, priority in sorted(candidates.items(), key=lambda pair: pair[1]):
                         if candidate == str(team_id) or not candidate.startswith("ls:"):
@@ -1062,7 +1063,6 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                         await self.api.get_squad(candidate, photo_priority=priority)
                         self._photo_discovered[candidate] = time() + 7 * 86400
                         break
-                    await self.api.process_photo_queue()
                 except Exception:
                     _LOGGER.debug("Optional photo background cycle failed", exc_info=True)
             self._photo_task = self.entry.async_create_background_task(self.hass, photo_cycle(), "football_hub_photo_queue")
