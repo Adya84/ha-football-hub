@@ -364,6 +364,34 @@
       "full_name": "Wataru Endo",
       "nationality": "Japan",
       "date_of_birth": "1993-02-09"
+    },
+    "ls:39234": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4f4fb6e7f578d61b72d367ff00d9692f.jpg",
+      "secondary_player_id": "34163879",
+      "full_name": "Brandon Hanlan",
+      "nationality": "England",
+      "date_of_birth": "1997-05-31"
+    },
+    "ls:40604": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0lw9o21539551077.jpg",
+      "secondary_player_id": "34161741",
+      "full_name": "Alfie May",
+      "nationality": "England",
+      "date_of_birth": "1993-07-02"
+    },
+    "ls:71146": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2svt8d1727781622.jpg",
+      "secondary_player_id": "34222260",
+      "full_name": "Owen Bailey",
+      "nationality": "England",
+      "date_of_birth": "1999-01-22"
+    },
+    "ls:34189": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zq7ef31631048404.jpg",
+      "secondary_player_id": "34192438",
+      "full_name": "Isaac Hutchinson",
+      "nationality": "England",
+      "date_of_birth": "2000-04-10"
     }
   }
 }
