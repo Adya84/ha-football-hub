@@ -226,7 +226,7 @@ class FootballHubAPI(FMProvider):
             if now < self._photo_next:
                 return
             attempted = found = 0
-            for key, person in sorted(list(self._photo_queue.items()), key=lambda pair: (pair[1]['priority'], bool(self._photo_cache.get(pair[0])))):
+            for key, person in sorted(list(self._photo_queue.items()), key=lambda pair: (pair[1]['priority'], bool((self._photo_cache.get(pair[0]) or (0, None))[1]), bool(self._photo_cache.get(pair[0])))):
                 if not self._photo_budget:
                     break
                 cached = self._photo_cache.get(key)
