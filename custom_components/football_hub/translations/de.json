@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Football Hub",
+        "description": "Richte Football Hub für einen Fußballwettbewerb ein.",
+        "data": {
+          "api_key": "API-Schlüssel für API-Football",
+          "competition": "Wettbewerb",
+          "season": "Saison",
+          "provider_mode": "Anbietermodus"
+        }
+      }
+    },
+    "error": {
+      "invalid_competition": "Ungültiger Wettbewerb ausgewählt."
+    },
+    "abort": {
+      "already_configured": "Dieser Wettbewerb ist bereits eingerichtet."
+    }
+  }
+}

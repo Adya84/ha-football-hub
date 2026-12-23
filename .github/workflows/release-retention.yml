@@ -1,0 +1,41 @@
+name: Keep recent releases
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-retention
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep five stable releases and five prereleases
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const releases = await github.paginate(github.rest.repos.listReleases, {
+              ...context.repo,
+              per_page: 100,
+            });
+            for (const prerelease of [false, true]) {
+              const category = prerelease ? 'beta' : 'stable';
+              const ordered = releases
+                .filter((release) => !release.draft && release.prerelease === prerelease)
+                .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
+              core.info(`Keeping ${category}: ${ordered.slice(0, 5).map((release) => release.tag_name).join(', ')}`);
+              for (const release of ordered.slice(5)) {
+                core.info(`Removing old ${category} release ${release.tag_name}`);
+                await github.rest.repos.deleteRelease({
+                  ...context.repo,
+                  release_id: release.id,
+                });
+              }
+            }
+            // Tags are intentionally retained so historical source remains available.
