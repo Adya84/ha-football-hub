@@ -630,6 +630,55 @@
       "full_name": "Kobbie Mainoo",
       "nationality": "England",
       "date_of_birth": "2005-04-19"
+    },
+    "ls:79214": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7421a92f2cd01d8dd7e4ded3e0f4fff9.jpg",
+      "secondary_player_id": "34226051",
+      "full_name": "Tommy Simkin",
+      "nationality": "England",
+      "date_of_birth": "2004-12-08"
+    },
+    "ls:2117": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ey398d1772016488.jpg",
+      "secondary_player_id": "34201891",
+      "full_name": "Carlos Baleba",
+      "nationality": "Cameroon",
+      "date_of_birth": "2004-01-03"
+    },
+    "ls:2113": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3b4fj41770993817.jpg",
+      "secondary_player_id": "34200629",
+      "full_name": "Leny Yoro",
+      "nationality": "France",
+      "date_of_birth": "2006-11-13"
+    },
+    "ls:27759": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/qvsjlt1713182159.jpg",
+      "secondary_player_id": "34146027",
+      "full_name": "Tom Heaton",
+      "nationality": "England",
+      "date_of_birth": "1986-04-15"
+    },
+    "ls:27768": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8fe8f18986503650812924e8931a88e9.jpg",
+      "secondary_player_id": "34145892",
+      "full_name": "Harry Maguire",
+      "nationality": "England",
+      "date_of_birth": "1993-03-05"
+    },
+    "ls:27769": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wbet0c1770994226.jpg",
+      "secondary_player_id": "34145673",
+      "full_name": "Luke Shaw",
+      "nationality": "England",
+      "date_of_birth": "1995-07-12"
+    },
+    "ls:22665": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zymhtt1770201587.jpg",
+      "secondary_player_id": "34153488",
+      "full_name": "Youri Tielemans",
+      "nationality": "Belgium",
+      "date_of_birth": "1997-05-07"
     }
   }
 }
