@@ -96,6 +96,8 @@ class FootballHubAPI(FMProvider):
         self._photo_teams = {}
         self._photo_profiles = {}
         self._shared_players = {}
+        self._shared_next = 0.0
+        self._shared_store = Store(hass, 1, 'football_hub.shared_players')
         self._photo_hass = hass
         self._photo_store = Store(hass, 1, 'football_hub.player_photos')
         self._photo_loaded = False
@@ -142,7 +144,42 @@ class FootballHubAPI(FMProvider):
                 _LOGGER.debug('Shared player database loaded: %s records', len(self._shared_players))
             except Exception as err:
                 _LOGGER.debug('Shared player database unavailable: %s', type(err).__name__)
+            try:
+                offline = await self._shared_store.async_load()
+                if isinstance(offline, dict) and offline.get('schema_version') == 1 and isinstance(offline.get('players'), dict):
+                    self._shared_players.update(offline['players'])
+            except Exception as err:
+                _LOGGER.debug('Shared offline cache unavailable: %s', type(err).__name__)
             self._photo_loaded = True
+
+    async def _refresh_shared_players(self):
+        now = time.monotonic()
+        if now < self._shared_next:
+            return
+        self._shared_next = now + 3600
+        url = 'https://raw.githubusercontent.com/Adya84/ha-football-hub/main/custom_components/football_hub/api/player_database.json'
+        try:
+            async with self._photo_session.get(url, timeout=10) as response:
+                response.raise_for_status()
+                raw = await response.content.read(16 * 1024 * 1024 + 1)
+                if len(raw) > 16 * 1024 * 1024 or not response.content.at_eof():
+                    # Read remaining chunks within the same size limit.
+                    while not response.content.at_eof() and len(raw) <= 16 * 1024 * 1024:
+                        raw += await response.content.read(65536)
+                    if len(raw) > 16 * 1024 * 1024:
+                        raise ValueError('Shared database too large')
+                data = json.loads(raw)
+            if data.get('schema_version') != 1 or not isinstance(data.get('players'), dict):
+                raise ValueError('Invalid shared database schema')
+            records = {key: value for key, value in data['players'].items() if key.startswith('ls:') and key[3:].isdigit() and isinstance(value, dict) and isinstance(value.get('photo'), str) and value['photo'].startswith('https://') and value.get('secondary_player_id')}
+            if len(records) != len(data['players']):
+                raise ValueError('Invalid shared player records')
+            self._shared_players = records
+            await self._shared_store.async_save({'schema_version': 1, 'players': records})
+            self._shared_next = now + 86400
+            _LOGGER.debug('Shared player database synced: %s records', len(records))
+        except Exception as err:
+            _LOGGER.debug('Shared player database sync deferred: %s', type(err).__name__)
 
     def _save_photos(self):
         self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 8, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
@@ -242,6 +279,7 @@ class FootballHubAPI(FMProvider):
             return
         self._photo_worker_running = True
         try:
+            await self._refresh_shared_players()
             now = time.monotonic()
             if now >= self._photo_budget_reset:
                 self._photo_budget = 12
@@ -253,6 +291,15 @@ class FootballHubAPI(FMProvider):
                 if not self._photo_budget:
                     break
                 cached = self._photo_cache.get(key)
+                identity = json.loads(key)
+                shared = self._shared_players.get(identity[1]) if identity[0] == 'player' else None
+                if isinstance(shared, dict) and shared.get('photo') and shared.get('secondary_player_id'):
+                    if not cached or not cached[1]:
+                        self._photo_cache[key] = [0, shared['photo'], 0]
+                    self._photo_profiles[key] = {**{k: v for k, v in shared.items() if k in ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'secondary_player_id')}, **self._photo_profiles.get(key, {})}
+                    self._photo_queue.pop(key, None)
+                    self._save_photos()
+                    continue
                 if cached and ((cached[1] and key in self._photo_profiles) or (not cached[1] and cached[0] > time.time())):
                     if cached[1]:
                         self._photo_queue.pop(key, None)
