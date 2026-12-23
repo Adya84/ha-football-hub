@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.2b1-orange)
+![Version](https://img.shields.io/badge/version-v0.9.2b2-orange)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -15,6 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
+- [What's new in v0.9.2b2 (beta)](#whats-new-in-v092b2-beta)
 - [What's new in v0.9.2b1 (beta)](#whats-new-in-v092b1-beta)
 - [What's new in v0.9.1](#whats-new-in-v091)
 - [Player photographs and shared database](#player-photographs-and-shared-database)
@@ -25,6 +26,13 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 - [Data refresh and troubleshooting](#data-refresh-and-troubleshooting)
 
 ---
+
+## What's new in v0.9.2b2 (beta)
+
+- Player leaderboards, club statistics, starting line-ups, substitutes and verified match-event players reuse the existing shared player photograph system.
+- The same verified player ID uses the same local/shared cache and background discovery queue, with no increase to the existing lookup budget.
+- Match line-ups and available event portraits display in the dashboard. Unknown images continue to use placeholders where applicable.
+- Retains the combined news feed from beta 1. Stable v0.9.1 remains unchanged.
 
 ## What's new in v0.9.2b1 (beta)
 
