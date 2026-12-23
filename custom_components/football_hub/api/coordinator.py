@@ -946,11 +946,15 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         for fixture_id in detail_fixture_ids:
             if str(fixture_id).startswith("espn:"):
                 continue
+            events = copy.deepcopy(self._cache.get(f"live_events:{fixture_id}", []) or [])
+            lineups = copy.deepcopy(self._cache.get(f"live_lineups:{fixture_id}", []) or [])
+            if str(fixture_id).startswith("ls:"):
+                await self.api.fill_match_photos(lineups, events)
             live_details[str(fixture_id)] = {
                 **(self._cache.get(f"live_info:{fixture_id}", {}) or {}),
-                "events": self._cache.get(f"live_events:{fixture_id}", []),
+                "events": events,
                 "statistics": self._cache.get(f"live_statistics:{fixture_id}", []),
-                "lineups": self._cache.get(f"live_lineups:{fixture_id}", []),
+                "lineups": lineups,
             }
 
         primary_fixture_id = live_fixture_ids[0] if live_fixture_ids else None
@@ -1043,6 +1047,15 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         await self.api._fill_photos(coaches, priority=0)
         self._cache["club_squad"] = squad
         self._cache["club_coach"] = coaches
+        # Reapply photos every coordinator cycle, including after background
+        # discovery or a shared database sync, without waiting for stats TTL.
+        leaderboards = copy.deepcopy(self._cache.get("player_leaderboards", {}) or {})
+        cup_scorers = copy.deepcopy(self._cache.get("cup_top_scorers", []) or [])
+        club_players = copy.deepcopy(self._cache.get("club_players", []) or [])
+        await self.api.fill_leaderboard_photos({**leaderboards, "cup": cup_scorers, "club": club_players})
+        self._cache["player_leaderboards"] = leaderboards
+        self._cache["cup_top_scorers"] = cup_scorers
+        self._cache["club_players"] = club_players
         if monotonic() >= self._photo_tick and (self._photo_task is None or self._photo_task.done()):
             self._photo_tick = monotonic() + 60
             candidates = {}
