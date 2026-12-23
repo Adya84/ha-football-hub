@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.1-brightgreen)
+![Version](https://img.shields.io/badge/version-v0.9.2b1-orange)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -15,6 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
+- [What's new in v0.9.2b1 (beta)](#whats-new-in-v092b1-beta)
 - [What's new in v0.9.1](#whats-new-in-v091)
 - [Player photographs and shared database](#player-photographs-and-shared-database)
 - [Install Football Hub](#install-football-hub)
@@ -24,6 +25,15 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 - [Data refresh and troubleshooting](#data-refresh-and-troubleshooting)
 
 ---
+
+## What's new in v0.9.2b1 (beta)
+
+- Football News now combines two independent news feeds in one chronological list, with publisher attribution, thumbnails and links to original articles.
+- Duplicate headlines and article links are removed; at most 40 stories are exposed to the dashboard.
+- Each source is separately cached and can continue working if the other is unavailable. Only football news is imported from the additional feed.
+- No changes to fixtures, standings, live scores, player photographs or the shared player database.
+
+This is a **pre-release** for testing. Enable pre-releases in Marketplace/HACS to install, restart Home Assistant and refresh the dashboard. The recommended stable release remains v0.9.1.
 
 ## What's new in v0.9.1
 
