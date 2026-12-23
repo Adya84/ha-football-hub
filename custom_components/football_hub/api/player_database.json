@@ -1008,6 +1008,41 @@
       "full_name": "Bukayo Saka",
       "nationality": "England",
       "date_of_birth": "2001-09-05"
+    },
+    "ls:9281": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c09a60fbad285e03c70d007601d6bbef.jpg",
+      "secondary_player_id": "34171854",
+      "full_name": "Illan Meslier",
+      "nationality": "France",
+      "date_of_birth": "2000-03-02"
+    },
+    "ls:13969": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/k4b1hi1772199750.jpg",
+      "secondary_player_id": "34176210",
+      "full_name": "Ilia Gruev",
+      "nationality": "Bulgaria",
+      "date_of_birth": "2000-05-06"
+    },
+    "ls:2671": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/84486b65447d1cacb969e0d670c40a5a.jpg",
+      "secondary_player_id": "34173546",
+      "full_name": "Melvin Bard",
+      "nationality": "France",
+      "date_of_birth": "2000-11-06"
+    },
+    "ls:4387": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0b7fa658092fdf99f88cf7d439ed2c56.jpg",
+      "secondary_player_id": "34175792",
+      "full_name": "James Trafford",
+      "nationality": "England",
+      "date_of_birth": "2002-10-10"
+    },
+    "ls:55131": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2s76nh1764103543.jpg",
+      "secondary_player_id": "34242621",
+      "full_name": "Tarik Muharemović",
+      "nationality": "Bosnia and Herzegovina",
+      "date_of_birth": "2003-02-28"
     }
   }
 }
