@@ -117,20 +117,20 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update(stored.get('cache', stored))
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 2)})
                     self._photo_queue.update(stored.get('queue', {}))
             except Exception as err:
                 _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
             self._photo_loaded = True
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue)}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 2}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
         changed = False
         for player in players:
-            if player.get('photo') or len(self._photo_normalize(player.get('name')).split()) < 2:
+            if player.get('photo') or not self._photo_normalize(player.get('name')):
                 continue
             key = self._photo_key(player, club)
             cached = self._photo_cache.get(key)
@@ -139,6 +139,8 @@ class FootballHubAPI(FMProvider):
                 continue
             old = self._photo_queue.get(key)
             record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority}
+            if old and old['priority'] < priority:
+                continue
             if old != record:
                 self._photo_queue[key] = record
                 changed = True
@@ -157,6 +159,7 @@ class FootballHubAPI(FMProvider):
                 self._photo_budget_reset = now + 60
             if now < self._photo_next:
                 return
+            attempted = found = 0
             for key, person in sorted(list(self._photo_queue.items()), key=lambda pair: (pair[1]['priority'], bool(self._photo_cache.get(pair[0])))):
                 if not self._photo_budget:
                     break
@@ -166,6 +169,7 @@ class FootballHubAPI(FMProvider):
                         self._photo_queue.pop(key, None)
                     continue
                 self._photo_budget -= 1
+                attempted += 1
                 photo = None
                 try:
                     async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php', params={'p': person['name']}, timeout=5) as response:
@@ -173,13 +177,16 @@ class FootballHubAPI(FMProvider):
                             self._photo_next = time.monotonic() + 60
                             break
                         if response.status != 200:
-                            self._photo_next = time.monotonic() + 60
-                            break
+                            raise ValueError(f'Photo HTTP {response.status}')
                         data = await response.json()
                     name = self._photo_normalize(person['name'])
                     nationality = self._photo_normalize(person.get('nationality'))
                     team = self._photo_normalize(person.get('club'))
-                    matches = [p for p in (data.get('player') or []) if self._photo_normalize(p.get('strPlayer')) == name and p.get('strSport') == 'Soccer' and (not nationality or self._photo_normalize(p.get('strNationality')) == nationality)]
+                    matches = [p for p in (data.get('player') or []) if self._photo_normalize(p.get('strPlayer')) == name and p.get('strSport') == 'Soccer' ]
+                    if nationality and len(matches) > 1:
+                        national_matches = [p for p in matches if self._photo_normalize(p.get('strNationality')) == nationality]
+                        if national_matches:
+                            matches = national_matches
                     if team and len(matches) > 1:
                         matches = [p for p in matches if self._photo_normalize(p.get('strTeam')) == team]
                     if len(matches) == 1:
@@ -191,8 +198,10 @@ class FootballHubAPI(FMProvider):
                 failures = 0 if photo else ((cached[2] if cached and len(cached) > 2 else 0) % 3) + 1
                 self._photo_cache[key] = (time.time() + (30 * 86400 if photo else 3600 if failures == 3 else 60), photo, failures)
                 if photo:
+                    found += 1
                     self._photo_queue.pop(key, None)
                 self._save_photos()
+            _LOGGER.debug('Photo batch: attempted=%s found=%s pending=%s', attempted, found, len(self._photo_queue))
         finally:
             self._photo_worker_running = False
 
