@@ -64,6 +64,10 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         """Initialise the coordinator."""
         self.entry = entry
         self.api = FootballHubAPI(hass, entry.data.get("api_key"))
+        self._photo_task = None
+        self._photo_tick = 0
+        self._photo_discovered = {}
+        self._photo_active_team = None
         requested_competition = entry.options.get(
             "active_competition", entry.data["competition"]
         )
@@ -1025,6 +1029,43 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                 "live_match": live_match,
                 "live_details": live_details.get(str(fixture_id), {}) if fixture_id else {},
             }
+
+        # Apply stored portraits to cached data on every normal coordinator refresh.
+        if self._photo_active_team != team_id:
+            self._photo_active_team = team_id
+            for record in self.api._photo_queue.values():
+                if record['priority'] == 0:
+                    record['priority'] = 2
+        squad = self._cache.get("club_squad", []) or []
+        for group in squad:
+            await self.api._fill_photos(group.get("players", []), (group.get("team") or {}).get("name"), 0)
+        await self.api._fill_photos(self._cache.get("club_coach", []) or [], priority=0)
+        if monotonic() >= self._photo_tick and (self._photo_task is None or self._photo_task.done()):
+            self._photo_tick = monotonic() + 60
+            candidates = {}
+            for item in favourite_data.values():
+                if item.get("team_id"):
+                    candidates[str(item["team_id"])] = 1
+            for key, rows in self._cache.items():
+                if key == "standings" or (key.startswith("favourite:") and key.endswith(":standings")):
+                    for row in league_table(rows or []):
+                        if row.get("team_id"):
+                            candidates.setdefault(str(row["team_id"]), 3)
+            async def photo_cycle():
+                try:
+                    # Discover at most one additional squad per minute.
+                    for candidate, priority in sorted(candidates.items(), key=lambda pair: pair[1]):
+                        if candidate == str(team_id) or not candidate.startswith("ls:"):
+                            continue
+                        if self._photo_discovered.get(candidate, 0) > time():
+                            continue
+                        await self.api.get_squad(candidate, photo_priority=priority)
+                        self._photo_discovered[candidate] = time() + 7 * 86400
+                        break
+                    await self.api.process_photo_queue()
+                except Exception:
+                    _LOGGER.debug("Optional photo background cycle failed", exc_info=True)
+            self._photo_task = self.entry.async_create_background_task(self.hass, photo_cycle(), "football_hub_photo_queue")
 
         data = {
             "live": raw_live,
