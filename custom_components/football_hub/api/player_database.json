@@ -805,6 +805,83 @@
       "full_name": "Diogo Dalot",
       "nationality": "Portugal",
       "date_of_birth": "1999-03-18"
+    },
+    "ls:70056": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/38908aa9b8247144346de70785ca3838.jpg",
+      "secondary_player_id": "34220127",
+      "full_name": "Patrick Dorgu",
+      "nationality": "Denmark",
+      "date_of_birth": "2004-10-26"
+    },
+    "ls:84056": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xmd4ft1789120697.jpg",
+      "secondary_player_id": "34277671",
+      "full_name": "Dermot Mee",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2002-11-20"
+    },
+    "ls:18924": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1nt1i61770993321.jpg",
+      "secondary_player_id": "34169290",
+      "full_name": "Matheus Cunha",
+      "nationality": "Brazil",
+      "date_of_birth": "1999-05-27"
+    },
+    "ls:18652": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2nvdbm1786385334.jpg",
+      "secondary_player_id": "34172850",
+      "full_name": "Martín Zubimendi",
+      "nationality": "Spain",
+      "date_of_birth": "1999-02-02"
+    },
+    "ls:16553": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4m5wz21769332133.jpg",
+      "secondary_player_id": "34175834",
+      "full_name": "Riccardo Calafiori",
+      "nationality": "Italy",
+      "date_of_birth": "2002-05-19"
+    },
+    "ls:15608": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c7dpnp1769332212.jpg",
+      "secondary_player_id": "34182526",
+      "full_name": "Piero Hincapié",
+      "nationality": "Ecuador",
+      "date_of_birth": "2002-01-09"
+    },
+    "ls:15331": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4ea54de559d1835366fa32bed466d891.jpg",
+      "secondary_player_id": "34193337",
+      "full_name": "Christos Tzolis",
+      "nationality": "Greece",
+      "date_of_birth": "2002-01-30"
+    },
+    "ls:18745": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/65c6d003043a53cec915aa51534fbf2e.jpg",
+      "secondary_player_id": "34194118",
+      "full_name": "Cristhian Mosquera",
+      "nationality": "Spain",
+      "date_of_birth": "2004-06-27"
+    },
+    "ls:104173": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/l0rsgf1766827259.jpg",
+      "secondary_player_id": "34432407",
+      "full_name": "Max Dowman",
+      "nationality": "England",
+      "date_of_birth": "2009-12-31"
+    },
+    "ls:18642": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xr4yj41786386541.jpg",
+      "secondary_player_id": "34161591",
+      "full_name": "Mikel Merino",
+      "nationality": "Spain",
+      "date_of_birth": "1996-06-22"
+    },
+    "ls:153": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2e8a35a8a22756d334f020f380827e08.jpg",
+      "secondary_player_id": "34173576",
+      "full_name": "Viktor Gyökeres",
+      "nationality": "Sweden",
+      "date_of_birth": "1998-06-04"
     }
   }
 }
