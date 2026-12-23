@@ -105,6 +105,11 @@ class FootballHubAPI(FMProvider):
     def _photo_normalize(value):
         return ' '.join(''.join(c for c in unicodedata.normalize('NFKD', str(value or '').casefold()) if not unicodedata.combining(c)).split())
 
+    @staticmethod
+    def _photo_country(value):
+        country = FootballHubAPI._photo_normalize(value).removeprefix("the ")
+        return {"czech republic": "czechia", "holland": "netherlands", "usa": "united states", "united states of america": "united states"}.get(country, country)
+
     def _photo_key(self, player, club=None):
         return json.dumps(['player', str(player['id'])] if player.get('id') else ['name', self._photo_normalize(player.get('name')), self._photo_normalize(player.get('nationality')), self._photo_normalize(club)], ensure_ascii=False)
 
@@ -117,14 +122,14 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 2)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 3)})
                     self._photo_queue.update(stored.get('queue', {}))
             except Exception as err:
                 _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
             self._photo_loaded = True
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 2}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 3}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
@@ -180,11 +185,11 @@ class FootballHubAPI(FMProvider):
                             raise ValueError(f'Photo HTTP {response.status}')
                         data = await response.json()
                     name = self._photo_normalize(person['name'])
-                    nationality = self._photo_normalize(person.get('nationality'))
+                    nationality = self._photo_country(person.get('nationality'))
                     team = self._photo_normalize(person.get('club'))
                     matches = [p for p in (data.get('player') or []) if self._photo_normalize(p.get('strPlayer')) == name and p.get('strSport') == 'Soccer' ]
                     if nationality and len(matches) > 1:
-                        national_matches = [p for p in matches if self._photo_normalize(p.get('strNationality')) == nationality]
+                        national_matches = [p for p in matches if self._photo_country(p.get('strNationality')) == nationality]
                         if national_matches:
                             matches = national_matches
                     if team and len(matches) > 1:
