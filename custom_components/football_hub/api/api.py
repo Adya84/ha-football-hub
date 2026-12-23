@@ -121,6 +121,11 @@ class FootballHubAPI(FMProvider):
         country = FootballHubAPI._photo_normalize(value).removeprefix("the ")
         return {"czech republic": "czechia", "holland": "netherlands", "usa": "united states", "united states of america": "united states"}.get(country, country)
 
+    @staticmethod
+    def _photo_club(value):
+        name = FootballHubAPI._photo_normalize(value)
+        return {"wolves": "wolverhampton wanderers", "wolverhampton": "wolverhampton wanderers"}.get(name, name)
+
     def _photo_key(self, player, club=None):
         return json.dumps(['player', str(player['id'])] if player.get('id') else ['name', self._photo_normalize(player.get('name')), self._photo_normalize(player.get('nationality')), self._photo_normalize(club)], ensure_ascii=False)
 
@@ -133,9 +138,9 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 8)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 9)})
                     self._photo_queue.update(stored.get('queue', {}))
-                    if stored.get('retry_revision') == 8:
+                    if stored.get('retry_revision') == 9:
                         self._photo_teams.update(stored.get('teams', {}))
                     self._photo_profiles.update(stored.get('profiles', {}))
             except Exception as err:
@@ -250,7 +255,7 @@ class FootballHubAPI(FMProvider):
             _LOGGER.warning('Player submission deferred: %s', type(err).__name__)
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 8, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 9, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
@@ -297,24 +302,26 @@ class FootballHubAPI(FMProvider):
         self._photo_profiles[key] = profile
 
     async def _photo_team_roster(self, club):
-        team = self._photo_normalize(club)
-        if not team or not self._photo_budget:
+        team = self._photo_club(club)
+        if not team:
             return []
         stored = self._photo_teams.get(team, {})
         if stored.get('expires', 0) > time.time():
             return stored.get('players', [])
+        if not self._photo_budget:
+            return []
         try:
             team_id = stored.get('id')
             if not team_id:
                 self._photo_budget -= 1
-                async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchteams.php', params={'t': club}, timeout=5) as response:
+                async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchteams.php', params={'t': team}, timeout=5) as response:
                     if response.status == 429:
                         self._photo_next = time.monotonic() + 60
                         return []
                     if response.status != 200:
                         raise ValueError('Team lookup failed')
                     data = await response.json()
-                teams = [t for t in (data.get('teams') or []) if t.get('strSport') == 'Soccer' and self._photo_normalize(t.get('strTeam')) == team and t.get('idTeam')]
+                teams = [t for t in (data.get('teams') or []) if t.get('strSport') == 'Soccer' and self._photo_club(t.get('strTeam')) == team and t.get('idTeam')]
                 _LOGGER.debug('Photo team search: club=%s exact_matches=%s', club, len(teams))
                 if len(teams) != 1:
                     raise ValueError('Team not uniquely matched')
@@ -376,12 +383,13 @@ class FootballHubAPI(FMProvider):
                 photo = None
                 name = self._photo_normalize(person['name'])
                 nationality = self._photo_country(person.get('nationality'))
-                team = self._photo_normalize(person.get('club'))
+                team = self._photo_club(person.get('club'))
                 tokens = name.split()
                 queries = [person['name']]
                 full_name = self._photo_normalize(person.get('full_name'))
-                if full_name and full_name != name:
-                    queries.append(person['full_name'])
+                if person.get('full_name'):
+                    queries.insert(0, person['full_name'])
+                queries = list(dict.fromkeys(queries + [self._photo_normalize(q) for q in queries]))
                 if len(tokens) > 1 and team and nationality:
                     queries.append(tokens[-1])
                 roster = await self._photo_team_roster(person.get('club'))
@@ -430,15 +438,15 @@ class FootballHubAPI(FMProvider):
                                 raise ValueError(f'Photo HTTP {response.status}')
                             data = await response.json()
                         candidates = [p for p in (data.get('player') or []) if p.get('strSport') == 'Soccer']
-                        matches = [p for p in candidates if self._photo_normalize(p.get('strPlayer')) == name]
+                        matches = [p for p in candidates if (not nationality or self._photo_country(p.get('strNationality')) == nationality) and str(p.get('strStatus') or '').casefold() != 'retired' and ({name, full_name} - {''}) & {self._photo_normalize(p.get('strPlayer')), self._photo_normalize(p.get('strPlayerAlternate'))}]
                         if nationality and len(matches) > 1:
                             matches = [p for p in matches if self._photo_country(p.get('strNationality')) == nationality]
                         if team and len(matches) > 1:
-                            matches = [p for p in matches if self._photo_normalize(p.get('strTeam')) == team]
+                            matches = [p for p in matches if self._photo_club(p.get('strTeam')) == team]
                         if not matches and team:
                             def compatible(candidate):
                                 parts = self._photo_normalize(candidate.get('strPlayer')).split()
-                                if not parts or (nationality and self._photo_country(candidate.get('strNationality')) != nationality) or self._photo_normalize(candidate.get('strTeam')) != team:
+                                if str(candidate.get('strStatus') or '').casefold() == 'retired' or not parts or (nationality and self._photo_country(candidate.get('strNationality')) != nationality) or self._photo_club(candidate.get('strTeam')) != team:
                                     return False
                                 if full_name and len(full_name.split()) > 1 and ' '.join(parts) == full_name:
                                     return True
