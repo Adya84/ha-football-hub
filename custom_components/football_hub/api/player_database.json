@@ -2422,6 +2422,118 @@
       "full_name": "Matz Sels",
       "nationality": "Belgium",
       "date_of_birth": "1992-02-26"
+    },
+    "ls:30256": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/nr18xd1778735778.jpg",
+      "secondary_player_id": "34145711",
+      "full_name": "Chris Wood",
+      "nationality": "New Zealand",
+      "date_of_birth": "1991-12-07"
+    },
+    "ls:5713": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8cb72a6a10a49da25c98501688b4697c.jpg",
+      "secondary_player_id": "34175800",
+      "full_name": "John Victor",
+      "nationality": "Brazil",
+      "date_of_birth": "1996-02-13"
+    },
+    "ls:58723": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/17ad9b91d0d4d71f961edd770284266c.jpg",
+      "secondary_player_id": "34247635",
+      "full_name": "Nicolò Savona",
+      "nationality": "Italy",
+      "date_of_birth": "2003-03-19"
+    },
+    "ls:15428": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zgok0o1659466256.jpg",
+      "secondary_player_id": "34198654",
+      "full_name": "Oliver Glasner",
+      "nationality": "Austria",
+      "date_of_birth": "1974-08-28"
+    },
+    "ls:15634": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/j5m28j1586285969.jpg",
+      "secondary_player_id": "34170033",
+      "full_name": "Nicolás Domínguez",
+      "nationality": "Argentina",
+      "date_of_birth": "1998-06-28"
+    },
+    "ls:19422": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ca1f2ee0c4148352301c803b7547aecb.jpg",
+      "secondary_player_id": "34175627",
+      "full_name": "Daniel Muñoz",
+      "nationality": "Colombia",
+      "date_of_birth": "1996-05-25"
+    },
+    "ls:29941": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gtuk1s1772392989.jpg",
+      "secondary_player_id": "34170137",
+      "full_name": "Callum Hudson-Odoi",
+      "nationality": "England",
+      "date_of_birth": "2000-11-07"
+    },
+    "ls:36828": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1aa0ed8cef2186483b7ad0b6109fcaba.jpg",
+      "secondary_player_id": "34176379",
+      "full_name": "Steven Benda",
+      "nationality": "Germany",
+      "date_of_birth": "1998-10-01"
+    },
+    "ls:11612": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/51fffe3e7d222515999a1d8fa9195759.jpg",
+      "secondary_player_id": "34169326",
+      "full_name": "João Pedro",
+      "nationality": "Brazil",
+      "date_of_birth": "2001-09-26"
+    },
+    "ls:15426": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kc467a1659533292.jpg",
+      "secondary_player_id": "34197264",
+      "full_name": "Jamie Gittens",
+      "nationality": "England",
+      "date_of_birth": "2004-08-08"
+    },
+    "ls:3257": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/r7yrsa1770541322.jpg",
+      "secondary_player_id": "34192430",
+      "full_name": "Cole Palmer",
+      "nationality": "England",
+      "date_of_birth": "2002-05-06"
+    },
+    "ls:37568": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/97259692c933ff3aa35725db3beb4cc6.jpg",
+      "secondary_player_id": "34192440",
+      "full_name": "Levi Colwill",
+      "nationality": "England",
+      "date_of_birth": "2003-02-26"
+    },
+    "ls:19531": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c5500f490690bac4151febf18a3de2eb.jpg",
+      "secondary_player_id": "34180740",
+      "full_name": "Jaden Philogene",
+      "nationality": "England",
+      "date_of_birth": "2002-02-08"
+    },
+    "ls:23802": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/24ee29578cd851761035b113c0d20bc6.jpg",
+      "secondary_player_id": "34200227",
+      "full_name": "Marcelino Núñez",
+      "nationality": "Chile",
+      "date_of_birth": "2000-03-01"
+    },
+    "ls:33126": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9d76021e3e66dd3584d48327260a757a.jpg",
+      "secondary_player_id": "34201827",
+      "full_name": "Abdul Fatawu",
+      "nationality": "Ghana",
+      "date_of_birth": "2004-03-08"
+    },
+    "ls:33595": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/30c43c543e355d58b55ef4ea01da8329.jpg",
+      "secondary_player_id": "34183089",
+      "full_name": "Julio Enciso",
+      "nationality": "Paraguay",
+      "date_of_birth": "2004-01-23"
     }
   }
 }
