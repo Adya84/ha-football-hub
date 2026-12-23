@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import logging
 import asyncio
+import time
+import unicodedata
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
 from .ls import LSClient, LSError
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
@@ -85,6 +88,61 @@ class FootballHubAPI(FMProvider):
         super().__init__(hass)
         self.ls = LSClient(hass)
         self._ls_competitions = dict(LS_COMPETITIONS)
+        self._photo_session = async_get_clientsession(hass)
+        self._photo_cache = {}
+        self._photo_lock = asyncio.Lock()
+        self._photo_next = 0.0
+        self._photo_budget = 12
+        self._photo_budget_reset = time.monotonic() + 60
+
+    @staticmethod
+    def _photo_normalize(value):
+        return ' '.join(''.join(c for c in unicodedata.normalize('NFKD', str(value or '').casefold()) if not unicodedata.combining(c)).split())
+
+    async def _fill_photos(self, players, club=None):
+        for player in players:
+            if player.get('photo') or not player.get('name'):
+                continue
+            name = self._photo_normalize(player['name'])
+            if len(name.split()) < 2:
+                continue
+            nationality = self._photo_normalize(player.get('nationality'))
+            team = self._photo_normalize(club)
+            key = (name, nationality, team)
+            async with self._photo_lock:
+                now = time.monotonic()
+                cached = self._photo_cache.get(key)
+                if cached and cached[0] > now:
+                    player['photo'] = cached[1]
+                    continue
+                if now >= self._photo_budget_reset:
+                    self._photo_budget = 12
+                    self._photo_budget_reset = now + 60
+                if not self._photo_budget or now < self._photo_next:
+                    continue
+                self._photo_budget -= 1
+                try:
+                    async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php', params={'p': player['name']}, timeout=5) as response:
+                        if response.status != 200:
+                            self._photo_next = time.monotonic() + 300
+                            continue
+                        data = await response.json()
+                    matches = [p for p in (data.get('player') or []) if self._photo_normalize(p.get('strPlayer')) == name and p.get('strSport') == 'Soccer' and (not nationality or self._photo_normalize(p.get('strNationality')) == nationality)]
+                    if team and len(matches) > 1:
+                        matches = [p for p in matches if self._photo_normalize(p.get('strTeam')) == team]
+                    photo = None
+                    if len(matches) == 1:
+                        photo = matches[0].get('strThumb') or matches[0].get('strCutout')
+                        if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
+                            photo = None
+                    if len(self._photo_cache) >= 5000:
+                        self._photo_cache.clear()
+                    self._photo_cache[key] = (time.monotonic() + (86400 if photo else 3600), photo)
+                    player['photo'] = photo
+                except Exception as err:
+                    self._photo_next = time.monotonic() + 300
+                    _LOGGER.debug('Optional photo lookup unavailable: %s', type(err).__name__)
+
 
     async def find_team_id(self, name: str, league_id: int):
         """Resolve a club only when its name and country identify one team."""
@@ -123,6 +181,7 @@ class FootballHubAPI(FMProvider):
                             "name": name, "number": item.get("Snu"),
                             "position": {1: "Goalkeeper", 2: "Defender", 3: "Midfielder", 4: "Forward"}[position],
                             "nationality": item.get("CoNm"), "photo": None})
+        await self._fill_photos(players, raw.get("Nm"))
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
@@ -401,6 +460,7 @@ class FootballHubAPI(FMProvider):
             if str(raw.get("ID")) == raw_id:
                 found = coaches(raw.get("Ps", []))
                 if found:
+                    await self._fill_photos(found)
                     return found
         except LSError:
             pass
@@ -421,6 +481,7 @@ class FootballHubAPI(FMProvider):
                 if str(team.get("ID")) == raw_id:
                     found = coaches(lineup.get("Ps", []))
                     if found:
+                        await self._fill_photos(found)
                         return found
         return []
 
