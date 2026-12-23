@@ -1337,6 +1337,132 @@
       "full_name": "Chema Andrés",
       "nationality": "Spain",
       "date_of_birth": "2005-04-25"
+    },
+    "ls:58475": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c58bfcb03d38e7eb1952adcc5d964450.jpg",
+      "secondary_player_id": "34222393",
+      "full_name": "Mateo Joseph",
+      "nationality": "Spain",
+      "date_of_birth": "2003-10-19"
+    },
+    "ls:6474": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hxrdr71610921126.jpg",
+      "secondary_player_id": "34169690",
+      "full_name": "Noah Okafor",
+      "nationality": "Switzerland",
+      "date_of_birth": "2000-05-24"
+    },
+    "ls:6480": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/giy6s01610921052.jpg",
+      "secondary_player_id": "34174227",
+      "full_name": "Brenden Aaronson",
+      "nationality": "United States",
+      "date_of_birth": "2000-10-22"
+    },
+    "ls:9997": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cxv6t11772199344.jpg",
+      "secondary_player_id": "34163728",
+      "full_name": "Jaka Bijol",
+      "nationality": "Slovenia",
+      "date_of_birth": "1999-02-05"
+    },
+    "ls:14068": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/yxvokk1771939700.jpg",
+      "secondary_player_id": "34193533",
+      "full_name": "Kevin Schade",
+      "nationality": "Germany",
+      "date_of_birth": "2001-11-27"
+    },
+    "ls:15640": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c4409444da4603ea6639ccd463e425f6.jpg",
+      "secondary_player_id": "34172526",
+      "full_name": "Aaron Hickey",
+      "nationality": "Scotland",
+      "date_of_birth": "2002-06-10"
+    },
+    "ls:2526": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0irbqm1771939488.jpg",
+      "secondary_player_id": "34196432",
+      "full_name": "Dango Ouattara",
+      "nationality": "Burkina Faso",
+      "date_of_birth": "2002-02-11"
+    },
+    "ls:30261": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fb3m3z1772134076.jpg",
+      "secondary_player_id": "34160895",
+      "full_name": "Callum Wilson",
+      "nationality": "England",
+      "date_of_birth": "1992-02-27"
+    },
+    "ls:31368": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dvar5j1771939878.jpg",
+      "secondary_player_id": "34249031",
+      "full_name": "Igor Thiago",
+      "nationality": "Brazil",
+      "date_of_birth": "2001-06-26"
+    },
+    "ls:31494": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jwy8ud1771939335.jpg",
+      "secondary_player_id": "34170146",
+      "full_name": "Caoimhín Kelleher",
+      "nationality": "Ireland",
+      "date_of_birth": "1998-11-23"
+    },
+    "ls:31697": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xlcjmg1779407168.jpg",
+      "secondary_player_id": "34161891",
+      "full_name": "Kristoffer Ajer",
+      "nationality": "Norway",
+      "date_of_birth": "1998-04-17"
+    },
+    "ls:31704": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/vrnmql1622034757.jpg",
+      "secondary_player_id": "34173218",
+      "full_name": "Mathias Jensen",
+      "nationality": "Denmark",
+      "date_of_birth": "1996-01-01"
+    },
+    "ls:34210": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3gvzst1608494178.jpg",
+      "secondary_player_id": "34173592",
+      "full_name": "Vitaly Janelt",
+      "nationality": "Germany",
+      "date_of_birth": "1998-05-10"
+    },
+    "ls:34929": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8cxuro1771939026.jpg",
+      "secondary_player_id": "34161055",
+      "full_name": "Rico Henry",
+      "nationality": "England",
+      "date_of_birth": "1997-07-08"
+    },
+    "ls:3801": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lgxldx1708098593.jpg",
+      "secondary_player_id": "34226770",
+      "full_name": "Hákon Valdimarsson",
+      "nationality": "Iceland",
+      "date_of_birth": "2001-10-13"
+    },
+    "ls:38117": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/sna60t1628283264.jpg",
+      "secondary_player_id": "34178461",
+      "full_name": "Jaidon Anthony",
+      "nationality": "England",
+      "date_of_birth": "1999-12-01"
+    },
+    "ls:38163": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fmkjt31771939227.jpg",
+      "secondary_player_id": "34179407",
+      "full_name": "Keane Lewis-Potter",
+      "nationality": "England",
+      "date_of_birth": "2001-02-22"
+    },
+    "ls:46898": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1z89nu1631715668.jpg",
+      "secondary_player_id": "34176383",
+      "full_name": "Ellery Balcombe",
+      "nationality": "England",
+      "date_of_birth": "1999-10-15"
     }
   }
 }
