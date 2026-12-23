@@ -155,7 +155,7 @@ class FootballHubAPI(FMProvider):
                 continue
             key = self._photo_key(player, club)
             cached = self._photo_cache.get(key)
-            if cached and cached[1] and cached[0] > time.time():
+            if cached and cached[1]:
                 player['photo'] = cached[1]
             shared = self._shared_players.get(str(player.get('id'))) if player.get('id') else None
             if isinstance(shared, dict):
@@ -253,7 +253,7 @@ class FootballHubAPI(FMProvider):
                 if not self._photo_budget:
                     break
                 cached = self._photo_cache.get(key)
-                if cached and cached[0] > time.time() and (not cached[1] or key in self._photo_profiles):
+                if cached and ((cached[1] and key in self._photo_profiles) or (not cached[1] and cached[0] > time.time())):
                     if cached[1]:
                         self._photo_queue.pop(key, None)
                     continue
