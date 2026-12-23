@@ -341,7 +341,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             waiting.append(promoted)
         return waiting
 
-    async def async_set_competition(self, competition_key: str) -> None:
+    async def async_set_competition(self, competition_key: str, club_override: str = "") -> None:
         """Switch the active competition and refresh every dataset."""
         if competition_key not in COMPETITIONS:
             raise ValueError(f"Unknown competition: {competition_key}")
@@ -359,7 +359,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         self.competition_key = competition_key
         self.competition = COMPETITIONS[competition_key]
         self.supported_team = self.supported_teams.get(competition_key, "")
-        self.my_club = self._favourite_for_competition(competition_key) or self.my_clubs.get(competition_key, "")
+        self.my_club = club_override or self._favourite_for_competition(competition_key) or self.my_clubs.get(competition_key, "")
         self._cache.clear()
         self._updated_at.clear()
         self._cache.update(saved_favourite_cache)
@@ -424,7 +424,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         self.hass.config_entries.async_update_entry(self.entry, options=options)
         await self.async_request_refresh()
 
-    async def async_set_my_club(self, team: str, home_competition: str = "") -> None:
+    async def async_set_my_club(self, team: str, home_competition: str = "", view_only: bool = False) -> None:
         """Persist the My Club selection and refresh club datasets."""
         saved = next((item for item in self.favourite_clubs if str(item.get("team") or "").casefold() == str(team or "").strip().casefold()), None)
         home_competition = home_competition or (saved or {}).get("home_competition") or self.competition_key
@@ -432,7 +432,8 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             raise ValueError(f"Unknown home league: {home_competition}")
         previous_club = self.my_club
         self.my_club = str(team or "").strip()
-        self.my_clubs[home_competition] = self.my_club
+        if not view_only:
+            self.my_clubs[home_competition] = self.my_club
         if previous_club.casefold() != self.my_club.casefold():
             for key in list(self._cache):
                 if key.startswith("club_"):
@@ -445,14 +446,14 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                 if key.startswith("club_"):
                     self._updated_at.pop(key, None)
         favourite = next((item for item in self.favourite_clubs if item.get("team", "").casefold() == self.my_club.casefold()), None)
-        if favourite:
+        if favourite and not view_only:
             old_home = favourite.get("home_competition")
             if old_home != home_competition and self.my_clubs.get(old_home) == self.my_club:
                 self.my_clubs.pop(old_home, None)
             favourite["home_competition"] = home_competition
             favourite["competitions"] = self._default_club_competitions(home_competition)
             favourite["country"] = COMPETITIONS[home_competition]["country"]
-        elif self.my_club:
+        elif self.my_club and not view_only:
             if len(self.favourite_clubs) >= 5:
                 raise ValueError("A maximum of five favourite clubs is supported")
             self.favourite_clubs.append({
@@ -461,14 +462,18 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                 "competitions": self._default_club_competitions(home_competition),
                 "country": COMPETITIONS[home_competition]["country"],
             })
-        options = {
-            **self.entry.options,
-            "my_clubs": self.my_clubs,
-            "favourite_clubs": self.favourite_clubs,
-        }
-        self.hass.config_entries.async_update_entry(self.entry, options=options)
+        if not view_only:
+            options = {
+                **self.entry.options,
+                "my_clubs": self.my_clubs,
+                "favourite_clubs": self.favourite_clubs,
+            }
+            self.hass.config_entries.async_update_entry(self.entry, options=options)
         if home_competition != self.competition_key:
-            await self.async_set_competition(home_competition)
+            if view_only:
+                await self.async_set_competition(home_competition, self.my_club)
+            else:
+                await self.async_set_competition(home_competition)
         else:
             await self.async_request_refresh()
 
@@ -717,10 +722,10 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             club_request_budget = 2
             club_requests = [
                 ("club_profile", CLUB_PROFILE_TTL, lambda: self.api.get_team(team_id, league_id)),
-                ("club_statistics", CLUB_STATS_TTL, lambda: self.api.get_team_statistics(team_id, league_id, self.season)),
-                ("club_seasons", CLUB_PROFILE_TTL, lambda: self.api.get_team_seasons(team_id)),
                 ("club_squad", CLUB_SQUAD_TTL, lambda: self.api.get_squad(team_id)),
                 ("club_coach", CLUB_PROFILE_TTL, lambda: self.api.get_coach(team_id)),
+                ("club_statistics", CLUB_STATS_TTL, lambda: self.api.get_team_statistics(team_id, league_id, self.season)),
+                ("club_seasons", CLUB_PROFILE_TTL, lambda: self.api.get_team_seasons(team_id)),
                 ("club_injuries", CLUB_INJURIES_TTL, lambda: self.api.get_injuries(team_id, self.season)),
                 ("club_transfers", CLUB_TRANSFERS_TTL, lambda: self.api.get_transfers(team_id)),
                 ("club_history", CLUB_HISTORY_TTL, lambda: self.api.get_team_history(team_id)),

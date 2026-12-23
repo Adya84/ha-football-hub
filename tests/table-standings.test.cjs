@@ -63,13 +63,13 @@ test('UK ticker shows England and Scotland without Wales, Northern Ireland or fi
   assert.match(html, /data-ticker-league="Wales\|\|\|Cymru Premier"/);
   assert.match(html, /data-ticker-league="Northern Ireland\|\|\|Premiership"/);
   assert.match(html, /League Two<\/strong><small>.*England<\/small>/s);
-  assert.equal((html.match(/Newport/g) || []).length, 2);
-  assert.equal((html.match(/Livingston/g) || []).length, 2);
+  assert.equal((html.match(/>Newport<\/button>/g) || []).length, 2);
+  assert.equal((html.match(/>Livingston<\/button>/g) || []).length, 2);
   assert.match(html, /--ticker-delay:-\d+(?:\.\d+)?s/);
   panel._tickerLeagueChoices = { 'Wales|||Cymru Premier': true, 'Scotland|||Championship': false };
   const customized = panel._hero();
-  assert.match(customized, /<b>Bala/);
+  assert.match(customized, /data-team-page="Bala"/);
   assert.doesNotMatch(customized, /Livingston/);
   panel._selectedCountry = 'Northern Ireland';
-  assert.match(panel._hero(), /<b>Linfield/);
+  assert.match(panel._hero(), /data-team-page="Linfield"/);
 });

@@ -17,7 +17,7 @@ from .const import DOMAIN
 PLATFORMS = ["sensor"]
 PANEL_URL = "football-hub"
 PANEL_NAME = "football-hub-panel"
-PANEL_VERSION = "0.9.1b2"
+PANEL_VERSION = "0.9.1b3"
 PANEL_STATIC_URL = "/football_hub/football-hub-panel.js"
 PANEL_MODULE_URL = f"{PANEL_STATIC_URL}?v={PANEL_VERSION}"
 PANEL_SCRIPT_PATH = Path(__file__).parent / "frontend" / "football-hub-panel.js"
@@ -119,9 +119,10 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     async def async_select_my_club(call: ServiceCall) -> None:
         team = str(call.data.get("team") or "").strip()
         home_competition = str(call.data.get("home_competition") or "").strip()
+        view_only = bool(call.data.get("view_only", False))
         async for coordinator in _coordinators(call):
             previous = copy.deepcopy(coordinator.favourite_clubs)
-            await coordinator.async_set_my_club(team, home_competition)
+            await coordinator.async_set_my_club(team, home_competition, view_only=view_only)
             if coordinator.favourite_clubs != previous:
                 hass.async_create_task(hass.config_entries.async_reload(coordinator.entry.entry_id))
 

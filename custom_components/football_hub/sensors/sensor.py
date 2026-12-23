@@ -340,6 +340,10 @@ class FootballHubStatusSensor(FootballHubBaseSensor):
             "my_club": self.coordinator.my_club,
             "my_club_team_id": (self.coordinator.data or {}).get("my_club_team_id"),
             "favourite_clubs": self.coordinator.favourite_clubs,
+            "favourite_club_positions": {
+                key: (club.get("standing") or {}).get("rank")
+                for key, club in ((self.coordinator.data or {}).get("favourite_clubs_data") or {}).items()
+            },
             "ui_preferences": self.coordinator.ui_preferences,
             "last_updated": last_updated.isoformat() if last_updated else None,
             "live_count": len(self.engine.live.matches()),

@@ -384,11 +384,13 @@ class FootballHubAPI(FMProvider):
         if not str(team_id).startswith("ls:"):
             return await super().get_coach(team_id)
         try:
-            raw = await self.ls.team(str(team_id).split(":", 1)[1])
+            raw = await self.ls.squad(str(team_id).split(":", 1)[1])
         except LSError:
             return []
-        # Country metadata is not coach information.
-        return []
+        return [{"id": f"ls:{item['Aid']}" if item.get("Aid") else None,
+                 "name": item.get("Pnm") or " ".join(filter(None, (item.get("Fn"), item.get("Ln")))),
+                 "nationality": item.get("CoNm"), "photo": None, "career": []}
+                for item in raw.get("Ps", []) if item.get("PosA") == 10 and item.get("Pnm")]
 
     async def get_team_history(self, team_id):
         if not str(team_id).startswith("ls:"):

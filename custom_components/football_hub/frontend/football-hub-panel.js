@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.9.1b2";
+const PANEL_VERSION = "0.9.1b3";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -3762,6 +3762,35 @@ class FootballHubPanel extends HTMLElement {
     return "";
   }
 
+  _teamLink(team, league = "") {
+    const name = String(team || "").trim();
+    if (!name || ["Home", "Away", "Team"].includes(name)) return this._escape(name);
+    const competition = this._matchText(league);
+    return `<button type="button" class="team-page-link" data-team-page="${this._escape(name)}" data-team-league="${this._escape(competition)}" title="View ${this._escape(name)} details">${this._escape(name)}</button>`;
+  }
+
+  async _openTeamPage(team, league = "") {
+    const catalogue = (this._statusInfo().available_competitions || []).filter((item) => item.type === "league");
+    const normalise = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const leagueName = normalise(league);
+    const saved = (this._statusInfo().favourite_clubs || []).find((item) => normalise(item.team) === normalise(team));
+    const matching = catalogue.filter((item) => leagueName && (normalise(item.name) === leagueName || leagueName.includes(normalise(item.name))));
+    const homeCompetition = saved?.home_competition || (matching.length === 1 ? matching[0].key : this._statusInfo().competition_key);
+    if (!homeCompetition) return;
+    this._selectedClub = team;
+    this._activeTab = "my-club";
+    localStorage.setItem("football_hub_active_page", this._activeTab);
+    this._render();
+    try {
+      await this._hass.callService("football_hub", "select_my_club", {
+        team, home_competition: homeCompetition, view_only: true,
+        entry_id: this._statusInfo().config_entry_id || "",
+      });
+    } catch (error) {
+      window.alert(`Could not load ${team}: ${error.message || error}`);
+    }
+  }
+
   _matchCard(match, mode = "fixture") {
     if (!match) return `<div class="empty">No match data available.</div>`;
 
@@ -3804,12 +3833,12 @@ class FootballHubPanel extends HTMLElement {
         <div class="match-teams">
           <div class="team home">
             ${this._logo(match.home_logo, match.home_team, "46")}
-            <strong>${this._escape(match.home_team || "Home")}</strong>
+            ${this._teamLink(match.home_team || "Home", match.league || match.competition)}
           </div>
           ${score}
           <div class="team away">
             ${this._logo(match.away_logo, match.away_team, "46")}
-            <strong>${this._escape(match.away_team || "Away")}</strong>
+            ${this._teamLink(match.away_team || "Away", match.league || match.competition)}
           </div>
         </div>
         ${isResult && match.qualification?.text ? `<div class="match-qualification"><ha-icon icon="mdi:check-decagram"></ha-icon><strong>${this._escape(match.qualification.text)}</strong></div>` : ""}
@@ -3841,10 +3870,10 @@ class FootballHubPanel extends HTMLElement {
     const highlights = (Array.isArray(selected.highlights) ? selected.highlights : [])
       .filter((item) => /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(String(item?.url || "")))
       .slice(0, 3)
-      .map((item) => `<a class="match-details-button" href="${this._escape(item.url)}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:play-circle-outline"></ha-icon> ${this._escape(item.title || "Match highlights")}</a>`)
+      .map((item) => `<a class="match-highlight-button" href="${this._escape(item.url)}" target="_blank" rel="noopener noreferrer" title="${this._escape(item.title || "Watch match highlights on YouTube")}" aria-label="Watch ${this._escape(selected.home_team || "Home")} versus ${this._escape(selected.away_team || "Away")} highlights on YouTube"><ha-icon icon="mdi:youtube"></ha-icon><span><strong>Watch highlights</strong><small>YouTube · Opens in a new tab</small></span><ha-icon class="highlight-open-icon" icon="mdi:open-in-new"></ha-icon></a>`)
       .join("");
     const highlightActions = highlights ? `<div class="match-actions shared-detail-actions">${highlights}</div>` : "";
-    return `<section class="live-centre-card shared-match-details" id="football-hub-match-details"><button type="button" id="match-details-close" class="live-close-match"><ha-icon icon="mdi:arrow-left"></ha-icon> Back to matches</button><div class="live-banner">${this._escape(competition)} · ${this._escape(bannerStatus)}</div><div class="live-matchup"><div class="live-team">${this._logo(selected.home_logo, selected.home_team, "76")}<h2>${this._escape(selected.home_team || "Home")}</h2></div><div class="score-board"><strong>${this._score(selected.home_goals)} – ${this._score(selected.away_goals)}</strong><span>${this._escape(this._formatDate(selected.kickoff))}</span></div><div class="live-team">${this._logo(selected.away_logo, selected.away_team, "76")}<h2>${this._escape(selected.away_team || "Away")}</h2></div></div><div class="live-details"><span><ha-icon icon="mdi:stadium"></ha-icon>${this._escape(selected.stadium || "Venue to be confirmed")}</span>${selected.city ? `<span><ha-icon icon="mdi:map-marker-outline"></ha-icon>${this._escape(selected.city)}</span>` : ""}${selected.referee ? `<span><ha-icon icon="mdi:whistle"></ha-icon>${this._escape(selected.referee)}</span>` : ""}</div>${selected.nuvio_watch_url ? `<div class="match-actions shared-detail-actions"><a class="match-details-button nuvio-watch-button" href="${this._escape(selected.nuvio_watch_url)}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:play-circle-outline"></ha-icon> Watch in Stremio</a></div>` : ""}${highlightActions}${!isSelectedLiveMatch ? `<p role="status" class="live-details">Loading match details…</p>` : ""}<div class="live-detail-grid"><article class="page-card"><h2>Match timeline</h2>${this._eventRows(selected.events || [])}</article><article class="page-card"><h2>Statistics</h2>${this._statRows(selected.statistics || [], selected)}</article><article class="page-card lineup-panel"><h2>Starting line-ups</h2>${this._lineupCards(selected.lineups || [])}</article></div></section>`;
+    return `<section class="live-centre-card shared-match-details" id="football-hub-match-details"><button type="button" id="match-details-close" class="live-close-match"><ha-icon icon="mdi:arrow-left"></ha-icon> Back to matches</button><div class="live-banner">${this._escape(competition)} · ${this._escape(bannerStatus)}</div><div class="live-matchup"><div class="live-team">${this._logo(selected.home_logo, selected.home_team, "76")}<h2>${this._teamLink(selected.home_team || "Home", selected.league || selected.competition)}</h2></div><div class="score-board"><strong>${this._score(selected.home_goals)} – ${this._score(selected.away_goals)}</strong><span>${this._escape(this._formatDate(selected.kickoff))}</span></div><div class="live-team">${this._logo(selected.away_logo, selected.away_team, "76")}<h2>${this._teamLink(selected.away_team || "Away", selected.league || selected.competition)}</h2></div></div><div class="live-details"><span><ha-icon icon="mdi:stadium"></ha-icon>${this._escape(selected.stadium || "Venue to be confirmed")}</span>${selected.city ? `<span><ha-icon icon="mdi:map-marker-outline"></ha-icon>${this._escape(selected.city)}</span>` : ""}${selected.referee ? `<span><ha-icon icon="mdi:whistle"></ha-icon>${this._escape(selected.referee)}</span>` : ""}</div>${selected.nuvio_watch_url ? `<div class="match-actions shared-detail-actions"><a class="match-details-button nuvio-watch-button" href="${this._escape(selected.nuvio_watch_url)}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:play-circle-outline"></ha-icon> Watch in Stremio</a></div>` : ""}${highlightActions}${!isSelectedLiveMatch ? `<p role="status" class="live-details">Loading match details…</p>` : ""}<div class="live-detail-grid"><article class="page-card"><h2>Match timeline</h2>${this._eventRows(selected.events || [])}</article><article class="page-card"><h2>Statistics</h2>${this._statRows(selected.statistics || [], selected)}</article><article class="page-card lineup-panel"><h2>Starting line-ups</h2>${this._lineupCards(selected.lineups || [])}</article></div></section>`;
   }
 
   _hero() {
@@ -3905,7 +3934,7 @@ class FootballHubPanel extends HTMLElement {
       const minute = match.elapsed ? `${String(match.elapsed).replace(/'+$/, "")}'` : (match.status_short || "LIVE");
       const rawCountry = String(match.country_code || match.country || match.league?.country_code || match.league?.country || "").trim();
       const country = LIVE_COUNTRY_CODES[rawCountry.toUpperCase()] || match.country || rawCountry;
-      return `<span class="league-live-item"><span class="league-live-meta"><strong>${this._escape(match.competition || match.league_name || "Football")}</strong><small>${this._countryFlag(country, "league-live-flag")}${this._escape(country)}</small></span><b>${this._escape(match.home_team)} <em>${this._score(match.home_goals)}–${this._score(match.away_goals)}</em> ${this._escape(match.away_team)}</b><i>${this._escape(minute)}</i></span>`;
+      return `<span class="league-live-item"><span class="league-live-meta"><strong>${this._escape(match.competition || match.league_name || "Football")}</strong><small>${this._countryFlag(country, "league-live-flag")}${this._escape(country)}</small></span><b>${this._teamLink(match.home_team, match.competition || match.league_name)} <em>${this._score(match.home_goals)}–${this._score(match.away_goals)}</em> ${this._teamLink(match.away_team, match.competition || match.league_name)}</b><i>${this._escape(minute)}</i></span>`;
     }).join("");
     const tickerLabel = ukCountries.includes(selectedCountry) ? "UK" : (this._selectedCountry || activeCompetition.country);
     const tickerDuration = Math.max(20, leagueLive.length * 13);
@@ -4085,9 +4114,9 @@ class FootballHubPanel extends HTMLElement {
           ${
             last.home_team
               ? `<div class="latest-result">
-                  <span>${this._escape(last.home_team)}</span>
+                  <span>${this._teamLink(last.home_team, last.league)}</span>
                   <strong>${this._score(last.home_goals)} – ${this._score(last.away_goals)}</strong>
-                  <span>${this._escape(last.away_team)}</span>
+                  <span>${this._teamLink(last.away_team, last.league)}</span>
                 </div>
                 <small>${this._formatDate(last.kickoff)}</small>`
               : `<div class="empty">No results yet.</div>`
@@ -4108,7 +4137,7 @@ class FootballHubPanel extends HTMLElement {
 
         <article class="list-card mock-fixtures">
           <div class="card-heading"><span><ha-icon icon="mdi:calendar-month-outline"></ha-icon> Next 3 fixtures</span><button class="text-button" data-tab="fixtures">View full fixtures</button></div>
-          <div class="compact-fixtures">${orderedFixtures.slice(0, 3).map((match) => `<div class="${isClubFixture(match) ? "priority-club-fixture" : ""}"><span class="compact-fixture-side home">${this._logo(match.home_logo, match.home_team, "26")}<b>${this._escape(match.home_team)}</b></span><em class="compact-versus">vs</em><span class="compact-fixture-side away">${this._logo(match.away_logo, match.away_team, "26")}<b>${this._escape(match.away_team)}</b></span><time>${this._formatDate(match.kickoff)}</time></div>`).join("") || `<div class="empty">No fixtures available.</div>`}</div>
+          <div class="compact-fixtures">${orderedFixtures.slice(0, 3).map((match) => `<div class="${isClubFixture(match) ? "priority-club-fixture" : ""}"><span class="compact-fixture-side home">${this._logo(match.home_logo, match.home_team, "26")}<b>${this._teamLink(match.home_team, match.league)}</b></span><em class="compact-versus">vs</em><span class="compact-fixture-side away">${this._logo(match.away_logo, match.away_team, "26")}<b>${this._teamLink(match.away_team, match.league)}</b></span><time>${this._formatDate(match.kickoff)}</time></div>`).join("") || `<div class="empty">No fixtures available.</div>`}</div>
         </article>
 
         <article class="list-card mock-news">
@@ -4303,9 +4332,9 @@ class FootballHubPanel extends HTMLElement {
           const minute = match.awaiting_live_api_data ? "DATA PENDING" : minuteValue ? `${minuteValue}'` : (match.status_short || "LIVE");
           return `<div class="country-live-row ${id === selectedId ? "active" : ""}" role="button" tabindex="0" data-live-score="${this._escape(id)}">
             <span class="country-live-minute">${this._escape(minute)}</span>
-            <span class="country-live-team home">${this._escape(match.home_team)}${this._logo(match.home_logo, match.home_team, "24")}</span>
+            <span class="country-live-team home">${this._teamLink(match.home_team, match.league)}${this._logo(match.home_logo, match.home_team, "24")}</span>
             <strong>${this._score(match.home_goals)}<i>–</i>${this._score(match.away_goals)}</strong>
-            <span class="country-live-team away">${this._logo(match.away_logo, match.away_team, "24")}${this._escape(match.away_team)}</span>
+            <span class="country-live-team away">${this._logo(match.away_logo, match.away_team, "24")}${this._teamLink(match.away_team, match.league)}</span>
             ${match.nuvio_watch_url ? `<a class="compact-watch-button" href="${this._escape(match.nuvio_watch_url)}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:play-circle-outline"></ha-icon> Watch</a>` : ""}
             ${this._liveMatchAlertControl(match)}
           </div>`;
@@ -4408,7 +4437,7 @@ class FootballHubPanel extends HTMLElement {
         const elapsed = match.elapsed !== null && match.elapsed !== undefined && String(match.elapsed).trim() ? `${String(match.elapsed).replace(/'+$/, "")}'` : "";
         const state = group === "live" ? (elapsed || this._matchText(match.status_short) || "LIVE") : group === "completed" ? (this._matchText(match.status_short) || "FT") : this._formatDate(match.kickoff);
         const score = group === "live" || group === "completed" ? `${this._score(match.home_goals)}<i>–</i>${this._score(match.away_goals)}` : "<i>v</i>";
-        return `<div class="live-schedule-row-wrap"><button type="button" class="live-schedule-row ${group}" data-match-details="${this._escape(id)}"><time>${this._escape(state)}</time><span class="home">${this._logo(match.home_logo, match.home_team, "26")}<b>${this._escape(match.home_team)}</b></span><strong>${score}</strong><span class="away"><b>${this._escape(match.away_team)}</b>${this._logo(match.away_logo, match.away_team, "26")}</span><ha-icon icon="mdi:chevron-right"></ha-icon></button>${this._liveMatchAlertControl(match)}</div>`;
+        return `<div class="live-schedule-row-wrap"><div class="live-schedule-row ${group}" data-match-details="${this._escape(id)}" role="button" tabindex="0"><time>${this._escape(state)}</time><span class="home">${this._logo(match.home_logo, match.home_team, "26")}<b>${this._teamLink(match.home_team, match.league)}</b></span><strong>${score}</strong><span class="away"><b>${this._teamLink(match.away_team, match.league)}</b>${this._logo(match.away_logo, match.away_team, "26")}</span><ha-icon icon="mdi:chevron-right"></ha-icon></div>${this._liveMatchAlertControl(match)}</div>`;
       }).join("");
       return `<article class="live-schedule-group"><header><div>${this._countryFlag(country, "live-country-flag")}<span>${this._escape(this._displayCountry(country))}</span><strong>${this._escape(competition)}</strong></div><span>${games.length} match${games.length === 1 ? "" : "es"}</span></header><div class="live-schedule-rows">${rows}</div></article>`;
     }).join("");
@@ -4485,7 +4514,7 @@ class FootballHubPanel extends HTMLElement {
         <div class="live-matchup">
           <div class="live-team">
             ${this._logo(live.home_logo, live.home_team, "96")}
-            <h2>${this._escape(live.home_team)}</h2>
+            <h2>${this._teamLink(live.home_team, live.league)}</h2>
           </div>
           <div class="score-board">
             <strong>${this._score(live.home_goals)} – ${this._score(live.away_goals)}</strong>
@@ -4493,7 +4522,7 @@ class FootballHubPanel extends HTMLElement {
           </div>
           <div class="live-team">
             ${this._logo(live.away_logo, live.away_team, "96")}
-            <h2>${this._escape(live.away_team)}</h2>
+            <h2>${this._teamLink(live.away_team, live.league)}</h2>
           </div>
         </div>
         <div class="live-details">
@@ -4623,9 +4652,7 @@ class FootballHubPanel extends HTMLElement {
             (row, index) => `
           <div class="table-row ${String(row.team || row.team_name || "").trim().toLowerCase() === String(this._selectedClub || "").trim().toLowerCase() ? "selected-club" : ""}">
             <span>${this._escape(row.rank ?? index + 1)}</span>
-            <span class="club">${this._logo(row.team_logo || row.logo, row.team || row.team_name, "28")} ${this._escape(
-              row.team || row.team_name || "Team"
-            )}</span>
+            <span class="club">${this._logo(row.team_logo || row.logo, row.team || row.team_name, "28")} ${this._teamLink(row.team || row.team_name || "Team", this._statusInfo().competition)}</span>
             <span>${this._escape(row.played ?? row.all?.played ?? 0)}</span>
             <span>${this._escape(row.won ?? row.win ?? row.all?.win ?? row.all?.won ?? "—")}</span>
             <span>${this._escape(row.lost ?? row.lose ?? row.all?.lose ?? row.all?.lost ?? "—")}</span>
@@ -4681,9 +4708,7 @@ class FootballHubPanel extends HTMLElement {
               <div class="player-row">
                 <span class="rank">${index + 1}</span>
                 ${this._logo(player.photo || stats.team?.logo, player.name, "42")}
-                <span class="player-name"><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape(
-              stats.team?.name || (typeof item.team === "string" ? item.team : "")
-            )}</small></span>
+                <span class="player-name"><strong>${this._escape(player.name || "Player")}</strong><small>${this._teamLink(stats.team?.name || (typeof item.team === "string" ? item.team : ""), this._statusInfo().competition)}</small></span>
                 <strong class="player-stat">${this._escape(value ?? 0)}</strong>
               </div>`;
           })
@@ -4726,6 +4751,7 @@ class FootballHubPanel extends HTMLElement {
     const favourites = Array.isArray(this._statusInfo().favourite_clubs)
       ? this._statusInfo().favourite_clubs
       : [];
+    const favouritePositions = this._statusInfo().favourite_club_positions || {};
     const fixtures = this._attrs("fixtures").fixtures || [];
     const resultsAttrs = this._attrs("results");
     const results = resultsAttrs.club === club && Array.isArray(resultsAttrs.club_results) ? resultsAttrs.club_results : (resultsAttrs.latest_5 || []);
@@ -4844,13 +4870,18 @@ class FootballHubPanel extends HTMLElement {
         </div>
         <div class="favourite-club-list">
           <strong>My Clubs (${favourites.length}/5)</strong>
-          ${favourites.length ? favourites.map((item) => `
+          ${favourites.length ? favourites.map((item) => {
+            const key = `${item.home_competition || item.competition || ""}:${String(item.team || "").toLowerCase()}`;
+            const position = favouritePositions[key];
+            return `
             <span class="favourite-club-chip">
               <button type="button" class="favourite-club-open" data-team="${this._escape(item.team)}" data-competition="${this._escape(item.home_competition || item.competition || "")}">${this._escape(item.team)}</button>
+              ${position ? `<span class="favourite-club-position" title="Current league position">#${this._escape(position)}</span>` : ""}
               <small>${this._escape(item.country || "")} · ${this._escape((item.competitions || [item.competition]).map((key) => key.replaceAll("_", " ")).join(" · "))}</small>
               <select class="favourite-club-home-league" data-team="${this._escape(item.team)}" aria-label="Home league for ${this._escape(item.team)}">${leagueChoices(item.home_competition || item.competition)}</select>
               <button type="button" class="favourite-club-remove" data-team="${this._escape(item.team)}" title="Remove favourite">×</button>
-            </span>`).join("") : `<span class="empty">Choose a club to add your first favourite.</span>`}
+            </span>`;
+          }).join("") : `<span class="empty">Choose a club to add your first favourite.</span>`}
         </div>
       </section>
       ${!club ? `<section class="page-card centred"><ha-icon class="huge-icon" icon="mdi:shield-star-outline"></ha-icon><h2>Choose your club</h2><p>Your fixtures, results, league position and players will appear here.</p></section>` : `
@@ -4859,34 +4890,34 @@ class FootballHubPanel extends HTMLElement {
             <div class="club-profile-head">${this._logo(clubProfile.logo || standing?.team_logo, club, "86")}<div><span class="eyebrow">CLUB PROFILE</span><h2>${this._escape(clubProfile.name || club)}</h2><p>${this._escape(clubProfile.country || this._statusInfo().country || "")} ${clubProfile.founded ? `· Founded ${this._escape(clubProfile.founded)}` : ""}</p></div></div>
             <div class="settings-list"><div><span>Club code</span><strong>${this._escape(clubProfile.code || "—")}</strong></div><div><span>Founded</span><strong>${this._escape(clubProfile.founded || "—")}</strong></div><div><span>Country</span><strong>${this._escape(clubProfile.country || "—")}</strong></div></div>
           </article>
-          <article class="page-card venue-card">
+          ${Object.values(venue).some(Boolean) ? `<article class="page-card venue-card">
             <span class="eyebrow">HOME GROUND</span><h2>${this._escape(venue.name || "Stadium information")}</h2>
             ${venue.image ? `<img class="venue-image" src="${this._escape(venue.image)}" alt="${this._escape(venue.name || "Stadium")}">` : ""}
             <div class="settings-list"><div><span>City</span><strong>${this._escape(venue.city || "—")}</strong></div><div><span>Country</span><strong>${this._escape(venue.country || clubProfile.country || "—")}</strong></div><div><span>Capacity</span><strong>${this._escape(venue.capacity ? Number(venue.capacity).toLocaleString() : "—")}</strong></div><div><span>Opened</span><strong>${this._escape(venue.opened || "—")}</strong></div><div><span>Surface</span><strong>${this._escape(venue.surface || "—")}</strong></div></div>
-          </article>
+          </article>` : ""}
         </section>
         <section class="two-column">
-          <article class="page-card"><span class="eyebrow">LEAGUE POSITION</span><h2>${standing ? `${this._escape(standing.rank)} · ${this._escape(club)}` : this._escape(club)}</h2>${standing ? `<div class="settings-list"><div><span>Played</span><strong>${this._escape(standing.played ?? standing.all?.played ?? 0)}</strong></div><div><span>Goal difference</span><strong>${this._escape(standing.goals_diff ?? standing.goal_difference ?? 0)}</strong></div><div><span>Points</span><strong>${this._escape(standing.points ?? 0)}</strong></div></div>` : `<div class="empty">League position is not available yet.</div>`}</article>
-          <article class="page-card"><span class="eyebrow">NEXT MATCH</span>${clubFixtures.length ? this._matchCard(clubFixtures[0]) : `<div class="empty">No upcoming fixture available.</div>`}</article>
+          ${standing ? `<article class="page-card"><span class="eyebrow">LEAGUE POSITION</span><h2>${this._escape(standing.rank)} · ${this._escape(club)}</h2><div class="settings-list"><div><span>Played</span><strong>${this._escape(standing.played ?? standing.all?.played ?? 0)}</strong></div><div><span>Goal difference</span><strong>${this._escape(standing.goals_diff ?? standing.goal_difference ?? 0)}</strong></div><div><span>Points</span><strong>${this._escape(standing.points ?? 0)}</strong></div></div></article>` : ""}
+          ${clubFixtures.length ? `<article class="page-card"><span class="eyebrow">NEXT MATCH</span>${this._matchCard(clubFixtures[0])}</article>` : ""}
         </section>
         <section class="two-column">
-          <article class="page-card"><span class="eyebrow">SEASON RECORD</span><h2>Club statistics</h2><div class="settings-list"><div><span>Played</span><strong>${this._escape(clubStats.fixtures?.played?.total ?? standing?.played ?? 0)}</strong></div><div><span>Wins</span><strong>${this._escape(clubStats.fixtures?.wins?.total ?? 0)}</strong></div><div><span>Draws</span><strong>${this._escape(clubStats.fixtures?.draws?.total ?? 0)}</strong></div><div><span>Defeats</span><strong>${this._escape(clubStats.fixtures?.loses?.total ?? 0)}</strong></div><div><span>Goals scored</span><strong>${this._escape(clubStats.goals?.for?.total?.total ?? 0)}</strong></div><div><span>Clean sheets</span><strong>${this._escape(clubStats.clean_sheet?.total ?? 0)}</strong></div></div></article>
-          <article class="page-card"><span class="eyebrow">MANAGER</span><div class="club-profile-head">${this._logo(coach.photo, coach.name, "72")}<div><h2>${this._escape(coach.name || "Manager unavailable")}</h2><p>${this._escape(coach.nationality || coach.current_season || "")}</p></div></div><div class="settings-list"><div><span>Age</span><strong>${this._escape(coach.age || "—")}</strong></div><div><span>Seasons recorded</span><strong>${this._escape(coach.career?.length || 0)}</strong></div><div><span>Wins</span><strong>${this._escape(coach.wins ?? "—")}</strong></div><div><span>Draws</span><strong>${this._escape(coach.draws ?? "—")}</strong></div><div><span>Losses</span><strong>${this._escape(coach.losses ?? "—")}</strong></div><div><span>Points per game</span><strong>${this._escape(coach.points_per_game ?? "—")}</strong></div></div></article>
+          <article class="page-card ${Object.keys(clubStats).length || standing ? "" : "no-data"}"><span class="eyebrow">SEASON RECORD</span><h2>Club statistics</h2><div class="settings-list"><div><span>Played</span><strong>${this._escape(clubStats.fixtures?.played?.total ?? standing?.played ?? 0)}</strong></div><div><span>Wins</span><strong>${this._escape(clubStats.fixtures?.wins?.total ?? 0)}</strong></div><div><span>Draws</span><strong>${this._escape(clubStats.fixtures?.draws?.total ?? 0)}</strong></div><div><span>Defeats</span><strong>${this._escape(clubStats.fixtures?.loses?.total ?? 0)}</strong></div><div><span>Goals scored</span><strong>${this._escape(clubStats.goals?.for?.total?.total ?? 0)}</strong></div><div><span>Clean sheets</span><strong>${this._escape(clubStats.clean_sheet?.total ?? 0)}</strong></div></div></article>
+          ${coach.name ? `<article class="page-card"><span class="eyebrow">MANAGER</span><div class="club-profile-head">${this._logo(coach.photo, coach.name, "72")}<div><h2>${this._escape(coach.name)}</h2><p>${this._escape(coach.nationality || coach.current_season || "")}</p></div></div></article>` : ""}
         </section>
-        <section class="section"><div class="section-title-row"><div><span class="eyebrow">MATCH SCHEDULE</span><h3>Upcoming fixtures</h3></div><span>${clubFixtures.length} matches</span></div><div class="match-list">${clubFixtures.length ? clubFixtures.map((match) => this._matchCard(match)).join("") : `<div class="empty">No fixtures available.</div>`}</div></section>
-        <section class="section"><div class="section-title-row"><div><span class="eyebrow">LATEST SCORES</span><h3>Recent results</h3></div></div><div class="match-list">${clubResults.length ? clubResults.map((match) => this._matchCard(match, "result")).join("") : `<div class="empty">No recent results available.</div>`}</div></section>
+        ${clubFixtures.length ? `<section class="section"><div class="section-title-row"><div><span class="eyebrow">MATCH SCHEDULE</span><h3>Upcoming fixtures</h3></div><span>${clubFixtures.length} matches</span></div><div class="match-list">${clubFixtures.map((match) => this._matchCard(match)).join("")}</div></section>` : ""}
+        ${clubResults.length ? `<section class="section"><div class="section-title-row"><div><span class="eyebrow">LATEST SCORES</span><h3>Recent results</h3></div></div><div class="match-list">${clubResults.map((match) => this._matchCard(match, "result")).join("")}</div></section>` : ""}
+        ${(clubScorers.length || clubAssists.length) ? `<section class="two-column">
+          ${clubScorers.length ? `<article class="page-card"><h2>Club top scorers</h2>${this._playerRows(clubScorers, "goals")}</article>` : ""}
+          ${clubAssists.length ? `<article class="page-card"><h2>Club top assists</h2>${this._playerRows(clubAssists, "assists")}</article>` : ""}
+        </section>` : ""}
+        ${squad.length ? `<section class="section"><div class="section-title-row"><div><span class="eyebrow">FIRST TEAM</span><h3>Current squad</h3></div><span>${squad.length} players</span></div><div class="squad-grid">${squad.map((player) => `<article class="page-card squad-player">${this._logo(player.photo, player.name, "54")}<div><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape([player.number ? `#${player.number}` : "", player.position, player.nationality].filter(Boolean).join(" · "))}</small><small>${this._escape([player.age ? `Age ${player.age}` : "", player.height ? `${player.height} cm` : "", money(player.transfer_value)].filter(Boolean).join(" · "))}</small>${player.injured ? `<em>Injured${player.expected_return ? ` · ${this._escape(player.expected_return)}` : ""}</em>` : ""}</div></article>`).join("")}</div></section>` : ""}
         <section class="two-column">
-          <article class="page-card"><h2>Club top scorers</h2>${this._playerRows(clubScorers.length ? clubScorers : clubPlayers(scorers), "goals")}</article>
-          <article class="page-card"><h2>Club top assists</h2>${this._playerRows(clubAssists.length ? clubAssists : clubPlayers(assists), "assists")}</article>
+          <article class="page-card ${injuries.length || sidelined.length ? "" : "no-data"}"><span class="eyebrow">AVAILABILITY</span><h2>Injuries & suspensions</h2><div class="player-list">${injuries.length ? injuries.map((item) => `<div class="player-row">${this._logo(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(item.reason || item.type || "Unavailable")}</small></span><strong>${this._escape(item.date || item.fixture?.date?.slice?.(0, 10) || "")}</strong></div>`).join("") : ""}${sidelined.length ? `<p class="notice">${sidelined.length} additional historical sidelined records available.</p>` : ""}</div></article>
+          <article class="page-card ${transfers.length ? "" : "no-data"}"><span class="eyebrow">TRANSFER CENTRE</span><h2>Recent transfers</h2><div class="player-list">${transfers.slice(0, 10).map((item) => { const fee = item.fee_display || money(item.fee_value) || item.fee || (item.on_loan ? "On loan" : item.type) || "Fee undisclosed"; return `<div class="transfer-row">${this._logo(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(`${item.teams?.out?.name || "Unknown"} → ${item.teams?.in?.name || "Unknown"}`)}</small></span><span class="transfer-meta"><strong class="transfer-fee">${this._escape(fee)}</strong><time>${this._escape(String(item.date || "").slice(0, 10))}</time></span></div>`; }).join("")}</div></article>
         </section>
-        <section class="section"><div class="section-title-row"><div><span class="eyebrow">FIRST TEAM</span><h3>Current squad</h3></div><span>${squad.length} players</span></div><div class="squad-grid">${squad.length ? squad.map((player) => `<article class="page-card squad-player">${this._logo(player.photo, player.name, "54")}<div><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape([player.number ? `#${player.number}` : "", player.position, player.nationality].filter(Boolean).join(" · "))}</small><small>${this._escape([player.age ? `Age ${player.age}` : "", player.height ? `${player.height} cm` : "", money(player.transfer_value)].filter(Boolean).join(" · "))}</small>${player.injured ? `<em>Injured${player.expected_return ? ` · ${this._escape(player.expected_return)}` : ""}</em>` : ""}</div></article>`).join("") : `<div class="empty">Squad information is not available yet.</div>`}</div></section>
         <section class="two-column">
-          <article class="page-card"><span class="eyebrow">AVAILABILITY</span><h2>Injuries & suspensions</h2><div class="player-list">${injuries.length ? injuries.map((item) => `<div class="player-row">${this._logo(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(item.reason || item.type || "Unavailable")}</small></span><strong>${this._escape(item.date || item.fixture?.date?.slice?.(0, 10) || "")}</strong></div>`).join("") : `<div class="empty">No current injuries supplied.</div>`}${sidelined.length ? `<p class="notice">${sidelined.length} additional historical sidelined records available.</p>` : ""}</div></article>
-          <article class="page-card"><span class="eyebrow">TRANSFER CENTRE</span><h2>Recent transfers</h2><div class="player-list">${transfers.length ? transfers.slice(0, 10).map((item) => { const fee = item.fee_display || money(item.fee_value) || item.fee || (item.on_loan ? "On loan" : item.type) || "Fee undisclosed"; return `<div class="transfer-row">${this._logo(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(`${item.teams?.out?.name || "Unknown"} → ${item.teams?.in?.name || "Unknown"}`)}</small></span><span class="transfer-meta"><strong class="transfer-fee">${this._escape(fee)}</strong><time>${this._escape(String(item.date || "").slice(0, 10))}</time></span></div>`; }).join("") : `<div class="empty">No transfer data available.</div>`}</div></article>
-        </section>
-        <section class="two-column">
-          <article class="page-card"><span class="eyebrow">NEXT MATCH</span><h2>Football Hub prediction</h2><p>${this._escape(prediction.teams?.home?.name || "")} ${prediction.teams ? "vs" : ""} ${this._escape(prediction.teams?.away?.name || "")}</p><p>${this._escape(prediction.method || "Waiting for enough completed league results.")}</p><p>${prediction.sample_matches ? `Recent matches used: ${prediction.sample_matches.join(" / ")}` : ""}</p><div class="settings-list"><div><span>Estimate</span><strong>${this._escape(prediction.predictions?.advice || "Not available")}</strong></div><div><span>Home chance</span><strong>${this._escape(prediction.predictions?.percent?.home || "—")}</strong></div><div><span>Draw chance</span><strong>${this._escape(prediction.predictions?.percent?.draw || "—")}</strong></div><div><span>Away chance</span><strong>${this._escape(prediction.predictions?.percent?.away || "—")}</strong></div></div></article>
-          <article class="page-card"><span class="eyebrow">CLUB HISTORY</span><h2>Records</h2><div class="settings-list"><div><span>Total trophies</span><strong>${this._escape(totalTrophies)}</strong></div><div><span>Competitions won</span><strong>${this._escape(clubTrophies.filter((item) => Number(Array.isArray(item.won) ? item.won[0] : item.won || 0) > 0).length)}</strong></div><div><span>League seasons recorded</span><strong>${this._escape(leagueHistory.length)}</strong></div><div><span>Head-to-head matches</span><strong>${this._escape(headToHead.length)}</strong></div></div>${clubTrophies.length ? `<div class="trophy-list">${clubTrophies.slice(0, 6).map((item) => { const seasons = String(Array.isArray(item.season_won) ? item.season_won[0] : item.season_won || "").split(",").filter(Boolean); return `<div class="trophy-row"><span><strong>${this._escape(Array.isArray(item.name) ? item.name[0] : item.name || "Competition")}</strong><small>${this._escape(seasons.slice(0, 3).join(", "))}${seasons.length > 3 ? ` +${seasons.length - 3} more` : ""}</small></span><b>${this._escape(Array.isArray(item.won) ? item.won[0] : item.won || 0)}</b></div>`; }).join("")}</div>` : ""}</article>
+          <article class="page-card ${prediction.teams ? "" : "no-data"}"><span class="eyebrow">NEXT MATCH</span><h2>Football Hub prediction</h2><p>${this._escape(prediction.teams?.home?.name || "")} ${prediction.teams ? "vs" : ""} ${this._escape(prediction.teams?.away?.name || "")}</p><p>${this._escape(prediction.method || "Waiting for enough completed league results.")}</p><p>${prediction.sample_matches ? `Recent matches used: ${prediction.sample_matches.join(" / ")}` : ""}</p><div class="settings-list"><div><span>Estimate</span><strong>${this._escape(prediction.predictions?.advice || "Not available")}</strong></div><div><span>Home chance</span><strong>${this._escape(prediction.predictions?.percent?.home || "—")}</strong></div><div><span>Draw chance</span><strong>${this._escape(prediction.predictions?.percent?.draw || "—")}</strong></div><div><span>Away chance</span><strong>${this._escape(prediction.predictions?.percent?.away || "—")}</strong></div></div></article>
+          <article class="page-card ${clubTrophies.length || leagueHistory.length || headToHead.length ? "" : "no-data"}"><span class="eyebrow">CLUB HISTORY</span><h2>Records</h2><div class="settings-list"><div><span>Total trophies</span><strong>${this._escape(totalTrophies)}</strong></div><div><span>Competitions won</span><strong>${this._escape(clubTrophies.filter((item) => Number(Array.isArray(item.won) ? item.won[0] : item.won || 0) > 0).length)}</strong></div><div><span>League seasons recorded</span><strong>${this._escape(leagueHistory.length)}</strong></div><div><span>Head-to-head matches</span><strong>${this._escape(headToHead.length)}</strong></div></div>${clubTrophies.length ? `<div class="trophy-list">${clubTrophies.slice(0, 6).map((item) => { const seasons = String(Array.isArray(item.season_won) ? item.season_won[0] : item.season_won || "").split(",").filter(Boolean); return `<div class="trophy-row"><span><strong>${this._escape(Array.isArray(item.name) ? item.name[0] : item.name || "Competition")}</strong><small>${this._escape(seasons.slice(0, 3).join(", "))}${seasons.length > 3 ? ` +${seasons.length - 3} more` : ""}</small></span><b>${this._escape(Array.isArray(item.won) ? item.won[0] : item.won || 0)}</b></div>`; }).join("")}</div>` : ""}</article>
         </section>
       `}
     `;
@@ -5329,6 +5360,13 @@ class FootballHubPanel extends HTMLElement {
       });
     });
     this.shadowRoot.querySelector("#match-details-close")?.addEventListener("click", () => { this._selectedMatchDetailsId = ""; this._selectedMatchDetails = null; this._render(); });
+    this.shadowRoot.querySelectorAll("[data-team-page]").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this._openTeamPage(button.dataset.teamPage, button.dataset.teamLeague);
+      });
+    });
 
     this.shadowRoot.querySelector("#my-club-add")?.addEventListener("click", () => {
       this._setMyClub(this.shadowRoot.querySelector("#my-club-select")?.value, this.shadowRoot.querySelector("#my-club-home-league")?.value);
@@ -7011,6 +7049,13 @@ class FootballHubPanel extends HTMLElement {
       .live-schedule-row > strong i { opacity:.55; font-style:normal; }
       .live-schedule-row > ha-icon { --mdc-icon-size:18px; opacity:.5; }
       .shared-detail-actions { justify-content:center; margin:0 0 18px; }
+      .match-highlight-button { display:inline-flex; align-items:center; gap:12px; min-width:230px; max-width:min(100%,360px); padding:11px 14px; border:1px solid rgba(255,91,91,.55); border-radius:14px; color:#fff; background:linear-gradient(135deg,rgba(187,32,45,.27),rgba(52,15,31,.65)); text-decoration:none; box-shadow:0 8px 24px rgba(0,0,0,.18); transition:transform .15s ease,background .15s ease; }
+      .match-highlight-button:hover { transform:translateY(-2px); background:linear-gradient(135deg,rgba(210,35,47,.4),rgba(70,19,35,.8)); }
+      .match-highlight-button > ha-icon:first-child { --mdc-icon-size:28px; color:#ff6464; }
+      .match-highlight-button span { display:flex; flex:1; flex-direction:column; gap:2px; min-width:0; }
+      .match-highlight-button strong { font-size:.88rem; }
+      .match-highlight-button small { color:#d0c2cb; font-size:.68rem; }
+      .match-highlight-button .highlight-open-icon { --mdc-icon-size:17px; color:#d0c2cb; }
       @media (max-width:700px) { .live-schedule-row { grid-template-columns:58px minmax(80px,1fr) 46px minmax(80px,1fr); gap:6px; padding:7px 8px; } .live-schedule-row > ha-icon { display:none; } .live-schedule-row time { font-size:.64rem; } .live-schedule-row > span { font-size:.72rem; } }
       .my-clubs-live { margin: 0 0 22px; }
       .my-clubs-live-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
@@ -7607,10 +7652,15 @@ class FootballHubPanel extends HTMLElement {
       .compact-news a span { display:flex; min-width:0; flex-direction:column; gap:4px; }
       .compact-news small { color:var(--secondary-text-color); }
       .favourite-club-list { display:flex; flex:1 1 100%; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; }
-      .favourite-club-chip { display:grid; grid-template-columns:auto auto minmax(160px,auto) 28px; align-items:center; gap:8px; padding:5px 6px 5px 10px; border:1px solid rgba(0,183,255,.35); border-radius:999px; background:rgba(0,42,82,.56); }
+      .favourite-club-chip { display:grid; grid-template-columns:auto auto auto minmax(160px,auto) 28px; align-items:center; gap:8px; padding:5px 6px 5px 10px; border:1px solid rgba(0,183,255,.35); border-radius:999px; background:rgba(0,42,82,.56); }
       .favourite-club-home-league { max-width:220px; }
       .favourite-club-chip button { color:inherit; border:0; background:none; cursor:pointer; font-weight:800; }
       .favourite-club-chip small { color:var(--secondary-text-color); }
+      .favourite-club-position { display:inline-flex; align-items:center; justify-content:center; min-width:38px; padding:4px 7px; border-radius:999px; color:#8cf5c1; background:rgba(38,196,124,.16); font-size:.75rem; font-weight:900; }
+      .team-page-link { display:inline; padding:0; border:0; color:inherit; background:none; font:inherit; font-weight:inherit; text-align:inherit; cursor:pointer; }
+      .team-page-link:hover, .team-page-link:focus-visible { color:#4bd4ff; text-decoration:underline; text-underline-offset:3px; }
+      .no-data { display:none; }
+      .two-column:has(> .no-data):not(:has(> article:not(.no-data))) { display:none; }
       .favourite-club-chip .favourite-club-remove { width:26px; height:26px; padding:0; border-radius:50%; color:#ff9aa6; font-size:1.15rem; }
       .favourite-club-chip .favourite-club-remove:hover { color:#fff; background:#a51f34; }
 

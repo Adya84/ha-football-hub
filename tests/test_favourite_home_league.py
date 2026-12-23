@@ -53,6 +53,26 @@ class FavouriteHomeLeagueTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ValueError):
             await NAMESPACE["async_set_my_club"](coordinator, "Reading", "missing_cup")
 
+    async def test_viewing_another_team_does_not_add_a_favourite(self):
+        favourite = {"team": "Chelsea", "home_competition": "premier_league", "competitions": ["premier_league"]}
+        update_entry = Mock()
+        coordinator = SimpleNamespace(
+            competition_key="premier_league", my_club="Chelsea",
+            my_clubs={"premier_league": "Chelsea"}, favourite_clubs=[favourite],
+            _cache={}, _updated_at={}, _club_page_restored=None,
+            entry=SimpleNamespace(options={}),
+            hass=SimpleNamespace(config_entries=SimpleNamespace(async_update_entry=update_entry)),
+            async_set_competition=AsyncMock(), async_request_refresh=AsyncMock(),
+        )
+
+        await NAMESPACE["async_set_my_club"](coordinator, "Reading", "league_one", view_only=True)
+
+        self.assertEqual(coordinator.my_club, "Reading")
+        self.assertEqual(coordinator.favourite_clubs, [favourite])
+        self.assertEqual(coordinator.my_clubs, {"premier_league": "Chelsea"})
+        update_entry.assert_not_called()
+        coordinator.async_set_competition.assert_awaited_once_with("league_one", "Reading")
+
 
 if __name__ == "__main__":
     unittest.main()
