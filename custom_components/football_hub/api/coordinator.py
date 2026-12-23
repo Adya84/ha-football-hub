@@ -1036,10 +1036,13 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             for record in self.api._photo_queue.values():
                 if record['priority'] == 0:
                     record['priority'] = 2
-        squad = self._cache.get("club_squad", []) or []
+        squad = copy.deepcopy(self._cache.get("club_squad", []) or [])
+        coaches = copy.deepcopy(self._cache.get("club_coach", []) or [])
         for group in squad:
             await self.api._fill_photos(group.get("players", []), (group.get("team") or {}).get("name"), 0)
-        await self.api._fill_photos(self._cache.get("club_coach", []) or [], priority=0)
+        await self.api._fill_photos(coaches, priority=0)
+        self._cache["club_squad"] = squad
+        self._cache["club_coach"] = coaches
         if monotonic() >= self._photo_tick and (self._photo_task is None or self._photo_task.done()):
             self._photo_tick = monotonic() + 60
             candidates = {}
@@ -1054,6 +1057,8 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             async def photo_cycle():
                 try:
                     await self.api.process_photo_queue()
+                    # Publish fresh photo attributes on the next coordinated refresh.
+                    await self.async_request_refresh()
                     # Discover at most one additional squad per minute.
                     for candidate, priority in sorted(candidates.items(), key=lambda pair: pair[1]):
                         if candidate == str(team_id) or not candidate.startswith("ls:"):
