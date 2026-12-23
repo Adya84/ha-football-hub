@@ -462,6 +462,41 @@
       "full_name": "Hugo Ekitiké",
       "nationality": "France",
       "date_of_birth": "2002-06-20"
+    },
+    "ls:31490": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1c995148983ef91f1c9edd0c0b4af121.jpg",
+      "secondary_player_id": "34148672",
+      "full_name": "Joe Gomez",
+      "nationality": "England",
+      "date_of_birth": "1997-05-23"
+    },
+    "ls:38099": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bb60280cb4cfa7a068a7a730a993a665.jpg",
+      "secondary_player_id": "34146104",
+      "full_name": "Freddie Woodman",
+      "nationality": "England",
+      "date_of_birth": "1997-03-04"
+    },
+    "ls:31492": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/edfcdad48589f3931ad4b267d546e0e8.jpg",
+      "secondary_player_id": "34172144",
+      "full_name": "Kostas Tsimikas",
+      "nationality": "Greece",
+      "date_of_birth": "1996-05-12"
+    },
+    "ls:31512": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9f2a2006ad98cef5b43f73584b9e6ef9.jpg",
+      "secondary_player_id": "34193286",
+      "full_name": "Conor Bradley",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2003-07-09"
+    },
+    "ls:16118": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/675eb3ee0c329040bc75ff5a050aafa1.jpg",
+      "secondary_player_id": "34222178",
+      "full_name": "Darren Robinson",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2004-12-29"
     }
   }
 }
