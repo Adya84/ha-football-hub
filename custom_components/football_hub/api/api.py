@@ -12,6 +12,7 @@ import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
 from .ls import LSClient, LSError
+from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
 from homeassistant.util import dt as dt_util
 
@@ -91,6 +92,7 @@ class FootballHubAPI(FMProvider):
     def __init__(self, hass, api_key: str | None = None):
         super().__init__(hass)
         self.ls = LSClient(hass)
+        self._combined_news = CombinedNews(self.session, super().get_trending_news)
         self._ls_competitions = dict(LS_COMPETITIONS)
         self._photo_session = async_get_clientsession(hass)
         self._photo_cache = {}
@@ -111,6 +113,10 @@ class FootballHubAPI(FMProvider):
         self._photo_next = 0.0
         self._photo_budget = 12
         self._photo_budget_reset = time.monotonic() + 60
+
+    async def get_trending_news(self):
+        """Combine both news sources without changing the news sensor contract."""
+        return await self._combined_news.get()
 
     @staticmethod
     def _photo_normalize(value):
