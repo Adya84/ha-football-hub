@@ -122,14 +122,14 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 4)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 5)})
                     self._photo_queue.update(stored.get('queue', {}))
             except Exception as err:
                 _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
             self._photo_loaded = True
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 4}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 5}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
@@ -143,7 +143,7 @@ class FootballHubAPI(FMProvider):
                 player['photo'] = cached[1]
                 continue
             old = self._photo_queue.get(key)
-            record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority}
+            record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name')}
             if old and old['priority'] < priority:
                 continue
             if old != record:
@@ -179,6 +179,9 @@ class FootballHubAPI(FMProvider):
                 team = self._photo_normalize(person.get('club'))
                 tokens = name.split()
                 queries = [person['name']]
+                full_name = self._photo_normalize(person.get('full_name'))
+                if full_name and full_name != name:
+                    queries.append(person['full_name'])
                 if len(tokens) > 1 and team and nationality:
                     queries.append(tokens[-1])
                 deferred = False
@@ -203,13 +206,17 @@ class FootballHubAPI(FMProvider):
                             matches = [p for p in matches if self._photo_country(p.get('strNationality')) == nationality]
                         if team and len(matches) > 1:
                             matches = [p for p in matches if self._photo_normalize(p.get('strTeam')) == team]
-                        if not matches and team and nationality:
+                        if not matches and team:
                             def compatible(candidate):
                                 parts = self._photo_normalize(candidate.get('strPlayer')).split()
-                                if not parts or self._photo_country(candidate.get('strNationality')) != nationality or self._photo_normalize(candidate.get('strTeam')) != team:
+                                if not parts or (nationality and self._photo_country(candidate.get('strNationality')) != nationality) or self._photo_normalize(candidate.get('strTeam')) != team:
                                     return False
+                                if full_name and len(full_name.split()) > 1 and ' '.join(parts) == full_name:
+                                    return True
                                 if len(tokens) == 1:
                                     return tokens[0] == parts[0] or tokens[0] == parts[-1]
+                                if not nationality:
+                                    return False
                                 return len(parts) > 1 and tokens[-1] == parts[-1] and min(len(tokens[0]), len(parts[0])) >= 3 and (tokens[0].startswith(parts[0]) or parts[0].startswith(tokens[0]))
                             matches = [p for p in candidates if compatible(p)]
                         if len(matches) == 1:
@@ -268,7 +275,8 @@ class FootballHubAPI(FMProvider):
             players.append({"id": f"ls:{item['Aid']}" if item.get("Aid") else None,
                             "name": name, "number": item.get("Snu"),
                             "position": {1: "Goalkeeper", 2: "Defender", 3: "Midfielder", 4: "Forward"}[position],
-                            "nationality": item.get("CoNm"), "photo": None})
+                            "nationality": item.get("CoNm"), "photo": None,
+                            "photo_full_name": " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))})
         await self._fill_photos(players, raw.get("Nm"), photo_priority)
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
