@@ -4,6 +4,8 @@ from __future__ import annotations
 import logging
 import asyncio
 import time
+import json
+from homeassistant.helpers.storage import Store
 import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
@@ -90,6 +92,8 @@ class FootballHubAPI(FMProvider):
         self._ls_competitions = dict(LS_COMPETITIONS)
         self._photo_session = async_get_clientsession(hass)
         self._photo_cache = {}
+        self._photo_store = Store(hass, 1, 'football_hub.player_photos')
+        self._photo_loaded = False
         self._photo_lock = asyncio.Lock()
         self._photo_next = 0.0
         self._photo_budget = 12
@@ -108,11 +112,19 @@ class FootballHubAPI(FMProvider):
                 continue
             nationality = self._photo_normalize(player.get('nationality'))
             team = self._photo_normalize(club)
-            key = (name, nationality, team)
+            key = json.dumps(['player', str(player['id'])] if player.get('id') else ['name', name, nationality, team], ensure_ascii=False)
             async with self._photo_lock:
+                if not self._photo_loaded:
+                    try:
+                        stored = await self._photo_store.async_load()
+                        if isinstance(stored, dict):
+                            self._photo_cache.update(stored)
+                    except Exception as err:
+                        _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
+                    self._photo_loaded = True
                 now = time.monotonic()
                 cached = self._photo_cache.get(key)
-                if cached and cached[0] > now:
+                if cached and cached[0] > time.time():
                     player['photo'] = cached[1]
                     continue
                 if now >= self._photo_budget_reset:
@@ -135,9 +147,8 @@ class FootballHubAPI(FMProvider):
                         photo = matches[0].get('strThumb') or matches[0].get('strCutout')
                         if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
                             photo = None
-                    if len(self._photo_cache) >= 5000:
-                        self._photo_cache.clear()
-                    self._photo_cache[key] = (time.monotonic() + (86400 if photo else 3600), photo)
+                    self._photo_cache[key] = (time.time() + (30 * 86400 if photo else 3600), photo)
+                    self._photo_store.async_delay_save(lambda: dict(self._photo_cache), 10)
                     player['photo'] = photo
                 except Exception as err:
                     self._photo_next = time.monotonic() + 300
