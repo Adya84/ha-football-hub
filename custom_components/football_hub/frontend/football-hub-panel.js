@@ -4843,7 +4843,12 @@ class FootballHubPanel extends HTMLElement {
 
     const clubFixtures = fixtures.filter((match) => match.home_team === club || match.away_team === club);
     const clubResults = results.filter((match) => match.home_team === club || match.away_team === club);
-    const standing = table.find((row) => (row.team || row.team_name) === club);
+    const selectedTeamId = this._statusInfo().my_club_team_id;
+    const clubNameKey = String(club || "").trim().toLowerCase();
+    const standing = table.find((row) =>
+      (selectedTeamId != null && String(row.team_id) === String(selectedTeamId)) ||
+      String(row.team || row.team_name || "").trim().toLowerCase() === clubNameKey
+    );
     const clubPlayers = (items) => items.filter((item) =>
       item.team === club || item.statistics?.some((stats) => stats.team?.name === club)
     );
