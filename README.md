@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.2b2-orange)
+![Version](https://img.shields.io/badge/version-v0.9.2-blue)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -15,8 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
-- [What's new in v0.9.2b2 (beta)](#whats-new-in-v092b2-beta)
-- [What's new in v0.9.2b1 (beta)](#whats-new-in-v092b1-beta)
+- [What's new in v0.9.2](#whats-new-in-v092)
 - [What's new in v0.9.1](#whats-new-in-v091)
 - [Player photographs and shared database](#player-photographs-and-shared-database)
 - [Install Football Hub](#install-football-hub)
@@ -27,21 +26,20 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## What's new in v0.9.2b2 (beta)
+## What's new in v0.9.2
+
+This stable release combines the news and shared player photograph improvements from the 0.9.2 beta series.
 
 - Player leaderboards, club statistics, starting line-ups, substitutes and verified match-event players reuse the existing shared player photograph system.
 - The same verified player ID uses the same local/shared cache and background discovery queue, with no increase to the existing lookup budget.
 - Match line-ups and available event portraits display in the dashboard. Unknown images continue to use placeholders where applicable.
-- Retains the combined news feed from beta 1. Stable v0.9.1 remains unchanged.
-
-## What's new in v0.9.2b1 (beta)
 
 - Football News now combines two independent news feeds in one chronological list, with publisher attribution, thumbnails and links to original articles.
 - Duplicate headlines and article links are removed; at most 40 stories are exposed to the dashboard.
 - Each source is separately cached and can continue working if the other is unavailable. Only football news is imported from the additional feed.
-- No changes to fixtures, standings, live scores, player photographs or the shared player database.
+- Existing fixtures, standings, live scores and the shared database infrastructure are retained.
 
-This is a **pre-release** for testing. Enable pre-releases in Marketplace/HACS to install, restart Home Assistant and refresh the dashboard. The recommended stable release remains v0.9.1.
+Install the normal release through Marketplace or HACS, restart Home Assistant and hard-refresh the dashboard. Photos appear as verified matches become available; players with different provider IDs are not linked by name alone.
 
 ## What's new in v0.9.1
 
@@ -65,7 +63,7 @@ Photographs are retrieved in the background, with up to 12 lookups per minute. S
 
 Optional contribution uploads remain a maintainer test, disabled by default. When explicitly enabled, only player identifiers, image URLs and available name, nationality and birth-date fields are submitted to the shared service. No Home Assistant credentials or raw cache are uploaded. Submissions are subject to verification before publication; availability and processing speed are not guaranteed.
 
-### Updating to v0.9.1
+### Updating Football Hub
 
 Back up your Home Assistant configuration, install the regular release through Marketplace or HACS, restart Home Assistant and hard-refresh the dashboard. Report problems with the installed version, competition, club or match and redacted logs.
 
@@ -81,7 +79,7 @@ Back up your Home Assistant configuration, install the regular release through M
 4. Open **Football Hub** in the Marketplace list and select **Install**. Complete the setup flow if it opens.
 5. Open **Football Hub** from the Home Assistant sidebar. If setup did not open automatically, follow [First-time setup](#first-time-setup).
 
-Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.1; enabling pre-releases is not required.
+Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.2; enabling pre-releases is not required.
 
 ### Home Assistant 2026.10 or older — HACS
 
