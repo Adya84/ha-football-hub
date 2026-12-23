@@ -138,9 +138,9 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 9)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 10)})
                     self._photo_queue.update(stored.get('queue', {}))
-                    if stored.get('retry_revision') == 9:
+                    if stored.get('retry_revision') == 10:
                         self._photo_teams.update(stored.get('teams', {}))
                     self._photo_profiles.update(stored.get('profiles', {}))
             except Exception as err:
@@ -255,7 +255,7 @@ class FootballHubAPI(FMProvider):
             _LOGGER.warning('Player submission deferred: %s', type(err).__name__)
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 9, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 10, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
@@ -287,6 +287,8 @@ class FootballHubAPI(FMProvider):
             record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name'), 'number': player.get('number')}
             if old and old['priority'] < priority:
                 continue
+            if old and old.get('query_offset') is not None:
+                record['query_offset'] = old['query_offset']
             if old != record:
                 self._photo_queue[key] = record
                 changed = True
@@ -392,6 +394,9 @@ class FootballHubAPI(FMProvider):
                 queries = list(dict.fromkeys(queries + [self._photo_normalize(q) for q in queries]))
                 if len(tokens) > 1 and team and nationality:
                     queries.append(tokens[-1])
+                queries = list(dict.fromkeys(q for q in queries if q))
+                offset = int(person.get('query_offset', 0)) % max(1, len(queries))
+                queries = queries[offset:] + queries[:offset]
                 roster = await self._photo_team_roster(person.get('club'))
                 if time.monotonic() < self._photo_next:
                     break
@@ -422,12 +427,15 @@ class FootballHubAPI(FMProvider):
                     if photo:
                         self._remember_photo_profile(key, candidate)
                 deferred = False
+                no_image = False
+                completed = 0
                 for query in ([] if photo else queries):
                     if not self._photo_budget:
                         deferred = True
                         break
                     self._photo_budget -= 1
                     attempted += 1
+                    completed += 1
                     try:
                         async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php', params={'p': query}, timeout=5) as response:
                             if response.status == 429:
@@ -462,20 +470,28 @@ class FootballHubAPI(FMProvider):
                             photo = matches[0].get('strThumb') or matches[0].get('strCutout')
                             if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
                                 photo = None
+                        if len(matches) == 1 and not photo:
+                            no_image = True
                         if photo:
                             self._remember_photo_profile(key, matches[0])
                             break
                     except Exception as err:
                         _LOGGER.debug('Optional photo lookup unavailable: %s', type(err).__name__)
                 if deferred:
+                    person['query_offset'] = (offset + completed) % max(1, len(queries))
+                    self._photo_cache[key] = (time.time() + 90, None, 0) if not (cached and cached[1]) else cached
+                    self._save_photos()
                     break
+                person.pop('query_offset', None)
+                if no_image and not photo:
+                    _LOGGER.debug('Player identity found without image: %s', person['name'])
                 failures = 0 if photo else ((cached[2] if cached and len(cached) > 2 else 0) % 3) + 1
                 if not photo and cached and cached[1]:
                     self._photo_queue.pop(key, None)
                     self._photo_profiles.setdefault(key, {})
                     self._save_photos()
                     continue
-                self._photo_cache[key] = (time.time() + (30 * 86400 if photo else 3600 if failures == 3 else 60), photo, failures)
+                self._photo_cache[key] = (time.time() + (30 * 86400 if photo else 86400 if no_image else 3600 if failures == 3 else 60), photo, failures)
                 if photo:
                     found += 1
                     self._photo_queue.pop(key, None)
