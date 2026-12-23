@@ -5,6 +5,7 @@ import logging
 import asyncio
 import time
 import json
+import re
 from pathlib import Path
 from homeassistant.helpers.storage import Store
 import unicodedata
@@ -96,6 +97,9 @@ class FootballHubAPI(FMProvider):
         self._photo_teams = {}
         self._photo_profiles = {}
         self._shared_players = {}
+        self._upload_next = 0.0
+        self._uploaded_players = set()
+        self._upload_store = Store(hass, 1, 'football_hub.player_uploads')
         self._shared_next = 0.0
         self._shared_store = Store(hass, 1, 'football_hub.shared_players')
         self._photo_hass = hass
@@ -150,6 +154,12 @@ class FootballHubAPI(FMProvider):
                     self._shared_players.update(offline['players'])
             except Exception as err:
                 _LOGGER.debug('Shared offline cache unavailable: %s', type(err).__name__)
+            try:
+                uploaded = await self._upload_store.async_load()
+                if isinstance(uploaded, dict):
+                    self._uploaded_players.update(uploaded.get('submitted', []))
+            except Exception as err:
+                _LOGGER.debug('Player upload cache unavailable: %s', type(err).__name__)
             self._photo_loaded = True
 
     async def _refresh_shared_players(self):
@@ -180,6 +190,64 @@ class FootballHubAPI(FMProvider):
             _LOGGER.debug('Shared player database synced: %s records', len(records))
         except Exception as err:
             _LOGGER.debug('Shared player database sync deferred: %s', type(err).__name__)
+
+    async def _submit_player_records(self):
+        """Opt-in maintainer test; never send credentials or raw cache."""
+        now = time.monotonic()
+        if now < self._upload_next:
+            return
+        self._upload_next = now + 60
+        marker = Path(self._photo_hass.config.path('football_hub_enable_uploads'))
+        if not await self._photo_hass.async_add_executor_job(marker.is_file):
+            return
+        batch = []
+        for key, cached in self._photo_cache.items():
+            try:
+                identity = json.loads(key)
+                if len(identity) != 2 or identity[0] != 'player':
+                    continue
+                player_id = identity[1]
+                if not re.fullmatch(r'ls:[0-9]{1,12}', player_id):
+                    continue
+                if player_id in self._shared_players or player_id in self._uploaded_players:
+                    continue
+                photo = cached[1]
+                profile = self._photo_profiles.get(key, {})
+                secondary = str(profile.get('secondary_player_id') or '')
+                if not re.fullmatch(r'[0-9]{1,12}', secondary):
+                    continue
+                if not isinstance(photo, str) or not re.fullmatch(r'https://r2[.]thesportsdb[.]com/images/media/player/(thumb|cutout)/[a-zA-Z0-9_-]+[.](png|jpg|jpeg|webp)', photo):
+                    continue
+                record = {'player_id': player_id, 'secondary_player_id': secondary, 'photo': photo}
+                for field, limit in (('full_name', 150), ('nationality', 80), ('date_of_birth', 10)):
+                    value = profile.get(field)
+                    if isinstance(value, str) and value.strip():
+                        record[field] = value.strip()[:limit]
+                batch.append(record)
+                if len(batch) == 20:
+                    break
+            except (ValueError, TypeError, IndexError):
+                continue
+        if not batch:
+            return
+        try:
+            async with self._photo_session.post(
+                'https://football-hub-database.graffidoodle.workers.dev/submit',
+                json={'players': batch}, timeout=10, allow_redirects=False
+            ) as response:
+                if response.status != 200:
+                    self._upload_next = now + 3600
+                    _LOGGER.warning('Player submission deferred: HTTP %s', response.status)
+                    return
+                result = await response.json()
+            if result.get('status') != 'received' or result.get('valid') != len(batch):
+                raise ValueError('Unexpected submission response')
+            self._uploaded_players.update(record['player_id'] for record in batch)
+            await self._upload_store.async_save({'submitted': sorted(self._uploaded_players)})
+            _LOGGER.info('Shared player submissions: %s accepted, %s new', len(batch), result.get('added'))
+        except Exception as err:
+            self._upload_next = now + 3600
+            _LOGGER.warning('Player submission deferred: %s', type(err).__name__)
 
     def _save_photos(self):
         self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 8, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
@@ -280,6 +348,7 @@ class FootballHubAPI(FMProvider):
         self._photo_worker_running = True
         try:
             await self._refresh_shared_players()
+            await self._submit_player_records()
             now = time.monotonic()
             if now >= self._photo_budget_reset:
                 self._photo_budget = 12
