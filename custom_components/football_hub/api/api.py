@@ -12,6 +12,7 @@ import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
 from .ls import LSClient, LSError
+from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
 from homeassistant.util import dt as dt_util
 
@@ -91,6 +92,7 @@ class FootballHubAPI(FMProvider):
     def __init__(self, hass, api_key: str | None = None):
         super().__init__(hass)
         self.ls = LSClient(hass)
+        self._combined_news = CombinedNews(self.session, super().get_trending_news)
         self._ls_competitions = dict(LS_COMPETITIONS)
         self._photo_session = async_get_clientsession(hass)
         self._photo_cache = {}
@@ -111,6 +113,10 @@ class FootballHubAPI(FMProvider):
         self._photo_next = 0.0
         self._photo_budget = 12
         self._photo_budget_reset = time.monotonic() + 60
+
+    async def get_trending_news(self):
+        """Combine both news sources without changing the news sensor contract."""
+        return await self._combined_news.get()
 
     @staticmethod
     def _photo_normalize(value):
@@ -287,6 +293,11 @@ class FootballHubAPI(FMProvider):
             record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name'), 'number': player.get('number')}
             if old and old['priority'] < priority:
                 continue
+            if old:
+                # A sparse leaderboard row must not discard a richer squad identity.
+                for field in ('nationality', 'full_name', 'number'):
+                    if record[field] in (None, '') and old.get(field) not in (None, ''):
+                        record[field] = old[field]
             if old and old.get('query_offset') is not None:
                 record['query_offset'] = old['query_offset']
             if old != record:
@@ -294,6 +305,53 @@ class FootballHubAPI(FMProvider):
                 changed = True
         if changed:
             self._save_photos()
+
+    async def fill_leaderboard_photos(self, leaderboards):
+        """Reuse the squad portrait cache and background queue for LS rankings."""
+        groups = {}
+        for rows in leaderboards.values():
+            for row in rows or []:
+                player = row.get("player") or {}
+                if not re.fullmatch(r"ls:[0-9]{1,12}", str(player.get("id") or "")):
+                    # Legacy provider players already carry their own photo URL.
+                    continue
+                stats = (row.get("statistics") or [{}])[0] or {}
+                club = (stats.get("team") or {}).get("name")
+                if not isinstance(club, str) or not club.strip():
+                    continue
+                groups.setdefault(club, []).append(player)
+        # Keep My Club and favourite squads ahead of leaderboard discovery.
+        # _fill_photos keys by player ID, so duplicate rows share one queue entry.
+        for club, players in groups.items():
+            await self._fill_photos(players, club, priority=2)
+
+    async def fill_match_photos(self, lineups, events):
+        """Apply shared portraits to match players using verified LS actor IDs."""
+        groups = {}
+
+        def add(player, club):
+            if not re.fullmatch(r"ls:[0-9]{1,12}", str(player.get("id") or "")):
+                return
+            if not isinstance(club, str) or not club.strip():
+                return
+            # The match feed sometimes exposes a relative image filename.
+            if player.get("photo") and not str(player["photo"]).startswith("https://"):
+                player["photo"] = None
+            groups.setdefault(club, []).append(player)
+
+        for lineup in lineups:
+            club = (lineup.get("team") or {}).get("name")
+            for entry in [*(lineup.get("startXI") or []), *(lineup.get("substitutes") or [])]:
+                add(entry.get("player") or {}, club)
+        for event in events:
+            club = (event.get("team") or {}).get("name")
+            for field in ("player", "assist"):
+                player = event.get(field) or {}
+                # Incident ID is not always an actor ID. Only use verified Aid.
+                if player.get("photo_actor_id") == player.get("id"):
+                    add(player, club)
+        for club, players in groups.items():
+            await self._fill_photos(players, club, priority=1)
 
     def _remember_photo_profile(self, key, candidate):
         fields = {'nationality': 'strNationality', 'full_name': 'strPlayerAlternate',
@@ -659,6 +717,7 @@ class FootballHubAPI(FMProvider):
         output = []
         def player(item):
             return {"id": "ls:" + str(item.get("Aid") or item["ID"]) if item.get("Aid") or item.get("ID") else None,
+                    "photo_actor_id": "ls:" + str(item["Aid"]) if item.get("Aid") else None,
                     "name": item.get("Snm") or " ".join(filter(None, [item.get("Fn"), item.get("Ln")])) or item.get("Pn") or None}
         for period in payload.get("Incs", {}).values():
             for group in period:

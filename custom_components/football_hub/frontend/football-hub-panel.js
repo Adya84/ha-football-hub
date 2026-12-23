@@ -1,4 +1,4 @@
-const PANEL_VERSION = "0.9.1";
+const PANEL_VERSION = "0.9.2";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -4191,7 +4191,7 @@ class FootballHubPanel extends HTMLElement {
       return `<div class="event-row">
         <span class="event-minute">${this._escape(elapsed)}${this._escape(extra)}'</span>
         <span class="event-icon">${icon}</span>
-        <span class="event-copy"><strong>${this._escape(title)}</strong><small>${this._escape(subtitle)}${eventText(event.assist) ? ` · Assist: ${this._escape(eventText(event.assist))}` : ""}</small></span>
+        <div class="event-player">${event.player?.photo ? this._logo(event.player.photo, player, "28") : ""}<span class="event-copy"><strong>${this._escape(title)}</strong><small>${this._escape(subtitle)}${eventText(event.assist) ? ` · Assist: ${this._escape(eventText(event.assist))}` : ""}</small></span></div>
       </div>`;
     }).join("")}</div>`;
   }
@@ -4264,9 +4264,9 @@ class FootballHubPanel extends HTMLElement {
         <div class="team-sheet-head">${this._logo(lineupLogo, lineupTeam, "38")}<span><strong>${this._escape(lineupTeam)}</strong><small>${this._escape(lineup.formation || "Formation TBC")}</small></span></div>
         <div class="starting-xi">${starters.map((entry) => {
           const player = entry.player || entry;
-          return `<div><span>${this._escape(player.number ?? "–")}</span><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape(player.pos || player.position || "")}</small></div>`;
+          return `<div><span>${this._escape(player.number ?? "–")}</span><div class="lineup-player">${this._logo(player.photo, player.name, "28")}<strong>${this._escape(player.name || "Player")}</strong></div><small>${this._escape(player.pos || player.position || "")}</small></div>`;
         }).join("")}</div>
-        ${substitutes.length ? `<h3>Substitutes</h3><div class="starting-xi">${substitutes.map((entry) => { const player = entry.player || entry; return `<div><span>${this._escape(player.number ?? "–")}</span><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape(player.pos || player.position || "")}</small></div>`; }).join("")}</div>` : ""}
+        ${substitutes.length ? `<h3>Substitutes</h3><div class="starting-xi">${substitutes.map((entry) => { const player = entry.player || entry; return `<div><span>${this._escape(player.number ?? "–")}</span><div class="lineup-player">${this._logo(player.photo, player.name, "28")}<strong>${this._escape(player.name || "Player")}</strong></div><small>${this._escape(player.pos || player.position || "")}</small></div>`; }).join("")}</div>` : ""}
       </div>`;
     }).join("")}</div>`;
   }
@@ -7224,6 +7224,8 @@ class FootballHubPanel extends HTMLElement {
       .event-row:first-child { border-top: 0; }
       .event-minute { color: #86efac; font-weight: 900; }
       .event-icon { font-size: 1.05rem; text-align: center; }
+      .event-player { display: flex; gap: 7px; align-items: center; min-width: 0; }
+      .event-player > .logo-placeholder { flex-shrink: 0; }
       .event-copy { display: flex; flex-direction: column; }
       .event-copy small { color: var(--secondary-text-color); }
 
@@ -7248,6 +7250,8 @@ class FootballHubPanel extends HTMLElement {
       .team-sheet-head span { display: flex; flex-direction: column; }
       .team-sheet-head small { color: #86efac; }
       .starting-xi > div { display: grid; grid-template-columns: 30px 1fr 35px; gap: 8px; align-items: center; min-height: 38px; border-top: 1px solid var(--fh-border); }
+      .lineup-player { display: flex; align-items: center; gap: 7px; min-width: 0; }
+      .lineup-player > .logo-placeholder { flex-shrink: 0; }
       .starting-xi > div > span { color: #86efac; font-weight: 900; }
       .starting-xi > div > small { color: var(--secondary-text-color); text-align: right; }
 
