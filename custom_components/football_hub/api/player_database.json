@@ -336,6 +336,34 @@
       "nationality": "Portugal",
       "date_of_birth": "1999-10-10",
       "secondary_player_id": "34178467"
+    },
+    "ls:66819": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/28b359e4278c4c9a70a2dcddb733292b.jpg",
+      "secondary_player_id": "34231160",
+      "full_name": "Jérémy Jacquet",
+      "nationality": "France",
+      "date_of_birth": "2005-07-13"
+    },
+    "ls:97873": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/piel2k1773955508.jpg",
+      "secondary_player_id": "34298316",
+      "full_name": "Rio Ngumoha",
+      "nationality": "England",
+      "date_of_birth": "2008-08-29"
+    },
+    "ls:63461": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/sfo2u61766828887.jpg",
+      "secondary_player_id": "34229840",
+      "full_name": "Giovanni Leoni",
+      "nationality": "Italy",
+      "date_of_birth": "2006-12-21"
+    },
+    "ls:15522": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4z056r1605710848.jpg",
+      "secondary_player_id": "34173100",
+      "full_name": "Wataru Endo",
+      "nationality": "Japan",
+      "date_of_birth": "1993-02-09"
     }
   }
 }
