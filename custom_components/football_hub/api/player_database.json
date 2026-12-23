@@ -679,6 +679,62 @@
       "full_name": "Youri Tielemans",
       "nationality": "Belgium",
       "date_of_birth": "1997-05-07"
+    },
+    "ls:38151": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6467d664040358aea58325d5bf4bedfc.jpg",
+      "secondary_player_id": "34174055",
+      "full_name": "Vítězslav Jaroš",
+      "nationality": "Czechia",
+      "date_of_birth": "2001-07-23"
+    },
+    "ls:31481": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9fe0tn1720452118.jpg",
+      "secondary_player_id": "34147021",
+      "full_name": "Virgil van Dijk",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1991-07-08"
+    },
+    "ls:20054": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fc02a39386cb8826d41c4b89ae0e0577.jpg",
+      "secondary_player_id": "34164182",
+      "full_name": "Cody Gakpo",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1999-05-07"
+    },
+    "ls:20089": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0495f90fcee86ebb06f266902364a553.jpg",
+      "secondary_player_id": "34170358",
+      "full_name": "Ryan Gravenberch",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2002-05-16"
+    },
+    "ls:15605": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/49d815de67a3f9fb20c9a984bbc15dde.jpg",
+      "secondary_player_id": "34173797",
+      "full_name": "Jeremie Frimpong",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2000-12-10"
+    },
+    "ls:31488": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/yi6dt21746034945.jpg",
+      "secondary_player_id": "34163551",
+      "full_name": "Alisson Becker",
+      "nationality": "Brazil",
+      "date_of_birth": "1992-10-02"
+    },
+    "ls:27772": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1kfayc1700821747.jpg",
+      "secondary_player_id": "34163007",
+      "full_name": "Bruno Fernandes",
+      "nationality": "Portugal",
+      "date_of_birth": "1994-09-08"
+    },
+    "ls:15703": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/aaayxv1770993878.jpg",
+      "secondary_player_id": "34167118",
+      "full_name": "Matthijs de Ligt",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1999-08-12"
     }
   }
 }
