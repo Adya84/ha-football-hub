@@ -77,3 +77,27 @@ def standings(payload):
                 if rows:
                     groups.append(rows)
     return [{"league": {"standings": groups}}] if groups else []
+
+
+def player_leaders(payload, group):
+    """Join leaderboard values to player and club records by provider ID."""
+    players = {str(item.get("id")): item for item in payload.get("players", [])}
+    clubs = {str(item.get("id")): item for item in payload.get("participants", [])}
+    stat_key = {"goals": "g", "assist": "a", "yellow_cards": "yC", "red_cards": "rC"}[group]
+    output = []
+    for row in (payload.get("group") or {}).get("players", []):
+        player = players.get(str(row.get("id")))
+        if not player or row.get(stat_key) is None:
+            continue
+        club = clubs.get(str(player.get("participantId")), {})
+        image = club.get("imageUrl")
+        value = row[stat_key]
+        output.append({"player": {"id": f"ls:{player['id']}", "name": player.get("name"), "photo": None},
+                       "statistics": [{"team": {"id": f"ls:{club['id']}" if club.get("id") else None,
+                                                "name": club.get("name"),
+                                                "logo": f"https://storage.lsmedia1.com/images/team/medium/{image}" if image else None},
+                                       "goals": {"total": value if group == "goals" else 0,
+                                                 "assists": value if group == "assist" else 0},
+                                       "cards": {"yellow": value if group == "yellow_cards" else 0,
+                                                 "red": value if group == "red_cards" else 0}}]})
+    return output

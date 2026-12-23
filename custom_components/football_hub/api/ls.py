@@ -13,6 +13,8 @@ PUBLIC = "https://prod-cdn-public-api.lsmedia1.com/v1/api/app"
 MATCHES = "https://prod-cdn-mev-api.lsmedia1.com/api/v2"
 SEARCH = "https://prod-cdn-search-api.lsmedia1.com/api/v2"
 TEAM = "https://prod-cdn-team-api.lsmedia1.com/v1/api/app"
+MEDIA = "https://prod-cdn-media-api.lsmedia1.com/api/v1"
+STATS = "https://prod-cdn-stats-api.lsmedia1.com/api/v1"
 
 
 class LSError(Exception):
@@ -68,6 +70,12 @@ class LSClient:
             countryCode="GB", limit=10, query=query,
         )
 
+    async def search_teams(self, query: str) -> dict:
+        return await self._get(
+            f"{SEARCH}/search/soccer/team",
+            countryCode="GB", limit=10, query=query,
+        )
+
     async def fixtures(self, competition_id: int) -> dict:
         return await self._get(f"{PUBLIC}/competition/{int(competition_id)}/details/0")
 
@@ -81,3 +89,20 @@ class LSClient:
 
     async def team(self, team_id: int) -> dict:
         return await self._get(f"{TEAM}/team/{int(team_id)}/details")
+
+    async def squad(self, team_id: int) -> dict:
+        return await self._get(f"{TEAM}/team/{int(team_id)}/squad")
+
+    async def highlights(self, event_id: int) -> dict:
+        return await self._get(
+            f"{MEDIA}/event/{int(event_id)}",
+            countryCode="GB", ageRestricted="true", platform="web",
+        )
+
+    async def player_leaders(self, competition_id: int, group: str) -> dict:
+        if group not in {"goals", "assist", "yellow_cards", "red_cards"}:
+            raise ValueError("Unsupported player leaderboard")
+        return await self._get(
+            f"{STATS}/competition/{int(competition_id)}/playerStats/group/{group}",
+            limit=25,
+        )

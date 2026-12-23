@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import logging
+import asyncio
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
 from .ls import LSClient, LSError
-from .ls_mapping import competition_fixtures, standings, fixture
+from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
 from homeassistant.util import dt as dt_util
 
 _LOGGER = logging.getLogger(__name__)
@@ -85,6 +86,46 @@ class FootballHubAPI(FMProvider):
         self.ls = LSClient(hass)
         self._ls_competitions = dict(LS_COMPETITIONS)
 
+    async def find_team_id(self, name: str, league_id: int):
+        """Resolve a club only when its name and country identify one team."""
+        competition = await self._ls_competition(league_id)
+        if not competition:
+            return None
+        try:
+            payload = await self.ls.search_teams(name)
+        except LSError:
+            return None
+        country = competition[1].casefold()
+        matches = [team for team in payload.get("Teams", [])
+                   if str(team.get("Nm") or "").casefold() == name.casefold()
+                   and str(team.get("CoNm") or "").casefold() == country
+                   and team.get("ID")]
+        return f"ls:{matches[0]['ID']}" if len(matches) == 1 else None
+
+    async def get_squad(self, team_id):
+        if not str(team_id).startswith("ls:"):
+            return await super().get_squad(team_id)
+        try:
+            raw = await self.ls.squad(str(team_id).split(":", 1)[1])
+        except LSError:
+            return []
+        if str(raw.get("ID")) != str(team_id).split(":", 1)[1]:
+            return []
+        players = []
+        for item in raw.get("Ps", []):
+            position = item.get("PosA") or item.get("Pos")
+            if position not in (1, 2, 3, 4):
+                continue
+            name = item.get("Pnm") or " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))
+            if not name:
+                continue
+            players.append({"id": f"ls:{item['Aid']}" if item.get("Aid") else None,
+                            "name": name, "number": item.get("Snu"),
+                            "position": {1: "Goalkeeper", 2: "Defender", 3: "Midfielder", 4: "Forward"}[position],
+                            "nationality": item.get("CoNm"), "photo": None})
+        return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
+                 "players": players}]
+
     async def _ls_competition(self, league_id):
         league_id = int(league_id)
         if league_id in self._ls_competitions:
@@ -140,6 +181,23 @@ class FootballHubAPI(FMProvider):
                 _LOGGER.warning("LS standings unavailable: %s", exc)
         return await super().get_standings(league_id, season)
 
+    async def get_player_leaderboards(self, league_id, season):
+        competition = await self._ls_competition(league_id)
+        if not competition:
+            return await super().get_player_leaderboards(league_id, season)
+        groups = {"top_scorers": "goals", "top_assists": "assist",
+                  "top_yellow_cards": "yellow_cards", "top_red_cards": "red_cards"}
+        responses = await asyncio.gather(
+            *(self.ls.player_leaders(competition[0], group) for group in groups.values()),
+            return_exceptions=True,
+        )
+        if all(isinstance(response, Exception) for response in responses):
+            return await super().get_player_leaderboards(league_id, season)
+        leaders = {key: player_leaders(response, group) if isinstance(response, dict) else []
+                   for (key, group), response in zip(groups.items(), responses, strict=True)}
+        leaders.update({"top_ratings": [], "top_appearances": [], "top_minutes": []})
+        return leaders
+
     async def get_live_feed(self, league_id, season):
         """Return LS daily matches for resolved competitions."""
         try:
@@ -170,7 +228,8 @@ class FootballHubAPI(FMProvider):
 
     async def _ls_match(self, fixture_id, section):
         try:
-            return await self.ls.match(str(fixture_id).split(":", 1)[1], section)
+            event_id = str(fixture_id).split(":", 1)[1]
+            return await (self.ls.highlights(event_id) if section == "highlights" else self.ls.match(event_id, section))
         except LSError as exc:
             _LOGGER.debug("LS match section %s unavailable: %s", section, exc)
             return {}
@@ -208,9 +267,19 @@ class FootballHubAPI(FMProvider):
         info = await self._ls_match(fixture_id, "info")
         row = fixture(board, 0, "", "")
         status = row["fixture"]["status"] if row else {}
+        highlights = []
+        if status.get("short") in {"FT", "AET", "PEN"}:
+            media = await self._ls_match(fixture_id, "highlights")
+            for section in media.get("sections", []):
+                for item in (section.get("videoPlaylist") or {}).get("items", []):
+                    video_id = str(item.get("streamId") or "")
+                    if item.get("type") == "Y" and len(video_id) == 11 and all(c.isalnum() or c in "-_" for c in video_id):
+                        highlights.append({"title": item.get("name") or "Match highlights",
+                                           "url": f"https://www.youtube.com/watch?v={video_id}"})
         return {"elapsed": status.get("elapsed"), "status_short": status.get("short"),
                 "status": status.get("long"), "referee": (info.get("Refs") or [{}])[0].get("Nm"),
-                "stadium": info.get("Vnm"), "city": info.get("Vcy"), "capacity": info.get("Vsp")}
+                "stadium": info.get("Vnm"), "city": info.get("Vcy"), "capacity": info.get("Vsp"),
+                "highlights": highlights}
 
     async def get_fixture_statistics(self, fixture_id):
         if not str(fixture_id).startswith("ls:"):

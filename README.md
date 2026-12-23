@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.1b1-orange)
+![Version](https://img.shields.io/badge/version-v0.9.1b2-orange)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -25,6 +25,10 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 ---
 
 ## Release — new football data service (v0.9.0)
+
+### v0.9.1b2 test build
+
+The club page can now find a selected club when its fixtures have not populated yet, and it loads the available squad. Completed-match details show a highlights link when the match media feed supplies a verified video. The Players page now loads goals, assists, yellow cards and red cards where available; a club badge is shown when no player photograph is available. Club stadium details, player photographs and rating leaderboards are still being mapped.
 
 ### v0.9.1b1 test build
 

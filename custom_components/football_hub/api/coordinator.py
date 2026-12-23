@@ -694,6 +694,22 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                 requests.append(("cup_top_scorers", self.api.get_top_scorers(cup_league_id, self.season)))
 
         team_id, opponent_id, next_fixture_id = self._club_context()
+        if self.my_club and not team_id:
+            # The club page must not depend on the selected league's fixture
+            # cache being populated before it can identify its team.
+            for group in self._cache.get("standings", []) or []:
+                for table in ((group.get("league") or {}).get("standings") or []):
+                    for row in table:
+                        candidate = row.get("team") or {}
+                        if str(candidate.get("name") or "").casefold() == self.my_club.casefold():
+                            team_id = candidate.get("id")
+                            break
+                    if team_id:
+                        break
+                if team_id:
+                    break
+        if self.my_club and not team_id:
+            team_id = await self.api.find_team_id(self.my_club, league_id)
         if self.my_club and team_id:
             # Keep club enrichment below low-tier per-minute API limits. Two
             # datasets per 30-second coordinator cycle allows the page to fill
