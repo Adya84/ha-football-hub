@@ -5,6 +5,7 @@ import logging
 import asyncio
 import time
 import json
+from pathlib import Path
 from homeassistant.helpers.storage import Store
 import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -94,6 +95,8 @@ class FootballHubAPI(FMProvider):
         self._photo_cache = {}
         self._photo_teams = {}
         self._photo_profiles = {}
+        self._shared_players = {}
+        self._photo_hass = hass
         self._photo_store = Store(hass, 1, 'football_hub.player_photos')
         self._photo_loaded = False
         self._photo_queue = {}
@@ -131,6 +134,14 @@ class FootballHubAPI(FMProvider):
                     self._photo_profiles.update(stored.get('profiles', {}))
             except Exception as err:
                 _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
+            try:
+                raw = await self._photo_hass.async_add_executor_job(Path(__file__).with_name('player_database.json').read_text, 'utf-8')
+                shared = json.loads(raw)
+                if shared.get('schema_version') == 1 and isinstance(shared.get('players'), dict):
+                    self._shared_players = shared['players']
+                _LOGGER.debug('Shared player database loaded: %s records', len(self._shared_players))
+            except Exception as err:
+                _LOGGER.debug('Shared player database unavailable: %s', type(err).__name__)
             self._photo_loaded = True
 
     def _save_photos(self):
@@ -146,6 +157,15 @@ class FootballHubAPI(FMProvider):
             cached = self._photo_cache.get(key)
             if cached and cached[1] and cached[0] > time.time():
                 player['photo'] = cached[1]
+            shared = self._shared_players.get(str(player.get('id'))) if player.get('id') else None
+            if isinstance(shared, dict):
+                photo = shared.get('photo')
+                if not player.get('photo') and isinstance(photo, str) and photo.startswith('https://'):
+                    player['photo'] = photo
+                fields = ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'biography', 'secondary_player_id')
+                shared_profile = {field: shared[field] for field in fields if shared.get(field)}
+                if shared_profile:
+                    self._photo_profiles[key] = {**shared_profile, **self._photo_profiles.get(key, {})}
             profile = self._photo_profiles.get(key)
             if profile:
                 for field in ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'biography', 'secondary_player_id'):
