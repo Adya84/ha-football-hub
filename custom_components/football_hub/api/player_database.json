@@ -392,6 +392,76 @@
       "full_name": "Isaac Hutchinson",
       "nationality": "England",
       "date_of_birth": "2000-04-10"
+    },
+    "ls:18647": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c4aa3849ea54bfd9ef2cd50455ac9dff.jpg",
+      "secondary_player_id": "34163447",
+      "full_name": "Alexander Isak",
+      "nationality": "Sweden",
+      "date_of_birth": "1999-09-21"
+    },
+    "ls:15708": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/o6cg3u1746376297.jpg",
+      "secondary_player_id": "34164505",
+      "full_name": "Federico Chiesa",
+      "nationality": "Italy",
+      "date_of_birth": "1997-10-25"
+    },
+    "ls:21185": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9n5dnd1751999911.jpg",
+      "secondary_player_id": "34170133",
+      "full_name": "Alexis Mac Allister",
+      "nationality": "Argentina",
+      "date_of_birth": "1998-12-24"
+    },
+    "ls:28464": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/769103a0c893eef7f445d0fcd8fd8f9e.jpg",
+      "secondary_player_id": "34171965",
+      "full_name": "Dominik Szoboszlai",
+      "nationality": "Hungary",
+      "date_of_birth": "2000-10-25"
+    },
+    "ls:18455": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/z4bmo21771260643.jpg",
+      "secondary_player_id": "34172750",
+      "full_name": "Ronald Araújo",
+      "nationality": "Uruguay",
+      "date_of_birth": "1999-03-07"
+    },
+    "ls:18734": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/31cb2ebcd6cfcd0c9869b47f585562a5.jpg",
+      "secondary_player_id": "34192518",
+      "full_name": "Giorgi Mamardashvili",
+      "nationality": "Georgia",
+      "date_of_birth": "2000-09-29"
+    },
+    "ls:18467": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hw8qmw1780603088.jpg",
+      "secondary_player_id": "34149298",
+      "full_name": "Andoni Iraola",
+      "nationality": "Spain",
+      "date_of_birth": "1982-06-22"
+    },
+    "ls:15610": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/299a09ebf5ed56ac72c0995978cce634.jpg",
+      "secondary_player_id": "34173012",
+      "full_name": "Florian Wirtz",
+      "nationality": "Germany",
+      "date_of_birth": "2003-05-03"
+    },
+    "ls:20002": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/00ef67d4eca0179bcf6389bbb3f8bff3.jpg",
+      "secondary_player_id": "34200708",
+      "full_name": "Milos Kerkez",
+      "nationality": "Hungary",
+      "date_of_birth": "2003-11-07"
+    },
+    "ls:3061": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/43866cc49b8bf9559a3e7dd0427e969e.jpg",
+      "secondary_player_id": "34192551",
+      "full_name": "Hugo Ekitiké",
+      "nationality": "France",
+      "date_of_birth": "2002-06-20"
     }
   }
 }
