@@ -4849,6 +4849,11 @@ class FootballHubPanel extends HTMLElement {
       (selectedTeamId != null && String(row.team_id) === String(selectedTeamId)) ||
       String(row.team || row.team_name || "").trim().toLowerCase() === clubNameKey
     );
+    const orderedClubTable = [...table].sort((a, b) => Number(a.rank) - Number(b.rank));
+    const clubTableIndex = orderedClubTable.indexOf(standing);
+    const clubTableStart = Math.max(0, Math.min(clubTableIndex - 2, orderedClubTable.length - 5));
+    const clubTableRows = (rows) => rows.map((row) => `<tr class="${row === standing ? "club-table-selected" : ""}"><td>${this._escape(row.rank ?? "—")}</td><td>${this._logo(row.team_logo || row.logo, row.team || row.team_name, "24")} ${this._teamLink(row.team || row.team_name, this._statusInfo().competition)}</td><td>${this._escape(row.played ?? row.all?.played ?? "—")}</td><td>${this._escape(row.goals_diff ?? row.goal_difference ?? "—")}</td><td>${this._escape(row.points ?? "—")}</td></tr>`).join("");
+    const clubTableMarkup = (rows) => `<table class="club-position-table"><thead><tr><th>Pos</th><th>Club</th><th>P</th><th>GD</th><th>Pts</th></tr></thead><tbody>${clubTableRows(rows)}</tbody></table>`;
     const clubPlayers = (items) => items.filter((item) =>
       item.team === club || item.statistics?.some((stats) => stats.team?.name === club)
     );
@@ -4902,7 +4907,7 @@ class FootballHubPanel extends HTMLElement {
           </article>` : ""}
         </section>
         <section class="two-column">
-          ${standing ? `<article class="page-card"><span class="eyebrow">LEAGUE POSITION</span><h2>${this._escape(standing.rank)} · ${this._escape(club)}</h2><div class="settings-list"><div><span>Played</span><strong>${this._escape(standing.played ?? standing.all?.played ?? 0)}</strong></div><div><span>Goal difference</span><strong>${this._escape(standing.goals_diff ?? standing.goal_difference ?? 0)}</strong></div><div><span>Points</span><strong>${this._escape(standing.points ?? 0)}</strong></div></div></article>` : ""}
+          ${standing ? `<article class="page-card"><span class="eyebrow">LEAGUE POSITION</span><h2>${this._escape(standing.rank)} · ${this._escape(club)}</h2>${clubTableMarkup(orderedClubTable.slice(clubTableStart, clubTableStart + 5))}${orderedClubTable.length > 5 ? `<details class="club-full-table"><summary>View full table</summary>${clubTableMarkup(orderedClubTable)}</details>` : ""}</article>` : ""}
           ${clubFixtures.length ? `<article class="page-card"><span class="eyebrow">NEXT MATCH</span>${this._matchCard(clubFixtures[0])}</article>` : ""}
         </section>
         <section class="two-column">
@@ -7661,6 +7666,13 @@ class FootballHubPanel extends HTMLElement {
       .favourite-club-home-league { max-width:220px; }
       .favourite-club-chip button { color:inherit; border:0; background:none; cursor:pointer; font-weight:800; }
       .favourite-club-chip small { color:var(--secondary-text-color); }
+      .club-position-table { width:100%; border-collapse:collapse; font-size:.85rem; }
+      .club-position-table th, .club-position-table td { padding:8px 5px; text-align:center; border-bottom:1px solid rgba(140,180,220,.15); }
+      .club-position-table th:nth-child(2), .club-position-table td:nth-child(2) { text-align:left; }
+      .club-position-table td:nth-child(2) img { vertical-align:middle; }
+      .club-position-table .club-table-selected { background:rgba(38,196,124,.18); font-weight:800; }
+      .club-full-table { margin-top:12px; }
+      .club-full-table summary { cursor:pointer; padding:8px 0; }
       .favourite-club-position { display:inline-flex; align-items:center; justify-content:center; min-width:38px; padding:4px 7px; border-radius:999px; color:#8cf5c1; background:rgba(38,196,124,.16); font-size:.75rem; font-weight:900; }
       .team-page-link { display:inline; padding:0; border:0; color:inherit; background:none; font:inherit; font-weight:inherit; text-align:inherit; cursor:pointer; }
       .team-page-link:hover, .team-page-link:focus-visible { color:#4bd4ff; text-decoration:underline; text-underline-offset:3px; }
