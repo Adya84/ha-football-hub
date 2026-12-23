@@ -122,14 +122,14 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 3)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 4)})
                     self._photo_queue.update(stored.get('queue', {}))
             except Exception as err:
                 _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
             self._photo_loaded = True
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 3}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 4}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
@@ -173,33 +173,55 @@ class FootballHubAPI(FMProvider):
                     if cached[1]:
                         self._photo_queue.pop(key, None)
                     continue
-                self._photo_budget -= 1
-                attempted += 1
                 photo = None
-                try:
-                    async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php', params={'p': person['name']}, timeout=5) as response:
-                        if response.status == 429:
-                            self._photo_next = time.monotonic() + 60
+                name = self._photo_normalize(person['name'])
+                nationality = self._photo_country(person.get('nationality'))
+                team = self._photo_normalize(person.get('club'))
+                tokens = name.split()
+                queries = [person['name']]
+                if len(tokens) > 1 and team and nationality:
+                    queries.append(tokens[-1])
+                deferred = False
+                for query in queries:
+                    if not self._photo_budget:
+                        deferred = True
+                        break
+                    self._photo_budget -= 1
+                    attempted += 1
+                    try:
+                        async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchplayers.php', params={'p': query}, timeout=5) as response:
+                            if response.status == 429:
+                                self._photo_next = time.monotonic() + 60
+                                deferred = True
+                                break
+                            if response.status != 200:
+                                raise ValueError(f'Photo HTTP {response.status}')
+                            data = await response.json()
+                        candidates = [p for p in (data.get('player') or []) if p.get('strSport') == 'Soccer']
+                        matches = [p for p in candidates if self._photo_normalize(p.get('strPlayer')) == name]
+                        if nationality and len(matches) > 1:
+                            matches = [p for p in matches if self._photo_country(p.get('strNationality')) == nationality]
+                        if team and len(matches) > 1:
+                            matches = [p for p in matches if self._photo_normalize(p.get('strTeam')) == team]
+                        if not matches and team and nationality:
+                            def compatible(candidate):
+                                parts = self._photo_normalize(candidate.get('strPlayer')).split()
+                                if not parts or self._photo_country(candidate.get('strNationality')) != nationality or self._photo_normalize(candidate.get('strTeam')) != team:
+                                    return False
+                                if len(tokens) == 1:
+                                    return tokens[0] == parts[0] or tokens[0] == parts[-1]
+                                return len(parts) > 1 and tokens[-1] == parts[-1] and min(len(tokens[0]), len(parts[0])) >= 3 and (tokens[0].startswith(parts[0]) or parts[0].startswith(tokens[0]))
+                            matches = [p for p in candidates if compatible(p)]
+                        if len(matches) == 1:
+                            photo = matches[0].get('strThumb') or matches[0].get('strCutout')
+                            if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
+                                photo = None
+                        if photo:
                             break
-                        if response.status != 200:
-                            raise ValueError(f'Photo HTTP {response.status}')
-                        data = await response.json()
-                    name = self._photo_normalize(person['name'])
-                    nationality = self._photo_country(person.get('nationality'))
-                    team = self._photo_normalize(person.get('club'))
-                    matches = [p for p in (data.get('player') or []) if self._photo_normalize(p.get('strPlayer')) == name and p.get('strSport') == 'Soccer' ]
-                    if nationality and len(matches) > 1:
-                        national_matches = [p for p in matches if self._photo_country(p.get('strNationality')) == nationality]
-                        if national_matches:
-                            matches = national_matches
-                    if team and len(matches) > 1:
-                        matches = [p for p in matches if self._photo_normalize(p.get('strTeam')) == team]
-                    if len(matches) == 1:
-                        photo = matches[0].get('strThumb') or matches[0].get('strCutout')
-                        if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
-                            photo = None
-                except Exception as err:
-                    _LOGGER.debug('Optional photo lookup unavailable: %s', type(err).__name__)
+                    except Exception as err:
+                        _LOGGER.debug('Optional photo lookup unavailable: %s', type(err).__name__)
+                if deferred:
+                    break
                 failures = 0 if photo else ((cached[2] if cached and len(cached) > 2 else 0) % 3) + 1
                 self._photo_cache[key] = (time.time() + (30 * 86400 if photo else 3600 if failures == 3 else 60), photo, failures)
                 if photo:
