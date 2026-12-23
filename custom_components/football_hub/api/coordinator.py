@@ -197,6 +197,20 @@ class FootballHubCoordinator(DataUpdateCoordinator):
 
     def _store(self, key: str, value: Any) -> None:
         """Store a refreshed dataset."""
+        if key == "club_profile" and value:
+            profile = value[0] if isinstance(value, list) else {}
+            team = profile.get("team", {}) if isinstance(profile, dict) else {}
+            expected_id, _, _ = self._club_context()
+            actual_id = team.get("id") if isinstance(team, dict) else None
+            actual_name = team.get("name") if isinstance(team, dict) else None
+            if ((expected_id and actual_id and str(expected_id) != str(actual_id))
+                    or (self.my_club and actual_name and actual_name.casefold() != self.my_club.casefold())):
+                _LOGGER.warning("Discarding club profile for a different team: %s", actual_name)
+                for cached_key in list(self._cache):
+                    if cached_key.startswith("club_"):
+                        self._cache.pop(cached_key, None)
+                        self._updated_at.pop(cached_key, None)
+                return
         if self._cache.get(key) != value:
             self._cache[key] = value
             if key == "fixtures":
@@ -213,6 +227,10 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         if key.startswith("favourite:"):
             return f"{key.split(':', 2)[1]}:{self.season}:favourite"
         club = self.my_club.strip().casefold() if key.startswith("club_") else "league"
+        # Older club snapshots can contain identifiers from the previous data
+        # service. Keep those snapshots out of the current club page.
+        if key.startswith("club_"):
+            return f"{self.competition_key}:{self.season}:v2:{club}"
         return f"{self.competition_key}:{self.season}:{club}"
 
     async def _restore_club_page(self):
@@ -831,7 +849,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         )
         selected_raw_match: dict[str, Any] | None = None
         if self.selected_live_fixture:
-            for source in (raw_live, self._cache.get("fixtures", []) or [], self._cache.get("cup_fixtures", []) or []):
+            for source in (raw_live, live_feed, self._cache.get("fixtures", []) or [], self._cache.get("cup_fixtures", []) or []):
                 candidate = next((item for item in source if isinstance(item, dict) and str(((item.get("fixture") or {}).get("id") or "")) == self.selected_live_fixture), None)
                 if candidate:
                     selected_raw_match = candidate

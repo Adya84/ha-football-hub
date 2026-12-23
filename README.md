@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.0-brightgreen)
+![Version](https://img.shields.io/badge/version-v0.9.1b1-orange)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -25,6 +25,12 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 ---
 
 ## Release — new football data service (v0.9.0)
+
+### v0.9.1b1 test build
+
+This pre-release clears saved club snapshots from the previous data service, rejects a club profile when its name or ID belongs to another team, and lets the Live page fetch details for a selected match after full time. It also aligns the dashboard cache version with the installed integration version.
+
+Club enrichment, player photos and ratings, and competition coverage still need testing. To try the beta, enable pre-releases for Football Hub in Marketplace or HACS, install v0.9.1b1, restart Home Assistant, and refresh the dashboard. Report any wrong club identity or missing completed-match details with the club or match name and a redacted log.
 
 Football Hub is transitioning to a new football data service following reliability issues with the previous service. Version 0.9.0 is a regular release introducing the new data service. The service itself remains in beta while development and testing continue.
 

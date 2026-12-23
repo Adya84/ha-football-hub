@@ -426,9 +426,11 @@ class FootballHubLiveMatchSensor(FootballHubBaseSensor):
         if not match:
             return {"is_live": False}
 
-        events = match.get("events") or self.engine.live.events()
-        statistics = match.get("statistics") or self.engine.live.statistics()
-        lineups = match.get("lineups") or self.engine.live.lineups()
+        # An empty detail list for the selected match is still authoritative.
+        # Falling through would show an unrelated primary live match's events.
+        events = match["events"] if "events" in match else self.engine.live.events()
+        statistics = match["statistics"] if "statistics" in match else self.engine.live.statistics()
+        lineups = match["lineups"] if "lineups" in match else self.engine.live.lineups()
         live_statuses = {"1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"}
         return {
             "is_live": str(match.get("status_short") or "").upper() in live_statuses,
