@@ -124,16 +124,17 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 7)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 8)})
                     self._photo_queue.update(stored.get('queue', {}))
-                    self._photo_teams.update(stored.get('teams', {}))
+                    if stored.get('retry_revision') == 8:
+                        self._photo_teams.update(stored.get('teams', {}))
                     self._photo_profiles.update(stored.get('profiles', {}))
             except Exception as err:
                 _LOGGER.debug('Photo cache load failed: %s', type(err).__name__)
             self._photo_loaded = True
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 7, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 8, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
@@ -189,6 +190,7 @@ class FootballHubAPI(FMProvider):
                         raise ValueError('Team lookup failed')
                     data = await response.json()
                 teams = [t for t in (data.get('teams') or []) if t.get('strSport') == 'Soccer' and self._photo_normalize(t.get('strTeam')) == team and t.get('idTeam')]
+                _LOGGER.debug('Photo team search: club=%s exact_matches=%s', club, len(teams))
                 if len(teams) != 1:
                     raise ValueError('Team not uniquely matched')
                 team_id = teams[0]['idTeam']
@@ -204,13 +206,14 @@ class FootballHubAPI(FMProvider):
                     raise ValueError('Roster lookup failed')
                 data = await response.json()
             players = [p for p in (data.get('player') or []) if p.get('strSport') == 'Soccer' and str(p.get('idTeam')) == str(team_id)]
+            _LOGGER.debug('Photo roster: club=%s id=%s returned=%s verified=%s names=%s', club, team_id, len(data.get('player') or []), len(players), [(p.get('strPlayer'), p.get('strPlayerAlternate'), p.get('strNumber')) for p in players])
             self._photo_teams[team] = {'id': team_id, 'players': players, 'expires': time.time() + (7 * 86400 if players else 3600)}
             self._save_photos()
             return players
         except Exception as err:
             self._photo_teams[team] = {'id': self._photo_teams.get(team, {}).get('id'), 'expires': time.time() + 3600}
             self._save_photos()
-            _LOGGER.debug('Optional team roster lookup failed: %s', type(err).__name__)
+            _LOGGER.debug('Optional team roster lookup failed: %s', str(err))
             return []
 
     async def process_photo_queue(self):
@@ -265,6 +268,8 @@ class FootballHubAPI(FMProvider):
                             names = [self._photo_normalize(candidate.get(field)) for field in ('strPlayer', 'strPlayerAlternate')]
                             if any(name == alias or (len(tokens) == 1 and name in alias.split()) or (full_name and full_name == alias) for alias in names):
                                 roster_matches.append(candidate)
+                if len(tokens) == 1 or not (cached and cached[1]):
+                    _LOGGER.debug('Photo roster match: name=%s full_name=%s club=%s number=%s nationality=%s roster=%s matches=%s', person['name'], person.get('full_name'), person.get('club'), person.get('number'), nationality, len(roster), len(roster_matches))
                 if len(roster_matches) == 1:
                     candidate = roster_matches[0]
                     photo = candidate.get('strThumb') or candidate.get('strCutout')
@@ -307,6 +312,8 @@ class FootballHubAPI(FMProvider):
                                     return False
                                 return len(parts) > 1 and tokens[-1] == parts[-1] and min(len(tokens[0]), len(parts[0])) >= 3 and (tokens[0].startswith(parts[0]) or parts[0].startswith(tokens[0]))
                             matches = [p for p in candidates if compatible(p)]
+                        if len(tokens) == 1:
+                            _LOGGER.debug('Photo individual search: query=%s club=%s candidates=%s matches=%s', query, person.get('club'), [(p.get('strPlayer'), p.get('strTeam'), p.get('strNumber'), bool(p.get('strThumb') or p.get('strCutout'))) for p in candidates], len(matches))
                         if len(matches) == 1:
                             photo = matches[0].get('strThumb') or matches[0].get('strCutout')
                             if not isinstance(photo, str) or not photo.startswith(('https://r2.thesportsdb.com/', 'https://www.thesportsdb.com/')):
