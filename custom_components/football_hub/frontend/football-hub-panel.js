@@ -5177,6 +5177,39 @@ class FootballHubPanel extends HTMLElement {
     const nuvioSettings = this.shadowRoot.querySelector(".nuvio-settings");
     if (liveUtilities && nuvioSettings) liveUtilities.append(nuvioSettings);
 
+    // Compact optional data cards on every page without hiding actionable empty states.
+    const main = this.shadowRoot.querySelector("main");
+    if (main) {
+      const gridSelector = ".two-column, .three-column, .dashboard-grid, .cup-grid, .live-detail-grid, .live-utility-grid, .news-grid, .transfer-market-grid, .squad-grid";
+      main.querySelectorAll(gridSelector).forEach((grid) => {
+        grid.classList.add("adaptive-data-grid");
+        if (![...grid.children].some((child) => !child.hidden && !child.classList.contains("no-data"))) {
+          grid.hidden = true;
+        }
+      });
+      // Merge consecutive plain card grids of the same width so later cards
+      // can occupy unused slots. Keep titled sections and controls separate.
+      main.querySelectorAll(".two-column, .three-column").forEach((grid) => {
+        if (!grid.isConnected || grid.classList.contains("club-flow-grid")) return;
+        const plain = (node) => node && !node.id && !node.classList.contains("club-flow-grid") &&
+          [...node.children].every((child) => child.matches("article.page-card"));
+        if (!plain(grid)) return;
+        const kind = grid.classList.contains("two-column") ? "two-column" : "three-column";
+        while (grid.nextElementSibling?.classList.contains(kind) && plain(grid.nextElementSibling)) {
+          const next = grid.nextElementSibling;
+          grid.append(...next.children);
+          next.remove();
+        }
+        grid.hidden = ![...grid.children].some((child) => !child.hidden && !child.classList.contains("no-data"));
+      });
+      // A dash denotes missing data in read-only key/value rows; zero is valid.
+      main.querySelectorAll(".settings-list > div").forEach((row) => {
+        const value = row.querySelector(":scope > strong");
+        if (value && !row.querySelector("input, select, button, textarea") &&
+            ["", "—", "–"].includes(value.textContent.trim())) row.hidden = true;
+      });
+    }
+
     // Preserve every expandable section across sensor updates and re-renders.
     this.shadowRoot.querySelectorAll("details").forEach((details, index) => {
       if (details.id === "ticker-leagues-filter") {
@@ -7675,6 +7708,10 @@ class FootballHubPanel extends HTMLElement {
       .club-flow-grid { grid-auto-flow:row dense; align-items:start; }
       .club-flow-grid > .club-flow-wide { grid-column:1 / -1; min-width:0; }
       .club-flow-grid > article { min-width:0; }
+      main [hidden], main .no-data { display:none !important; }
+      .adaptive-data-grid { grid-auto-flow:row dense; }
+      .adaptive-data-grid > * { min-width:0; }
+      .adaptive-data-grid:not(.club-flow-grid) > :only-child { grid-column:1 / -1; }
       .no-data { display:none; }
       .two-column:has(> .no-data):not(:has(> article:not(.no-data))) { display:none; }
       .favourite-club-chip .favourite-club-remove { width:26px; height:26px; padding:0; border-radius:50%; color:#ff9aa6; font-size:1.15rem; }
