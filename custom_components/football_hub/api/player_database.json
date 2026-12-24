@@ -8113,6 +8113,69 @@
       "full_name": "Callum Slattery",
       "nationality": "England",
       "date_of_birth": "1999-02-08"
+    },
+    "ls:38098": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4bf0adcbd5bdc4ffa0185b23c45f1c84.jpg",
+      "secondary_player_id": "34161875",
+      "full_name": "Jamal Lowe",
+      "nationality": "Jamaica",
+      "date_of_birth": "1994-07-21"
+    },
+    "ls:39678": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/oo8cd71723839304.jpg",
+      "secondary_player_id": "34217641",
+      "full_name": "Davis Keillor-Dunn",
+      "nationality": "England",
+      "date_of_birth": "1997-11-02"
+    },
+    "ls:11614": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c1e083ba950835e5467bbf0cf12a6034.jpg",
+      "secondary_player_id": "34176835",
+      "full_name": "Kwadwo Baah",
+      "nationality": "England",
+      "date_of_birth": "2003-01-27"
+    },
+    "ls:16216": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bbfaf5bca1b134e008da2cd986f640ad.jpg",
+      "secondary_player_id": "34179936",
+      "full_name": "Edoardo Bove",
+      "nationality": "Italy",
+      "date_of_birth": "2002-05-16"
+    },
+    "ls:3030": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f3e3c47ce7d1ae7da1eb338a6cd6de09.jpg",
+      "secondary_player_id": "34200290",
+      "full_name": "Kévin Keben",
+      "nationality": "Cameroon",
+      "date_of_birth": "2004-01-26"
+    },
+    "ls:14006": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/905eb262083ca7944587475597f4c4ae.jpg",
+      "secondary_player_id": "34202438",
+      "full_name": "Soumaïla Coulibaly",
+      "nationality": "France",
+      "date_of_birth": "2003-10-14"
+    },
+    "ls:9153": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/q7mm4z1763913252.jpg",
+      "secondary_player_id": "34250769",
+      "full_name": "Iker Bravo",
+      "nationality": "Spain",
+      "date_of_birth": "2005-01-13"
+    },
+    "ls:11623": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/541c802fce16be67098eaa65d117867f.jpg",
+      "secondary_player_id": "34234528",
+      "full_name": "Jack Grieves",
+      "nationality": "England",
+      "date_of_birth": "2004-12-05"
+    },
+    "ls:51908": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3ec428c7ea62fab6c2afbed8f4e2c9fc.jpg",
+      "secondary_player_id": "34234383",
+      "full_name": "Luca Tange Kjerrumgaard",
+      "nationality": "Denmark",
+      "date_of_birth": "2003-02-09"
     }
   }
 }
