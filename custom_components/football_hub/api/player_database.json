@@ -8855,6 +8855,41 @@
       "full_name": "Michael Olise",
       "nationality": "France",
       "date_of_birth": "2001-12-12"
+    },
+    "ls:81570": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e7e075bec8b0da64d8682403e7c978f6.jpg",
+      "secondary_player_id": "34228921",
+      "full_name": "Jack Shepherd",
+      "nationality": "United Kingdom",
+      "date_of_birth": "2001-03-06"
+    },
+    "ls:11609": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4d5uuv1730093350.jpg",
+      "secondary_player_id": "34170279",
+      "full_name": "Cucho Hernández",
+      "nationality": "Colombia",
+      "date_of_birth": "1999-04-22"
+    },
+    "ls:18463": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/oyg3ag1723792598.jpg",
+      "secondary_player_id": "34194984",
+      "full_name": "Abde Ezzalzouli",
+      "nationality": "Morocco",
+      "date_of_birth": "2001-12-17"
+    },
+    "ls:25137": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kj405d1750614194.jpg",
+      "secondary_player_id": "34230334",
+      "full_name": "Facundo Bernal",
+      "nationality": "Uruguay",
+      "date_of_birth": "2003-08-21"
+    },
+    "ls:5079": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/okvymp1625573781.jpg",
+      "secondary_player_id": "34148011",
+      "full_name": "Florian Thauvin",
+      "nationality": "France",
+      "date_of_birth": "1993-01-26"
     }
   }
 }
