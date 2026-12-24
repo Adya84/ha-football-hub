@@ -6041,6 +6041,55 @@
       "full_name": "Alan Sheehan",
       "nationality": "Ireland",
       "date_of_birth": "1986-09-14"
+    },
+    "ls:27803": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a5lhue1771939772.jpg",
+      "secondary_player_id": "34222359",
+      "full_name": "Yehor Yarmolyuk",
+      "nationality": "Ukraine",
+      "date_of_birth": "2004-03-01"
+    },
+    "ls:42694": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ws3te01752078171.jpg",
+      "secondary_player_id": "34258844",
+      "full_name": "Ji-Soo Kim",
+      "nationality": "South Korea",
+      "date_of_birth": "2004-12-24"
+    },
+    "ls:64226": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2442f43998daea02d0bb021681f42a80.jpg",
+      "secondary_player_id": "34229663",
+      "full_name": "El Hadji Malick Diouf",
+      "nationality": "Senegal",
+      "date_of_birth": "2004-12-29"
+    },
+    "ls:34930": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/m8ad0t1604952554.jpg",
+      "secondary_player_id": "34172665",
+      "full_name": "Josh Dasilva",
+      "nationality": "England",
+      "date_of_birth": "1998-10-23"
+    },
+    "ls:95198": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2c9bae4f5438274847f3375a08051d0b.jpg",
+      "secondary_player_id": "34434041",
+      "full_name": "Kéba Cissé",
+      "nationality": "Senegal",
+      "date_of_birth": "2005-08-04"
+    },
+    "ls:40909": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4163e97ae2647c5173e233cb84ea0f3f.jpg",
+      "secondary_player_id": "34147654",
+      "full_name": "Will Hughes",
+      "nationality": "England",
+      "date_of_birth": "1995-04-17"
+    },
+    "ls:13388": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ipb9mg1641469245.jpg",
+      "secondary_player_id": "34184096",
+      "full_name": "Gabriel Slonina",
+      "nationality": "United States",
+      "date_of_birth": "2004-05-15"
     }
   }
 }
