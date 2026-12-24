@@ -26,7 +26,7 @@ def fixture(event, league_id, league_name, country):
     except (KeyError, TypeError, ValueError, OverflowError, OSError):
         return None
     raw = str(event.get("Eps") or "").strip().upper()
-    raw = {"POSTPONED": "PST", "POSTP": "PST", "PP": "PST", "PPD": "PST", "CANCELLED": "CANC", "CANCELED": "CANC", "ABANDONED": "ABD", "SUSPENDED": "SUSP"}.get(raw, raw)
+    raw = {"AP": "PEN", "POSTPONED": "PST", "POSTP": "PST", "PP": "PST", "PPD": "PST", "CANCELLED": "CANC", "CANCELED": "CANC", "ABANDONED": "ABD", "SUSPENDED": "SUSP"}.get(raw, raw)
     minute = re.fullmatch(r"(\d+)(?:\+(\d+))?'?", raw)
     short = raw if raw in {"NS", "FT", "HT", "AET", "PEN", "PST", "CANC", "ABD", "SUSP"} else "UNKNOWN"
     elapsed = None
@@ -55,6 +55,8 @@ def competition_fixtures(payload, league_id, country):
         for event in stage.get("Events", []):
             item = fixture(event, league_id, payload.get("CompN", ""), country)
             if item:
+                if stage.get("Snm"):
+                    item["league"]["round"] = stage["Snm"]
                 result[item["fixture"]["id"]] = item
     return sorted(result.values(), key=lambda item: item["fixture"]["timestamp"])
 
