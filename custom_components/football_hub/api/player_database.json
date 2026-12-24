@@ -6321,6 +6321,62 @@
       "full_name": "Kyrell Lisbie",
       "nationality": "England",
       "date_of_birth": "2003-12-01"
+    },
+    "ls:67061": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/b1e116751a2d720d839350dfa29ea570.jpg",
+      "secondary_player_id": "34222399",
+      "full_name": "Yanis Issoufou",
+      "nationality": "France",
+      "date_of_birth": "2006-10-28"
+    },
+    "ls:81865": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5bfc199c180d9821d23146af247f39f7.jpg",
+      "secondary_player_id": "34242406",
+      "full_name": "Daniel Kelly",
+      "nationality": "Scotland",
+      "date_of_birth": "2005-10-03"
+    },
+    "ls:30799": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/af4feff6c6b7ba25c4023c5278990714.jpg",
+      "secondary_player_id": "34148867",
+      "full_name": "Danny Batth",
+      "nationality": "England",
+      "date_of_birth": "1990-09-21"
+    },
+    "ls:13222": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d9521f243dda07ba6a968ef70860cb92.jpg",
+      "secondary_player_id": "34157265",
+      "full_name": "Ryan Leonard",
+      "nationality": "England",
+      "date_of_birth": "1992-05-24"
+    },
+    "ls:49102": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3136e454b62bee9d14b7d7f3ad1b24db.jpg",
+      "secondary_player_id": "34175359",
+      "full_name": "Max Crocombe",
+      "nationality": "New Zealand",
+      "date_of_birth": "1993-08-12"
+    },
+    "ls:75": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/96e48cba810e7ec402549c25c6783c57.jpg",
+      "secondary_player_id": "34158874",
+      "full_name": "Joel Coleman",
+      "nationality": "England",
+      "date_of_birth": "1995-09-26"
+    },
+    "ls:32233": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ea70fd893e9fe0b720a8268c8d17074e.jpg",
+      "secondary_player_id": "34196970",
+      "full_name": "Mark Sykes",
+      "nationality": "Ireland",
+      "date_of_birth": "1997-08-04"
+    },
+    "ls:13231": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/992981a6f01807e97dadc7ef3188e759.jpg",
+      "secondary_player_id": "34146250",
+      "full_name": "Jake Cooper",
+      "nationality": "England",
+      "date_of_birth": "1995-02-03"
     }
   }
 }
