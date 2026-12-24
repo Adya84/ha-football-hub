@@ -81,11 +81,15 @@ def standings(payload):
 
 def player_leaders(payload, group):
     """Join leaderboard values to player and club records by provider ID."""
-    players = {str(item.get("id")): item for item in payload.get("players", [])}
-    clubs = {str(item.get("id")): item for item in payload.get("participants", [])}
+    players = {str(item["id"]): item for item in (payload.get("players") or [])
+               if isinstance(item, dict) and item.get("id") is not None}
+    clubs = {str(item["id"]): item for item in (payload.get("participants") or [])
+             if isinstance(item, dict) and item.get("id") is not None}
     stat_key = {"goals": "g", "assist": "a", "yellow_cards": "yC", "red_cards": "rC"}[group]
     output = []
-    for row in (payload.get("group") or {}).get("players", []):
+    for row in (payload.get("group") or {}).get("players") or []:
+        if not isinstance(row, dict) or row.get("id") is None:
+            continue
         player = players.get(str(row.get("id")))
         if not player or row.get(stat_key) is None:
             continue
