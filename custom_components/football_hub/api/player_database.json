@@ -6237,6 +6237,20 @@
       "full_name": "Jonathan Varane",
       "nationality": "Martinique",
       "date_of_birth": "2001-09-09"
+    },
+    "ls:2189": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xvlrg91724176534.jpg",
+      "secondary_player_id": "34231217",
+      "full_name": "Jacques Ekomié",
+      "nationality": "Gabon",
+      "date_of_birth": "2003-08-19"
+    },
+    "ls:58404": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/48d6f33391b412cf7e44477dd423765f.jpg",
+      "secondary_player_id": "34225669",
+      "full_name": "Bailey Cadamarteri",
+      "nationality": "Jamaica",
+      "date_of_birth": "2005-05-09"
     }
   }
 }
