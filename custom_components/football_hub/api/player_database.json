@@ -5950,6 +5950,34 @@
       "full_name": "Callum Elder",
       "nationality": "Australia",
       "date_of_birth": "1995-01-27"
+    },
+    "ls:1327": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/10733fa1e056e9ba4dd804336b17ca3e.jpg",
+      "secondary_player_id": "34164056",
+      "full_name": "Chiedozie Ogbene",
+      "nationality": "Ireland",
+      "date_of_birth": "1997-05-01"
+    },
+    "ls:99664": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wgfnam1788864509.jpg",
+      "secondary_player_id": "34438353",
+      "full_name": "Mikkel Riis Ladefoged",
+      "nationality": "Denmark",
+      "date_of_birth": "2003-06-09"
+    },
+    "ls:1477": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/h2178v1594669254.jpg",
+      "secondary_player_id": "34171792",
+      "full_name": "Tom Hamer",
+      "nationality": "England",
+      "date_of_birth": "1999-11-16"
+    },
+    "ls:34232": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/q5dixj1534860591.jpg",
+      "secondary_player_id": "34162397",
+      "full_name": "Tom Bayliss",
+      "nationality": "England",
+      "date_of_birth": "1999-04-06"
     }
   }
 }
