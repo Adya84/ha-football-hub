@@ -11480,6 +11480,20 @@
       "full_name": "Jensen Weir",
       "nationality": "England",
       "date_of_birth": "2002-01-31"
+    },
+    "ls:51381": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a8c01a153bcd7546db3711ad83ddfbc7.jpg",
+      "secondary_player_id": "34173231",
+      "full_name": "Leighton Clarkson",
+      "nationality": "England",
+      "date_of_birth": "2001-10-19"
+    },
+    "ls:40271": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bend2k1696781614.jpg",
+      "secondary_player_id": "34215871",
+      "full_name": "Oliver Casey",
+      "nationality": "England",
+      "date_of_birth": "2000-10-14"
     }
   }
 }
