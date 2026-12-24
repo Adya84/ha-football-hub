@@ -12754,6 +12754,76 @@
       "full_name": "Tyrell Warren",
       "nationality": "England",
       "date_of_birth": "1998-10-05"
+    },
+    "ls:45098": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lgxob41697713892.jpg",
+      "secondary_player_id": "34218310",
+      "full_name": "Jacob Wakeling",
+      "nationality": "England",
+      "date_of_birth": "2001-09-15"
+    },
+    "ls:37569": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f4ypv51628520825.jpg",
+      "secondary_player_id": "34177864",
+      "full_name": "Scott High",
+      "nationality": "Scotland",
+      "date_of_birth": "2001-02-15"
+    },
+    "ls:58403": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/z6mmpb1761330291.jpg",
+      "secondary_player_id": "34294349",
+      "full_name": "Rio Shipston",
+      "nationality": "England",
+      "date_of_birth": "2004-11-07"
+    },
+    "ls:90052": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/n1480u1766350153.jpg",
+      "secondary_player_id": "34296947",
+      "full_name": "Max Metcalfe",
+      "nationality": "Scotland",
+      "date_of_birth": "2003-01-28"
+    },
+    "ls:891": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1fne0p1507637514.jpg",
+      "secondary_player_id": "34161535",
+      "full_name": "Marvin Johnson",
+      "nationality": "England",
+      "date_of_birth": "1990-12-01"
+    },
+    "ls:893": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cc3af91534959947.jpg",
+      "secondary_player_id": "34161983",
+      "full_name": "Chey Dunkley",
+      "nationality": "England",
+      "date_of_birth": "1992-02-13"
+    },
+    "ls:90423": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lbqswr1759865384.jpg",
+      "secondary_player_id": "34235047",
+      "full_name": "Joe Sbarra",
+      "nationality": "England",
+      "date_of_birth": "1999-12-21"
+    },
+    "ls:92126": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d55jun1727357349.jpg",
+      "secondary_player_id": "34247647",
+      "full_name": "Jack Holmes",
+      "nationality": "England",
+      "date_of_birth": "2001-09-19"
+    },
+    "ls:54210": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/p3sy131697281648.jpg",
+      "secondary_player_id": "34203668",
+      "full_name": "Jake Rooney",
+      "nationality": "England",
+      "date_of_birth": "2003-08-22"
+    },
+    "ls:72227": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/z1fy5a1725112769.jpg",
+      "secondary_player_id": "34222287",
+      "full_name": "Lewis Shipley",
+      "nationality": "England",
+      "date_of_birth": "2003-11-29"
     }
   }
 }
