@@ -746,7 +746,7 @@ class FootballHubAPI(FMProvider):
     async def get_live_feed(self, league_id, season):
         """Return LS daily matches for resolved competitions."""
         try:
-            await self._ls_competition(league_id)
+            competition = await self._ls_competition(league_id)
             payload = await self.ls.daily_matches(dt_util.now().date())
             reverse = {str(value[0]): (key, value) for key, value in self._ls_competitions.items()}
             rows = {}
@@ -761,7 +761,7 @@ class FootballHubAPI(FMProvider):
                         if row:
                             row["league"]["country_code"] = FM_COUNTRY_CODES.get(key, "")
                             rows[row["fixture"]["id"]] = row
-            if rows:
+            if rows or (competition and isinstance(payload.get("Sctns"), list)):
                 return list(rows.values())
         except LSError as exc:
             _LOGGER.warning("LS daily feed unavailable: %s", exc)
