@@ -2828,6 +2828,118 @@
       "full_name": "Trai Hume",
       "nationality": "Northern Ireland",
       "date_of_birth": "2002-03-18"
+    },
+    "ls:10669": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/56cshb1772024766.jpg",
+      "secondary_player_id": "34199896",
+      "full_name": "Calvin Bassey",
+      "nationality": "Nigeria",
+      "date_of_birth": "1999-12-31"
+    },
+    "ls:26065": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7uoefa1772026392.jpg",
+      "secondary_player_id": "34161090",
+      "full_name": "Ryan Sessegnon",
+      "nationality": "England",
+      "date_of_birth": "2000-05-18"
+    },
+    "ls:31193": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/310oc61772026492.jpg",
+      "secondary_player_id": "34161482",
+      "full_name": "Antonee Robinson",
+      "nationality": "United States",
+      "date_of_birth": "1997-08-08"
+    },
+    "ls:31196": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0v7s721772026261.jpg",
+      "secondary_player_id": "34193349",
+      "full_name": "Rodrigo Muniz",
+      "nationality": "Brazil",
+      "date_of_birth": "2001-05-04"
+    },
+    "ls:47412": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d602a42add1c00cf4c2d29703a3857ef.jpg",
+      "secondary_player_id": "34199062",
+      "full_name": "Shea Charles",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2003-11-05"
+    },
+    "ls:18526": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3d3c6e032f0aac931d79f4e9db9c2803.jpg",
+      "secondary_player_id": "34174095",
+      "full_name": "Yéremy Pino",
+      "nationality": "Spain",
+      "date_of_birth": "2002-10-20"
+    },
+    "ls:2410": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/yzffmg1771427113.jpg",
+      "secondary_player_id": "34166118",
+      "full_name": "Axel Disasi",
+      "nationality": "France",
+      "date_of_birth": "1998-03-11"
+    },
+    "ls:40912": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8aa49a75eb8e2e658176add6aa531b83.jpg",
+      "secondary_player_id": "34169248",
+      "full_name": "Jean-Philippe Mateta",
+      "nationality": "France",
+      "date_of_birth": "1997-06-28"
+    },
+    "ls:13537": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a731b6f6efe29514026c0ac3ba85e5de.jpg",
+      "secondary_player_id": "34199497",
+      "full_name": "Đorđe Petrović",
+      "nationality": "Serbia",
+      "date_of_birth": "1999-10-08"
+    },
+    "ls:15607": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cutxxz1771752339.jpg",
+      "secondary_player_id": "34174780",
+      "full_name": "Amine Adli",
+      "nationality": "Morocco",
+      "date_of_birth": "2000-05-10"
+    },
+    "ls:1708": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cea116e02ff612100afc541e0b028d3e.jpg",
+      "secondary_player_id": "34180111",
+      "full_name": "Daniel Jebbison",
+      "nationality": "Canada",
+      "date_of_birth": "2003-07-11"
+    },
+    "ls:18891": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5w0cjc1701169382.jpg",
+      "secondary_player_id": "34195294",
+      "full_name": "Juanlu Sánchez",
+      "nationality": "Spain",
+      "date_of_birth": "2003-08-15"
+    },
+    "ls:65951": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/js4g5i1771751533.jpg",
+      "secondary_player_id": "34220320",
+      "full_name": "Eli Junior Kroupi",
+      "nationality": "France",
+      "date_of_birth": "2006-06-23"
+    },
+    "ls:83875": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2p08un1771751434.jpg",
+      "secondary_player_id": "34297878",
+      "full_name": "Veljko Milosavljevic",
+      "nationality": "Serbia",
+      "date_of_birth": "2007-06-28"
+    },
+    "ls:15330": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6f2d6ffa131b42e8d5093fe66c2d70cc.jpg",
+      "secondary_player_id": "34168049",
+      "full_name": "Max Aarons",
+      "nationality": "England",
+      "date_of_birth": "2000-01-04"
+    },
+    "ls:17006": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/41e4d3186a8866eafe474f3d545b59f2.jpg",
+      "secondary_player_id": "34174573",
+      "full_name": "Michele Di Gregorio",
+      "nationality": "Italy",
+      "date_of_birth": "1997-07-27"
     }
   }
 }
