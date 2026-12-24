@@ -7770,6 +7770,104 @@
       "full_name": "Liam Lindsay",
       "nationality": "Scotland",
       "date_of_birth": "1995-10-12"
+    },
+    "ls:6373": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cbb921a01f84548309d6ecbec0504ec4.jpg",
+      "secondary_player_id": "34175652",
+      "full_name": "Andrija Vukčević",
+      "nationality": "Montenegro",
+      "date_of_birth": "1996-10-11"
+    },
+    "ls:6910": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cja0cw1545227014.jpg",
+      "secondary_player_id": "34163765",
+      "full_name": "Daniel Iversen",
+      "nationality": "Denmark",
+      "date_of_birth": "1997-07-19"
+    },
+    "ls:34231": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d85dca0dd36b7077f4a11f4b8100a8bf.jpg",
+      "secondary_player_id": "34161997",
+      "full_name": "Callum Lang",
+      "nationality": "England",
+      "date_of_birth": "1998-09-08"
+    },
+    "ls:903": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6940194d22a44eec4241136e2d15b627.jpg",
+      "secondary_player_id": "34162340",
+      "full_name": "Jordan Storey",
+      "nationality": "England",
+      "date_of_birth": "1997-09-02"
+    },
+    "ls:905": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5ed3261730b4d38126bebcf8d666630c.jpg",
+      "secondary_player_id": "34173649",
+      "full_name": "Lewis Gibson",
+      "nationality": "England",
+      "date_of_birth": "2000-07-19"
+    },
+    "ls:27854": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ff60dbe11ff4d200a662b10422046ab9.jpg",
+      "secondary_player_id": "34220944",
+      "full_name": "Pol Valentín",
+      "nationality": "Spain",
+      "date_of_birth": "1997-02-21"
+    },
+    "ls:14512": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/736c403386dfe66c1404f855c75cb4d8.jpg",
+      "secondary_player_id": "34170591",
+      "full_name": "Delano Burgzorg",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1998-11-07"
+    },
+    "ls:6918": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/73au5x1608472325.jpg",
+      "secondary_player_id": "34173835",
+      "full_name": "Ali McCann",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1999-12-04"
+    },
+    "ls:33659": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/eh7xyu1759852719.jpg",
+      "secondary_player_id": "34198576",
+      "full_name": "Harry Tyrer",
+      "nationality": "England",
+      "date_of_birth": "2001-12-06"
+    },
+    "ls:11081": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cb9xlm1691492386.jpg",
+      "secondary_player_id": "34219494",
+      "full_name": "Alex Robertson",
+      "nationality": "Australia",
+      "date_of_birth": "2003-04-17"
+    },
+    "ls:10502": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/da0zv91611409630.jpg",
+      "secondary_player_id": "34176214",
+      "full_name": "Joel Bagan",
+      "nationality": "England",
+      "date_of_birth": "2001-09-03"
+    },
+    "ls:38507": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7aaacef92709b3488f265b45302c842f.jpg",
+      "secondary_player_id": "34203229",
+      "full_name": "Isaak Davies",
+      "nationality": "Wales",
+      "date_of_birth": "2001-09-25"
+    },
+    "ls:72922": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0o1w1y1788463092.jpg",
+      "secondary_player_id": "34278912",
+      "full_name": "Calum Scanlon",
+      "nationality": "England",
+      "date_of_birth": "2005-02-14"
+    },
+    "ls:54329": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/btqd2y1759604325.jpg",
+      "secondary_player_id": "34234532",
+      "full_name": "Joel Colwill",
+      "nationality": "Wales",
+      "date_of_birth": "2004-10-27"
     }
   }
 }
