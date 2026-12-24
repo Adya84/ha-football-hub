@@ -302,6 +302,8 @@ def _countdown_attributes(match: dict) -> dict:
 
 
 class FootballHubStatusSensor(FootballHubBaseSensor):
+    _unrecorded_attributes = frozenset({"available_competitions", "ui_preferences"})
+
     def __init__(self, coordinator, entry):
         super().__init__(coordinator, entry, "status", "Status")
 
@@ -504,6 +506,7 @@ class FootballHubMatchesTodaySensor(FootballHubBaseSensor):
 
 
 class FootballHubThisWeekSensor(FootballHubBaseSensor):
+    _unrecorded_attributes = frozenset({"matches"})
     def __init__(self, coordinator, entry):
         super().__init__(coordinator, entry, "matches_this_week", "Matches This Week")
 
@@ -518,7 +521,7 @@ class FootballHubThisWeekSensor(FootballHubBaseSensor):
 
 
 class FootballHubFixturesSensor(FootballHubBaseSensor):
-    _unrecorded_attributes = frozenset({"fixtures"})
+    _unrecorded_attributes = frozenset({"fixtures", "club_fixtures"})
     def __init__(self, coordinator, entry):
         super().__init__(coordinator, entry, "fixtures", "Fixtures")
 
@@ -581,6 +584,7 @@ class FootballHubResultsSensor(FootballHubBaseSensor):
 
 
 class FootballHubStandingsSensor(FootballHubBaseSensor):
+    _unrecorded_attributes = frozenset({"table"})
     def __init__(self, coordinator, entry):
         super().__init__(coordinator, entry, "standings", "Standings")
 
@@ -629,7 +633,7 @@ class FootballHubTopAssistsSensor(FootballHubBaseSensor):
 class FootballHubPlayerLeaderboardSensor(FootballHubBaseSensor):
     """Expose an optional league player leaderboard."""
 
-    _unrecorded_attributes = frozenset({"players"})
+    _unrecorded_attributes = frozenset({"players", "top_yellow_cards", "top_red_cards", "top_ratings", "top_appearances", "top_minutes"})
 
     def __init__(self, coordinator, entry, key: str, name: str):
         super().__init__(coordinator, entry, key, name)
@@ -651,7 +655,7 @@ class FootballHubPlayerLeaderboardSensor(FootballHubBaseSensor):
 class FootballHubCupCentreSensor(FootballHubBaseSensor):
     """Expose the independently selected cup in one frontend-only dataset."""
 
-    _unrecorded_attributes = frozenset({"fixtures", "results", "table", "top_scorers"})
+    _unrecorded_attributes = frozenset({"fixtures", "results", "table", "top_scorers", "live"})
 
     def __init__(self, coordinator, entry):
         super().__init__(coordinator, entry, "cup_centre", "Cup Centre")

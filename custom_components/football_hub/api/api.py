@@ -10,7 +10,7 @@ from pathlib import Path
 from homeassistant.helpers.storage import Store
 import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
+from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES, ESPN_LEAGUES
 from .ls import LSClient, LSError
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
@@ -18,7 +18,16 @@ from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
 from homeassistant.util import dt as dt_util
 
 _LOGGER = logging.getLogger(__name__)
-LS_COMPETITIONS = {39: (65, "England", "Premier League"), 41: (71, "England", "League One"), 94: (79, "Portugal", "Primeira Liga")}
+LS_COMPETITIONS = {
+    39: (65, "England", "Premier League"),
+    41: (71, "England", "League One"),
+    94: (79, "Portugal", "Primeira Liga"),
+    1001: (60, "Europe", "Champions League"),
+    1002: (36, "Europe", "Europa League"),
+    1003: (62, "Europe", "Conference League"),
+    1101: (113, "England", "FA Cup"),
+    1102: (1114, "England", "EFL Cup"),
+}
 LS_NAMES = {
     "39": "Premier League",
     "40": "Championship",
@@ -716,6 +725,8 @@ class FootballHubAPI(FMProvider):
     async def get_player_leaderboards(self, league_id, season):
         competition = await self._ls_competition(league_id)
         if not competition:
+            if LS_NAMES.get(str(league_id)):
+                raise LSError(f"LS leaderboard competition unresolved: {league_id}")
             return await super().get_player_leaderboards(league_id, season)
         groups = {"top_scorers": "goals", "top_assists": "assist",
                   "top_yellow_cards": "yellow_cards", "top_red_cards": "red_cards"}
@@ -723,8 +734,10 @@ class FootballHubAPI(FMProvider):
             *(self.ls.player_leaders(competition[0], group) for group in groups.values()),
             return_exceptions=True,
         )
-        if all(isinstance(response, Exception) for response in responses):
-            return await super().get_player_leaderboards(league_id, season)
+        failures = [f"{group}: {response}" for group, response in zip(groups.values(), responses, strict=True)
+                    if isinstance(response, Exception)]
+        if failures:
+            raise LSError(f"LS leaderboard refresh failed for {league_id}: " + "; ".join(failures))
         leaders = {key: player_leaders(response, group) if isinstance(response, dict) else []
                    for (key, group), response in zip(groups.items(), responses, strict=True)}
         leaders.update({"top_ratings": [], "top_appearances": [], "top_minutes": []})
@@ -733,7 +746,7 @@ class FootballHubAPI(FMProvider):
     async def get_live_feed(self, league_id, season):
         """Return LS daily matches for resolved competitions."""
         try:
-            await self._ls_competition(league_id)
+            competition = await self._ls_competition(league_id)
             payload = await self.ls.daily_matches(dt_util.now().date())
             reverse = {str(value[0]): (key, value) for key, value in self._ls_competitions.items()}
             rows = {}
@@ -748,11 +761,30 @@ class FootballHubAPI(FMProvider):
                         if row:
                             row["league"]["country_code"] = FM_COUNTRY_CODES.get(key, "")
                             rows[row["fixture"]["id"]] = row
-            if rows:
+            if rows or (competition and isinstance(payload.get("Sctns"), list)):
                 return list(rows.values())
         except LSError as exc:
             _LOGGER.warning("LS daily feed unavailable: %s", exc)
-        return await super().get_live_feed(league_id, season)
+        # Bypass the rejected legacy provider for live scores.
+        today = dt_util.now()
+        matches = {}
+        errors = []
+        successful = False
+        requests = [self._espn_uk_scores(today)]
+        if int(league_id) in ESPN_LEAGUES:
+            requests.append(self._espn_league_scores(int(league_id), today))
+        for response in await asyncio.gather(*requests, return_exceptions=True):
+            if isinstance(response, Exception):
+                errors.append(str(response))
+                continue
+            successful = True
+            for item in response:
+                matches[str(item["fixture"]["id"])] = item
+        if not successful:
+            raise LSError("Live score fallback failed: " + "; ".join(errors))
+        if errors:
+            _LOGGER.debug("Partial ESPN live score fallback: %s", "; ".join(errors))
+        return list(matches.values())
 
     async def get_live(self, league_id, season):
         return [row for row in await self.get_live_feed(league_id, season)

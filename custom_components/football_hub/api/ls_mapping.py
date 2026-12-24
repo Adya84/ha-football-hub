@@ -26,7 +26,7 @@ def fixture(event, league_id, league_name, country):
     except (KeyError, TypeError, ValueError, OverflowError, OSError):
         return None
     raw = str(event.get("Eps") or "").strip().upper()
-    raw = {"POSTPONED": "PST", "POSTP": "PST", "PP": "PST", "PPD": "PST", "CANCELLED": "CANC", "CANCELED": "CANC", "ABANDONED": "ABD", "SUSPENDED": "SUSP"}.get(raw, raw)
+    raw = {"AP": "PEN", "POSTPONED": "PST", "POSTP": "PST", "PP": "PST", "PPD": "PST", "CANCELLED": "CANC", "CANCELED": "CANC", "ABANDONED": "ABD", "SUSPENDED": "SUSP"}.get(raw, raw)
     minute = re.fullmatch(r"(\d+)(?:\+(\d+))?'?", raw)
     short = raw if raw in {"NS", "FT", "HT", "AET", "PEN", "PST", "CANC", "ABD", "SUSP"} else "UNKNOWN"
     elapsed = None
@@ -55,6 +55,8 @@ def competition_fixtures(payload, league_id, country):
         for event in stage.get("Events", []):
             item = fixture(event, league_id, payload.get("CompN", ""), country)
             if item:
+                if stage.get("Snm"):
+                    item["league"]["round"] = stage["Snm"]
                 result[item["fixture"]["id"]] = item
     return sorted(result.values(), key=lambda item: item["fixture"]["timestamp"])
 
@@ -81,11 +83,15 @@ def standings(payload):
 
 def player_leaders(payload, group):
     """Join leaderboard values to player and club records by provider ID."""
-    players = {str(item.get("id")): item for item in payload.get("players", [])}
-    clubs = {str(item.get("id")): item for item in payload.get("participants", [])}
+    players = {str(item["id"]): item for item in (payload.get("players") or [])
+               if isinstance(item, dict) and item.get("id") is not None}
+    clubs = {str(item["id"]): item for item in (payload.get("participants") or [])
+             if isinstance(item, dict) and item.get("id") is not None}
     stat_key = {"goals": "g", "assist": "a", "yellow_cards": "yC", "red_cards": "rC"}[group]
     output = []
-    for row in (payload.get("group") or {}).get("players", []):
+    for row in (payload.get("group") or {}).get("players") or []:
+        if not isinstance(row, dict) or row.get("id") is None:
+            continue
         player = players.get(str(row.get("id")))
         if not player or row.get(stat_key) is None:
             continue

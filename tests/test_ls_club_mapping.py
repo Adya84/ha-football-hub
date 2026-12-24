@@ -21,6 +21,34 @@ spec.loader.exec_module(mapping)
 
 
 class ClubMappingTests(unittest.IsolatedAsyncioTestCase):
+    def test_overall_table_selected_even_when_last(self):
+        team = {"Tid": "4328", "Tnm": "AS Monaco", "rnk": 1}
+        payload = {"Stages": [{"LeagueTable": {"L": [{"Tables": [
+            {"LTT": 3, "team": [dict(team, pts=7, pld=3)]},
+            {"LTT": 2, "team": [dict(team, pts=9, pld=3)]},
+            {"LTT": 1, "team": [dict(team, pts=16, pld=6)]},
+        ]}]}}]}
+        rows = mapping.standings(payload)[0]["league"]["standings"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][0]["points"], 16)
+        self.assertEqual(rows[0][0]["all"]["played"], 6)
+
+    def test_cup_penalty_result_and_round(self):
+        payload = {"CompN": "FA Cup", "Stages": [
+            {"Snm": "FA Cup: Final"},
+            {"Snm": "FA Cup: Round 2", "Events": [{
+                "Eid": "123", "Esd": 20261204190000, "Eps": "AP",
+                "T1": [{"ID": "1", "Nm": "Home"}],
+                "T2": [{"ID": "2", "Nm": "Away"}],
+                "Tr1": 2, "Tr2": 2, "Trp1": 3, "Trp2": 5,
+            }]},
+        ]}
+        rows = mapping.competition_fixtures(payload, 1101, "England")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["fixture"]["status"]["short"], "PEN")
+        self.assertEqual(rows[0]["league"]["round"], "FA Cup: Round 2")
+        self.assertEqual(rows[0]["goals"], {"home": 2, "away": 2})
+
     def test_card_leaders_keep_player_values_and_team_badge(self):
         payload = {
             "participants": [{"id": "2871", "name": "Hull City", "imageUrl": "enet/8667.png"}],
