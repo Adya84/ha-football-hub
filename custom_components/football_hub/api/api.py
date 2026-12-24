@@ -10,7 +10,7 @@ from pathlib import Path
 from homeassistant.helpers.storage import Store
 import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
+from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES, ESPN_LEAGUES
 from .ls import LSClient, LSError
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
@@ -765,7 +765,26 @@ class FootballHubAPI(FMProvider):
                 return list(rows.values())
         except LSError as exc:
             _LOGGER.warning("LS daily feed unavailable: %s", exc)
-        return await super().get_live_feed(league_id, season)
+        # Bypass the rejected legacy provider for live scores.
+        today = dt_util.now()
+        matches = {}
+        errors = []
+        successful = False
+        requests = [self._espn_uk_scores(today)]
+        if int(league_id) in ESPN_LEAGUES:
+            requests.append(self._espn_league_scores(int(league_id), today))
+        for response in await asyncio.gather(*requests, return_exceptions=True):
+            if isinstance(response, Exception):
+                errors.append(str(response))
+                continue
+            successful = True
+            for item in response:
+                matches[str(item["fixture"]["id"])] = item
+        if not successful:
+            raise LSError("Live score fallback failed: " + "; ".join(errors))
+        if errors:
+            _LOGGER.debug("Partial ESPN live score fallback: %s", "; ".join(errors))
+        return list(matches.values())
 
     async def get_live(self, league_id, season):
         return [row for row in await self.get_live_feed(league_id, season)
