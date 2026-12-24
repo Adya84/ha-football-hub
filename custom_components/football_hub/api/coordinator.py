@@ -89,6 +89,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         self._club_page_saved = None
         self._club_page_restored = None
         self._random_ttls: dict[str, float] = {}
+        self._refresh_retry_after: dict[tuple, float] = {}
         self._live_rate_limited_until = 0.0
         self.supported_teams = dict(entry.options.get("supported_teams", {}))
         self.supported_team = self.supported_teams.get(
@@ -190,6 +191,8 @@ class FootballHubCoordinator(DataUpdateCoordinator):
 
     def _is_stale(self, key: str, ttl: int, *, randomise: bool = True) -> bool:
         """Return whether a cached dataset needs refreshing."""
+        if monotonic() < self._refresh_retry_after.get((self.competition_key, key), 0):
+            return False
         if key not in self._cache or key not in self._updated_at:
             return True
         effective_ttl = ttl
@@ -797,8 +800,11 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             for (key, _), result in zip(requests, results, strict=True):
                 if isinstance(result, Exception):
                     failures.append(f"{key}: {result}")
-                    _LOGGER.warning("Football Hub %s refresh failed: %s", key, result)
+                    if key in {"player_leaderboards", "latest_transfers", "top_transfers"}:
+                        self._refresh_retry_after[(self.competition_key, key)] = monotonic() + (3600 if "403" in str(result) else 300)
+                    _LOGGER.warning("Football Hub %s refresh failed for %s: %s", key, self.competition_key, result, exc_info=(type(result), result, result.__traceback__))
                 else:
+                    self._refresh_retry_after.pop((self.competition_key, key), None)
                     self._store(key, result)
                     if key == "live_feed" and isinstance(result, list):
                         self._merge_finished_live_friendlies(result)
