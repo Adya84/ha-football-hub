@@ -6419,6 +6419,41 @@
       "full_name": "Gonçalo Franco",
       "nationality": "Portugal",
       "date_of_birth": "2000-11-17"
+    },
+    "ls:41714": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wwsrqt1471429020.jpg",
+      "secondary_player_id": "34145798",
+      "full_name": "Jay Fulton",
+      "nationality": "Scotland",
+      "date_of_birth": "1994-04-01"
+    },
+    "ls:44442": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gb62ak1715584891.jpg",
+      "secondary_player_id": "34163792",
+      "full_name": "Lawrence Vigouroux",
+      "nationality": "Chile",
+      "date_of_birth": "1993-11-19"
+    },
+    "ls:6454": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4yv3w11726072165.jpg",
+      "secondary_player_id": "34221957",
+      "full_name": "Ante Crnac",
+      "nationality": "Croatia",
+      "date_of_birth": "2003-12-17"
+    },
+    "ls:96661": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/uxv1r01761680995.jpg",
+      "secondary_player_id": "34253613",
+      "full_name": "Ruairi McConville",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2005-05-01"
+    },
+    "ls:14229": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fa177d584cdaf9425365002237b0349d.jpg",
+      "secondary_player_id": "34245501",
+      "full_name": "Caspar Jander",
+      "nationality": "Germany",
+      "date_of_birth": "2003-03-23"
     }
   }
 }
