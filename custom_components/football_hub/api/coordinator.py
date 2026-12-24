@@ -1056,7 +1056,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         self._cache["player_leaderboards"] = leaderboards
         self._cache["cup_top_scorers"] = cup_scorers
         self._cache["club_players"] = club_players
-        if monotonic() >= self._photo_tick and (self._photo_task is None or self._photo_task.done()):
+        if (monotonic() >= self._photo_tick or self.api.shared_refresh_due()) and (self._photo_task is None or self._photo_task.done()):
             self._photo_tick = monotonic() + 60
             candidates = {}
             for item in favourite_data.values():
