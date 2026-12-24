@@ -6454,6 +6454,27 @@
       "full_name": "Caspar Jander",
       "nationality": "Germany",
       "date_of_birth": "2003-03-23"
+    },
+    "ls:21971": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/575fcb041750f9cf755c8caf40d8e031.jpg",
+      "secondary_player_id": "34162178",
+      "full_name": "Cyle Larin",
+      "nationality": "Canada",
+      "date_of_birth": "1995-04-17"
+    },
+    "ls:29106": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/yp2blo1794395037.jpg",
+      "secondary_player_id": "34176399",
+      "full_name": "Finn Azaz",
+      "nationality": "Ireland",
+      "date_of_birth": "2000-09-07"
+    },
+    "ls:32230": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wcp1wf1609184144.jpg",
+      "secondary_player_id": "34173103",
+      "full_name": "Ryan Manning",
+      "nationality": "Ireland",
+      "date_of_birth": "1996-06-14"
     }
   }
 }
