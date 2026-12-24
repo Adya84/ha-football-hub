@@ -5733,6 +5733,62 @@
       "full_name": "Josh Windass",
       "nationality": "England",
       "date_of_birth": "1994-01-09"
+    },
+    "ls:38100": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d38522d0e948caa8921c7151294ee108.jpg",
+      "secondary_player_id": "34158988",
+      "full_name": "Kieffer Moore",
+      "nationality": "Wales",
+      "date_of_birth": "1994-02-09"
+    },
+    "ls:41280": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/481edc8d08868695a3d1837b0ba041c5.jpg",
+      "secondary_player_id": "34217605",
+      "full_name": "Callum Burton",
+      "nationality": "England",
+      "date_of_birth": "1996-08-15"
+    },
+    "ls:32263": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0d8f842d6d54055f11f3c9cc4a2f18b6.jpg",
+      "secondary_player_id": "34161758",
+      "full_name": "George Dobson",
+      "nationality": "England",
+      "date_of_birth": "1997-11-15"
+    },
+    "ls:150": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/174478ff788fb747ca55c53425cc44f7.jpg",
+      "secondary_player_id": "34173926",
+      "full_name": "Ben Sheaf",
+      "nationality": "England",
+      "date_of_birth": "1998-02-05"
+    },
+    "ls:149": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f73ea6f546ed37346d7bb3028bcd9330.jpg",
+      "secondary_player_id": "34162262",
+      "full_name": "Dominic Hyam",
+      "nationality": "Scotland",
+      "date_of_birth": "1995-12-20"
+    },
+    "ls:1608": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gbwsjo1772368401.jpg",
+      "secondary_player_id": "34161547",
+      "full_name": "Joe Worrall",
+      "nationality": "England",
+      "date_of_birth": "1997-01-10"
+    },
+    "ls:156": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7p82nl1609595097.jpg",
+      "secondary_player_id": "34173928",
+      "full_name": "Callum O'Hare",
+      "nationality": "England",
+      "date_of_birth": "1998-05-01"
+    },
+    "ls:37396": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/62948a5f309c94c8f586965ee53a1539.jpg",
+      "secondary_player_id": "34161496",
+      "full_name": "Zak Vyner",
+      "nationality": "England",
+      "date_of_birth": "1997-05-14"
     }
   }
 }
