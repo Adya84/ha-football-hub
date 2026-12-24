@@ -716,6 +716,8 @@ class FootballHubAPI(FMProvider):
     async def get_player_leaderboards(self, league_id, season):
         competition = await self._ls_competition(league_id)
         if not competition:
+            if LS_NAMES.get(str(league_id)):
+                raise LSError(f"LS leaderboard competition unresolved: {league_id}")
             return await super().get_player_leaderboards(league_id, season)
         groups = {"top_scorers": "goals", "top_assists": "assist",
                   "top_yellow_cards": "yellow_cards", "top_red_cards": "red_cards"}
@@ -723,8 +725,10 @@ class FootballHubAPI(FMProvider):
             *(self.ls.player_leaders(competition[0], group) for group in groups.values()),
             return_exceptions=True,
         )
-        if all(isinstance(response, Exception) for response in responses):
-            return await super().get_player_leaderboards(league_id, season)
+        failures = [f"{group}: {response}" for group, response in zip(groups.values(), responses, strict=True)
+                    if isinstance(response, Exception)]
+        if failures:
+            raise LSError(f"LS leaderboard refresh failed for {league_id}: " + "; ".join(failures))
         leaders = {key: player_leaders(response, group) if isinstance(response, dict) else []
                    for (key, group), response in zip(groups.items(), responses, strict=True)}
         leaders.update({"top_ratings": [], "top_appearances": [], "top_minutes": []})
