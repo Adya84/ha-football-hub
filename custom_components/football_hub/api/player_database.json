@@ -9401,6 +9401,90 @@
       "full_name": "Jack Currie",
       "nationality": "England",
       "date_of_birth": "2002-10-25"
+    },
+    "ls:24161": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/953ef15ebb9f27517d70fc53a22fb808.jpg",
+      "secondary_player_id": "34220487",
+      "full_name": "Aidomo Emakhu",
+      "nationality": "Ireland",
+      "date_of_birth": "2003-10-26"
+    },
+    "ls:45004": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0zv6hs1791458338.jpg",
+      "secondary_player_id": "34241148",
+      "full_name": "James Golding",
+      "nationality": "United Kingdom",
+      "date_of_birth": "2004-08-10"
+    },
+    "ls:81578": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1v3d4f1732725433.jpg",
+      "secondary_player_id": "34257927",
+      "full_name": "Jamie McDonnell",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2004-02-16"
+    },
+    "ls:47411": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5n6cq21694723301.jpg",
+      "secondary_player_id": "34199269",
+      "full_name": "Brodie Spencer",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2004-05-06"
+    },
+    "ls:116801": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/el6cpe1791458126.jpg",
+      "secondary_player_id": "34298641",
+      "full_name": "Luka Lynch",
+      "nationality": "England",
+      "date_of_birth": "2007-01-11"
+    },
+    "ls:44979": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/73a283f401f39799ef8056a7a3702e2e.jpg",
+      "secondary_player_id": "34148680",
+      "full_name": "Simon Eastwood",
+      "nationality": "England",
+      "date_of_birth": "1989-06-26"
+    },
+    "ls:36825": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/q2kmer1541170152.jpg",
+      "secondary_player_id": "34162242",
+      "full_name": "Frankie Kent",
+      "nationality": "England",
+      "date_of_birth": "1995-11-21"
+    },
+    "ls:9560": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9a2644956dab4dfd1d45a2693973d164.jpg",
+      "secondary_player_id": "34174039",
+      "full_name": "Michał Helik",
+      "nationality": "Poland",
+      "date_of_birth": "1995-09-09"
+    },
+    "ls:33521": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cjn5vu1608463147.jpg",
+      "secondary_player_id": "34173844",
+      "full_name": "Ciaron Brown",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1998-01-14"
+    },
+    "ls:42718": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/80cfab168e6f8b6f46cc9e20f537f19d.jpg",
+      "secondary_player_id": "34258450",
+      "full_name": "Jin-Woo Jeon",
+      "nationality": "South Korea",
+      "date_of_birth": "1999-09-09"
+    },
+    "ls:41475": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8jbs961629232733.jpg",
+      "secondary_player_id": "34176801",
+      "full_name": "Peter Kioso",
+      "nationality": "Ireland",
+      "date_of_birth": "1999-08-15"
+    },
+    "ls:9374": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9b1fdbbaf537c082201d5556d956991b.jpg",
+      "secondary_player_id": "34220913",
+      "full_name": "Tyreik Wright",
+      "nationality": "Ireland",
+      "date_of_birth": "2001-09-22"
     }
   }
 }
