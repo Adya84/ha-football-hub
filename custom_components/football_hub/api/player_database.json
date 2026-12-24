@@ -6377,6 +6377,41 @@
       "full_name": "Jake Cooper",
       "nationality": "England",
       "date_of_birth": "1995-02-03"
+    },
+    "ls:19644": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c60432868de800863f4df0bfacc00770.jpg",
+      "secondary_player_id": "34175760",
+      "full_name": "Casper de Norre",
+      "nationality": "Belgium",
+      "date_of_birth": "1997-02-07"
+    },
+    "ls:1331": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2017594604571ae9680d16596694b0b4.jpg",
+      "secondary_player_id": "34173606",
+      "full_name": "Jordi Osei-Tutu",
+      "nationality": "England",
+      "date_of_birth": "1998-10-02"
+    },
+    "ls:27": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9b2d9dca52f546c850eedb95c6d69668.jpg",
+      "secondary_player_id": "34173105",
+      "full_name": "Lyndon Dykes",
+      "nationality": "Scotland",
+      "date_of_birth": "1995-10-07"
+    },
+    "ls:38510": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1bc90754077853e70b771bf0ec3ad517.jpg",
+      "secondary_player_id": "34193441",
+      "full_name": "Alfie Doughty",
+      "nationality": "England",
+      "date_of_birth": "1999-12-21"
+    },
+    "ls:43576": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/04c052149249785ba4a85dd20d02153b.jpg",
+      "secondary_player_id": "34215876",
+      "full_name": "Lukas Jensen",
+      "nationality": "Denmark",
+      "date_of_birth": "1999-03-18"
     }
   }
 }
