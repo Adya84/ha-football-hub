@@ -7868,6 +7868,76 @@
       "full_name": "Joel Colwill",
       "nationality": "Wales",
       "date_of_birth": "2004-10-27"
+    },
+    "ls:77074": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ky7s7w1759595748.jpg",
+      "secondary_player_id": "34287987",
+      "full_name": "Matthew Turner",
+      "nationality": "Wales",
+      "date_of_birth": "2002-03-27"
+    },
+    "ls:87092": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gnfexc1759602455.jpg",
+      "secondary_player_id": "34299739",
+      "full_name": "Dylan Lawlor",
+      "nationality": "Wales",
+      "date_of_birth": "2006-01-01"
+    },
+    "ls:93247": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/nx9npm1759595859.jpg",
+      "secondary_player_id": "34248041",
+      "full_name": "Ronan Kpakio",
+      "nationality": "Wales",
+      "date_of_birth": "2007-05-25"
+    },
+    "ls:30498": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f44byp1710322101.jpg",
+      "secondary_player_id": "34145432",
+      "full_name": "Calum Chambers",
+      "nationality": "England",
+      "date_of_birth": "1995-01-20"
+    },
+    "ls:32228": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c1a02069b6a1a0cc7b096af327d334a6.jpg",
+      "secondary_player_id": "34145472",
+      "full_name": "Callum Robinson",
+      "nationality": "Ireland",
+      "date_of_birth": "1995-02-02"
+    },
+    "ls:6919": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/840de25f397bab070d3e820daeb20fce.jpg",
+      "secondary_player_id": "34176313",
+      "full_name": "Emil Riis Jakobsen",
+      "nationality": "Denmark",
+      "date_of_birth": "1998-06-24"
+    },
+    "ls:16100": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/927c38b97dfaa0a96b3bb31c7d5d13fc.jpg",
+      "secondary_player_id": "34161881",
+      "full_name": "Krystian Bielik",
+      "nationality": "Poland",
+      "date_of_birth": "1998-01-04"
+    },
+    "ls:10711": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6fa9be5bf2f639cce4dd30fce7ec159f.jpg",
+      "secondary_player_id": "34173799",
+      "full_name": "David Turnbull",
+      "nationality": "Scotland",
+      "date_of_birth": "1999-07-10"
+    },
+    "ls:17": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/81a89505a927456e5117ce90fdb35e0f.jpg",
+      "secondary_player_id": "34162480",
+      "full_name": "Chris Willock",
+      "nationality": "England",
+      "date_of_birth": "1998-01-31"
+    },
+    "ls:2853": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1d8b1afa1db3670644bd85d608b9c7dd.jpg",
+      "secondary_player_id": "34220819",
+      "full_name": "Nathan Trott",
+      "nationality": "England",
+      "date_of_birth": "1998-11-21"
     }
   }
 }
