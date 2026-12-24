@@ -8435,6 +8435,62 @@
       "full_name": "Jay Smith-Sway",
       "nationality": "England",
       "date_of_birth": "2007-05-03"
+    },
+    "ls:109312": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xvseq41791130043.jpg",
+      "secondary_player_id": "34302043",
+      "full_name": "Daniel Vost",
+      "nationality": "England",
+      "date_of_birth": "2006-03-17"
+    },
+    "ls:13225": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/b0bc9995944077c5852ee4073010c6a4.jpg",
+      "secondary_player_id": "34148903",
+      "full_name": "Murray Wallace",
+      "nationality": "Scotland",
+      "date_of_birth": "1993-01-10"
+    },
+    "ls:10948": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5795a2aaa9e0bc24609e1661475ec193.jpg",
+      "secondary_player_id": "34146063",
+      "full_name": "Jak Alnwick",
+      "nationality": "England",
+      "date_of_birth": "1993-06-17"
+    },
+    "ls:6090": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5897ca82ca23e02c84ca0d634cd08dcb.jpg",
+      "secondary_player_id": "34161080",
+      "full_name": "Marcus Harness",
+      "nationality": "England",
+      "date_of_birth": "1996-02-24"
+    },
+    "ls:6911": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/51e33e6edf7f9793c6e7aed77ffcbe9c.jpg",
+      "secondary_player_id": "34145851",
+      "full_name": "Ryan Ledson",
+      "nationality": "England",
+      "date_of_birth": "1997-08-19"
+    },
+    "ls:30809": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/23b73513804adfe69860fd457a20c1cb.jpg",
+      "secondary_player_id": "34161016",
+      "full_name": "Lynden Gooch",
+      "nationality": "United States",
+      "date_of_birth": "1995-12-24"
+    },
+    "ls:11433": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/831f36fdb07de9302b2cc9389391da81.jpg",
+      "secondary_player_id": "34163967",
+      "full_name": "Nikola Tzanev",
+      "nationality": "New Zealand",
+      "date_of_birth": "1996-12-23"
+    },
+    "ls:13402": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/b3f2191f7083273f4e8d1b25a8700bbc.jpg",
+      "secondary_player_id": "34161028",
+      "full_name": "Ashley Fletcher",
+      "nationality": "England",
+      "date_of_birth": "1995-10-02"
     }
   }
 }
