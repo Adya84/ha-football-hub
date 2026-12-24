@@ -18,7 +18,16 @@ from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
 from homeassistant.util import dt as dt_util
 
 _LOGGER = logging.getLogger(__name__)
-LS_COMPETITIONS = {39: (65, "England", "Premier League"), 41: (71, "England", "League One"), 94: (79, "Portugal", "Primeira Liga")}
+LS_COMPETITIONS = {
+    39: (65, "England", "Premier League"),
+    41: (71, "England", "League One"),
+    94: (79, "Portugal", "Primeira Liga"),
+    1001: (60, "Europe", "Champions League"),
+    1002: (36, "Europe", "Europa League"),
+    1003: (62, "Europe", "Conference League"),
+    1101: (113, "England", "FA Cup"),
+    1102: (1114, "England", "EFL Cup"),
+}
 LS_NAMES = {
     "39": "Premier League",
     "40": "Championship",
