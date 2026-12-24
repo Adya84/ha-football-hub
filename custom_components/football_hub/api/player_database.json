@@ -8260,6 +8260,69 @@
       "full_name": "Nikoloz Chikovani",
       "nationality": "Georgia",
       "date_of_birth": "2007-06-21"
+    },
+    "ls:99686": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/x6nayg1777707458.jpg",
+      "secondary_player_id": "34434649",
+      "full_name": "Branimir Mlacic",
+      "nationality": "Croatia",
+      "date_of_birth": "2006-03-12"
+    },
+    "ls:11599": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/babc568c4f5a3bd6b4780abaa3b658e0.jpg",
+      "secondary_player_id": "34145945",
+      "full_name": "Daniel Bachmann",
+      "nationality": "Austria",
+      "date_of_birth": "1994-07-09"
+    },
+    "ls:28217": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ebd53475be80d61abcb9c579f4f815e1.jpg",
+      "secondary_player_id": "34161697",
+      "full_name": "Marc Bola",
+      "nationality": "England",
+      "date_of_birth": "1997-12-09"
+    },
+    "ls:2068": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7912916eb8d01df8694d8f4ac9185b47.jpg",
+      "secondary_player_id": "34173522",
+      "full_name": "Stephy Mavididi",
+      "nationality": "England",
+      "date_of_birth": "1998-05-31"
+    },
+    "ls:18237": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/95bcebba2be78f4ec7d8aa8f325a193b.jpg",
+      "secondary_player_id": "34173020",
+      "full_name": "Federico Ravaglia",
+      "nationality": "Italy",
+      "date_of_birth": "1999-11-11"
+    },
+    "ls:2415": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/953384f03fa7bc5a3ab376569313dea8.jpg",
+      "secondary_player_id": "34171314",
+      "full_name": "Krépin Diatta",
+      "nationality": "Senegal",
+      "date_of_birth": "1999-02-25"
+    },
+    "ls:2413": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3bd7138e9412544762b4f58c848032e7.jpg",
+      "secondary_player_id": "34242056",
+      "full_name": "Myron Boadu",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2001-01-14"
+    },
+    "ls:11610": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/82c0fb52b74b2d8bfe5c20ae2e177dfa.jpg",
+      "secondary_player_id": "34172196",
+      "full_name": "Edo Kayembe",
+      "nationality": "DR Congo",
+      "date_of_birth": "1998-08-03"
+    },
+    "ls:28225": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/p82lng1631192594.jpg",
+      "secondary_player_id": "34192706",
+      "full_name": "Martín Payero",
+      "nationality": "Argentina",
+      "date_of_birth": "1998-09-11"
     }
   }
 }
