@@ -6538,6 +6538,55 @@
       "full_name": "Hector Kyprianou",
       "nationality": "Cyprus",
       "date_of_birth": "2001-05-27"
+    },
+    "ls:9368": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/40l7s31631651455.jpg",
+      "secondary_player_id": "34193346",
+      "full_name": "Conor Coventry",
+      "nationality": "Ireland",
+      "date_of_birth": "2000-03-25"
+    },
+    "ls:10720": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/34519019be4d8eda0c08ed4ee52ef6d5.jpg",
+      "secondary_player_id": "34192028",
+      "full_name": "Karamoko Dembélé",
+      "nationality": "England",
+      "date_of_birth": "2003-02-22"
+    },
+    "ls:18193": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mcrwq61772369427.jpg",
+      "secondary_player_id": "34161715",
+      "full_name": "Josh Laurent",
+      "nationality": "England",
+      "date_of_birth": "1995-05-06"
+    },
+    "ls:19201": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/11d38251b2d45ba9cbb33c039ad40134.jpg",
+      "secondary_player_id": "34199305",
+      "full_name": "Largie Ramazani",
+      "nationality": "Belgium",
+      "date_of_birth": "2001-02-27"
+    },
+    "ls:19517": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/010251821a4bdaeb97dad636b8d7d23e.jpg",
+      "secondary_player_id": "34173624",
+      "full_name": "Jordan Thompson",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1997-01-03"
+    },
+    "ls:32297": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/x31lfb1772369882.jpg",
+      "secondary_player_id": "34157531",
+      "full_name": "Connor Roberts",
+      "nationality": "Wales",
+      "date_of_birth": "1996-07-30"
+    },
+    "ls:34": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/30c7037daa56c620f907694f5acb5037.jpg",
+      "secondary_player_id": "34177894",
+      "full_name": "Dion Sanderson",
+      "nationality": "England",
+      "date_of_birth": "1999-12-15"
     }
   }
 }
