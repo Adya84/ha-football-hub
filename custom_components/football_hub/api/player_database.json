@@ -8407,6 +8407,34 @@
       "full_name": "Ewan Henderson",
       "nationality": "Scotland",
       "date_of_birth": "2000-03-27"
+    },
+    "ls:72961": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/63pk8j1697618288.jpg",
+      "secondary_player_id": "34220445",
+      "full_name": "Caylan Vickers",
+      "nationality": "England",
+      "date_of_birth": "2004-12-22"
+    },
+    "ls:39965": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/atzp4w1727811658.jpg",
+      "secondary_player_id": "34217730",
+      "full_name": "Samson Tovide",
+      "nationality": "England",
+      "date_of_birth": "2004-01-04"
+    },
+    "ls:94362": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xntt8h1766145191.jpg",
+      "secondary_player_id": "34301920",
+      "full_name": "Cameron Ashia",
+      "nationality": "England",
+      "date_of_birth": "2006-10-08"
+    },
+    "ls:109313": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/djrhv01794515201.jpg",
+      "secondary_player_id": "34437522",
+      "full_name": "Jay Smith-Sway",
+      "nationality": "England",
+      "date_of_birth": "2007-05-03"
     }
   }
 }
