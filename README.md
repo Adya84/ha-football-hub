@@ -59,7 +59,7 @@ Photographs and player information depend on source coverage and matching accura
 
 ### Player photographs and shared database
 
-Photographs are retrieved in the background, with up to 12 lookups per minute. Successful local matches are cached across restarts. The shared database is checked in the background approximately daily after a successful sync, with retries after failures. Previously downloaded records remain available offline. Database updates do not require a new integration release.
+Photographs are retrieved in the background, with up to 12 lookups per minute. Successful local matches are cached across restarts. The shared database is checked in the background every 12 hours after a successful sync. Missing photos in the active squad trigger an earlier background check, limited to once every five minutes after success, with one-hour retries after failures. Verified photo URLs and player profiles are saved locally for future visits. Previously downloaded records remain available offline. Database updates do not require a new integration release.
 
 Optional contribution uploads remain a maintainer test, disabled by default. When explicitly enabled, only player identifiers, image URLs and available name, nationality and birth-date fields are submitted to the shared service. No Home Assistant credentials or raw cache are uploaded. Submissions are subject to verification before publication; availability and processing speed are not guaranteed.
 
