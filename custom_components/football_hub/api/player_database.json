@@ -12278,6 +12278,62 @@
       "full_name": "Jack Earing",
       "nationality": "England",
       "date_of_birth": "1999-01-21"
+    },
+    "ls:10212": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/p7zqrm1722874807.jpg",
+      "secondary_player_id": "34219052",
+      "full_name": "Innes Cameron",
+      "nationality": "Scotland",
+      "date_of_birth": "2000-08-22"
+    },
+    "ls:11184": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/87mqv21728381673.jpg",
+      "secondary_player_id": "34248181",
+      "full_name": "Jimmy Knowles",
+      "nationality": "England",
+      "date_of_birth": "2001-02-27"
+    },
+    "ls:43557": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ipeu291545397359.jpg",
+      "secondary_player_id": "34162238",
+      "full_name": "Kristian Dennis",
+      "nationality": "England",
+      "date_of_birth": "1990-03-12"
+    },
+    "ls:53534": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ax60uo1728139322.jpg",
+      "secondary_player_id": "34250744",
+      "full_name": "Sam Barnes",
+      "nationality": "United Kingdom",
+      "date_of_birth": "2001-03-10"
+    },
+    "ls:71586": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dzlrq21697816417.jpg",
+      "secondary_player_id": "34220435",
+      "full_name": "Kian Breckin",
+      "nationality": "England",
+      "date_of_birth": "2003-12-10"
+    },
+    "ls:35253": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cug4xj1545397448.jpg",
+      "secondary_player_id": "34158620",
+      "full_name": "Kane Hemmings",
+      "nationality": "England",
+      "date_of_birth": "1992-04-08"
+    },
+    "ls:40605": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/x23lfp1648492313.jpg",
+      "secondary_player_id": "34196972",
+      "full_name": "Owen Evans",
+      "nationality": "Wales",
+      "date_of_birth": "1996-11-28"
+    },
+    "ls:40263": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f4l7kz1697022966.jpg",
+      "secondary_player_id": "34218297",
+      "full_name": "Charlie Kirk",
+      "nationality": "England",
+      "date_of_birth": "1997-12-24"
     }
   }
 }
