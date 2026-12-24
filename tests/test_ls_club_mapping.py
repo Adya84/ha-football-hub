@@ -43,7 +43,7 @@ class ClubMappingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await namespace["find_team_id"](api, "Doncaster Rovers", 41), "ls:2880")
 
     async def test_squad_excludes_manager_and_retains_player_identity(self):
-        api = SimpleNamespace(ls=SimpleNamespace(squad=AsyncMock(return_value={
+        api = SimpleNamespace(_fill_photos=AsyncMock(), ls=SimpleNamespace(squad=AsyncMock(return_value={
             "ID": "2880", "Nm": "Doncaster Rovers", "Ps": [
                 {"Aid": "45094", "Pnm": "Robbie Gotts", "PosA": 3, "Snu": 22, "CoNm": "England"},
                 {"Aid": "123", "Pnm": "Grant McCann", "PosA": 10},
@@ -54,6 +54,7 @@ class ClubMappingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result[0]["players"], [{
             "id": "ls:45094", "name": "Robbie Gotts", "number": 22,
             "position": "Midfielder", "nationality": "England", "photo": None,
+            "photo_full_name": "",
         }])
 
     async def test_completed_match_uses_verified_video_playlist(self):

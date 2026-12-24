@@ -104,6 +104,8 @@ class FootballHubAPI(FMProvider):
         self._uploaded_players = set()
         self._upload_store = Store(hass, 1, 'football_hub.player_uploads')
         self._shared_next = 0.0
+        self._shared_on_demand_next = 0.0
+        self._shared_requested = False
         self._shared_store = Store(hass, 1, 'football_hub.shared_players')
         self._photo_hass = hass
         self._photo_store = Store(hass, 1, 'football_hub.player_photos')
@@ -182,11 +184,17 @@ class FootballHubAPI(FMProvider):
                 _LOGGER.debug('Player upload cache unavailable: %s', type(err).__name__)
             self._photo_loaded = True
 
+    def shared_refresh_due(self):
+        now = time.monotonic()
+        return now >= self._shared_next or (self._shared_requested and now >= self._shared_on_demand_next)
+
     async def _refresh_shared_players(self):
         now = time.monotonic()
-        if now < self._shared_next:
+        if not self.shared_refresh_due():
             return
+        self._shared_requested = False
         self._shared_next = now + 3600
+        self._shared_on_demand_next = now + 3600
         url = 'https://raw.githubusercontent.com/Adya84/ha-football-hub/main/custom_components/football_hub/api/player_database.json'
         try:
             async with self._photo_session.get(url, timeout=10) as response:
@@ -206,7 +214,8 @@ class FootballHubAPI(FMProvider):
                 raise ValueError('Invalid shared player records')
             self._shared_players = records
             await self._shared_store.async_save({'schema_version': 1, 'players': records})
-            self._shared_next = now + 86400
+            self._shared_next = now + 43200
+            self._shared_on_demand_next = now + 300
             _LOGGER.debug('Shared player database synced: %s records', len(records))
         except Exception as err:
             _LOGGER.debug('Shared player database sync deferred: %s', type(err).__name__)
@@ -285,19 +294,29 @@ class FootballHubAPI(FMProvider):
             shared = self._shared_players.get(str(player.get('id'))) if player.get('id') else None
             if isinstance(shared, dict):
                 photo = shared.get('photo')
-                if not player.get('photo') and isinstance(photo, str) and photo.startswith('https://'):
+                if isinstance(photo, str) and photo.startswith('https://'):
                     player['photo'] = photo
+                    if not cached or cached[1] != photo:
+                        self._photo_cache[key] = [0, photo, 0]
+                        changed = True
                 fields = ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'biography', 'secondary_player_id')
                 shared_profile = {field: shared[field] for field in fields if shared.get(field)}
                 if shared_profile:
-                    self._photo_profiles[key] = {**shared_profile, **self._photo_profiles.get(key, {})}
+                    merged = {**self._photo_profiles.get(key, {}), **shared_profile}
+                    if merged != self._photo_profiles.get(key):
+                        self._photo_profiles[key] = merged
+                        changed = True
             profile = self._photo_profiles.get(key)
             if profile:
                 for field in ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'biography', 'secondary_player_id'):
                     if not player.get(field) and profile.get(field):
                         player[field] = profile[field]
             if player.get('photo') and key in self._photo_profiles:
+                if self._photo_queue.pop(key, None) is not None:
+                    changed = True
                 continue
+            if priority == 0 and club and str(player.get('id', '')).startswith('ls:') and not player.get('photo'):
+                self._shared_requested = True
             old = self._photo_queue.get(key)
             record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name'), 'number': player.get('number'), 'dob': player.get('date_of_birth')}
             if old and old['priority'] < priority:
