@@ -12,7 +12,7 @@ import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES
 from .ls import LSClient, LSError
-from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
+from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint, documented_aliases, position_group, shirt_number)
 from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
 from homeassistant.util import dt as dt_util
@@ -150,12 +150,12 @@ class FootballHubAPI(FMProvider):
             try:
                 stored = await self._photo_store.async_load()
                 if isinstance(stored, dict):
-                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 11)})
+                    self._photo_cache.update({key: value for key, value in stored.get('cache', stored).items() if isinstance(value, (list, tuple)) and len(value) >= 2 and (value[1] or stored.get('retry_revision') == 12)})
                     self._photo_queue.update(stored.get('queue', {}))
-                    if stored.get('retry_revision') != 11:
+                    if stored.get('retry_revision') != 12:
                         for person in self._photo_queue.values():
                             person.pop('query_offset', None)
-                    if stored.get('retry_revision') == 11:
+                    if stored.get('retry_revision') == 12:
                         self._photo_teams.update(stored.get('teams', {}))
                     self._photo_profiles.update(stored.get('profiles', {}))
             except Exception as err:
@@ -270,11 +270,17 @@ class FootballHubAPI(FMProvider):
             _LOGGER.warning('Player submission deferred: %s', type(err).__name__)
 
     def _save_photos(self):
-        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 11, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
+        self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 12, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
-    async def _fill_photos(self, players, club=None, priority=0):
+    async def _fill_photos(self, players, club=None, priority=0, complete_squad=False):
         await self._load_photos()
         changed = False
+        shirt_counts = {}
+        if complete_squad:
+            for item in players:
+                shirt = shirt_number(item.get('number'))
+                if shirt:
+                    shirt_counts[shirt] = shirt_counts.get(shirt, 0) + 1
         for player in players:
             if not self._photo_normalize(player.get('name')):
                 continue
@@ -299,15 +305,18 @@ class FootballHubAPI(FMProvider):
             if player.get('photo') and key in self._photo_profiles:
                 continue
             old = self._photo_queue.get(key)
-            record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name'), 'number': player.get('number'), 'dob': player.get('date_of_birth')}
-            if old and old['priority'] < priority:
+            record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name'), 'number': player.get('number'), 'position': player.get('position'), 'dob': player.get('date_of_birth'), 'unique_shirt': bool(complete_squad and shirt_counts.get(shirt_number(player.get('number'))) == 1)}
+            same_club = bool(old and self._photo_club(old.get('club')) == self._photo_club(club))
+            if old and same_club and old['priority'] < priority:
                 continue
-            if old:
+            if old and same_club:
                 # A sparse leaderboard row must not discard a richer squad identity.
-                for field in ('nationality', 'full_name', 'number', 'dob'):
+                for field in ('nationality', 'full_name', 'number', 'position', 'dob'):
                     if record[field] in (None, '') and old.get(field) not in (None, ''):
                         record[field] = old[field]
-            if old and old.get('query_offset') is not None:
+                if not complete_squad and old.get('unique_shirt') and shirt_number(record['number']) == shirt_number(old.get('number')):
+                    record['unique_shirt'] = True
+            if old and same_club and old.get('query_offset') is not None:
                 record['query_offset'] = old['query_offset']
             if old != record:
                 self._photo_queue[key] = record
@@ -439,9 +448,21 @@ class FootballHubAPI(FMProvider):
         left = {photo_name(person.get(k)) for k in ('name', 'full_name')} - {''}
         right = {photo_name(candidate.get(k)) for k in ('strPlayer', 'strPlayerAlternate')} - {''}
         exact = left & right
+        shirt = shirt_number(person.get('number'))
+        same_shirt = bool(shirt and shirt == shirt_number(candidate.get('strNumber')) and person.get('unique_shirt'))
+        pos = position_group(person.get('position'))
+        same_position = bool(pos and pos == position_group(candidate.get('strPosition')))
+        # A documented and corroborated nickname may be absent from the
+        # provider's searchable names. Do not guess nickname equivalence.
+        if not exact and same_country and (same_dob or same_shirt):
+            exact = left & {photo_name(a) for a in documented_aliases(candidate)}
         if exact:
             if nation and not (same_country or british or same_dob):
-                return False
+                # A dual-national player can have different country labels.
+                # Require an exact multi-part name, a unique squad number and
+                # matching position from an independently confirmed full squad.
+                if not (any(' ' in n for n in exact) and same_shirt and same_position):
+                    return False
             # An exact full name in the confirmed club can fill sparse rows;
             # single-token names additionally need a country or matching DOB.
             return any(' ' in n for n in exact) or same_country or same_dob
@@ -513,28 +534,33 @@ class FootballHubAPI(FMProvider):
                 queries = name_queries(name, person.get('full_name'))
                 offset = int(person.get('query_offset', 0)) % max(1, len(queries))
                 queries = queries[offset:] + queries[:offset]
-                roster = await self._photo_team_roster(person.get('club'))
-                if time.monotonic() < self._photo_next:
-                    break
-                candidate = self._photo_unique(person, roster)
-                photo = photo_url(candidate) if candidate else None
-                if photo:
-                    self._remember_photo_profile(key, candidate)
                 deferred = False
-                no_image = bool(candidate and not photo)
+                no_image = False
                 completed = 0
                 looked = set()
                 hint = known_lookup_hint(name, team, nationality)
-                if not photo and hint:
+                if hint:
                     try:
                         detail, deferred = await self._photo_lookup_detail(hint)
-                        looked.add(hint)
+                        if not deferred:
+                            looked.add(hint)
                         if detail and self._photo_candidate(person, detail):
                             photo = photo_url(detail)
+                            no_image = not photo
                             if photo:
                                 self._remember_photo_profile(key, detail)
                     except Exception as err:
                         _LOGGER.debug('Optional photo hint lookup failed: %s', type(err).__name__)
+                if not photo and not deferred:
+                    roster = await self._photo_team_roster(person.get('club'))
+                    if time.monotonic() < self._photo_next:
+                        deferred = True
+                    else:
+                        candidate = self._photo_unique(person, roster)
+                        photo = photo_url(candidate) if candidate else None
+                        no_image = no_image or bool(candidate and not photo)
+                        if photo:
+                            self._remember_photo_profile(key, candidate)
                 for query in ([] if photo or deferred else queries):
                     if not self._photo_budget:
                         deferred = True
@@ -555,7 +581,7 @@ class FootballHubAPI(FMProvider):
                         if not candidate or not photo_url(candidate):
                             # Search results omit strPlayerAlternate. Hydrate one
                             # plausible same-club, same-country candidate by ID.
-                            plausible = {str(p['idPlayer']): p for p in candidates if re.fullmatch(r'[0-9]{1,12}', str(p.get('idPlayer') or '')) and team and nationality and self._photo_club(p.get('strTeam')) == team and self._photo_country(p.get('strNationality')) == nationality and photo_name(p.get('strStatus')) != 'retired'}
+                            plausible = {str(p['idPlayer']): p for p in candidates if re.fullmatch(r'[0-9]{1,12}', str(p.get('idPlayer') or '')) and team and self._photo_club(p.get('strTeam')) == team and (nationality and self._photo_country(p.get('strNationality')) == nationality or ({photo_name(person.get('name')), photo_name(person.get('full_name'))} - {''}) & {photo_name(p.get('strPlayer')), photo_name(p.get('strPlayerAlternate'))}) and photo_name(p.get('strStatus')) != 'retired'}
                             if len(plausible) == 1:
                                 sid = next(iter(plausible))
                                 if sid not in looked:
@@ -635,7 +661,7 @@ class FootballHubAPI(FMProvider):
                             "position": {1: "Goalkeeper", 2: "Defender", 3: "Midfielder", 4: "Forward"}[position],
                             "nationality": item.get("CoNm"), "photo": None,
                             "photo_full_name": " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))})
-        await self._fill_photos(players, raw.get("Nm"), photo_priority)
+        await self._fill_photos(players, raw.get("Nm"), photo_priority, complete_squad=True)
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
