@@ -22673,6 +22673,34 @@
       "full_name": "Massimo Pessina",
       "nationality": "Italy",
       "date_of_birth": "2007-12-25"
+    },
+    "ls:15614": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f4fba036ed779ecf8ce6e96c842303db.jpg",
+      "secondary_player_id": "34148090",
+      "full_name": "Lorenzo De Silvestri",
+      "nationality": "Italy",
+      "date_of_birth": "1988-05-23"
+    },
+    "ls:15700": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/09324b2aa1304f24f3e7b68cb8a07aa8.jpg",
+      "secondary_player_id": "34148472",
+      "full_name": "Federico Bernardeschi",
+      "nationality": "Italy",
+      "date_of_birth": "1994-02-16"
+    },
+    "ls:16006": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8f2bfc92204b11118136dfaf84844e0d.jpg",
+      "secondary_player_id": "34146995",
+      "full_name": "Matteo Darmian",
+      "nationality": "Italy",
+      "date_of_birth": "1989-12-02"
+    },
+    "ls:27797": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2e9ca41ed9d612f471115cfbea5291f6.jpg",
+      "secondary_player_id": "34179197",
+      "full_name": "Artem Dovbyk",
+      "nationality": "Ukraine",
+      "date_of_birth": "1997-06-21"
     }
   }
 }
