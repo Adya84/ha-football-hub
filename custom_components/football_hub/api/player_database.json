@@ -21553,6 +21553,90 @@
       "full_name": "Junior Adamu",
       "nationality": "Austria",
       "date_of_birth": "2001-06-06"
+    },
+    "ls:47717": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/73q3561741614375.jpg",
+      "secondary_player_id": "34228720",
+      "full_name": "Andrej Ilić",
+      "nationality": "Serbia",
+      "date_of_birth": "2000-04-03"
+    },
+    "ls:15477": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5aki941763639810.jpg",
+      "secondary_player_id": "34234491",
+      "full_name": "Matheo Raab",
+      "nationality": "Germany",
+      "date_of_birth": "1998-12-18"
+    },
+    "ls:6655": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mjrm2z1678465516.jpg",
+      "secondary_player_id": "34196330",
+      "full_name": "Leopold Querfeld",
+      "nationality": "Austria",
+      "date_of_birth": "2003-12-20"
+    },
+    "ls:19386": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/vyg01d1767169737.jpg",
+      "secondary_player_id": "34220625",
+      "full_name": "Zeno Van Den Bosch",
+      "nationality": "Belgium",
+      "date_of_birth": "2003-07-06"
+    },
+    "ls:6363": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9b0c6d8c9bd15d3a07ecf79c89ecddc8.jpg",
+      "secondary_player_id": "34216035",
+      "full_name": "Marin Ljubičić",
+      "nationality": "Croatia",
+      "date_of_birth": "2002-02-28"
+    },
+    "ls:15427": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6tl8vz1659534409.jpg",
+      "secondary_player_id": "34197263",
+      "full_name": "Tom Rothe",
+      "nationality": "Germany",
+      "date_of_birth": "2004-10-29"
+    },
+    "ls:55658": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/p6nb6g1741614731.jpg",
+      "secondary_player_id": "34220790",
+      "full_name": "Aljoscha Kemlein",
+      "nationality": "Germany",
+      "date_of_birth": "2004-08-02"
+    },
+    "ls:72870": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xxmzgs1763639412.jpg",
+      "secondary_player_id": "34245515",
+      "full_name": "Livan Burcu",
+      "nationality": "Germany",
+      "date_of_birth": "2004-09-28"
+    },
+    "ls:14234": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/j2ge5m1622121179.jpg",
+      "secondary_player_id": "34169320",
+      "full_name": "Christopher Trimmel",
+      "nationality": "Austria",
+      "date_of_birth": "1987-02-24"
+    },
+    "ls:14240": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fc5cmn1622035091.jpg",
+      "secondary_player_id": "34169138",
+      "full_name": "Frederik Rønnow",
+      "nationality": "Denmark",
+      "date_of_birth": "1992-08-04"
+    },
+    "ls:14241": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5s5ty41778975260.jpg",
+      "secondary_player_id": "34155232",
+      "full_name": "Rani Khedira",
+      "nationality": "Tunisia",
+      "date_of_birth": "1994-01-27"
+    },
+    "ls:14052": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/yi6mgq1578087825.jpg",
+      "secondary_player_id": "34169175",
+      "full_name": "Janik Haberer",
+      "nationality": "Germany",
+      "date_of_birth": "1994-04-02"
     }
   }
 }
