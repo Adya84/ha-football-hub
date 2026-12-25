@@ -24318,6 +24318,62 @@
       "full_name": "Pedro Gonçalves",
       "nationality": "Portugal",
       "date_of_birth": "1998-06-28"
+    },
+    "ls:15917": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2io2cm1546426935.jpg",
+      "secondary_player_id": "34164504",
+      "full_name": "Riccardo Sottil",
+      "nationality": "Italy",
+      "date_of_birth": "1999-06-03"
+    },
+    "ls:9541": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/39018cf67bb1fe00e009b40a9f168157.jpg",
+      "secondary_player_id": "34169426",
+      "full_name": "Luca Ranieri",
+      "nationality": "Italy",
+      "date_of_birth": "1999-04-23"
+    },
+    "ls:17009": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2859d3d349ba89f6d5acba2c3f8d8734.jpg",
+      "secondary_player_id": "34174347",
+      "full_name": "Marco Brescianini",
+      "nationality": "Italy",
+      "date_of_birth": "2000-01-20"
+    },
+    "ls:17653": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/b9faa77c007c5f9d43bca9182b26cf83.jpg",
+      "secondary_player_id": "34180749",
+      "full_name": "Nicolò Fagioli",
+      "nationality": "Italy",
+      "date_of_birth": "2001-02-12"
+    },
+    "ls:20306": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9302b12e51e835f2e36eed5ef9bf8d53.jpg",
+      "secondary_player_id": "34177876",
+      "full_name": "Maduka Okoye",
+      "nationality": "Nigeria",
+      "date_of_birth": "1999-08-28"
+    },
+    "ls:18676": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jsyw6r1605268398.jpg",
+      "secondary_player_id": "34172967",
+      "full_name": "Oier Zarraga",
+      "nationality": "Spain",
+      "date_of_birth": "1999-01-04"
+    },
+    "ls:18759": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/05fffab5c6acc5bc5a7cf0bd802caaf8.jpg",
+      "secondary_player_id": "34146689",
+      "full_name": "David Alaba",
+      "nationality": "Austria",
+      "date_of_birth": "1992-06-24"
+    },
+    "ls:17173": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zoraev1631817814.jpg",
+      "secondary_player_id": "34193468",
+      "full_name": "Nicolò Bertola",
+      "nationality": "Italy",
+      "date_of_birth": "2003-03-23"
     }
   }
 }
