@@ -22232,6 +22232,62 @@
       "full_name": "Juan Cabal",
       "nationality": "Colombia",
       "date_of_birth": "2001-01-08"
+    },
+    "ls:2350": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ovc2pm1770894572.jpg",
+      "secondary_player_id": "34173480",
+      "full_name": "Pape Matar Sarr",
+      "nationality": "Senegal",
+      "date_of_birth": "2002-09-14"
+    },
+    "ls:15886": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1fb3834b33c833c287ce5abd9df13b7f.jpg",
+      "secondary_player_id": "34172596",
+      "full_name": "Pierre Kalulu",
+      "nationality": "France",
+      "date_of_birth": "2000-06-05"
+    },
+    "ls:18250": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/859704e64f855f71f5617e90b9f27aad.jpg",
+      "secondary_player_id": "34194579",
+      "full_name": "Federico Gatti",
+      "nationality": "Italy",
+      "date_of_birth": "1998-06-24"
+    },
+    "ls:59525": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xnp5uz1698226958.jpg",
+      "secondary_player_id": "34220247",
+      "full_name": "Kenan Yıldız",
+      "nationality": "Turkey",
+      "date_of_birth": "2005-05-04"
+    },
+    "ls:96587": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/85ae34238c9b27819819e7d536265aaa.jpg",
+      "secondary_player_id": "34302067",
+      "full_name": "Kerim Alajbegović",
+      "nationality": "Bosnia and Herzegovina",
+      "date_of_birth": "2007-09-21"
+    },
+    "ls:15689": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c24025f1e3ede2c060936258c71c8fb9.jpg",
+      "secondary_player_id": "34162104",
+      "full_name": "Carlo Pinsoglio",
+      "nationality": "Italy",
+      "date_of_birth": "1990-03-16"
+    },
+    "ls:15697": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9623f4e2cce6b10efbfc8b3cbf6dae69.jpg",
+      "secondary_player_id": "34148059",
+      "full_name": "Daniele Rugani",
+      "nationality": "Italy",
+      "date_of_birth": "1994-07-29"
+    },
+    "ls:18436": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d2eb49d24b3c930cb9455c1fea20c5f5.jpg",
+      "secondary_player_id": "34148441",
+      "full_name": "Neto",
+      "nationality": "Brazil",
+      "date_of_birth": "1989-07-19"
     }
   }
 }
