@@ -25389,6 +25389,76 @@
       "full_name": "Thibault De Smet",
       "nationality": "Belgium",
       "date_of_birth": "1998-06-05"
+    },
+    "ls:31969": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d0a43e491f2565e23266d093e38bbde2.jpg",
+      "secondary_player_id": "34228708",
+      "full_name": "Pavel Šulc",
+      "nationality": "Czechia",
+      "date_of_birth": "2000-12-29"
+    },
+    "ls:15755": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f54f4e667fe8e8e82fb0fd8ebfffb1fe.jpg",
+      "secondary_player_id": "34180924",
+      "full_name": "Tanner Tessmann",
+      "nationality": "United States",
+      "date_of_birth": "2001-09-24"
+    },
+    "ls:1237": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3e54e930a0732447f61d26babcbf14d8.jpg",
+      "secondary_player_id": "34179001",
+      "full_name": "Mads Bidstrup",
+      "nationality": "Denmark",
+      "date_of_birth": "2001-02-25"
+    },
+    "ls:31504": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e331f88e4640186e6cbbdc4f942e6df3.jpg",
+      "secondary_player_id": "34194701",
+      "full_name": "Tyler Morton",
+      "nationality": "England",
+      "date_of_birth": "2002-10-31"
+    },
+    "ls:19935": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/263cddd2afe8ec2efa46a53fea9d3224.jpg",
+      "secondary_player_id": "34218542",
+      "full_name": "Ruben Kluivert",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2001-05-21"
+    },
+    "ls:1263": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e7b1acadd9ebffe27f9b850933462a42.jpg",
+      "secondary_player_id": "34202601",
+      "full_name": "Ernest Nuamah",
+      "nationality": "Ghana",
+      "date_of_birth": "2003-11-01"
+    },
+    "ls:45485": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/v87fgq1741868481.jpg",
+      "secondary_player_id": "34219243",
+      "full_name": "Julien Duranville",
+      "nationality": "Belgium",
+      "date_of_birth": "2006-05-05"
+    },
+    "ls:72196": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4c89171eb7f8555533c7b629e9af41ba.jpg",
+      "secondary_player_id": "34245656",
+      "full_name": "Noah Nartey",
+      "nationality": "Denmark",
+      "date_of_birth": "2005-10-05"
+    },
+    "ls:91256": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0d6e2d4782a06cd21af43a626e4cdffc.jpg",
+      "secondary_player_id": "34281212",
+      "full_name": "Lassine Diarra",
+      "nationality": "Mali",
+      "date_of_birth": "2002-11-11"
+    },
+    "ls:70990": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/295ply1769963062.jpg",
+      "secondary_player_id": "34233823",
+      "full_name": "Mohamed Ouédraogo",
+      "nationality": "Burkina Faso",
+      "date_of_birth": "2003-01-02"
     }
   }
 }
