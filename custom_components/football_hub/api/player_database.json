@@ -24500,6 +24500,34 @@
       "full_name": "Enzo Ebosse",
       "nationality": "Cameroon",
       "date_of_birth": "1999-03-11"
+    },
+    "ls:15503": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/69xmy91716618225.jpg",
+      "secondary_player_id": "34221787",
+      "full_name": "Giorgi Chakvetadze",
+      "nationality": "Georgia",
+      "date_of_birth": "1999-08-29"
+    },
+    "ls:16209": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bxsfqr1534000448.jpg",
+      "secondary_player_id": "34163661",
+      "full_name": "Nicolò Zaniolo",
+      "nationality": "Italy",
+      "date_of_birth": "1999-07-02"
+    },
+    "ls:6476": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a4b9bfe0e8ab3515d6460b1bce5432e1.jpg",
+      "secondary_player_id": "34177925",
+      "full_name": "Oumar Solet",
+      "nationality": "France",
+      "date_of_birth": "2000-02-07"
+    },
+    "ls:16585": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/uswecx1631195751.jpg",
+      "secondary_player_id": "34193291",
+      "full_name": "Alessandro Zanoli",
+      "nationality": "Italy",
+      "date_of_birth": "2000-10-03"
     }
   }
 }
