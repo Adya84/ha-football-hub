@@ -22960,6 +22960,62 @@
       "full_name": "Luca Marianucci",
       "nationality": "Italy",
       "date_of_birth": "2004-07-23"
+    },
+    "ls:3239": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ec3bba0e7403ed399298b6536926d1f0.jpg",
+      "secondary_player_id": "34155057",
+      "full_name": "Kevin De Bruyne",
+      "nationality": "Belgium",
+      "date_of_birth": "1991-06-28"
+    },
+    "ls:16197": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/735bf551df9ecad8e66236daafa75167.jpg",
+      "secondary_player_id": "34164763",
+      "full_name": "Leonardo Spinazzola",
+      "nationality": "Italy",
+      "date_of_birth": "1993-03-25"
+    },
+    "ls:16572": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/692b0bac7c0291e77d28c3088b5166e2.jpg",
+      "secondary_player_id": "34162023",
+      "full_name": "Stanislav Lobotka",
+      "nationality": "Slovakia",
+      "date_of_birth": "1994-11-25"
+    },
+    "ls:16573": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4bb72994611cce4e1228023074525ac4.jpg",
+      "secondary_player_id": "34169494",
+      "full_name": "Giovanni Di Lorenzo",
+      "nationality": "Italy",
+      "date_of_birth": "1993-08-04"
+    },
+    "ls:16574": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4pr9591702565157.jpg",
+      "secondary_player_id": "34147231",
+      "full_name": "Matteo Politano",
+      "nationality": "Italy",
+      "date_of_birth": "1993-08-03"
+    },
+    "ls:16853": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4bz3i91610358918.jpg",
+      "secondary_player_id": "34172673",
+      "full_name": "Nikita Contini Baranovsky",
+      "nationality": "Italy",
+      "date_of_birth": "1996-05-21"
+    },
+    "ls:15983": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1aaeae0f7d00745c0c3f9c8bd28dd4e6.jpg",
+      "secondary_player_id": "34172627",
+      "full_name": "Vanja Milinković-Savić",
+      "nationality": "Serbia",
+      "date_of_birth": "1997-02-20"
+    },
+    "ls:16576": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a444034706b750c9cd4f1f7322e5f725.jpg",
+      "secondary_player_id": "34163610",
+      "full_name": "Alex Meret",
+      "nationality": "Italy",
+      "date_of_birth": "1997-03-22"
     }
   }
 }
