@@ -17598,6 +17598,83 @@
       "full_name": "Diego Conde",
       "nationality": "Spain",
       "date_of_birth": "1998-10-28"
+    },
+    "ls:27816": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8f7i311702564478.jpg",
+      "secondary_player_id": "34178400",
+      "full_name": "Rodrigo Riquelme",
+      "nationality": "Spain",
+      "date_of_birth": "2000-04-02"
+    },
+    "ls:72766": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6bq6uq1723744790.jpg",
+      "secondary_player_id": "34244842",
+      "full_name": "Iker Losada",
+      "nationality": "Spain",
+      "date_of_birth": "2001-08-01"
+    },
+    "ls:6067": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/i3td7p1702563899.jpg",
+      "secondary_player_id": "34202462",
+      "full_name": "Natan",
+      "nationality": "Brazil",
+      "date_of_birth": "2001-02-06"
+    },
+    "ls:24454": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/o20ilr1751443467.jpg",
+      "secondary_player_id": "34229824",
+      "full_name": "Nelson Deossa",
+      "nationality": "Colombia",
+      "date_of_birth": "2000-02-06"
+    },
+    "ls:96972": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mma9r81764678296.jpg",
+      "secondary_player_id": "34259625",
+      "full_name": "Ángel Ortiz",
+      "nationality": "Spain",
+      "date_of_birth": "2004-07-25"
+    },
+    "ls:18762": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/n2i3eb1713734058.jpg",
+      "secondary_player_id": "34146307",
+      "full_name": "Isco",
+      "nationality": "Spain",
+      "date_of_birth": "1992-04-21"
+    },
+    "ls:18404": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/87ldtd1531053841.jpg",
+      "secondary_player_id": "34146357",
+      "full_name": "Marc Bartra",
+      "nationality": "Spain",
+      "date_of_birth": "1991-01-15"
+    },
+    "ls:27023": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/vq0i0c1498906482.jpg",
+      "secondary_player_id": "34161329",
+      "full_name": "Diego Llorente",
+      "nationality": "Spain",
+      "date_of_birth": "1993-08-16"
+    },
+    "ls:18410": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/90fxb01710840449.jpg",
+      "secondary_player_id": "34145402",
+      "full_name": "Hector Bellerin",
+      "nationality": "Spain",
+      "date_of_birth": "1995-03-19"
+    },
+    "ls:18770": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zfazg71771264430.jpg",
+      "secondary_player_id": "34160542",
+      "full_name": "Dani Ceballos",
+      "nationality": "Spain",
+      "date_of_birth": "1996-08-07"
+    },
+    "ls:18515": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8rn3871719033011.jpg",
+      "secondary_player_id": "34162096",
+      "full_name": "Giovani Lo Celso",
+      "nationality": "Argentina",
+      "date_of_birth": "1996-04-09"
     }
   }
 }
