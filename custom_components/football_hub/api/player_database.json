@@ -24787,6 +24787,20 @@
       "full_name": "Giovanni Fabbian",
       "nationality": "Italy",
       "date_of_birth": "2003-01-14"
+    },
+    "ls:62076": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3896dd16d483f9e600d04083936cbadf.jpg",
+      "secondary_player_id": "34217577",
+      "full_name": "Benjamin Cremaschi",
+      "nationality": "United States",
+      "date_of_birth": "2005-03-02"
+    },
+    "ls:24558": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/caee811716985873.jpg",
+      "secondary_player_id": "34218588",
+      "full_name": "Christian Ordoñez",
+      "nationality": "Argentina",
+      "date_of_birth": "2004-07-24"
     }
   }
 }
