@@ -26999,6 +26999,76 @@
       "full_name": "Kieran Green",
       "nationality": "England",
       "date_of_birth": "1997-06-30"
+    },
+    "ls:51": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/75me591775404557.jpg",
+      "secondary_player_id": "34216359",
+      "full_name": "Mark Shelton",
+      "nationality": "England",
+      "date_of_birth": "1996-09-12"
+    },
+    "ls:10191": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2lcljf1749208318.jpg",
+      "secondary_player_id": "34227284",
+      "full_name": "Justin Amaluzor",
+      "nationality": "England",
+      "date_of_birth": "1996-10-17"
+    },
+    "ls:7911": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dri55s1521666592.jpg",
+      "secondary_player_id": "34162358",
+      "full_name": "Charles Vernam",
+      "nationality": "England",
+      "date_of_birth": "1996-10-08"
+    },
+    "ls:4378": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kpytvm1677850082.jpg",
+      "secondary_player_id": "34203618",
+      "full_name": "Harvey Rodgers",
+      "nationality": "England",
+      "date_of_birth": "1996-10-20"
+    },
+    "ls:45095": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5jqbq01727713755.jpg",
+      "secondary_player_id": "34195893",
+      "full_name": "Remeao Andrew Hutton",
+      "nationality": "England",
+      "date_of_birth": "1998-09-28"
+    },
+    "ls:40939": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d67yao1630355246.jpg",
+      "secondary_player_id": "34179926",
+      "full_name": "Ryan Stirk",
+      "nationality": "Wales",
+      "date_of_birth": "2000-09-25"
+    },
+    "ls:62041": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e3ba751697625743.jpg",
+      "secondary_player_id": "34218272",
+      "full_name": "Dylan Duffy",
+      "nationality": "Ireland",
+      "date_of_birth": "2002-11-28"
+    },
+    "ls:69149": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/z94t3y1775056199.jpg",
+      "secondary_player_id": "34248326",
+      "full_name": "Lee Bonis",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1999-08-03"
+    },
+    "ls:34937": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bpdtwl1696967263.jpg",
+      "secondary_player_id": "34217609",
+      "full_name": "Lewis Gordon",
+      "nationality": "England",
+      "date_of_birth": "2001-02-12"
+    },
+    "ls:44581": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3cvnz11774714744.jpg",
+      "secondary_player_id": "34279075",
+      "full_name": "Alfie Pond",
+      "nationality": "England",
+      "date_of_birth": "2004-03-01"
     }
   }
 }
