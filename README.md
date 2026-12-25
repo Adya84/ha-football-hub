@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.2-blue)
+![Version](https://img.shields.io/badge/version-v0.9.5-blue)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -15,6 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
+- [What's new in v0.9.5](#whats-new-in-v095)
 - [What's new in v0.9.2](#whats-new-in-v092)
 - [What's new in v0.9.1](#whats-new-in-v091)
 - [Player photographs and shared database](#player-photographs-and-shared-database)
@@ -25,6 +26,14 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 - [Data refresh and troubleshooting](#data-refresh-and-troubleshooting)
 
 ---
+
+## What's new in v0.9.5
+
+- Corrected English League Two and verified competition links for 22 domestic leagues.
+- Club profiles, squads and managers use a consistent club identity across all 30 configured domestic leagues, with the existing shared photograph cache.
+- Club searches no longer depend on a competition identifier. Existing sources for Welsh lower-division fixtures and tables are preserved.
+- Missing upstream squad or manager data is retried rather than cached for days. Availability still depends on the provider's coverage of individual clubs.
+- Updated the dashboard version and invalidated old club-page snapshots.
 
 ## What's new in v0.9.2
 
@@ -79,7 +88,7 @@ Back up your Home Assistant configuration, install the regular release through M
 4. Open **Football Hub** in the Marketplace list and select **Install**. Complete the setup flow if it opens.
 5. Open **Football Hub** from the Home Assistant sidebar. If setup did not open automatically, follow [First-time setup](#first-time-setup).
 
-Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.2; enabling pre-releases is not required.
+Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.5; enabling pre-releases is not required.
 
 ### Home Assistant 2026.10 or older — HACS
 
@@ -288,3 +297,4 @@ This software is provided for personal, private and non-commercial use only. Red
 ## Disclaimer
 
 Football Hub is an independent Home Assistant integration. It is not affiliated with, endorsed by, sponsored by or officially connected to Home Assistant, HACS, FIFA, UEFA, any football data provider, association, competition, club, venue or broadcaster. All trademarks, competition names, club names, team names and logos remain the property of their respective owners.
+
