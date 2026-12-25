@@ -13181,6 +13181,83 @@
       "full_name": "Bruno Caicedo",
       "nationality": "Ecuador",
       "date_of_birth": "2005-01-15"
+    },
+    "ls:104964": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/trhhzu1766435433.jpg",
+      "secondary_player_id": "34420320",
+      "full_name": "Johnny Selemani",
+      "nationality": "Canada",
+      "date_of_birth": "2008-03-16"
+    },
+    "ls:8019": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/alk1hd1664990326.jpg",
+      "secondary_player_id": "34191851",
+      "full_name": "Ryan Gauld",
+      "nationality": "Scotland",
+      "date_of_birth": "1995-12-16"
+    },
+    "ls:8022": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/61d21t1725068470.jpg",
+      "secondary_player_id": "34173379",
+      "full_name": "Andrés Cubas",
+      "nationality": "Paraguay",
+      "date_of_birth": "1996-05-11"
+    },
+    "ls:23405": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/52j4k51678098881.jpg",
+      "secondary_player_id": "34180639",
+      "full_name": "Yohei Takaoka",
+      "nationality": "Japan",
+      "date_of_birth": "1996-03-16"
+    },
+    "ls:1100": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f137au1654619842.jpg",
+      "secondary_player_id": "34175892",
+      "full_name": "Emmanuel Sabbi",
+      "nationality": "Italy",
+      "date_of_birth": "1997-12-24"
+    },
+    "ls:8030": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/234moa1548349622.jpg",
+      "secondary_player_id": "34165108",
+      "full_name": "Tristan Blackmon",
+      "nationality": "United States",
+      "date_of_birth": "1996-08-12"
+    },
+    "ls:8031": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5g6raj1623330333.jpg",
+      "secondary_player_id": "34180844",
+      "full_name": "Brian White",
+      "nationality": "United States",
+      "date_of_birth": "1996-02-03"
+    },
+    "ls:10063": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/z6xiet1631110019.jpg",
+      "secondary_player_id": "34173488",
+      "full_name": "Cheikh Tidiane Sabaly",
+      "nationality": "Senegal",
+      "date_of_birth": "1999-03-04"
+    },
+    "ls:8023": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gwiswo1621863974.jpg",
+      "secondary_player_id": "34180972",
+      "full_name": "Ranko Veselinović",
+      "nationality": "Serbia",
+      "date_of_birth": "1999-03-24"
+    },
+    "ls:30931": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/qs5jq31548433419.jpg",
+      "secondary_player_id": "34165162",
+      "full_name": "Dayne St. Clair",
+      "nationality": "Canada",
+      "date_of_birth": "1997-05-09"
+    },
+    "ls:24783": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1ayny61716470192.jpg",
+      "secondary_player_id": "34218665",
+      "full_name": "Facundo Mura",
+      "nationality": "Argentina",
+      "date_of_birth": "1999-03-24"
     }
   }
 }
