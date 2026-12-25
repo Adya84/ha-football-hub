@@ -15533,6 +15533,83 @@
       "full_name": "Nectarios Triantis",
       "nationality": "Greece",
       "date_of_birth": "2003-05-11"
+    },
+    "ls:87532": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/otea2y1758121748.jpg",
+      "secondary_player_id": "34285344",
+      "full_name": "Alec Smir",
+      "nationality": "United States",
+      "date_of_birth": "1999-04-13"
+    },
+    "ls:13519": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ql134s1655899324.jpg",
+      "secondary_player_id": "34199501",
+      "full_name": "Anthony Markanich",
+      "nationality": "United States",
+      "date_of_birth": "1999-12-26"
+    },
+    "ls:61406": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/vtwcc61732612336.jpg",
+      "secondary_player_id": "34235679",
+      "full_name": "Jefferson Díaz",
+      "nationality": "Colombia",
+      "date_of_birth": "2000-12-05"
+    },
+    "ls:81704": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ayt2id1722769960.jpg",
+      "secondary_player_id": "34245549",
+      "full_name": "Cherrion Valerius",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2005-09-22"
+    },
+    "ls:110035": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/j9eacf1758124400.jpg",
+      "secondary_player_id": "34299018",
+      "full_name": "Dieng Mamadou",
+      "nationality": "Senegal",
+      "date_of_birth": "2004-02-04"
+    },
+    "ls:83437": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2d9cpy1741873208.jpg",
+      "secondary_player_id": "34248957",
+      "full_name": "Morris Duggan",
+      "nationality": "Germany",
+      "date_of_birth": "2000-10-24"
+    },
+    "ls:30914": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1ota751620727704.jpg",
+      "secondary_player_id": "34164703",
+      "full_name": "Wil Trapp",
+      "nationality": "United States",
+      "date_of_birth": "1993-01-15"
+    },
+    "ls:31835": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hz2czt1548617497.jpg",
+      "secondary_player_id": "34165261",
+      "full_name": "Kyle Duncan",
+      "nationality": "United States",
+      "date_of_birth": "1997-08-08"
+    },
+    "ls:28832": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fkygu31732612466.jpg",
+      "secondary_player_id": "34178355",
+      "full_name": "Joaquín Pereyra",
+      "nationality": "Argentina",
+      "date_of_birth": "1998-12-01"
+    },
+    "ls:24778": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/uwkede1696256275.jpg",
+      "secondary_player_id": "34220729",
+      "full_name": "Tomás Chancalay",
+      "nationality": "Argentina",
+      "date_of_birth": "1999-01-01"
+    },
+    "ls:37504": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7xo0f51742403439.jpg",
+      "secondary_player_id": "34216126",
+      "full_name": "Maurice Malone",
+      "nationality": "Germany",
+      "date_of_birth": "2000-08-17"
     }
   }
 }
