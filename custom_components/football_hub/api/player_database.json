@@ -23401,6 +23401,76 @@
       "full_name": "Dany Mota",
       "nationality": "Luxembourg",
       "date_of_birth": "1998-05-02"
+    },
+    "ls:17230": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/edcb2f12f133bc47d11a4b6b691410b8.jpg",
+      "secondary_player_id": "34200191",
+      "full_name": "Samuele Birindelli",
+      "nationality": "Italy",
+      "date_of_birth": "1999-07-19"
+    },
+    "ls:8789": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/q3n0vu1692481390.jpg",
+      "secondary_player_id": "34174557",
+      "full_name": "Michael Folorunsho",
+      "nationality": "Italy",
+      "date_of_birth": "1998-02-07"
+    },
+    "ls:2168": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gf05v71630491320.jpg",
+      "secondary_player_id": "34178287",
+      "full_name": "Ricardo Mangas",
+      "nationality": "Portugal",
+      "date_of_birth": "1998-03-19"
+    },
+    "ls:17004": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/oxgtki1612611247.jpg",
+      "secondary_player_id": "34176973",
+      "full_name": "Valentin Antov",
+      "nationality": "Bulgaria",
+      "date_of_birth": "2000-11-09"
+    },
+    "ls:17008": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0df57097eaab6d5888e136ed5b29f357.jpg",
+      "secondary_player_id": "34174270",
+      "full_name": "Andrea Colpani",
+      "nationality": "Italy",
+      "date_of_birth": "1999-05-11"
+    },
+    "ls:313": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/nbiu4j1795270023.jpg",
+      "secondary_player_id": "34169540",
+      "full_name": "Demba Thiam",
+      "nationality": "Senegal",
+      "date_of_birth": "1998-03-09"
+    },
+    "ls:20017": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lii5381679667790.jpg",
+      "secondary_player_id": "34195006",
+      "full_name": "Cyril Ngonge",
+      "nationality": "Belgium",
+      "date_of_birth": "2000-05-26"
+    },
+    "ls:16616": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1dfa41efc792230b8567fa3155b295f3.jpg",
+      "secondary_player_id": "34229848",
+      "full_name": "Mattia Felici",
+      "nationality": "Italy",
+      "date_of_birth": "2001-04-17"
+    },
+    "ls:15888": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/afbju41602959964.jpg",
+      "secondary_player_id": "34172672",
+      "full_name": "Daniel Maldini",
+      "nationality": "Italy",
+      "date_of_birth": "2001-10-11"
+    },
+    "ls:19762": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f987332b76ed20af369f8859adb42a1b.jpg",
+      "secondary_player_id": "34218045",
+      "full_name": "Alieu Fadera",
+      "nationality": "Gambia",
+      "date_of_birth": "2001-11-03"
     }
   }
 }
