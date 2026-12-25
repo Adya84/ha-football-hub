@@ -12,6 +12,7 @@ import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES, ESPN_LEAGUES
 from .ls import LSClient, LSError
+from ..competitions.competitions import COMPETITIONS
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
@@ -19,9 +20,29 @@ from homeassistant.util import dt as dt_util
 
 _LOGGER = logging.getLogger(__name__)
 LS_COMPETITIONS = {
+    # Verified against LS competition metadata; do not substitute stage IDs.
     39: (65, "England", "Premier League"),
+    40: (70, "England", "Championship"),
     41: (71, "England", "League One"),
+    42: (72, "England", "League Two"),
+    43: (123, "England", "National League"),
+    61: (68, "France", "Ligue 1"),
+    78: (67, "Germany", "Bundesliga"),
+    88: (64, "Netherlands", "Eredivisie"),
     94: (79, "Portugal", "Primeira Liga"),
+    110: (130, "Wales", "Cymru Premier"),
+    135: (77, "Italy", "Serie A"),
+    140: (75, "Spain", "LaLiga"),
+    144: (73, "Belgium", "Belgian Pro League"),
+    179: (69, "Scotland", "Scottish Premiership"),
+    180: (769, "Scotland", "Scottish Championship"),
+    181: (770, "Scotland", "Scottish League One"),
+    203: (32, "Turkiye", "Süper Lig"),
+    357: (750, "Ireland", "Premier Division"),
+    408: (291, "Northern Ireland", "Premiership"),
+    2400: (88, "Greece", "Super League 1"),
+    3010: (145, "USA", "MLS"),
+    3015: (565, "USA", "NWSL"),
     1001: (60, "Europe", "Champions League"),
     1002: (36, "Europe", "Europa League"),
     1003: (62, "Europe", "Conference League"),
@@ -104,6 +125,7 @@ class FootballHubAPI(FMProvider):
         self.ls = LSClient(hass)
         self._combined_news = CombinedNews(self.session, super().get_trending_news)
         self._ls_competitions = dict(LS_COMPETITIONS)
+        self._club_lookup_cache = {}
         self._photo_session = async_get_clientsession(hass)
         self._photo_cache = {}
         self._photo_teams = {}
@@ -626,20 +648,35 @@ class FootballHubAPI(FMProvider):
             self._photo_worker_running = False
 
     async def find_team_id(self, name: str, league_id: int):
-        """Resolve a club only when its name and country identify one team."""
-        competition = await self._ls_competition(league_id)
-        if not competition:
+        """Resolve club identity independently of the fixture/table provider."""
+        country = next((entry["country"] for entry in COMPETITIONS.values()
+                        if str(entry["league_id"]) == str(league_id)), None)
+        if not country or country == "Europe":
             return None
+        aliases = {"united states": "usa", "united states of america": "usa",
+                   "türkiye": "turkey", "turkiye": "turkey",
+                   "republic of ireland": "ireland"}
+        def canonical_country(value):
+            value = str(value or "").strip().casefold()
+            return aliases.get(value, value)
+        name_key = name.strip().casefold()
+        country = canonical_country(country)
+        key = (str(league_id), name_key)
+        cached = self._club_lookup_cache.get(key)
+        if cached and cached[0] > time.monotonic():
+            return cached[1]
         try:
             payload = await self.ls.search_teams(name)
         except LSError:
+            self._club_lookup_cache[key] = (time.monotonic() + 300, None)
             return None
-        country = competition[1].casefold()
-        matches = [team for team in payload.get("Teams", [])
-                   if str(team.get("Nm") or "").casefold() == name.casefold()
-                   and str(team.get("CoNm") or "").casefold() == country
-                   and team.get("ID")]
-        return f"ls:{matches[0]['ID']}" if len(matches) == 1 else None
+        matches = {str(team["ID"]) for team in payload.get("Teams", [])
+                   if str(team.get("Nm") or "").strip().casefold() == name_key
+                   and canonical_country(team.get("CoNm")) == country
+                   and team.get("national") is not True and team.get("ID")}
+        result = f"ls:{next(iter(matches))}" if len(matches) == 1 else None
+        self._club_lookup_cache[key] = (time.monotonic() + (86400 if result else 300), result)
+        return result
 
     async def get_squad(self, team_id, photo_priority=0):
         if not str(team_id).startswith("ls:"):
@@ -652,23 +689,28 @@ class FootballHubAPI(FMProvider):
             return []
         players = []
         for item in raw.get("Ps", []):
-            position = item.get("PosA") or item.get("Pos")
-            if position not in (1, 2, 3, 4):
+            position = str(item.get("PosA") or item.get("Pos") or "")
+            if position not in ("1", "2", "3", "4"):
                 continue
             name = item.get("Pnm") or " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))
             if not name:
                 continue
             players.append({"id": f"ls:{item['Aid']}" if item.get("Aid") else None,
                             "name": name, "number": item.get("Snu"),
-                            "position": {1: "Goalkeeper", 2: "Defender", 3: "Midfielder", 4: "Forward"}[position],
+                            "position": {"1": "Goalkeeper", "2": "Defender", "3": "Midfielder", "4": "Forward"}[position],
                             "nationality": item.get("CoNm"), "photo": None,
                             "photo_full_name": " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))})
+        if not players:
+            return []
         await self._fill_photos(players, raw.get("Nm"), photo_priority)
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
     async def _ls_competition(self, league_id):
         league_id = int(league_id)
+        # Cymru North/South fixtures and tables remain with All Wales Sport.
+        if league_id in (111, 112):
+            return None
         if league_id in self._ls_competitions:
             return self._ls_competitions[league_id]
         countries = {"ENG":"England","SCO":"Scotland","WAL":"Wales","NIR":"Northern Ireland","IRL":"Ireland","USA":"USA","ESP":"Spain","GER":"Germany","ITA":"Italy","FRA":"France","NED":"Netherlands","POR":"Portugal","BEL":"Belgium","TUR":"Turkey","GRE":"Greece"}
@@ -920,7 +962,7 @@ class FootballHubAPI(FMProvider):
             raw = await self.ls.team(str(team_id).split(":", 1)[1])
         except LSError:
             return []
-        if not raw.get("ID") or not raw.get("Nm"):
+        if str(raw.get("ID")) != str(team_id).split(":", 1)[1] or not raw.get("Nm"):
             return []
         team = _team(raw)
         team.update({"code": raw.get("Abr"), "country": raw.get("CoNm"), "founded": None})
@@ -1000,4 +1042,5 @@ class FootballHubAPI(FMProvider):
             raw = {}
         return {"trophies": [], "league_history": [], "coach_history": [],
                 "team_colours": {key: raw[key] for key in ("firstColor", "secondColor") if raw.get(key)}}
+
 
