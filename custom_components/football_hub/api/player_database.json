@@ -28049,6 +28049,83 @@
       "full_name": "Sam Beckwith",
       "nationality": "England",
       "date_of_birth": "2001-12-11"
+    },
+    "ls:44448": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/27ya1z1793187764.jpg",
+      "secondary_player_id": "34227245",
+      "full_name": "Daniel Moss",
+      "nationality": "England",
+      "date_of_birth": "2000-11-04"
+    },
+    "ls:99006": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a93o961781524276.jpg",
+      "secondary_player_id": "34296537",
+      "full_name": "Zain Silcott-Duberry",
+      "nationality": "England",
+      "date_of_birth": "2005-07-09"
+    },
+    "ls:34244": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/sv30nn1697807798.jpg",
+      "secondary_player_id": "34222114",
+      "full_name": "Babajide Adeeko",
+      "nationality": "Ireland",
+      "date_of_birth": "2003-04-03"
+    },
+    "ls:54351": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/z9fa3s1793189499.jpg",
+      "secondary_player_id": "34227471",
+      "full_name": "Casey Pettit",
+      "nationality": "England",
+      "date_of_birth": "2002-10-15"
+    },
+    "ls:54386": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c11a6g1724504929.jpg",
+      "secondary_player_id": "34235101",
+      "full_name": "Bryant Akono Bilongo",
+      "nationality": "England",
+      "date_of_birth": "2001-09-15"
+    },
+    "ls:38091": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/sjf9et1793189264.jpg",
+      "secondary_player_id": "34259221",
+      "full_name": "Sam Waller",
+      "nationality": "England",
+      "date_of_birth": "2003-09-09"
+    },
+    "ls:41713": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1dyoxm1506371297.jpg",
+      "secondary_player_id": "34148793",
+      "full_name": "Jamie Paterson",
+      "nationality": "England",
+      "date_of_birth": "1991-12-20"
+    },
+    "ls:29879": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3fsp8r1538938110.jpg",
+      "secondary_player_id": "34161656",
+      "full_name": "Ian Henderson",
+      "nationality": "England",
+      "date_of_birth": "1985-01-24"
+    },
+    "ls:38497": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2lg71s1631039326.jpg",
+      "secondary_player_id": "34159076",
+      "full_name": "Aden Flint",
+      "nationality": "England",
+      "date_of_birth": "1989-07-11"
+    },
+    "ls:44387": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xjb53x1511619801.jpg",
+      "secondary_player_id": "34148869",
+      "full_name": "Ethan Ebanks-Landell",
+      "nationality": "England",
+      "date_of_birth": "1992-12-16"
+    },
+    "ls:148": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/nlsxw01561978962.jpg",
+      "secondary_player_id": "34161500",
+      "full_name": "Jamie Allen",
+      "nationality": "England",
+      "date_of_birth": "1995-01-29"
     }
   }
 }
