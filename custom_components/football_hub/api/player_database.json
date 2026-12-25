@@ -26838,6 +26838,76 @@
       "full_name": "Logan Dobbs",
       "nationality": "England",
       "date_of_birth": "2006-09-21"
+    },
+    "ls:7465": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1n1xy01535813675.jpg",
+      "secondary_player_id": "34163942",
+      "full_name": "Omar Beckles",
+      "nationality": "Grenada",
+      "date_of_birth": "1991-10-25"
+    },
+    "ls:670": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/smdxnq1506625762.jpg",
+      "secondary_player_id": "34145369",
+      "full_name": "Kadeem Harris",
+      "nationality": "England",
+      "date_of_birth": "1993-06-08"
+    },
+    "ls:45040": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wlmrjv1511439147.jpg",
+      "secondary_player_id": "34148760",
+      "full_name": "Tom Eaves",
+      "nationality": "England",
+      "date_of_birth": "1991-12-04"
+    },
+    "ls:39218": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cd16811549903223.jpg",
+      "secondary_player_id": "34157169",
+      "full_name": "Gareth Ainsworth",
+      "nationality": "England",
+      "date_of_birth": "1973-05-10"
+    },
+    "ls:32042": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/pujk2x1511364201.jpg",
+      "secondary_player_id": "34159115",
+      "full_name": "Bradley Dack",
+      "nationality": "England",
+      "date_of_birth": "1993-12-31"
+    },
+    "ls:10243": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fcnenr1608472035.jpg",
+      "secondary_player_id": "34173833",
+      "full_name": "Liam Gordon",
+      "nationality": "Scotland",
+      "date_of_birth": "1996-01-26"
+    },
+    "ls:53409": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/yra4221727722541.jpg",
+      "secondary_player_id": "34222273",
+      "full_name": "Armani Little",
+      "nationality": "England",
+      "date_of_birth": "1997-04-05"
+    },
+    "ls:39397": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/uxv0ik1697104583.jpg",
+      "secondary_player_id": "34215890",
+      "full_name": "James Brophy",
+      "nationality": "England",
+      "date_of_birth": "1994-07-25"
+    },
+    "ls:39233": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/74xbdj1609758153.jpg",
+      "secondary_player_id": "34163979",
+      "full_name": "Nick Freeman",
+      "nationality": "England",
+      "date_of_birth": "1995-11-07"
+    },
+    "ls:6126": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/27e3cm1631824280.jpg",
+      "secondary_player_id": "34178215",
+      "full_name": "Robbie McKenzie",
+      "nationality": "England",
+      "date_of_birth": "1998-09-25"
     }
   }
 }
