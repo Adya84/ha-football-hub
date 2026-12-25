@@ -14063,6 +14063,76 @@
       "full_name": "Nick Fernandez",
       "nationality": "United States",
       "date_of_birth": "2001-12-22"
+    },
+    "ls:13534": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dtb2zg1643035167.jpg",
+      "secondary_player_id": "34184206",
+      "full_name": "Earl Edwards Jr.",
+      "nationality": "United States",
+      "date_of_birth": "1992-01-24"
+    },
+    "ls:29927": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hua67s1597853281.jpg",
+      "secondary_player_id": "34155229",
+      "full_name": "Timo Werner",
+      "nationality": "Germany",
+      "date_of_birth": "1996-03-06"
+    },
+    "ls:21414": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hkyn251709818865.jpg",
+      "secondary_player_id": "34217350",
+      "full_name": "Vítor Costa",
+      "nationality": "Brazil",
+      "date_of_birth": "1994-07-01"
+    },
+    "ls:15317": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4r0sby1772393040.jpg",
+      "secondary_player_id": "34161539",
+      "full_name": "Angus Gunn",
+      "nationality": "Scotland",
+      "date_of_birth": "1996-01-22"
+    },
+    "ls:16486": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2phlt41546256823.jpg",
+      "secondary_player_id": "34161530",
+      "full_name": "Ronaldo Vieira",
+      "nationality": "England",
+      "date_of_birth": "1998-07-19"
+    },
+    "ls:14192": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wdfk041585493309.jpg",
+      "secondary_player_id": "34169194",
+      "full_name": "Eduard Löwen",
+      "nationality": "Germany",
+      "date_of_birth": "1998-01-28"
+    },
+    "ls:10496": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3ysk4e1691355502.jpg",
+      "secondary_player_id": "34173792",
+      "full_name": "Ian Harkes",
+      "nationality": "England",
+      "date_of_birth": "1995-03-30"
+    },
+    "ls:7665": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/37575g1621861100.jpg",
+      "secondary_player_id": "34179912",
+      "full_name": "Paul Marie",
+      "nationality": "France",
+      "date_of_birth": "1995-03-24"
+    },
+    "ls:5662": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c3tfa51767970356.jpg",
+      "secondary_player_id": "34219157",
+      "full_name": "Lucas Halter",
+      "nationality": "Brazil",
+      "date_of_birth": "2000-05-02"
+    },
+    "ls:28371": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9743ss1684400106.jpg",
+      "secondary_player_id": "34218464",
+      "full_name": "Ibrahim Aliyu",
+      "nationality": "Nigeria",
+      "date_of_birth": "2002-01-16"
     }
   }
 }
