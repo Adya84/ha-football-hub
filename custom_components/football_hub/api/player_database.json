@@ -21973,6 +21973,97 @@
       "full_name": "John Stones",
       "nationality": "England",
       "date_of_birth": "1994-05-28"
+    },
+    "ls:16015": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ccd83a86164fe77237cb572edc67baed.jpg",
+      "secondary_player_id": "34155404",
+      "full_name": "Hakan Çalhanoğlu",
+      "nationality": "Turkey",
+      "date_of_birth": "1994-02-08"
+    },
+    "ls:16571": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/83c642e2df30dce9101831654d64cff6.jpg",
+      "secondary_player_id": "34163619",
+      "full_name": "Piotr Zieliński",
+      "nationality": "Poland",
+      "date_of_birth": "1994-05-20"
+    },
+    "ls:17148": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/abhqpq1546699343.jpg",
+      "secondary_player_id": "34148284",
+      "full_name": "Ivan Provedel",
+      "nationality": "Italy",
+      "date_of_birth": "1994-03-17"
+    },
+    "ls:16958": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5hcw3p1546191850.jpg",
+      "secondary_player_id": "34147101",
+      "full_name": "Raffaele Di Gennaro",
+      "nationality": "Italy",
+      "date_of_birth": "1993-10-03"
+    },
+    "ls:15415": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/rkw8nb1703327216.jpg",
+      "secondary_player_id": "34162132",
+      "full_name": "Manuel Akanji",
+      "nationality": "Switzerland",
+      "date_of_birth": "1995-07-19"
+    },
+    "ls:16019": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/914e83408eba6d95cf1583505d4ccb90.jpg",
+      "secondary_player_id": "34147121",
+      "full_name": "Federico Dimarco",
+      "nationality": "Italy",
+      "date_of_birth": "1997-11-10"
+    },
+    "ls:16021": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mnj6hw1546611238.jpg",
+      "secondary_player_id": "34148307",
+      "full_name": "Nicolo Barella",
+      "nationality": "Italy",
+      "date_of_birth": "1997-02-07"
+    },
+    "ls:15385": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/36hwgb1660764260.jpg",
+      "secondary_player_id": "34163434",
+      "full_name": "Benjamin Pavard",
+      "nationality": "France",
+      "date_of_birth": "1996-03-28"
+    },
+    "ls:13831": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4fecaec5d941e1daef35675f8455dcba.jpg",
+      "secondary_player_id": "34169231",
+      "full_name": "Marcus Thuram",
+      "nationality": "France",
+      "date_of_birth": "1997-08-06"
+    },
+    "ls:16025": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/313453e7ffb4f7eb75433d004beeea5c.jpg",
+      "secondary_player_id": "34164252",
+      "full_name": "Lautaro Martínez",
+      "nationality": "Argentina",
+      "date_of_birth": "1997-08-22"
+    },
+    "ls:16192": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/08afdb442308d1af2edf191fde645cea.jpg",
+      "secondary_player_id": "34154870",
+      "full_name": "Henrikh Mkhitaryan",
+      "nationality": "Armenia",
+      "date_of_birth": "1989-01-21"
+    },
+    "ls:28463": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/91ab95624aaa5124035f92915c9ca5b6.jpg",
+      "secondary_player_id": "34172294",
+      "full_name": "Josep Martínez",
+      "nationality": "Spain",
+      "date_of_birth": "1998-05-27"
+    },
+    "ls:16026": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/b6199b56a64d01f0115a024a8127890f.jpg",
+      "secondary_player_id": "34169455",
+      "full_name": "Alessandro Bastoni",
+      "nationality": "Italy",
+      "date_of_birth": "1999-04-13"
     }
   }
 }
