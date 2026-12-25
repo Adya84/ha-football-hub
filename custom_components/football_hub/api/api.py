@@ -13,7 +13,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES, ESPN_LEAGUES
 from .ls import LSClient, LSError
 from ..competitions.competitions import COMPETITIONS
-from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
+from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint, club_match_key, candidate_name_hint)
 from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
 from homeassistant.util import dt as dt_util
@@ -163,13 +163,7 @@ class FootballHubAPI(FMProvider):
 
     @staticmethod
     def _photo_club(value):
-        parts = photo_name(value).split()
-        while parts and parts[0] in {"fc", "afc", "cf", "sc"}:
-            parts.pop(0)
-        while parts and parts[-1] in {"fc", "afc", "cf", "sc"}:
-            parts.pop()
-        name = ' '.join(parts)
-        return {"wolves": "wolverhampton wanderers", "wolverhampton": "wolverhampton wanderers", "brighton": "brighton hove albion", "brighton and hove albion": "brighton hove albion", "man utd": "manchester united", "man united": "manchester united", "man city": "manchester city", "newcastle": "newcastle united", "spurs": "tottenham hotspur", "tottenham": "tottenham hotspur", "west ham": "west ham united"}.get(name, name)
+        return club_match_key(value)
 
     def _photo_key(self, player, club=None):
         return json.dumps(['player', str(player['id'])] if player.get('id') else ['name', self._photo_normalize(player.get('name')), self._photo_normalize(player.get('nationality')), self._photo_normalize(club)], ensure_ascii=False)
@@ -432,19 +426,30 @@ class FootballHubAPI(FMProvider):
         try:
             team_id = stored.get('id')
             if not team_id:
-                self._photo_budget -= 1
-                async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchteams.php', params={'t': team}, timeout=5) as response:
-                    if response.status == 429:
-                        self._photo_next = time.monotonic() + 60
+                teams = []
+                queries = list(dict.fromkeys(str(q).strip() for q in (club, team) if q))
+                seen = set()
+                for query in queries:
+                    if query.casefold() in seen:
+                        continue
+                    seen.add(query.casefold())
+                    if not self._photo_budget:
                         return []
-                    if response.status != 200:
-                        raise ValueError('Team lookup failed')
-                    data = await response.json()
-                teams = [t for t in (data.get('teams') or []) if t.get('strSport') == 'Soccer' and self._photo_club(t.get('strTeam')) == team and t.get('idTeam')]
+                    self._photo_budget -= 1
+                    async with self._photo_session.get('https://www.thesportsdb.com/api/v1/json/123/searchteams.php', params={'t': query}, timeout=5) as response:
+                        if response.status == 429:
+                            self._photo_next = time.monotonic() + 60
+                            return []
+                        if response.status != 200:
+                            raise ValueError('Team lookup failed')
+                        data = await response.json()
+                    teams = {str(t['idTeam']): t for t in (data.get('teams') or []) if t.get('strSport') == 'Soccer' and self._photo_club(t.get('strTeam')) == team and t.get('idTeam')}
+                    if teams:
+                        break
                 _LOGGER.debug('Photo team search: club=%s exact_matches=%s', club, len(teams))
                 if len(teams) != 1:
                     raise ValueError('Team not uniquely matched')
-                team_id = teams[0]['idTeam']
+                team_id = next(iter(teams))
                 self._photo_teams[team] = {'id': team_id}
             if not self._photo_budget:
                 return []
@@ -575,6 +580,10 @@ class FootballHubAPI(FMProvider):
                 completed = 0
                 looked = set()
                 hint = known_lookup_hint(name, team, nationality)
+                # A confirmed roster identity can have a populated full profile
+                # even if its compact roster response has no photo.
+                if not photo and candidate:
+                    hint = str(candidate['idPlayer'])
                 if not photo and hint:
                     try:
                         detail, deferred = await self._photo_lookup_detail(hint)
@@ -605,7 +614,7 @@ class FootballHubAPI(FMProvider):
                         if not candidate or not photo_url(candidate):
                             # Search results omit strPlayerAlternate. Hydrate one
                             # plausible same-club, same-country candidate by ID.
-                            plausible = {str(p['idPlayer']): p for p in candidates if re.fullmatch(r'[0-9]{1,12}', str(p.get('idPlayer') or '')) and team and nationality and self._photo_club(p.get('strTeam')) == team and self._photo_country(p.get('strNationality')) == nationality and photo_name(p.get('strStatus')) != 'retired'}
+                            plausible = {str(p['idPlayer']): p for p in candidates if re.fullmatch(r'[0-9]{1,12}', str(p.get('idPlayer') or '')) and team and nationality and self._photo_club(p.get('strTeam')) == team and self._photo_country(p.get('strNationality')) == nationality and photo_name(p.get('strStatus')) != 'retired' and any(candidate_name_hint(person.get(k), p.get(field)) for k in ('name', 'full_name') for field in ('strPlayer', 'strPlayerAlternate'))}
                             if len(plausible) == 1:
                                 sid = next(iter(plausible))
                                 if sid not in looked:
@@ -1042,5 +1051,6 @@ class FootballHubAPI(FMProvider):
             raw = {}
         return {"trophies": [], "league_history": [], "coach_history": [],
                 "team_colours": {key: raw[key] for key in ("firstColor", "secondColor") if raw.get(key)}}
+
 
 
