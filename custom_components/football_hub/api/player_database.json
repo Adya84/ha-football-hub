@@ -29281,6 +29281,27 @@
       "full_name": "Luke Armstrong",
       "nationality": "England",
       "date_of_birth": "1996-07-02"
+    },
+    "ls:50086": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/w6rq5m1697198821.jpg",
+      "secondary_player_id": "34220432",
+      "full_name": "Thomas Bradbury",
+      "nationality": "England",
+      "date_of_birth": "1998-02-27"
+    },
+    "ls:18206": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e5xeak1628708221.jpg",
+      "secondary_player_id": "34192494",
+      "full_name": "Ethan Bristow",
+      "nationality": "Saint Kitts and Nevis",
+      "date_of_birth": "2001-11-27"
+    },
+    "ls:1870": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/87m47b1575132744.jpg",
+      "secondary_player_id": "34168477",
+      "full_name": "Simon Weaver",
+      "nationality": "England",
+      "date_of_birth": "1977-12-20"
     }
   }
 }
