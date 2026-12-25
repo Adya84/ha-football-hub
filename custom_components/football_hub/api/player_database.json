@@ -29106,6 +29106,69 @@
       "full_name": "Tom Nichols",
       "nationality": "England",
       "date_of_birth": "1993-08-28"
+    },
+    "ls:69765": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/h1i9w71545385524.jpg",
+      "secondary_player_id": "34157714",
+      "full_name": "Ollie Palmer",
+      "nationality": "England",
+      "date_of_birth": "1992-01-21"
+    },
+    "ls:79": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fh7qjm1544558179.jpg",
+      "secondary_player_id": "34163782",
+      "full_name": "James Ball",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1995-12-01"
+    },
+    "ls:11235": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kq37hc1734784564.jpg",
+      "secondary_player_id": "34227722",
+      "full_name": "Jack Thomson",
+      "nationality": "Scotland",
+      "date_of_birth": "2000-01-20"
+    },
+    "ls:36420": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dpm0wt1633102607.jpg",
+      "secondary_player_id": "34193794",
+      "full_name": "Lewis Ward",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1997-03-05"
+    },
+    "ls:40269": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dfl23c1674729983.jpg",
+      "secondary_player_id": "34176391",
+      "full_name": "Matty Virtue",
+      "nationality": "England",
+      "date_of_birth": "1997-05-02"
+    },
+    "ls:44449": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6hbbv61545304072.jpg",
+      "secondary_player_id": "34163646",
+      "full_name": "Harry Smith",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1995-05-18"
+    },
+    "ls:11481": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/g1j05m1675091425.jpg",
+      "secondary_player_id": "34193420",
+      "full_name": "Daniel Butterworth",
+      "nationality": "England",
+      "date_of_birth": "1999-09-14"
+    },
+    "ls:93085": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/k1787c1792492270.jpg",
+      "secondary_player_id": "34288256",
+      "full_name": "Adrian Akande",
+      "nationality": "Nigeria",
+      "date_of_birth": "2003-10-22"
+    },
+    "ls:72065": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/whgbj11774530604.jpg",
+      "secondary_player_id": "34222322",
+      "full_name": "Jake Leake",
+      "nationality": "England",
+      "date_of_birth": "2003-02-20"
     }
   }
 }
