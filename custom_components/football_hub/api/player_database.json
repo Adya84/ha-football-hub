@@ -26180,6 +26180,76 @@
       "full_name": "Robert Dickie",
       "nationality": "England",
       "date_of_birth": "1996-03-03"
+    },
+    "ls:6912": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c1077fe8232a958c7f62cbc7aad0586c.jpg",
+      "secondary_player_id": "34159027",
+      "full_name": "Benjamin Whiteman",
+      "nationality": "England",
+      "date_of_birth": "1996-06-17"
+    },
+    "ls:29111": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3hl4r91697229306.jpg",
+      "secondary_player_id": "34218273",
+      "full_name": "Rob Street",
+      "nationality": "England",
+      "date_of_birth": "2001-09-26"
+    },
+    "ls:31866": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wij6z91772370212.jpg",
+      "secondary_player_id": "34145741",
+      "full_name": "James Ward-Prowse",
+      "nationality": "England",
+      "date_of_birth": "1994-11-01"
+    },
+    "ls:10639": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5dcd9874304f74c73563d80c76f5dd9b.jpg",
+      "secondary_player_id": "34227680",
+      "full_name": "Joshua Edwards",
+      "nationality": "Scotland",
+      "date_of_birth": "2000-05-27"
+    },
+    "ls:98161": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/urfgpx1774452666.jpg",
+      "secondary_player_id": "34293561",
+      "full_name": "Tom Wilson-Brown",
+      "nationality": "England",
+      "date_of_birth": "2004-10-05"
+    },
+    "ls:49262": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/s4opd71753125032.jpg",
+      "secondary_player_id": "34235053",
+      "full_name": "Joshua Keeley",
+      "nationality": "Ireland",
+      "date_of_birth": "2003-05-17"
+    },
+    "ls:1205": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9g16zh1557409963.jpg",
+      "secondary_player_id": "34145407",
+      "full_name": "Jack Wilshere",
+      "nationality": "England",
+      "date_of_birth": "1992-01-01"
+    },
+    "ls:10650": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lnjf8b1791457212.jpg",
+      "secondary_player_id": "34145411",
+      "full_name": "Aaron Ramsey",
+      "nationality": "Wales",
+      "date_of_birth": "1990-12-26"
+    },
+    "ls:96547": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/46f53260cd64e8ba8b215bf3aae16f17.jpg",
+      "secondary_player_id": "34439313",
+      "full_name": "Tom Hounsell",
+      "nationality": "England",
+      "date_of_birth": "1990-02-09"
+    },
+    "ls:44459": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/b641888cfe8ea66ab1f3df13b48797d6.jpg",
+      "secondary_player_id": "34348836",
+      "full_name": "Alexander Mitchell",
+      "nationality": "England",
+      "date_of_birth": "2001-10-07"
     }
   }
 }
