@@ -21,6 +21,7 @@ _LOGGER = logging.getLogger(__name__)
 LS_COMPETITIONS = {
     39: (65, "England", "Premier League"),
     41: (71, "England", "League One"),
+    42: (72, "England", "League Two"),
     94: (79, "Portugal", "Primeira Liga"),
     1001: (60, "Europe", "Champions League"),
     1002: (36, "Europe", "Europa League"),
