@@ -17276,6 +17276,83 @@
       "full_name": "Anthony Gordon",
       "nationality": "England",
       "date_of_birth": "2001-02-24"
+    },
+    "ls:18452": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mc6fd21779730502.jpg",
+      "secondary_player_id": "34172241",
+      "full_name": "Eric García",
+      "nationality": "Spain",
+      "date_of_birth": "2001-01-09"
+    },
+    "ls:6481": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/51zta91784803817.jpg",
+      "secondary_player_id": "34171982",
+      "full_name": "Karim Adeyemi",
+      "nationality": "Germany",
+      "date_of_birth": "2002-01-18"
+    },
+    "ls:18780": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5w5ge71771264039.jpg",
+      "secondary_player_id": "34172275",
+      "full_name": "Eduardo Camavinga",
+      "nationality": "France",
+      "date_of_birth": "2002-11-10"
+    },
+    "ls:15423": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/rfg8xd1771263826.jpg",
+      "secondary_player_id": "34171882",
+      "full_name": "Jude Bellingham",
+      "nationality": "England",
+      "date_of_birth": "2003-06-29"
+    },
+    "ls:27786": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/77qzkw1771264102.jpg",
+      "secondary_player_id": "34216135",
+      "full_name": "Álvaro Carreras",
+      "nationality": "Spain",
+      "date_of_birth": "2003-03-23"
+    },
+    "ls:9130": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gbhpsa1771264927.jpg",
+      "secondary_player_id": "34227523",
+      "full_name": "Dean Huijsen",
+      "nationality": "Spain",
+      "date_of_birth": "2005-04-14"
+    },
+    "ls:56307": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7tn5xc1724608312.jpg",
+      "secondary_player_id": "34219641",
+      "full_name": "Endrick",
+      "nationality": "Brazil",
+      "date_of_birth": "2006-07-21"
+    },
+    "ls:92377": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/eo3w4p1771262889.jpg",
+      "secondary_player_id": "34247016",
+      "full_name": "Raúl Asencio",
+      "nationality": "Spain",
+      "date_of_birth": "2003-02-13"
+    },
+    "ls:82891": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0vnwj81788114523.jpg",
+      "secondary_player_id": "34258379",
+      "full_name": "Carlos Espí",
+      "nationality": "Spain",
+      "date_of_birth": "2005-07-24"
+    },
+    "ls:18761": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/54zonn1779039115.jpg",
+      "secondary_player_id": "34145514",
+      "full_name": "Thibaut Courtois",
+      "nationality": "Belgium",
+      "date_of_birth": "1992-05-11"
+    },
+    "ls:108883": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cpjnb31765999430.jpg",
+      "secondary_player_id": "34420122",
+      "full_name": "Thiago Pitarch",
+      "nationality": "Spain",
+      "date_of_birth": "2007-08-03"
     }
   }
 }
