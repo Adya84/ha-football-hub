@@ -26250,6 +26250,55 @@
       "full_name": "Alexander Mitchell",
       "nationality": "England",
       "date_of_birth": "2001-10-07"
+    },
+    "ls:81450": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/joph2k1707658620.jpg",
+      "secondary_player_id": "34148928",
+      "full_name": "Martin Paterson",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1987-05-13"
+    },
+    "ls:41708": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a660f15b2ad752b1d9450533c0cf302d.jpg",
+      "secondary_player_id": "34147802",
+      "full_name": "Russell Martin",
+      "nationality": "Scotland",
+      "date_of_birth": "1986-01-04"
+    },
+    "ls:98150": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d0a6b7620e5e1416a181b18120009334.jpg",
+      "secondary_player_id": "34259340",
+      "full_name": "Ra'ees Bangura-Williams",
+      "nationality": "England",
+      "date_of_birth": "2005-04-18"
+    },
+    "ls:6109": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/930c9a4d686325d1a31f826fa1e8ac7e.jpg",
+      "secondary_player_id": "34165557",
+      "full_name": "Neil Harris",
+      "nationality": "England",
+      "date_of_birth": "1977-07-12"
+    },
+    "ls:29878": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7cbca56cdde15f3ba6f0d20e14a220c9.jpg",
+      "secondary_player_id": "34167274",
+      "full_name": "Gary Bowyer",
+      "nationality": "England",
+      "date_of_birth": "1971-06-26"
+    },
+    "ls:31197": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1a5c53743523ea10341b00572acb4efc.jpg",
+      "secondary_player_id": "34224059",
+      "full_name": "Ollie O'Neill",
+      "nationality": "Ireland",
+      "date_of_birth": "2003-01-08"
+    },
+    "ls:44435": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3ede3612dd8ec96e44375bd7ada37e12.jpg",
+      "secondary_player_id": "34167678",
+      "full_name": "Richie Wellens",
+      "nationality": "England",
+      "date_of_birth": "1980-03-26"
     }
   }
 }
