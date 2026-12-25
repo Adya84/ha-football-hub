@@ -23219,6 +23219,55 @@
       "full_name": "Eray Cömert",
       "nationality": "Switzerland",
       "date_of_birth": "1998-02-04"
+    },
+    "ls:16274": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c55cda96839ca5904ff2ee8491b36fe9.jpg",
+      "secondary_player_id": "34172386",
+      "full_name": "Ardian Ismajli",
+      "nationality": "Albania",
+      "date_of_birth": "1996-09-30"
+    },
+    "ls:15989": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f1kb3w1534020391.jpg",
+      "secondary_player_id": "34162170",
+      "full_name": "Pietro Pellegri",
+      "nationality": "Italy",
+      "date_of_birth": "2001-03-17"
+    },
+    "ls:28358": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jwtvi91777707089.jpg",
+      "secondary_player_id": "34221297",
+      "full_name": "Sandro Kulenović",
+      "nationality": "Croatia",
+      "date_of_birth": "1999-12-04"
+    },
+    "ls:19993": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ad65e56e5b3b47314c2f89c35f7732e7.jpg",
+      "secondary_player_id": "34170375",
+      "full_name": "Zakaria Aboukhlal",
+      "nationality": "Morocco",
+      "date_of_birth": "2000-02-18"
+    },
+    "ls:39883": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0f917004e698919bfc8845f185c4cccf.jpg",
+      "secondary_player_id": "34216899",
+      "full_name": "Saúl Coco",
+      "nationality": "Equatorial Guinea",
+      "date_of_birth": "1999-02-09"
+    },
+    "ls:24321": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3798an1716668185.jpg",
+      "secondary_player_id": "34231625",
+      "full_name": "Exequiel Zeballos",
+      "nationality": "Argentina",
+      "date_of_birth": "2002-04-24"
+    },
+    "ls:4122": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dadf9b057ce9bc8901538bd17f6fdc6e.jpg",
+      "secondary_player_id": "34176186",
+      "full_name": "Noel Törnqvist",
+      "nationality": "Sweden",
+      "date_of_birth": "2002-02-01"
     }
   }
 }
