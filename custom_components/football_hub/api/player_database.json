@@ -23142,6 +23142,83 @@
       "full_name": "Cesare Casadei",
       "nationality": "Italy",
       "date_of_birth": "2003-01-10"
+    },
+    "ls:58741": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/54dfeadc4fd36e22021568cb61331477.jpg",
+      "secondary_player_id": "34215765",
+      "full_name": "Gvidas Gineitis",
+      "nationality": "Lithuania",
+      "date_of_birth": "2004-04-15"
+    },
+    "ls:73084": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dl5r9u1724840270.jpg",
+      "secondary_player_id": "34228912",
+      "full_name": "Pietro Comuzzo",
+      "nationality": "Italy",
+      "date_of_birth": "2005-02-20"
+    },
+    "ls:67536": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9hxy091795104477.jpg",
+      "secondary_player_id": "34296645",
+      "full_name": "Diego Mascardi",
+      "nationality": "Italy",
+      "date_of_birth": "2006-09-26"
+    },
+    "ls:87649": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/be13e6d82052cc97f36945b5496c14a2.jpg",
+      "secondary_player_id": "34279817",
+      "full_name": "Niccolò Fortini",
+      "nationality": "Italy",
+      "date_of_birth": "2006-02-13"
+    },
+    "ls:103279": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1z1fxb1795105701.jpg",
+      "secondary_player_id": "34433663",
+      "full_name": "Alessio Cacciamani",
+      "nationality": "Italy",
+      "date_of_birth": "2007-06-29"
+    },
+    "ls:15903": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a460336fe7e4a38b2eec02f4f893fbf2.jpg",
+      "secondary_player_id": "34147090",
+      "full_name": "Cristiano Biraghi",
+      "nationality": "Italy",
+      "date_of_birth": "1992-09-01"
+    },
+    "ls:16167": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/33165afa38f371ac784a79521d9430df.jpg",
+      "secondary_player_id": "34164501",
+      "full_name": "Giovanni Simeone",
+      "nationality": "Argentina",
+      "date_of_birth": "1995-07-05"
+    },
+    "ls:29263": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/on2oja1622020774.jpg",
+      "secondary_player_id": "34161382",
+      "full_name": "Nikola Vlašić",
+      "nationality": "Croatia",
+      "date_of_birth": "1997-10-04"
+    },
+    "ls:15985": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bb2cf1d1f32ee8a15868be86ab976c34.jpg",
+      "secondary_player_id": "34147179",
+      "full_name": "Rolando Mandragora",
+      "nationality": "Italy",
+      "date_of_birth": "1997-06-29"
+    },
+    "ls:31870": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2af3ce8f8cb715f01bb29a6d252f151b.jpg",
+      "secondary_player_id": "34159026",
+      "full_name": "Che Adams",
+      "nationality": "Scotland",
+      "date_of_birth": "1996-07-13"
+    },
+    "ls:18725": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/eda6d63ac9f319983914e785a396fd58.jpg",
+      "secondary_player_id": "34181131",
+      "full_name": "Eray Cömert",
+      "nationality": "Switzerland",
+      "date_of_birth": "1998-02-04"
     }
   }
 }
