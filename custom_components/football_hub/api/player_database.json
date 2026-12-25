@@ -26145,6 +26145,41 @@
       "full_name": "Kofi Balmer",
       "nationality": "Northern Ireland",
       "date_of_birth": "2000-09-19"
+    },
+    "ls:89721": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/y52wgt1727981860.jpg",
+      "secondary_player_id": "34227334",
+      "full_name": "Jude Arthurs",
+      "nationality": "England",
+      "date_of_birth": "2001-08-06"
+    },
+    "ls:44571": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d549f526976062d04a11e018d231b0be.jpg",
+      "secondary_player_id": "34218276",
+      "full_name": "Joshua Key",
+      "nationality": "England",
+      "date_of_birth": "1999-11-19"
+    },
+    "ls:9395": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4ea33a2c0a5434aa827502a22b873d95.jpg",
+      "secondary_player_id": "34203482",
+      "full_name": "Thomas Cannon",
+      "nationality": "Ireland",
+      "date_of_birth": "2002-12-28"
+    },
+    "ls:1711": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bff95ffe87f6d49ed42f4a3997e98285.jpg",
+      "secondary_player_id": "34222116",
+      "full_name": "Oliver Arblaster",
+      "nationality": "England",
+      "date_of_birth": "2004-05-05"
+    },
+    "ls:21": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/95pxse1505584679.jpg",
+      "secondary_player_id": "34161417",
+      "full_name": "Robert Dickie",
+      "nationality": "England",
+      "date_of_birth": "1996-03-03"
     }
   }
 }
