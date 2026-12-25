@@ -204,15 +204,15 @@ class FootballHubCoordinator(DataUpdateCoordinator):
 
     def _store(self, key: str, value: Any) -> None:
         """Store a refreshed dataset."""
-        if key == "club_profile" and value:
+        if key in {"club_profile", "club_squad"} and value:
             profile = value[0] if isinstance(value, list) else {}
             team = profile.get("team", {}) if isinstance(profile, dict) else {}
-            expected_id, _, _ = self._club_context()
+            expected_id = getattr(self, "_club_data_id", None) or self._club_context()[0]
             actual_id = team.get("id") if isinstance(team, dict) else None
             actual_name = team.get("name") if isinstance(team, dict) else None
             if ((expected_id and actual_id and str(expected_id) != str(actual_id))
                     or (self.my_club and actual_name and actual_name.casefold() != self.my_club.casefold())):
-                _LOGGER.warning("Discarding club profile for a different team: %s", actual_name)
+                _LOGGER.warning("Discarding club data for a different team: %s", actual_name)
                 for cached_key in list(self._cache):
                     if cached_key.startswith("club_"):
                         self._cache.pop(cached_key, None)
@@ -237,7 +237,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         # Older club snapshots can contain identifiers from the previous data
         # service. Keep those snapshots out of the current club page.
         if key.startswith("club_"):
-            return f"{self.competition_key}:{self.season}:v2:{club}"
+            return f"{self.competition_key}:{self.season}:v3:{club}"
         return f"{self.competition_key}:{self.season}:{club}"
 
     async def _restore_club_page(self):
@@ -380,6 +380,10 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             self._cache["standings"] = cached_standings
             self._updated_at["standings"] = self._updated_at.get(f"favourite:{competition_key}:standings", monotonic())
         self._random_ttls.clear()
+        self._club_data_id = None
+        for retry_key in list(self._refresh_retry_after):
+            if retry_key[1].startswith("club_"):
+                self._refresh_retry_after.pop(retry_key, None)
         self._live_rate_limited_until = 0.0
         empty_data = {
             "live": [],
@@ -447,6 +451,10 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                     self._cache.pop(key, None)
                     self._updated_at.pop(key, None)
             self._club_page_restored = None
+            self._club_data_id = None
+            for retry_key in list(self._refresh_retry_after):
+                if retry_key[1].startswith("club_"):
+                    self._refresh_retry_after.pop(retry_key, None)
         else:
             # Manual reload checks stale sections without blanking saved data.
             for key in list(self._updated_at):
@@ -575,6 +583,17 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         """Load detailed data for the match selected in the panel."""
         self.selected_live_fixture = str(fixture_id or "").strip()
         await self.async_request_refresh()
+
+    async def _resolve_club_data_id(self, team_id, league_id):
+        """Use the verified LS identity for enrichment, not a foreign provider ID."""
+        if str(team_id).startswith("ls:"):
+            return team_id
+        resolved = await self.api.find_team_id(self.my_club, league_id)
+        if resolved:
+            return resolved
+        if str(team_id).startswith("espn:") or int(league_id) in (111, 112):
+            return None
+        return team_id
 
     def _club_context(self) -> tuple[int | None, int | None, int | None]:
         """Return selected team id, next opponent id and fixture id."""
@@ -720,25 +739,35 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                         break
                 if team_id:
                     break
-        if self.my_club and not team_id:
-            team_id = await self.api.find_team_id(self.my_club, league_id)
+        club_data_id = await self._resolve_club_data_id(team_id, league_id) if self.my_club else None
+        self._club_data_id = club_data_id
+        # The fixture identity stays untouched for tables and match navigation.
+        # Invalidate enrichment if a previous provider identity was cached.
+        for key in ("club_profile", "club_squad"):
+            cached = self._cache.get(key) or []
+            if club_data_id and cached and str((cached[0].get("team") or {}).get("id")) != str(club_data_id):
+                for cached_key in list(self._cache):
+                    if cached_key.startswith("club_"):
+                        self._cache.pop(cached_key, None)
+                        self._updated_at.pop(cached_key, None)
+                break
+        if not team_id:
+            team_id = club_data_id
         if self.my_club and team_id:
-            # Keep club enrichment below low-tier per-minute API limits. Two
-            # datasets per 30-second coordinator cycle allows the page to fill
-            # progressively without creating a large burst of requests.
+            # Two datasets per cycle; fixtures and club enrichment use separate IDs.
             club_request_budget = 2
             club_requests = [
-                ("club_profile", CLUB_PROFILE_TTL, lambda: self.api.get_team(team_id, league_id)),
-                ("club_squad", CLUB_SQUAD_TTL, lambda: self.api.get_squad(team_id)),
-                ("club_coach", CLUB_PROFILE_TTL, lambda: self.api.get_coach(team_id)),
-                ("club_statistics", CLUB_STATS_TTL, lambda: self.api.get_team_statistics(team_id, league_id, self.season)),
-                ("club_seasons", CLUB_PROFILE_TTL, lambda: self.api.get_team_seasons(team_id)),
-                ("club_injuries", CLUB_INJURIES_TTL, lambda: self.api.get_injuries(team_id, self.season)),
-                ("club_transfers", CLUB_TRANSFERS_TTL, lambda: self.api.get_transfers(team_id)),
-                ("club_history", CLUB_HISTORY_TTL, lambda: self.api.get_team_history(team_id)),
-                ("club_players", CLUB_STATS_TTL, lambda: self.api.get_team_players(team_id, league_id, self.season)),
-            ]
-            if opponent_id:
+                ("club_profile", CLUB_PROFILE_TTL, lambda: self.api.get_team(club_data_id, league_id)),
+                ("club_squad", CLUB_SQUAD_TTL, lambda: self.api.get_squad(club_data_id)),
+                ("club_coach", CLUB_PROFILE_TTL, lambda: self.api.get_coach(club_data_id)),
+                ("club_statistics", CLUB_STATS_TTL, lambda: self.api.get_team_statistics(club_data_id, league_id, self.season)),
+                ("club_seasons", CLUB_PROFILE_TTL, lambda: self.api.get_team_seasons(club_data_id)),
+                ("club_injuries", CLUB_INJURIES_TTL, lambda: self.api.get_injuries(club_data_id, self.season)),
+                ("club_transfers", CLUB_TRANSFERS_TTL, lambda: self.api.get_transfers(club_data_id)),
+                ("club_history", CLUB_HISTORY_TTL, lambda: self.api.get_team_history(club_data_id)),
+                ("club_players", CLUB_STATS_TTL, lambda: self.api.get_team_players(club_data_id, league_id, self.season)),
+            ] if club_data_id else []
+            if opponent_id and club_data_id and str(team_id).startswith("ls:") == str(opponent_id).startswith("ls:"):
                 club_requests.append(("club_head_to_head", CLUB_STATS_TTL, lambda: self.api.get_head_to_head(team_id, opponent_id)))
             if next_fixture_id:
                 club_requests.append(("club_prediction", CLUB_STATS_TTL, lambda: self.api.get_prediction(next_fixture_id, self._cache.get("fixtures", []))))
@@ -803,6 +832,10 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                     if key in {"player_leaderboards", "latest_transfers", "top_transfers"}:
                         self._refresh_retry_after[(self.competition_key, key)] = monotonic() + (3600 if "403" in str(result) else 300)
                     _LOGGER.warning("Football Hub %s refresh failed for %s: %s", key, self.competition_key, result, exc_info=(type(result), result, result.__traceback__))
+                elif key in {"club_profile", "club_squad", "club_coach"} and not result:
+                    # Empty upstream responses must not replace a good squad or
+                    # be considered fresh for the normal multi-day TTL.
+                    self._refresh_retry_after[(self.competition_key, key)] = monotonic() + 300
                 else:
                     self._refresh_retry_after.pop((self.competition_key, key), None)
                     self._store(key, result)
@@ -1041,8 +1074,8 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             }
 
         # Apply stored portraits to cached data on every normal coordinator refresh.
-        if self._photo_active_team != team_id:
-            self._photo_active_team = team_id
+        if self._photo_active_team != club_data_id:
+            self._photo_active_team = club_data_id
             for record in self.api._photo_queue.values():
                 if record['priority'] == 0:
                     record['priority'] = 2
@@ -1080,7 +1113,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                     await self.async_request_refresh()
                     # Discover at most one additional squad per minute.
                     for candidate, priority in sorted(candidates.items(), key=lambda pair: pair[1]):
-                        if candidate == str(team_id) or not candidate.startswith("ls:"):
+                        if candidate == str(club_data_id) or not candidate.startswith("ls:"):
                             continue
                         if self._photo_discovered.get(candidate, 0) > time():
                             continue
@@ -1141,4 +1174,5 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         }
         self.engine.update(data)
         return data
+
 
