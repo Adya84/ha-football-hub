@@ -23737,6 +23737,69 @@
       "full_name": "Daniele Sommariva",
       "nationality": "Italy",
       "date_of_birth": "1997-07-18"
+    },
+    "ls:15353": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/26f457bc759bcfb8aece95e4daff5127.jpg",
+      "secondary_player_id": "34169146",
+      "full_name": "Kingsley Ehizibue",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1995-05-25"
+    },
+    "ls:15441": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7f0090f87b10d86000417e6fb6b396fc.jpg",
+      "secondary_player_id": "34169134",
+      "full_name": "Djibril Sow",
+      "nationality": "Switzerland",
+      "date_of_birth": "1997-02-06"
+    },
+    "ls:20264": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f2a7414a5e4d086e1ec8de087c2035a0.jpg",
+      "secondary_player_id": "34170458",
+      "full_name": "Justin Bijlow",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1998-01-22"
+    },
+    "ls:16550": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/192df340df177a72d45d197f41d36a95.jpg",
+      "secondary_player_id": "34173924",
+      "full_name": "Leo Østigård",
+      "nationality": "Norway",
+      "date_of_birth": "1999-11-28"
+    },
+    "ls:18095": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jfdbdy1610989447.jpg",
+      "secondary_player_id": "34169535",
+      "full_name": "Hamed Junior Traorè",
+      "nationality": "Ivory Coast",
+      "date_of_birth": "2000-02-16"
+    },
+    "ls:16554": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2f9cf5faf5fbe1dac3e0d13391985f92.jpg",
+      "secondary_player_id": "34192698",
+      "full_name": "Johan Vásquez",
+      "nationality": "Mexico",
+      "date_of_birth": "1998-10-22"
+    },
+    "ls:16555": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/991412bc4352487d43be7152dfad2798.jpg",
+      "secondary_player_id": "34173667",
+      "full_name": "Morten Wetche Frendrup",
+      "nationality": "Denmark",
+      "date_of_birth": "2001-04-07"
+    },
+    "ls:31609": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/06cfkz1629539351.jpg",
+      "secondary_player_id": "34192754",
+      "full_name": "Milutin Osmajić",
+      "nationality": "Montenegro",
+      "date_of_birth": "1999-07-25"
+    },
+    "ls:316": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0be5ecf54214c586f7beeb3a5336a297.jpg",
+      "secondary_player_id": "34200462",
+      "full_name": "Mikael Egill Ellertsson",
+      "nationality": "Iceland",
+      "date_of_birth": "2002-03-11"
     }
   }
 }
