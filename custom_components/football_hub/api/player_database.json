@@ -31619,6 +31619,20 @@
       "full_name": "Jackson Longridge",
       "nationality": "Scotland",
       "date_of_birth": "1995-04-12"
+    },
+    "ls:11175": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dznx201734882736.jpg",
+      "secondary_player_id": "34227760",
+      "full_name": "Iain Wilson",
+      "nationality": "Scotland",
+      "date_of_birth": "1998-12-15"
+    },
+    "ls:78425": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/nwajas1734784249.jpg",
+      "secondary_player_id": "34227743",
+      "full_name": "Zach Mauchin",
+      "nationality": "Scotland",
+      "date_of_birth": "2004-12-20"
     }
   }
 }
