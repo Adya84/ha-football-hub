@@ -30912,6 +30912,83 @@
       "full_name": "Joe Newell",
       "nationality": "England",
       "date_of_birth": "1993-03-15"
+    },
+    "ls:34226": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/sllwqn1549981831.jpg",
+      "secondary_player_id": "34158476",
+      "full_name": "Jason Kerr",
+      "nationality": "Scotland",
+      "date_of_birth": "1997-02-06"
+    },
+    "ls:32234": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/w2f5m11608474737.jpg",
+      "secondary_player_id": "34173809",
+      "full_name": "Jamie McGrath",
+      "nationality": "Ireland",
+      "date_of_birth": "1996-09-30"
+    },
+    "ls:13987": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2avl991610103511.jpg",
+      "secondary_player_id": "34170478",
+      "full_name": "Felix Passlack",
+      "nationality": "Germany",
+      "date_of_birth": "1988-05-29"
+    },
+    "ls:6801": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/10yo3e1764797644.jpg",
+      "secondary_player_id": "34216114",
+      "full_name": "Raphael Sallinger",
+      "nationality": "Austria",
+      "date_of_birth": "1995-12-08"
+    },
+    "ls:1611": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/53yvkj1508160728.jpg",
+      "secondary_player_id": "34161546",
+      "full_name": "Jordan Smith",
+      "nationality": "England",
+      "date_of_birth": "1994-12-08"
+    },
+    "ls:10776": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/50jdvk1722714524.jpg",
+      "secondary_player_id": "34175645",
+      "full_name": "Rocky Bushiri",
+      "nationality": "DR Congo",
+      "date_of_birth": "1999-11-30"
+    },
+    "ls:39403": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/r0ig7u1696964449.jpg",
+      "secondary_player_id": "34220412",
+      "full_name": "Jack Iredale",
+      "nationality": "Scotland",
+      "date_of_birth": "1996-05-02"
+    },
+    "ls:19718": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/n6p3gm1578167157.jpg",
+      "secondary_player_id": "34169297",
+      "full_name": "Rabbi Matondo",
+      "nationality": "Wales",
+      "date_of_birth": "2000-09-09"
+    },
+    "ls:2187": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/quml6l1764797445.jpg",
+      "secondary_player_id": "34421230",
+      "full_name": "Thibault Klidje",
+      "nationality": "Togo",
+      "date_of_birth": "2001-07-10"
+    },
+    "ls:40616": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0rkpfg1648488599.jpg",
+      "secondary_player_id": "34196971",
+      "full_name": "Callum Wright",
+      "nationality": "England",
+      "date_of_birth": "2000-05-02"
+    },
+    "ls:20824": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/93ikj21701808514.jpg",
+      "secondary_player_id": "34170578",
+      "full_name": "Mats Knoester",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1998-11-19"
     }
   }
 }
