@@ -41055,6 +41055,76 @@
       "full_name": "Leroy Sané",
       "nationality": "Germany",
       "date_of_birth": "1996-01-11"
+    },
+    "ls:15913": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7zm66z1544985889.jpg",
+      "secondary_player_id": "34163579",
+      "full_name": "Lucas Torreira",
+      "nationality": "Uruguay",
+      "date_of_birth": "1996-02-11"
+    },
+    "ls:22006": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xhnw6o1672996321.jpg",
+      "secondary_player_id": "34156875",
+      "full_name": "Uğurcan Çakır",
+      "nationality": "Turkey",
+      "date_of_birth": "1996-04-05"
+    },
+    "ls:26059": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ukweyz1703592911.jpg",
+      "secondary_player_id": "34161358",
+      "full_name": "Davinson Sánchez",
+      "nationality": "Colombia",
+      "date_of_birth": "1996-06-12"
+    },
+    "ls:16583": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/snhzzq1702566147.jpg",
+      "secondary_player_id": "34172022",
+      "full_name": "Victor Osimhen",
+      "nationality": "Nigeria",
+      "date_of_birth": "1998-12-29"
+    },
+    "ls:22709": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bp6lxi1693170072.jpg",
+      "secondary_player_id": "34200679",
+      "full_name": "Yunus Akgün",
+      "nationality": "Turkey",
+      "date_of_birth": "2000-07-07"
+    },
+    "ls:9554": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/m1sh9x1549742563.jpg",
+      "secondary_player_id": "34165647",
+      "full_name": "Rafael Leão",
+      "nationality": "Portugal",
+      "date_of_birth": "1999-06-10"
+    },
+    "ls:5942": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zhqvkp1674658193.jpg",
+      "secondary_player_id": "34203484",
+      "full_name": "Gabriel Sara",
+      "nationality": "Brazil",
+      "date_of_birth": "1999-06-26"
+    },
+    "ls:2412": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hdt64h1609169603.jpg",
+      "secondary_player_id": "34173636",
+      "full_name": "Ismail Jakobs",
+      "nationality": "Senegal",
+      "date_of_birth": "1999-08-17"
+    },
+    "ls:42721": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5bzf6y1778973507.jpg",
+      "secondary_player_id": "34215706",
+      "full_name": "Hyeon-gyu Oh",
+      "nationality": "South Korea",
+      "date_of_birth": "2001-04-12"
+    },
+    "ls:6946": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2wwfz41678195399.jpg",
+      "secondary_player_id": "34216003",
+      "full_name": "Can Keles",
+      "nationality": "Austria",
+      "date_of_birth": "2001-09-02"
     }
   }
 }
