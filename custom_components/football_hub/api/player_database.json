@@ -29547,6 +29547,20 @@
       "full_name": "David Schnegg",
       "nationality": "Austria",
       "date_of_birth": "1998-09-29"
+    },
+    "ls:2793": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/udp2so1727967672.jpg",
+      "secondary_player_id": "34230615",
+      "full_name": "Djibril Diani",
+      "nationality": "France",
+      "date_of_birth": "1998-02-11"
+    },
+    "ls:98406": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a71dlw1778011114.jpg",
+      "secondary_player_id": "34303853",
+      "full_name": "Ollie Bostock",
+      "nationality": "Wales",
+      "date_of_birth": "2007-02-20"
     }
   }
 }
