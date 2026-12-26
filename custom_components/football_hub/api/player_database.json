@@ -32382,6 +32382,62 @@
       "full_name": "Jack Wills",
       "nationality": "Scotland",
       "date_of_birth": "2002-10-16"
+    },
+    "ls:91776": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kk4m1u1734784216.jpg",
+      "secondary_player_id": "34258617",
+      "full_name": "Magnus MacKenzie",
+      "nationality": "Scotland",
+      "date_of_birth": "2005-05-03"
+    },
+    "ls:11243": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9bxmr01734784087.jpg",
+      "secondary_player_id": "34227720",
+      "full_name": "Charles Fox",
+      "nationality": "England",
+      "date_of_birth": "1998-11-26"
+    },
+    "ls:27033": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jayvx51734962785.jpg",
+      "secondary_player_id": "34219372",
+      "full_name": "Stuart Adamson McKinstry",
+      "nationality": "Scotland",
+      "date_of_birth": "2002-09-18"
+    },
+    "ls:10945": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/t9vpgt1608474139.jpg",
+      "secondary_player_id": "34161641",
+      "full_name": "Dean Lyness",
+      "nationality": "England",
+      "date_of_birth": "1991-07-20"
+    },
+    "ls:53642": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/q7nix91734962799.jpg",
+      "secondary_player_id": "34227986",
+      "full_name": "Cian Newbury",
+      "nationality": "Scotland",
+      "date_of_birth": "2005-05-22"
+    },
+    "ls:10203": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/eb7c7b1547049414.jpg",
+      "secondary_player_id": "34149198",
+      "full_name": "Dylan McGowan",
+      "nationality": "Australia",
+      "date_of_birth": "1991-08-06"
+    },
+    "ls:11119": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/uycvb61734962746.jpg",
+      "secondary_player_id": "34227843",
+      "full_name": "Kyle MacDonald",
+      "nationality": "Scotland",
+      "date_of_birth": "2000-01-11"
+    },
+    "ls:6091": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kl6ljt1508100485.jpg",
+      "secondary_player_id": "34148816",
+      "full_name": "Tyler Walker",
+      "nationality": "England",
+      "date_of_birth": "1996-10-17"
     }
   }
 }
