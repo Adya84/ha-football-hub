@@ -31794,6 +31794,20 @@
       "full_name": "Adam Devine",
       "nationality": "Scotland",
       "date_of_birth": "2003-03-25"
+    },
+    "ls:10972": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5kf4bi1735135572.jpg",
+      "secondary_player_id": "34258717",
+      "full_name": "Gavin Gallagher",
+      "nationality": "Scotland",
+      "date_of_birth": "2004-06-20"
+    },
+    "ls:10923": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/qf37wl1735048172.jpg",
+      "secondary_player_id": "34227766",
+      "full_name": "Jamie Sneddon",
+      "nationality": "Scotland",
+      "date_of_birth": "1997-09-06"
     }
   }
 }
