@@ -31255,6 +31255,76 @@
       "full_name": "Jonathan Meier",
       "nationality": "Germany",
       "date_of_birth": "1999-11-11"
+    },
+    "ls:11015": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/i4ovhy1718089423.jpg",
+      "secondary_player_id": "34219364",
+      "full_name": "Robbie Deas",
+      "nationality": "Scotland",
+      "date_of_birth": "2000-02-27"
+    },
+    "ls:909": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c8592u1628506157.jpg",
+      "secondary_player_id": "34192473",
+      "full_name": "Tyreece John-Jules",
+      "nationality": "England",
+      "date_of_birth": "2001-02-14"
+    },
+    "ls:44996": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/tpojye1697655451.jpg",
+      "secondary_player_id": "34222108",
+      "full_name": "Oisin Smyth",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2000-05-05"
+    },
+    "ls:44132": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0pvapu1722623995.jpg",
+      "secondary_player_id": "34222225",
+      "full_name": "Ethan Ingram",
+      "nationality": "England",
+      "date_of_birth": "2003-04-16"
+    },
+    "ls:53502": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/l0vp581734691736.jpg",
+      "secondary_player_id": "34227774",
+      "full_name": "Ben Stanway",
+      "nationality": "Scotland",
+      "date_of_birth": "2004-09-20"
+    },
+    "ls:10487": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/k2wcp71608466522.jpg",
+      "secondary_player_id": "34153648",
+      "full_name": "Tony Watt",
+      "nationality": "Scotland",
+      "date_of_birth": "1993-12-29"
+    },
+    "ls:11060": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/m73z3h1609775102.jpg",
+      "secondary_player_id": "34163982",
+      "full_name": "Alex Samuel",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1995-09-20"
+    },
+    "ls:11195": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/78np5h1734688675.jpg",
+      "secondary_player_id": "34227648",
+      "full_name": "Daniel O'Reilly",
+      "nationality": "Ireland",
+      "date_of_birth": "1995-04-11"
+    },
+    "ls:11144": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hmpi4v1734692622.jpg",
+      "secondary_player_id": "34227734",
+      "full_name": "Aidan Fitzpatrick",
+      "nationality": "Scotland",
+      "date_of_birth": "2001-03-20"
+    },
+    "ls:34237": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/x0yfpm1632325760.jpg",
+      "secondary_player_id": "34178559",
+      "full_name": "Luke Robinson",
+      "nationality": "Scotland",
+      "date_of_birth": "2001-11-20"
     }
   }
 }
