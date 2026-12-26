@@ -29449,6 +29449,27 @@
       "full_name": "Tyger Smalls",
       "nationality": "England",
       "date_of_birth": "2002-09-18"
+    },
+    "ls:88490": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ikx0hv1778870169.jpg",
+      "secondary_player_id": "34347479",
+      "full_name": "Morrison Agyemang",
+      "nationality": "Ghana",
+      "date_of_birth": "2004-12-21"
+    },
+    "ls:78900": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/pl0i441777652928.jpg",
+      "secondary_player_id": "34347936",
+      "full_name": "Baye Coulibaly",
+      "nationality": "Mali",
+      "date_of_birth": "2006-01-08"
+    },
+    "ls:110553": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/inxp871778870790.jpg",
+      "secondary_player_id": "34433400",
+      "full_name": "Rodolfo Aloko",
+      "nationality": "Benin",
+      "date_of_birth": "2006-12-26"
     }
   }
 }
