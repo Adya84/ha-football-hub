@@ -32760,6 +32760,41 @@
       "full_name": "Jules Stawiecki",
       "nationality": "France",
       "date_of_birth": "2007-04-10"
+    },
+    "ls:96666": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fujl961797268119.jpg",
+      "secondary_player_id": "34301358",
+      "full_name": "Samuel Nibombé",
+      "nationality": "Belgium",
+      "date_of_birth": "2007-08-15"
+    },
+    "ls:86096": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f09d8d752fcb132277ce53f1859129c2.jpg",
+      "secondary_player_id": "34303811",
+      "full_name": "Mathys Detourbet",
+      "nationality": "France",
+      "date_of_birth": "2007-04-29"
+    },
+    "ls:26053": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gh39fm1770542823.jpg",
+      "secondary_player_id": "34146235",
+      "full_name": "Eric Dier",
+      "nationality": "England",
+      "date_of_birth": "1994-01-15"
+    },
+    "ls:31482": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c478598386cd8bfbd9849b4753aeb5f3.jpg",
+      "secondary_player_id": "34169113",
+      "full_name": "Takumi Minamino",
+      "nationality": "Japan",
+      "date_of_birth": "1995-01-16"
+    },
+    "ls:37741": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/qhw4g91526724067.jpg",
+      "secondary_player_id": "34145532",
+      "full_name": "Filipe Luis",
+      "nationality": "Brazil",
+      "date_of_birth": "1985-08-09"
     }
   }
 }
