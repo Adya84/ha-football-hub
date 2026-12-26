@@ -29813,6 +29813,62 @@
       "full_name": "Sean McArdle",
       "nationality": "Scotland",
       "date_of_birth": "2007-08-27"
+    },
+    "ls:10693": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hx3bc81513015484.jpg",
+      "secondary_player_id": "34147043",
+      "full_name": "James Forrest",
+      "nationality": "Scotland",
+      "date_of_birth": "1991-07-07"
+    },
+    "ls:31475": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/uj5eoh1769180115.jpg",
+      "secondary_player_id": "34145410",
+      "full_name": "Alex Oxlade-Chamberlain",
+      "nationality": "England",
+      "date_of_birth": "1993-08-15"
+    },
+    "ls:32352": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a039of1772032560.jpg",
+      "secondary_player_id": "34163537",
+      "full_name": "Sam Johnstone",
+      "nationality": "England",
+      "date_of_birth": "1993-03-25"
+    },
+    "ls:31017": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/vvm2h61678274134.jpg",
+      "secondary_player_id": "34147055",
+      "full_name": "Kieran Tierney",
+      "nationality": "Scotland",
+      "date_of_birth": "1997-06-05"
+    },
+    "ls:10704": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/aijine1533751320.jpg",
+      "secondary_player_id": "34161018",
+      "full_name": "Cameron Carter-Vickers",
+      "nationality": "United States",
+      "date_of_birth": "1997-12-31"
+    },
+    "ls:2660": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xmxk4f1609022604.jpg",
+      "secondary_player_id": "34173389",
+      "full_name": "Jordan Lotomba",
+      "nationality": "Switzerland",
+      "date_of_birth": "1998-09-29"
+    },
+    "ls:35257": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/r6dilw1731258622.jpg",
+      "secondary_player_id": "34215870",
+      "full_name": "Ross Doohan",
+      "nationality": "Scotland",
+      "date_of_birth": "1998-03-29"
+    },
+    "ls:13500": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dschej1641660200.jpg",
+      "secondary_player_id": "34180884",
+      "full_name": "Auston Trusty",
+      "nationality": "United States",
+      "date_of_birth": "1998-08-12"
     }
   }
 }
