@@ -32025,6 +32025,20 @@
       "full_name": "Yoann Damet",
       "nationality": "France",
       "date_of_birth": "1990-12-03"
+    },
+    "ls:60681": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9haodl1663098195.jpg",
+      "secondary_player_id": "34183996",
+      "full_name": "Benjamin Lundt",
+      "nationality": "Germany",
+      "date_of_birth": "1995-09-24"
+    },
+    "ls:13320": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/phhcko1654849282.jpg",
+      "secondary_player_id": "34175617",
+      "full_name": "Christopher Durkin",
+      "nationality": "United States",
+      "date_of_birth": "2000-02-08"
     }
   }
 }
