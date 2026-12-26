@@ -31948,6 +31948,20 @@
       "full_name": "Kurtis Guthrie",
       "nationality": "Jersey",
       "date_of_birth": "1993-04-21"
+    },
+    "ls:66749": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/q4s5vz1734209924.jpg",
+      "secondary_player_id": "34227880",
+      "full_name": "Scott Taggart",
+      "nationality": "Scotland",
+      "date_of_birth": "1991-12-27"
+    },
+    "ls:10209": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/b2blth1549204093.jpg",
+      "secondary_player_id": "34147029",
+      "full_name": "Calum Waters",
+      "nationality": "Scotland",
+      "date_of_birth": "1996-03-10"
     }
   }
 }
