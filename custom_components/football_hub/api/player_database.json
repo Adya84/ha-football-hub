@@ -31591,6 +31591,20 @@
       "full_name": "Craig Watson",
       "nationality": "Scotland",
       "date_of_birth": "1995-02-13"
+    },
+    "ls:11097": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f5e2rj1734277271.jpg",
+      "secondary_player_id": "34258438",
+      "full_name": "David Gold",
+      "nationality": "Scotland",
+      "date_of_birth": "1993-01-01"
+    },
+    "ls:11099": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xl782z1734272733.jpg",
+      "secondary_player_id": "34227669",
+      "full_name": "Scott Stewart",
+      "nationality": "Scotland",
+      "date_of_birth": "1996-04-29"
     }
   }
 }
