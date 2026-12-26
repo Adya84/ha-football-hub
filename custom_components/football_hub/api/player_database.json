@@ -31451,6 +31451,41 @@
       "full_name": "Scott Pittman",
       "nationality": "United Kingdom",
       "date_of_birth": "1992-07-09"
+    },
+    "ls:11168": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/z6na0x1548936532.jpg",
+      "secondary_player_id": "34165348",
+      "full_name": "Jack Hamilton",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1994-03-22"
+    },
+    "ls:42299": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jiefhd1547641065.jpg",
+      "secondary_player_id": "34164670",
+      "full_name": "Sam Nicholson",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1995-01-20"
+    },
+    "ls:11170": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/s7ohpm1511619940.jpg",
+      "secondary_player_id": "34158250",
+      "full_name": "Robbie Muirhead",
+      "nationality": "Scotland",
+      "date_of_birth": "1996-03-08"
+    },
+    "ls:12221": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mcxaxu1549712528.jpg",
+      "secondary_player_id": "34147405",
+      "full_name": "Jérôme Prior",
+      "nationality": "France",
+      "date_of_birth": "1995-08-08"
+    },
+    "ls:10843": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9dih541512943184.jpg",
+      "secondary_player_id": "34161909",
+      "full_name": "Bruce Anderson",
+      "nationality": "Scotland",
+      "date_of_birth": "1998-09-23"
     }
   }
 }
