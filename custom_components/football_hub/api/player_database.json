@@ -31927,6 +31927,27 @@
       "full_name": "Taylor Charters",
       "nationality": "United Kingdom",
       "date_of_birth": "2001-10-02"
+    },
+    "ls:103516": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3v5vaj1734705086.jpg",
+      "secondary_player_id": "34258564",
+      "full_name": "Niall Rogerson",
+      "nationality": "Scotland",
+      "date_of_birth": "2006-03-28"
+    },
+    "ls:103514": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kxqz0t1734704833.jpg",
+      "secondary_player_id": "34258567",
+      "full_name": "Jack Hannah",
+      "nationality": "England",
+      "date_of_birth": "2002-12-25"
+    },
+    "ls:55780": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/olfm991544558379.jpg",
+      "secondary_player_id": "34162257",
+      "full_name": "Kurtis Guthrie",
+      "nationality": "Jersey",
+      "date_of_birth": "1993-04-21"
     }
   }
 }
