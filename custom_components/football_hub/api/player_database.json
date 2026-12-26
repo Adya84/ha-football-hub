@@ -32046,6 +32046,20 @@
       "full_name": "Bruce Arena",
       "nationality": "United States",
       "date_of_birth": "1951-09-21"
+    },
+    "ls:58440": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/c13q9c1549621494.jpg",
+      "secondary_player_id": "34165576",
+      "full_name": "Ben Olsen",
+      "nationality": "United States",
+      "date_of_birth": "1977-05-03"
+    },
+    "ls:44641": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1w0l5u1647428156.jpg",
+      "secondary_player_id": "34196786",
+      "full_name": "Ben Bender",
+      "nationality": "United States",
+      "date_of_birth": "2001-03-07"
     }
   }
 }
