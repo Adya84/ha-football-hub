@@ -41811,6 +41811,34 @@
       "full_name": "Alex Matos",
       "nationality": "England",
       "date_of_birth": "2004-10-03"
+    },
+    "ls:49693": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8bphqm1769091435.jpg",
+      "secondary_player_id": "34218036",
+      "full_name": "Novatus Dismas Miroshi",
+      "nationality": "Tanzania",
+      "date_of_birth": "2002-09-02"
+    },
+    "ls:31": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ljtwis1695329117.jpg",
+      "secondary_player_id": "34217527",
+      "full_name": "Sinclair Armstrong",
+      "nationality": "Ireland",
+      "date_of_birth": "2003-06-22"
+    },
+    "ls:64588": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8rnds61767973791.jpg",
+      "secondary_player_id": "34222536",
+      "full_name": "Janderson",
+      "nationality": "Brazil",
+      "date_of_birth": "1999-05-06"
+    },
+    "ls:33114": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/80tr4l1716612271.jpg",
+      "secondary_player_id": "34196484",
+      "full_name": "Luka Gugeshashvili",
+      "nationality": "Georgia",
+      "date_of_birth": "1999-04-29"
     }
   }
 }
