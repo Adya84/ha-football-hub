@@ -32011,6 +32011,20 @@
       "full_name": "Eric Quill",
       "nationality": "United States",
       "date_of_birth": "1978-02-28"
+    },
+    "ls:15308": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/unlj1s1549539045.jpg",
+      "secondary_player_id": "34165548",
+      "full_name": "Dean Smith",
+      "nationality": "England",
+      "date_of_birth": "1971-03-19"
+    },
+    "ls:115269": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7m38921778847882.jpg",
+      "secondary_player_id": "34435774",
+      "full_name": "Yoann Damet",
+      "nationality": "France",
+      "date_of_birth": "1990-12-03"
     }
   }
 }
