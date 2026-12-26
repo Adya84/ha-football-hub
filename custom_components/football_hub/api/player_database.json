@@ -32060,6 +32060,20 @@
       "full_name": "Ben Bender",
       "nationality": "United States",
       "date_of_birth": "2001-03-07"
+    },
+    "ls:41552": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/m4vw181778678432.jpg",
+      "secondary_player_id": "34227095",
+      "full_name": "Alexander Bonetig",
+      "nationality": "Australia",
+      "date_of_birth": "2002-08-20"
+    },
+    "ls:87886": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/l6cdib1778591956.jpg",
+      "secondary_player_id": "34243786",
+      "full_name": "Yutaro Tsukada",
+      "nationality": "Japan",
+      "date_of_birth": "2001-07-28"
     }
   }
 }
