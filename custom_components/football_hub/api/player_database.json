@@ -38199,6 +38199,20 @@
       "full_name": "Jack Fletcher",
       "nationality": "England",
       "date_of_birth": "2007-03-19"
+    },
+    "ls:36816": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gk31zg1562601598.jpg",
+      "secondary_player_id": "34158938",
+      "full_name": "Grant McCann",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1980-04-14"
+    },
+    "ls:38110": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f13b8ddf9a45881fb9301275e1a7ea06.jpg",
+      "secondary_player_id": "34173176",
+      "full_name": "Nathaniel Phillips",
+      "nationality": "England",
+      "date_of_birth": "1997-03-21"
     }
   }
 }
