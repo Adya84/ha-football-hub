@@ -29687,6 +29687,62 @@
       "full_name": "John Souttar",
       "nationality": "Scotland",
       "date_of_birth": "1996-09-25"
+    },
+    "ls:33651": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/oxk6jc1514390307.jpg",
+      "secondary_player_id": "34157686",
+      "full_name": "Ben Godfrey",
+      "nationality": "England",
+      "date_of_birth": "1998-01-15"
+    },
+    "ls:10802": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zi21621513249634.jpg",
+      "secondary_player_id": "34161929",
+      "full_name": "Ross McCrorie",
+      "nationality": "Scotland",
+      "date_of_birth": "1998-03-18"
+    },
+    "ls:10842": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/tbsyfq1722431096.jpg",
+      "secondary_player_id": "34219033",
+      "full_name": "James Penrice",
+      "nationality": "Scotland",
+      "date_of_birth": "1998-12-22"
+    },
+    "ls:40259": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8ys3qa1535140890.jpg",
+      "secondary_player_id": "34163865",
+      "full_name": "Dujon Sterling",
+      "nationality": "England",
+      "date_of_birth": "1999-10-24"
+    },
+    "ls:4583": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9p4ebt1701870771.jpg",
+      "secondary_player_id": "34218994",
+      "full_name": "Bojan Miovski",
+      "nationality": "Macedonia",
+      "date_of_birth": "1999-06-24"
+    },
+    "ls:10747": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1bbf47479af4ee1639c0928770ff0f72.jpg",
+      "secondary_player_id": "34175349",
+      "full_name": "Cammy Devlin",
+      "nationality": "Australia",
+      "date_of_birth": "1998-06-07"
+    },
+    "ls:19583": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/09134229f5e7f9a0a4c8fe23c86181db.jpg",
+      "secondary_player_id": "34175584",
+      "full_name": "Nicolas Raskin",
+      "nationality": "Belgium",
+      "date_of_birth": "2001-02-23"
+    },
+    "ls:30824": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ypazf71674660475.jpg",
+      "secondary_player_id": "34200237",
+      "full_name": "Dan Neil",
+      "nationality": "England",
+      "date_of_birth": "2001-12-13"
     }
   }
 }
