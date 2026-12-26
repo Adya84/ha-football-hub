@@ -1,3 +1,5 @@
+import DOMPurify from "./football-hub-dompurify-3.5.1.js";
+
 const PANEL_VERSION = "0.9.5";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
@@ -3195,23 +3197,46 @@ class FootballHubPanel extends HTMLElement {
     this._render();
   }
 
+  // Filter values are public catalogue data, not text taken from user inputs.
+  // Bind them to the rendered controls before attaching event handlers.
+  _liveFilterAttributes(kind, value, country = "") {
+    const index = this._liveFilterEntries.length;
+    this._liveFilterEntries.push({ kind, value, country });
+    return `data-live-filter-index="${index}" data-live-filter-kind="${kind}" data-live-filter-value="${this._escape(value)}"`;
+  }
+
+  _visibleLiveFilterControls() {
+    return (this._liveFilterEntries || []).flatMap((entry, index) => {
+      const input = this.shadowRoot?.querySelector(`input[data-live-filter-index="${index}"]`);
+      return input ? [{ ...entry, input }] : [];
+    });
+  }
+
+  _changeLiveFilter(entry, enabled) {
+    const { kind, value } = entry;
+    const filters = kind === "country" ? this._hiddenLiveCountries : kind === "gender" ? this._hiddenLiveGenders : this._hiddenLiveCompetitions;
+    if (enabled) filters.delete(value);
+    else filters.add(value);
+  }
+
+  _saveLiveFilterPreferences() {
+    // Keep the existing per-browser storage keys and format for upgrades.
+    localStorage.setItem("football_hub_hidden_live_countries", JSON.stringify([...this._hiddenLiveCountries]));
+    localStorage.setItem("football_hub_hidden_live_competitions", JSON.stringify([...this._hiddenLiveCompetitions]));
+    localStorage.setItem("football_hub_hidden_live_genders", JSON.stringify([...this._hiddenLiveGenders]));
+  }
+
   _setAllLiveFilters(enabled) {
     if (enabled) {
       this._hiddenLiveCountries.clear();
       this._hiddenLiveCompetitions.clear();
       this._hiddenLiveGenders.clear();
     }
-    this.shadowRoot?.querySelectorAll("[data-live-filter-kind]").forEach((input) => {
-      const kind = input.dataset.liveFilterKind;
-      const value = input.dataset.liveFilterValue;
-      const filters = kind === "country" ? this._hiddenLiveCountries : kind === "gender" ? this._hiddenLiveGenders : this._hiddenLiveCompetitions;
-      input.checked = enabled;
-      if (enabled) filters.delete(value);
-      else filters.add(value);
-    });
-    localStorage.setItem("football_hub_hidden_live_countries", JSON.stringify([...this._hiddenLiveCountries]));
-    localStorage.setItem("football_hub_hidden_live_competitions", JSON.stringify([...this._hiddenLiveCompetitions]));
-    localStorage.setItem("football_hub_hidden_live_genders", JSON.stringify([...this._hiddenLiveGenders]));
+    for (const entry of this._visibleLiveFilterControls()) {
+      entry.input.checked = enabled;
+      this._changeLiveFilter(entry, enabled);
+    }
+    this._saveLiveFilterPreferences();
     this._render();
   }
 
@@ -3692,7 +3717,7 @@ class FootballHubPanel extends HTMLElement {
   _formatDate(value, includeTime = true) {
     if (!value) return "To be confirmed";
     const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return String(value);
+    if (Number.isNaN(date.getTime())) return this._escape(value);
 
     const locales = {
       en: "en-GB", es: "es-ES", de: "de-DE", fr: "fr-FR",
@@ -3743,7 +3768,7 @@ class FootballHubPanel extends HTMLElement {
       return `<div class="logo-placeholder" style="width:${size}px;height:${size}px">${initials}</div>`;
     }
 
-    return `<div class="logo-placeholder image-fallback" style="width:${size}px;height:${size}px">${initials}<img class="team-logo" style="width:${size}px;height:${size}px" src="${this._escape(url)}" alt="${this._escape(name || "Team")}" loading="lazy" onerror="this.remove()"></div>`;
+    return `<div class="logo-placeholder image-fallback" style="width:${size}px;height:${size}px">${initials}<img class="team-logo" style="width:${size}px;height:${size}px" src="${this._escape(url)}" alt="${this._escape(name || "Team")}" loading="lazy"></div>`;
   }
 
   _score(value) {
@@ -4343,6 +4368,7 @@ class FootballHubPanel extends HTMLElement {
   }
 
   _livePage() {
+    this._liveFilterEntries = [];
     this._hydrateSharedPreferences();
     const primary = this._attrs("live_match");
     const allLiveMatches = this._attrs("live_matches").matches || [];
@@ -4410,15 +4436,15 @@ class FootballHubPanel extends HTMLElement {
     const matches = allLiveMatches.filter(isVisible);
     const todayMatches = allTodayMatches.filter(isVisible);
     const search = this._liveFilterSearch.trim().toLowerCase();
-    const filterChecks = (items, kind, hidden) => items.filter((name) => !search || name.toLowerCase().includes(search)).map((name) => `<label><input type="checkbox" data-live-filter-kind="${kind}" data-live-filter-value="${this._escape(name)}" ${hidden.has(name) ? "" : "checked"}><span>${this._escape(name)}</span></label>`).join("");
+    const filterChecks = (items, kind, hidden) => items.filter((name) => !search || name.toLowerCase().includes(search)).map((name) => `<label><input type="checkbox" ${this._liveFilterAttributes(kind, name)} ${hidden.has(name) ? "" : "checked"}><span>${this._escape(name)}</span></label>`).join("");
     const filterActions = (kind) => `<span class="live-filter-actions"><button type="button" data-live-filter-action="all" data-live-filter-target="${kind}">Select all</button><button type="button" data-live-filter-action="none" data-live-filter-target="${kind}">Clear all</button></span>`;
     const toolbar = `<details id="live-controls-panel" class="page-card live-controls-panel" ${this._liveControlsOpen ? "open" : ""}><summary><span><ha-icon icon="mdi:tune-variant"></ha-icon> Match controls</span><small>Search, display and timezone</small></summary><div class="live-toolbar"><label>Search filters<input id="live-filter-search" type="search" value="${this._escape(this._liveFilterSearch)}" placeholder="Country, league, cup or club"></label><label>Matches<select id="live-status-filter"><option value="all" ${this._liveStatusFilter === "all" ? "selected" : ""}>All today</option><option value="upcoming" ${this._liveStatusFilter === "upcoming" ? "selected" : ""}>Upcoming only</option><option value="live" ${this._liveStatusFilter === "live" ? "selected" : ""}>Live only</option><option value="completed" ${this._liveStatusFilter === "completed" ? "selected" : ""}>Completed only</option></select></label><label>Display<select id="live-display-mode"><option value="cards" ${this._liveDisplayMode === "cards" ? "selected" : ""}>Cards</option><option value="compact" ${this._liveDisplayMode === "compact" ? "selected" : ""}>Compact list</option></select></label><label>Timezone<select id="live-timezone"><option value="local" ${this._liveTimezone === "local" ? "selected" : ""}>Home Assistant / device</option><option value="Europe/London" ${this._liveTimezone === "Europe/London" ? "selected" : ""}>UK</option><option value="UTC" ${this._liveTimezone === "UTC" ? "selected" : ""}>UTC</option><option value="Europe/Paris" ${this._liveTimezone === "Europe/Paris" ? "selected" : ""}>Central Europe</option><option value="America/New_York" ${this._liveTimezone === "America/New_York" ? "selected" : ""}>US Eastern</option></select></label><button type="button" id="football-hub-refresh"><ha-icon icon="mdi:refresh"></ha-icon> Refresh</button></div></details>`;
     const countryCompetitionFilters = countryNames.filter((country) => !search || country.toLowerCase().includes(search) || competitionNames.some((competition) => competitionCountries.get(competition)?.has(country) && competition.toLowerCase().includes(search))).map((country) => {
       const competitions = competitionNames.filter((competition) => competitionCountries.get(competition)?.has(country) && (!search || country.toLowerCase().includes(search) || competition.toLowerCase().includes(search)));
       const countryChecked = !this._hiddenLiveCountries.has(country);
       const expanded = this._openLiveFilterCountries?.has(country);
-      const controls = expanded ? `<div class="live-filter-options">${competitions.map((competition) => { const key = this._liveCompetitionKey(country, competition); return `<label class="${isFavouriteCompetition(country, competition) ? "favourite" : ""}"><input type="checkbox" data-live-filter-kind="competition" data-live-filter-value="${this._escape(key)}" data-live-filter-countries="${this._escape(country)}" ${this._hiddenLiveCompetitions.has(key) ? "" : "checked"}><span>${this._escape(competition)}</span><button type="button" data-live-favourite="${this._escape(key)}" title="Pin competition">${isFavouriteCompetition(country, competition) ? "★" : "☆"}</button></label>`; }).join("")}</div>` : "";
-      return `<section class="country-filter-tree" data-live-filter-country="${this._escape(country)}"><div class="country-filter-row"><label><input type="checkbox" data-live-filter-kind="country" data-live-filter-value="${this._escape(country)}" ${countryChecked ? "checked" : ""}>${this._countryFlag(country, "live-country-flag")}<strong>${this._escape(this._displayCountry(country))}</strong></label><span class="country-filter-summary"><span>${competitions.length} competitions</span><button type="button" class="country-filter-open" data-live-filter-open-country="${this._escape(country)}" aria-expanded="${expanded ? "true" : "false"}">${expanded ? "Hide" : "Show leagues"}</button></span></div>${controls}</section>`;
+      const controls = expanded ? `<div class="live-filter-options">${competitions.map((competition) => { const key = this._liveCompetitionKey(country, competition); return `<label class="${isFavouriteCompetition(country, competition) ? "favourite" : ""}"><input type="checkbox" ${this._liveFilterAttributes("competition", key, country)} data-live-filter-countries="${this._escape(country)}" ${this._hiddenLiveCompetitions.has(key) ? "" : "checked"}><span>${this._escape(competition)}</span><button type="button" data-live-favourite="${this._escape(key)}" title="Pin competition">${isFavouriteCompetition(country, competition) ? "★" : "☆"}</button></label>`; }).join("")}</div>` : "";
+      return `<section class="country-filter-tree" data-live-filter-country="${this._escape(country)}"><div class="country-filter-row"><label><input type="checkbox" ${this._liveFilterAttributes("country", country)} ${countryChecked ? "checked" : ""}>${this._countryFlag(country, "live-country-flag")}<strong>${this._escape(this._displayCountry(country))}</strong></label><span class="country-filter-summary"><span>${competitions.length} competitions</span><button type="button" class="country-filter-open" data-live-filter-open-country="${this._escape(country)}" aria-expanded="${expanded ? "true" : "false"}">${expanded ? "Hide" : "Show leagues"}</button></span></div>${controls}</section>`;
     }).join("");
     const selectedCompetitionCount = [...competitionCountries.entries()].reduce((total, [competition, countries]) => total + [...countries].filter((country) => !this._hiddenLiveCountries.has(country) && !this._hiddenLiveCompetitions.has(`${country}|||${competition}`) && !this._hiddenLiveCompetitions.has(competition)).length, 0);
     const liveFilters = `${toolbar}<details id="live-filter-panel" class="page-card live-competition-filter live-filter-panel" ${this._liveFiltersOpen ? "open" : ""}><summary><div><span class="eyebrow">MATCH FILTERS</span><h2>Countries and competitions</h2></div><span class="live-filter-summary-count">${selectedCompetitionCount} selected ${filterActions("all")} <ha-icon icon="mdi:chevron-down"></ha-icon></span></summary><div class="live-filter-panel-body"><p>Expand a country to choose its leagues and cups. Favourites are pinned first and settings synchronise through Home Assistant.</p><div class="live-filter-groups"><details open><summary>Men's and women's football</summary><div class="live-filter-options">${filterChecks(["Men's", "Women's"], "gender", this._hiddenLiveGenders)}</div></details>${countryCompetitionFilters}</div></div></details>`;
@@ -5053,7 +5079,7 @@ class FootballHubPanel extends HTMLElement {
       <section class="transfer-market-grid">
         ${items.length ? items.map((item) => `
           <article class="page-card market-transfer">
-            ${item.player?.photo ? `<img src="${this._escape(item.player.photo)}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<span class="player-fallback">${this._escape((item.player?.name || "?").slice(0, 2).toUpperCase())}</span>`}
+            ${item.player?.photo ? `<img src="${this._escape(item.player.photo)}" alt="" loading="lazy" data-hide-on-error="true">` : `<span class="player-fallback">${this._escape((item.player?.name || "?").slice(0, 2).toUpperCase())}</span>`}
             <div class="market-player"><strong>${this._escape(item.player?.name || "Unknown player")}</strong><span>${this._escape(item.date ? this._formatTransferDate(item.date) : (item.type || ""))}</span></div>
             <div class="market-route"><span>${this._escape(item.from?.name || "Free agent")}</span><ha-icon icon="mdi:arrow-right"></ha-icon><strong>${this._escape(item.to?.name || "Free agent")}</strong></div>
             <strong class="market-fee">${this._escape(item.fee_display || item.type || "Undisclosed")}</strong>
@@ -5148,11 +5174,56 @@ class FootballHubPanel extends HTMLElement {
     }
   }
 
+  _safeMarkup(markup) {
+    // Return DOM nodes directly: never reparse sanitized HTML. Only the
+    // application-owned stylesheet is inserted separately via textContent.
+    if (!DOMPurify.isSupported) throw new Error("Football Hub requires a browser with HTML sanitization support");
+    const fragment = DOMPurify.sanitize(markup, {
+      RETURN_DOM_FRAGMENT: true,
+      USE_PROFILES: { html: true, svg: true },
+      ADD_TAGS: ["ha-icon"],
+      ADD_ATTR: ["icon", "target"],
+      // Home Assistant uses a symbolic mdi: identifier, not a URL.
+      ADD_URI_SAFE_ATTR: ["icon"],
+      FORBID_TAGS: ["style", "form", "iframe", "object", "embed", "base", "link", "meta", "template", "foreignObject"],
+    });
+    // Keep expected HTTP(S)/relative assets and links only. No executable
+    // schemes, remote CSS URLs, or event-handler attributes are needed.
+    fragment.querySelectorAll("[href], [src], [style]").forEach((element) => {
+      for (const attribute of ["href", "src"]) {
+        if (!element.hasAttribute(attribute)) continue;
+        try {
+          const url = new URL(element.getAttribute(attribute), document.baseURI);
+          if (!["http:", "https:"].includes(url.protocol)) element.removeAttribute(attribute);
+        } catch (_) { element.removeAttribute(attribute); }
+      }
+      if (element.hasAttribute("style")) {
+        const safeStyle = [];
+        const allowed = /^(?:width|height|font-size|margin|--ticker-duration|--ticker-delay)$/;
+        for (const property of Array.from(element.style)) {
+          const value = element.style.getPropertyValue(property).trim();
+          if (allowed.test(property) && /^-?\d+(?:\.\d+)?(?:px|%|s)?(?:\s+-?\d+(?:\.\d+)?(?:px|%|s)?){0,3}$/.test(value)) {
+            safeStyle.push(`${property}: ${value}`);
+          }
+        }
+        element.removeAttribute("style");
+        if (safeStyle.length) element.setAttribute("style", safeStyle.join("; "));
+      }
+    });
+    fragment.querySelectorAll("[icon]").forEach((element) => {
+      if (element.localName !== "ha-icon" || !/^mdi:[a-z0-9-]+$/.test(element.getAttribute("icon"))) element.removeAttribute("icon");
+    });
+    fragment.querySelectorAll('a[target="_blank"]').forEach((link) => link.setAttribute("rel", "noopener noreferrer"));
+    return fragment;
+  }
+
   _render() {
     if (!this.shadowRoot) return;
+    this._liveFilterEntries = [];
+    const style = document.createElement("style");
+    style.textContent = this._styles();
+    const content = this._safeMarkup(`
 
-    this.shadowRoot.innerHTML = `
-      <style>${this._styles()}</style>
       <div class="app-shell view-${this._viewMode}">
         ${this._hero()}
         ${this._nav()}
@@ -5160,7 +5231,11 @@ class FootballHubPanel extends HTMLElement {
         <footer>Football Hub · Built for Home Assistant</footer>
       </div>
       <aside id="football-hub-live-alerts" class="football-hub-live-alerts" aria-live="polite"></aside>
-    `;
+    `);
+    // Attach fallback listeners before the images enter the document.
+    content.querySelectorAll("img.team-logo").forEach((image) => image.addEventListener("error", () => image.remove(), { once: true }));
+    content.querySelectorAll("img[data-hide-on-error]").forEach((image) => image.addEventListener("error", () => { image.style.display = "none"; }, { once: true }));
+    this.shadowRoot.replaceChildren(style, content);
     this.shadowRoot.querySelectorAll("[data-ticker-league]").forEach((input) => input.addEventListener("change", () => {
       this._tickerLeagueChoices = { ...this._tickerLeagueChoices, [input.dataset.tickerLeague]: input.checked };
       localStorage.setItem("football_hub_ticker_leagues", JSON.stringify(this._tickerLeagueChoices));
@@ -5311,7 +5386,7 @@ class FootballHubPanel extends HTMLElement {
         const options = groups.map((group) => `<optgroup label="${this._escape(group.name)}">${(group.teams || []).map((team) => `<option value="${this._escape(team)}" ${used.has(team) ? "disabled" : ""}>${this._escape(team)}${used.has(team) ? " · used" : ""}</option>`).join("")}</optgroup>`).join("");
         const label = document.createElement("label");
         label.className = "lms-admin-recovery-pick";
-        label.innerHTML = `<span>Admin: assign missed Round ${this._escape(roundKey)} pick</span><select class="lms-pick lms-admin-recovery-select" data-player-id="${this._escape(player.id)}"><option value="">Choose a team</option>${options}</select>`;
+        label.append(this._safeMarkup(`<span>Admin: assign missed Round ${this._escape(roundKey)} pick</span><select class="lms-pick lms-admin-recovery-select" data-player-id="${this._escape(player.id)}"><option value="">Choose a team</option>${options}</select>`));
         label.querySelector("select")?.addEventListener("change", (event) => {
           const selectedTeam = event.currentTarget.value;
           if (selectedTeam) this._setLmsPick(player.id, selectedTeam);
@@ -5513,29 +5588,22 @@ class FootballHubPanel extends HTMLElement {
       });
     });
 
-    this.shadowRoot.querySelectorAll("[data-live-filter-kind]").forEach((checkbox) => {
-      checkbox.addEventListener("change", () => {
-        const kind = checkbox.dataset.liveFilterKind;
-        const value = checkbox.dataset.liveFilterValue;
-        const filters = kind === "country" ? this._hiddenLiveCountries : kind === "gender" ? this._hiddenLiveGenders : this._hiddenLiveCompetitions;
-        if (checkbox.checked) filters.delete(value);
-        else filters.add(value);
-        if (kind === "country") {
-          this.shadowRoot.querySelectorAll('[data-live-filter-kind="competition"]').forEach((competitionCheckbox) => {
-            const competitionCountry = String(competitionCheckbox.dataset.liveFilterCountries || "");
-            if (competitionCountry !== value) return;
-            competitionCheckbox.checked = checkbox.checked;
-            const competition = competitionCheckbox.dataset.liveFilterValue;
-            if (checkbox.checked) this._hiddenLiveCompetitions.delete(competition);
-            else this._hiddenLiveCompetitions.add(competition);
-          });
-          localStorage.setItem("football_hub_hidden_live_competitions", JSON.stringify([...this._hiddenLiveCompetitions]));
+    // Close over catalogue entries, not DOM text or mutable dataset values.
+    for (const entry of this._visibleLiveFilterControls()) {
+      entry.input.addEventListener("change", () => {
+        const enabled = entry.input.checked;
+        this._changeLiveFilter(entry, enabled);
+        if (entry.kind === "country") {
+          for (const child of this._visibleLiveFilterControls()) {
+            if (child.kind !== "competition" || child.country !== entry.value) continue;
+            child.input.checked = enabled;
+            this._changeLiveFilter(child, enabled);
+          }
         }
-        const storageKey = kind === "country" ? "football_hub_hidden_live_countries" : kind === "gender" ? "football_hub_hidden_live_genders" : "football_hub_hidden_live_competitions";
-        localStorage.setItem(storageKey, JSON.stringify([...filters]));
+        this._saveLiveFilterPreferences();
         this._render();
       });
-    });
+    }
 
     this.shadowRoot.querySelector("#live-filter-search")?.addEventListener("input", (event) => {
       this._liveFilterSearch = event.target.value;
@@ -5578,7 +5646,20 @@ class FootballHubPanel extends HTMLElement {
       });
     });
     this.shadowRoot.querySelectorAll("[data-live-favourite]").forEach((button) => button.addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); const name = button.dataset.liveFavourite; if (this._favouriteLiveCompetitions.has(name)) this._favouriteLiveCompetitions.delete(name); else this._favouriteLiveCompetitions.add(name); localStorage.setItem("football_hub_favourite_live_competitions", JSON.stringify([...this._favouriteLiveCompetitions])); this._render(); }));
-    this.shadowRoot.querySelectorAll("[data-live-filter-action]").forEach((button) => button.addEventListener("click", (event) => { event.preventDefault(); const target = button.dataset.liveFilterTarget; const checked = button.dataset.liveFilterAction === "all"; if (target === "all") { this._setAllLiveFilters(checked); return; } this.shadowRoot.querySelectorAll(`[data-live-filter-kind="${target}"]`).forEach((input) => { input.checked = checked; const filters = target === "country" ? this._hiddenLiveCountries : target === "gender" ? this._hiddenLiveGenders : this._hiddenLiveCompetitions; if (checked) filters.delete(input.dataset.liveFilterValue); else filters.add(input.dataset.liveFilterValue); }); localStorage.setItem(target === "country" ? "football_hub_hidden_live_countries" : target === "gender" ? "football_hub_hidden_live_genders" : "football_hub_hidden_live_competitions", JSON.stringify([...(target === "country" ? this._hiddenLiveCountries : target === "gender" ? this._hiddenLiveGenders : this._hiddenLiveCompetitions)])); this._render(); }));
+    this.shadowRoot.querySelectorAll("[data-live-filter-action]").forEach((button) => button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const target = button.dataset.liveFilterTarget;
+      const checked = button.dataset.liveFilterAction === "all";
+      if (target === "all") { this._setAllLiveFilters(checked); return; }
+      if (!["country", "competition", "gender"].includes(target)) return;
+      for (const entry of this._visibleLiveFilterControls()) {
+        if (entry.kind !== target) continue;
+        entry.input.checked = checked;
+        this._changeLiveFilter(entry, checked);
+      }
+      this._saveLiveFilterPreferences();
+      this._render();
+    }));
     this.shadowRoot.querySelectorAll("[data-live-notification]").forEach((input) => input.addEventListener("change", async () => { this._liveNotifications[input.dataset.liveNotification] = input.checked; if (input.dataset.liveNotification === "sounds" && input.checked) this._enableAlertSounds(); if (input.checked && "Notification" in window && Notification.permission === "default") await Notification.requestPermission(); localStorage.setItem("football_hub_live_notifications", JSON.stringify(this._liveNotifications)); }));
 
     this.shadowRoot.querySelectorAll("[data-transfer-view]").forEach((button) => {
@@ -5846,7 +5927,9 @@ class FootballHubPanel extends HTMLElement {
         emailButton.className = "lms-email-player-link";
         emailButton.dataset.playerId = player.id;
         emailButton.disabled = !this._lmsCompetition?.emailNotifyService;
-        emailButton.innerHTML = '<ha-icon icon="mdi:email-send-outline"></ha-icon> Email pick link';
+        const emailIcon = document.createElement("ha-icon");
+        emailIcon.setAttribute("icon", "mdi:email-send-outline");
+        emailButton.append(emailIcon, document.createTextNode(" Email pick link"));
         emailButton.addEventListener("click", () => this._sendLmsPlayerEmail(player));
         button.after(emailButton);
       }
