@@ -21,6 +21,7 @@ const directory = path.join(__dirname, "../custom_components/football_hub/fronte
       await import("/football-hub-panel.js");
       const panel = document.createElement("football-hub-panel");
       const fragment = panel._safeMarkup(`<section><ha-icon icon="mdi:soccer"></ha-icon>
+        <ha-icon icon="javascript:alert(1)"></ha-icon><span icon="mdi:soccer"></span><unknown-widget></unknown-widget>
         <svg viewBox="0 0 60 36"><rect width="60" height="36" fill="#fff"/></svg>
         <input type="checkbox" checked data-live-filter-index="0">
         <select><option selected>League One</option></select>
@@ -38,6 +39,9 @@ const directory = path.join(__dirname, "../custom_components/football_hub/fronte
       const link = host.querySelector('a[target="_blank"]');
       return {
         icon: host.querySelector("ha-icon")?.getAttribute("icon"),
+        invalidIcon: host.querySelectorAll("ha-icon")[1]?.hasAttribute("icon"),
+        iconOnOtherTag: !!host.querySelector("span[icon]"),
+        unknownWidget: !!host.querySelector("unknown-widget"),
         flag: host.querySelector("svg rect")?.getAttribute("fill"),
         checkbox: host.querySelector("input").checked,
         index: host.querySelector("input").dataset.liveFilterIndex,
@@ -46,12 +50,12 @@ const directory = path.join(__dirname, "../custom_components/football_hub/fronte
         rel: link?.getAttribute("rel"),
         width: host.querySelector("img.team-logo").style.width,
         badNodes: host.querySelectorAll("script, style, [onerror], [onload], [href^='javascript:']").length,
-        badCss: host.querySelector("span").style.backgroundImage,
+        badCss: host.querySelector("span[style]").style.backgroundImage,
         escaped: host.textContent.includes("<img src=x onerror=alert(1)>"),
         executed: !!window.__unsafe,
       };
     });
-    assert.deepEqual(result, {icon:"mdi:soccer", flag:"#fff", checkbox:true, index:"0", selection:"League One",
+    assert.deepEqual(result, {icon:"mdi:soccer", invalidIcon:false, iconOnOtherTag:false, unknownWidget:false, flag:"#fff", checkbox:true, index:"0", selection:"League One",
       link:"https://example.com", rel:"noopener noreferrer", width:"54px", badNodes:0, badCss:"", escaped:true, executed:false});
     console.log("Browser sanitizer regression passed.");
   } finally {
