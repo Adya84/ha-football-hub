@@ -31556,6 +31556,41 @@
       "full_name": "Aidan McAdams",
       "nationality": "Scotland",
       "date_of_birth": "1999-03-23"
+    },
+    "ls:10200": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/asn3ui1549633665.jpg",
+      "secondary_player_id": "34165611",
+      "full_name": "Scott Robinson",
+      "nationality": "Scotland",
+      "date_of_birth": "1992-03-12"
+    },
+    "ls:10622": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9an24d1734271134.jpg",
+      "secondary_player_id": "34227667",
+      "full_name": "Ryan Dow",
+      "nationality": "Scotland",
+      "date_of_birth": "1991-06-07"
+    },
+    "ls:11177": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xi7e4x1538386408.jpg",
+      "secondary_player_id": "34163857",
+      "full_name": "Gavin Reilly",
+      "nationality": "Scotland",
+      "date_of_birth": "1993-05-10"
+    },
+    "ls:11089": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jngr3x1734272256.jpg",
+      "secondary_player_id": "34227665",
+      "full_name": "Thomas O'Brien",
+      "nationality": "Scotland",
+      "date_of_birth": "1991-08-07"
+    },
+    "ls:11112": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/p779oe1735136005.jpg",
+      "secondary_player_id": "34227654",
+      "full_name": "Craig Watson",
+      "nationality": "Scotland",
+      "date_of_birth": "1995-02-13"
     }
   }
 }
