@@ -34706,6 +34706,90 @@
       "full_name": "Joan Tincres",
       "nationality": "France",
       "date_of_birth": "2006-06-17"
+    },
+    "ls:101251": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jzgp1l1766004160.jpg",
+      "secondary_player_id": "34349098",
+      "full_name": "Rayan Fofana",
+      "nationality": "France",
+      "date_of_birth": "2006-02-12"
+    },
+    "ls:93342": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/n893251765988061.jpg",
+      "secondary_player_id": "34301617",
+      "full_name": "Daren Mosengo",
+      "nationality": "France",
+      "date_of_birth": "2006-08-11"
+    },
+    "ls:99276": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6k1u841797859006.jpg",
+      "secondary_player_id": "34347368",
+      "full_name": "Sota Nakamura",
+      "nationality": "Japan",
+      "date_of_birth": "2002-10-15"
+    },
+    "ls:101753": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/n3iaur1797858735.jpg",
+      "secondary_player_id": "34433676",
+      "full_name": "Stephan Zagadou",
+      "nationality": "France",
+      "date_of_birth": "2008-10-24"
+    },
+    "ls:108280": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/o3710k1797859859.jpg",
+      "secondary_player_id": "34441119",
+      "full_name": "Lamine N'Diaye",
+      "nationality": "Senegal",
+      "date_of_birth": "2005-07-16"
+    },
+    "ls:111161": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5498mi1797858636.jpg",
+      "secondary_player_id": "34433672",
+      "full_name": "Enzo Koffi",
+      "nationality": "France",
+      "date_of_birth": "2006-03-04"
+    },
+    "ls:12518": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/we1vu01797858363.jpg",
+      "secondary_player_id": "34217357",
+      "full_name": "Vincent Sasso",
+      "nationality": "France",
+      "date_of_birth": "1991-02-16"
+    },
+    "ls:2368": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4de29b0b8007c28bf75dd38a28c153c6.jpg",
+      "secondary_player_id": "34174952",
+      "full_name": "Gauthier Gallon",
+      "nationality": "France",
+      "date_of_birth": "1993-04-23"
+    },
+    "ls:19521": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/vbh70s1508874314.jpg",
+      "secondary_player_id": "34161572",
+      "full_name": "Josh Maja",
+      "nationality": "Nigeria",
+      "date_of_birth": "1998-12-27"
+    },
+    "ls:20179": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8dll6p1708940106.jpg",
+      "secondary_player_id": "34174159",
+      "full_name": "Ahmed Touba",
+      "nationality": "Algeria",
+      "date_of_birth": "1998-03-13"
+    },
+    "ls:21950": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jfckxy1604948788.jpg",
+      "secondary_player_id": "34173027",
+      "full_name": "Valérien Ismaël",
+      "nationality": "France",
+      "date_of_birth": "1975-09-28"
+    },
+    "ls:12566": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1k8ce51747686025.jpg",
+      "secondary_player_id": "34184967",
+      "full_name": "Ayumu Seko",
+      "nationality": "Japan",
+      "date_of_birth": "2000-06-07"
     }
   }
 }
