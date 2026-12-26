@@ -31486,6 +31486,34 @@
       "full_name": "Bruce Anderson",
       "nationality": "Scotland",
       "date_of_birth": "1998-09-23"
+    },
+    "ls:10250": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9lydro1608474385.jpg",
+      "secondary_player_id": "34173807",
+      "full_name": "Cameron MacPherson",
+      "nationality": "Scotland",
+      "date_of_birth": "1998-12-29"
+    },
+    "ls:25670": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f2z9zb1538062123.jpg",
+      "secondary_player_id": "34163844",
+      "full_name": "Ryan McGowan",
+      "nationality": "Australia",
+      "date_of_birth": "1989-08-15"
+    },
+    "ls:10758": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gw2zfc1734636902.jpg",
+      "secondary_player_id": "34165376",
+      "full_name": "Paul Hanlon",
+      "nationality": "Scotland",
+      "date_of_birth": "1990-01-20"
+    },
+    "ls:11108": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/n6djrq1734636772.jpg",
+      "secondary_player_id": "34227653",
+      "full_name": "Callum Fordyce",
+      "nationality": "Scotland",
+      "date_of_birth": "1992-06-23"
     }
   }
 }
