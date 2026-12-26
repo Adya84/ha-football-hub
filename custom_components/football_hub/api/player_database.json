@@ -31514,6 +31514,20 @@
       "full_name": "Callum Fordyce",
       "nationality": "Scotland",
       "date_of_birth": "1992-06-23"
+    },
+    "ls:10679": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9ykxbe1663234033.jpg",
+      "secondary_player_id": "34200559",
+      "full_name": "Leon King",
+      "nationality": "Scotland",
+      "date_of_birth": "2004-01-14"
+    },
+    "ls:92584": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fpsmvi1764781870.jpg",
+      "secondary_player_id": "34280226",
+      "full_name": "Owen Stirton",
+      "nationality": "Scotland",
+      "date_of_birth": "2007-01-30"
     }
   }
 }
