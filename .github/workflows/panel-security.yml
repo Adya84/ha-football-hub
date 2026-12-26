@@ -1,0 +1,31 @@
+name: Panel security regression
+
+on:
+  pull_request:
+    paths:
+      - 'custom_components/football_hub/frontend/**'
+      - 'custom_components/football_hub/__init__.py'
+      - 'tests/test_panel_security*.cjs'
+      - '.github/workflows/panel-security.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  panel-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test catalogue-backed preferences and safe rendering
+        run: node --test tests/test_panel_security.cjs
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Verify markup sanitization in Chromium
+        run: node tests/test_panel_security_browser.cjs
