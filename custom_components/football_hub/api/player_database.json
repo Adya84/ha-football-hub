@@ -31745,6 +31745,27 @@
       "full_name": "Jamie Lindsay",
       "nationality": "Scotland",
       "date_of_birth": "1995-10-11"
+    },
+    "ls:11067": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/svxywr1469531949.jpg",
+      "secondary_player_id": "34160928",
+      "full_name": "Connor Randall",
+      "nationality": "England",
+      "date_of_birth": "1995-10-21"
+    },
+    "ls:50170": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fwe4kq1716195304.jpg",
+      "secondary_player_id": "34216348",
+      "full_name": "Akil Wright",
+      "nationality": "England",
+      "date_of_birth": "1996-05-13"
+    },
+    "ls:10913": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dyw81e1577371918.jpg",
+      "secondary_player_id": "34162228",
+      "full_name": "Brian Graham",
+      "nationality": "Scotland",
+      "date_of_birth": "1987-11-23"
     }
   }
 }
