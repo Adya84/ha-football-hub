@@ -33754,6 +33754,83 @@
       "full_name": "Laurent Abergel",
       "nationality": "France",
       "date_of_birth": "1993-02-01"
+    },
+    "ls:2208": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f4f07f64851a2dc4bce3bfb38a99d72e.jpg",
+      "secondary_player_id": "34174820",
+      "full_name": "Gauthier Hein",
+      "nationality": "France",
+      "date_of_birth": "1996-08-07"
+    },
+    "ls:2260": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e29e5dd087010fc06713b3e8f0ddec63.jpg",
+      "secondary_player_id": "34173400",
+      "full_name": "Jonathan Clauss",
+      "nationality": "France",
+      "date_of_birth": "1992-09-25"
+    },
+    "ls:3049": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3b8c5927287cbc5c235d3dd3a58e874e.jpg",
+      "secondary_player_id": "34173548",
+      "full_name": "Yehvann Diouf",
+      "nationality": "Senegal",
+      "date_of_birth": "1999-11-16"
+    },
+    "ls:4455": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/39pfxm1765836219.jpg",
+      "secondary_player_id": "34176120",
+      "full_name": "Isak Jansson",
+      "nationality": "Sweden",
+      "date_of_birth": "2002-01-31"
+    },
+    "ls:3024": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/27dc8d9044bef31195f3127559ebc162.jpg",
+      "secondary_player_id": "34174781",
+      "full_name": "Nathan Ngoumou",
+      "nationality": "France",
+      "date_of_birth": "2000-03-14"
+    },
+    "ls:1247": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/a0c6i71654361857.jpg",
+      "secondary_player_id": "34175871",
+      "full_name": "Abu Francis",
+      "nationality": "Ghana",
+      "date_of_birth": "2001-04-27"
+    },
+    "ls:46647": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/yugl8d1654194405.jpg",
+      "secondary_player_id": "34173733",
+      "full_name": "Casper Tengstedt",
+      "nationality": "Denmark",
+      "date_of_birth": "2000-06-01"
+    },
+    "ls:46506": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d69859ccef5cae94fac3b76011b203c1.jpg",
+      "secondary_player_id": "34199555",
+      "full_name": "Jacen Russell-Rowe",
+      "nationality": "Canada",
+      "date_of_birth": "2002-09-13"
+    },
+    "ls:24611": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hey6fu1765967651.jpg",
+      "secondary_player_id": "34238218",
+      "full_name": "Santiago Hidalgo Massa",
+      "nationality": "Argentina",
+      "date_of_birth": "2005-02-17"
+    },
+    "ls:66683": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zpkihq1758893747.jpg",
+      "secondary_player_id": "34279437",
+      "full_name": "David Odogu",
+      "nationality": "Germany",
+      "date_of_birth": "2006-06-03"
+    },
+    "ls:67450": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4yu1xf1796933413.jpg",
+      "secondary_player_id": "34297033",
+      "full_name": "Mathys Niflore",
+      "nationality": "France",
+      "date_of_birth": "2007-03-02"
     }
   }
 }
