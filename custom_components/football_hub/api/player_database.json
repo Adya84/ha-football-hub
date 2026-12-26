@@ -36267,6 +36267,90 @@
       "full_name": "Joris Kramer",
       "nationality": "The Netherlands",
       "date_of_birth": "1996-08-02"
+    },
+    "ls:32334": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/o91p5z1610706134.jpg",
+      "secondary_player_id": "34172337",
+      "full_name": "Alfons Sampsted",
+      "nationality": "Iceland",
+      "date_of_birth": "1998-04-06"
+    },
+    "ls:3715": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kj0pxa1695284163.jpg",
+      "secondary_player_id": "34220677",
+      "full_name": "Victor Edvardsen",
+      "nationality": "Sweden",
+      "date_of_birth": "1996-01-14"
+    },
+    "ls:20883": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/67qrgk1700844917.jpg",
+      "secondary_player_id": "34174625",
+      "full_name": "Gerrit Nauber",
+      "nationality": "Germany",
+      "date_of_birth": "1992-04-13"
+    },
+    "ls:642": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/vnizj81683196832.jpg",
+      "secondary_player_id": "34217888",
+      "full_name": "Kjetil Haug",
+      "nationality": "Norway",
+      "date_of_birth": "1998-06-12"
+    },
+    "ls:20181": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/az7oqj1701466059.jpg",
+      "secondary_player_id": "34170526",
+      "full_name": "Melle Meulensteen",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1999-07-04"
+    },
+    "ls:20900": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hx4v9e1700844320.jpg",
+      "secondary_player_id": "34170620",
+      "full_name": "Evert Linthorst",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2000-03-03"
+    },
+    "ls:4428": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/j6is841700318436.jpg",
+      "secondary_player_id": "34220692",
+      "full_name": "Casper Widell",
+      "nationality": "Sweden",
+      "date_of_birth": "2003-05-05"
+    },
+    "ls:19938": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1xzodk1701438017.jpg",
+      "secondary_player_id": "34225265",
+      "full_name": "Rick Meissen",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2002-02-24"
+    },
+    "ls:20281": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lspql21700317356.jpg",
+      "secondary_player_id": "34220723",
+      "full_name": "Lennard Hartjes",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2003-04-07"
+    },
+    "ls:20284": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/tvcb6w1700829984.jpg",
+      "secondary_player_id": "34225253",
+      "full_name": "Noah Naujoks",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2002-05-02"
+    },
+    "ls:43523": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ju49q41750686126.jpg",
+      "secondary_player_id": "34296181",
+      "full_name": "Valentin Sulzbacher",
+      "nationality": "Austria",
+      "date_of_birth": "2005-03-11"
+    },
+    "ls:61177": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/y2lhx61759590727.jpg",
+      "secondary_player_id": "34252795",
+      "full_name": "Irakli Yegoian",
+      "nationality": "Georgia",
+      "date_of_birth": "2004-03-19"
     }
   }
 }
