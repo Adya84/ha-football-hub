@@ -35070,6 +35070,69 @@
       "full_name": "Dies Janse",
       "nationality": "The Netherlands",
       "date_of_birth": "2006-01-17"
+    },
+    "ls:20076": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/60fd992a2fc31331f1b9f1c5ad62ea93.jpg",
+      "secondary_player_id": "34145676",
+      "full_name": "Daley Blind",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1990-03-09"
+    },
+    "ls:87264": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5ee014f100bf9afa5c40f8ef1aa82b29.jpg",
+      "secondary_player_id": "34252812",
+      "full_name": "Aaron Bouwman",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2007-08-28"
+    },
+    "ls:108880": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9c97oa1797249405.jpg",
+      "secondary_player_id": "34420056",
+      "full_name": "Jofre Torrents",
+      "nationality": "Spain",
+      "date_of_birth": "2007-01-28"
+    },
+    "ls:109038": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7qfu001797250658.jpg",
+      "secondary_player_id": "34437435",
+      "full_name": "Abdellah Ouazane",
+      "nationality": "Morocco",
+      "date_of_birth": "2009-01-15"
+    },
+    "ls:97624": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1c0ce8f3de35c8c5cc27bf2bb75a32a0.jpg",
+      "secondary_player_id": "34303752",
+      "full_name": "Rayane Bounida",
+      "nationality": "Belgium",
+      "date_of_birth": "2006-03-03"
+    },
+    "ls:18437": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bba21a504233504588abef5361fd2385.jpg",
+      "secondary_player_id": "34146350",
+      "full_name": "Marc-André ter Stegen",
+      "nationality": "Germany",
+      "date_of_birth": "1992-04-30"
+    },
+    "ls:20078": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f89004bad813a0c16273bb63a255a0ce.jpg",
+      "secondary_player_id": "34155695",
+      "full_name": "Steven Berghuis",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1991-12-19"
+    },
+    "ls:20077": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4c89cf18a3327ebed7c361b867447d49.jpg",
+      "secondary_player_id": "34147327",
+      "full_name": "Davy Klaassen",
+      "nationality": "The Netherlands",
+      "date_of_birth": "1993-02-21"
+    },
+    "ls:15411": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9341a2e97f5fa7058603e6ebe38a7321.jpg",
+      "secondary_player_id": "34155392",
+      "full_name": "Julian Brandt",
+      "nationality": "Germany",
+      "date_of_birth": "1996-05-02"
     }
   }
 }
