@@ -32130,6 +32130,27 @@
       "full_name": "Julián Aude",
       "nationality": "Argentina",
       "date_of_birth": "2003-03-24"
+    },
+    "ls:15404": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9bycr31669060522.jpg",
+      "secondary_player_id": "34154863",
+      "full_name": "Marco Reus",
+      "nationality": "Germany",
+      "date_of_birth": "1989-05-31"
+    },
+    "ls:109613": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/td529h1691614737.jpg",
+      "secondary_player_id": "34218467",
+      "full_name": "Chris Rindov",
+      "nationality": "United States",
+      "date_of_birth": "2001-10-08"
+    },
+    "ls:18450": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ocz26r1602973131.jpg",
+      "secondary_player_id": "34172762",
+      "full_name": "Riqui Puig",
+      "nationality": "Spain",
+      "date_of_birth": "1999-08-13"
     }
   }
 }
