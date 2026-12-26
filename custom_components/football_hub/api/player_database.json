@@ -32158,6 +32158,83 @@
       "full_name": "Adam Smith",
       "nationality": "England",
       "date_of_birth": "1992-11-23"
+    },
+    "ls:44520": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/j4y1an1539268037.jpg",
+      "secondary_player_id": "34163873",
+      "full_name": "Alfie Beestin",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1997-10-01"
+    },
+    "ls:11111": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/w24cjh1734638056.jpg",
+      "secondary_player_id": "34227649",
+      "full_name": "Dylan Easton",
+      "nationality": "Scotland",
+      "date_of_birth": "1994-04-06"
+    },
+    "ls:10981": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wxe49l1734639427.jpg",
+      "secondary_player_id": "34227651",
+      "full_name": "Lewis Vaughan",
+      "nationality": "Scotland",
+      "date_of_birth": "1995-12-19"
+    },
+    "ls:10757": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d3exsd1734637051.jpg",
+      "secondary_player_id": "34165374",
+      "full_name": "Lewis Stevenson",
+      "nationality": "Scotland",
+      "date_of_birth": "1988-01-05"
+    },
+    "ls:48508": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/rqvz7q1714839575.jpg",
+      "secondary_player_id": "34227791",
+      "full_name": "David Devine",
+      "nationality": "Scotland",
+      "date_of_birth": "2001-06-20"
+    },
+    "ls:66869": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/aow9221734212354.jpg",
+      "secondary_player_id": "34258405",
+      "full_name": "Luke Rankin",
+      "nationality": "Scotland",
+      "date_of_birth": "2004-11-27"
+    },
+    "ls:66750": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xxblw91734197290.jpg",
+      "secondary_player_id": "34258396",
+      "full_name": "Andy Graham",
+      "nationality": "Scotland",
+      "date_of_birth": "1983-09-22"
+    },
+    "ls:61836": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mwsyx01608559567.jpg",
+      "secondary_player_id": "34156633",
+      "full_name": "Steven Hetherington",
+      "nationality": "England",
+      "date_of_birth": "1993-10-04"
+    },
+    "ls:11096": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1lrbzc1734210909.jpg",
+      "secondary_player_id": "34258404",
+      "full_name": "Luke Donnelly",
+      "nationality": "Scotland",
+      "date_of_birth": "1996-01-20"
+    },
+    "ls:90970": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/3bimvm1783775977.jpg",
+      "secondary_player_id": "34246762",
+      "full_name": "Jack Bodenham",
+      "nationality": "Wales",
+      "date_of_birth": "1999-09-29"
+    },
+    "ls:43574": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5e9n7x1674645525.jpg",
+      "secondary_player_id": "34203474",
+      "full_name": "Dynel Simeu",
+      "nationality": "England",
+      "date_of_birth": "2002-03-13"
     }
   }
 }
