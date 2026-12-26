@@ -5183,6 +5183,8 @@ class FootballHubPanel extends HTMLElement {
       USE_PROFILES: { html: true, svg: true },
       ADD_TAGS: ["ha-icon"],
       ADD_ATTR: ["icon", "target"],
+      // Home Assistant uses a symbolic mdi: identifier, not a URL.
+      ADD_URI_SAFE_ATTR: ["icon"],
       FORBID_TAGS: ["style", "form", "iframe", "object", "embed", "base", "link", "meta", "template", "foreignObject"],
     });
     // Keep expected HTTP(S)/relative assets and links only. No executable
@@ -5207,6 +5209,9 @@ class FootballHubPanel extends HTMLElement {
         element.removeAttribute("style");
         if (safeStyle.length) element.setAttribute("style", safeStyle.join("; "));
       }
+    });
+    fragment.querySelectorAll("[icon]").forEach((element) => {
+      if (element.localName !== "ha-icon" || !/^mdi:[a-z0-9-]+$/.test(element.getAttribute("icon"))) element.removeAttribute("icon");
     });
     fragment.querySelectorAll('a[target="_blank"]').forEach((link) => link.setAttribute("rel", "noopener noreferrer"));
     return fragment;
