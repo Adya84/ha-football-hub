@@ -42042,6 +42042,34 @@
       "full_name": "Gabriele Guarino",
       "nationality": "Italy",
       "date_of_birth": "2004-04-14"
+    },
+    "ls:2989": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ubfka91631704867.jpg",
+      "secondary_player_id": "34174963",
+      "full_name": "Mohamed Bayo",
+      "nationality": "Guinea",
+      "date_of_birth": "1998-06-04"
+    },
+    "ls:20372": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gdmciy1701021985.jpg",
+      "secondary_player_id": "34193526",
+      "full_name": "Elayis Tavşan",
+      "nationality": "The Netherlands",
+      "date_of_birth": "2001-04-30"
+    },
+    "ls:7912": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hke2jn1724337523.jpg",
+      "secondary_player_id": "34217672",
+      "full_name": "Elliot Watt",
+      "nationality": "England",
+      "date_of_birth": "2000-03-11"
+    },
+    "ls:6396": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/r0m3id1796492975.jpg",
+      "secondary_player_id": "34443043",
+      "full_name": "Nenad Bjelica",
+      "nationality": "Croatia",
+      "date_of_birth": "1971-08-20"
     }
   }
 }
