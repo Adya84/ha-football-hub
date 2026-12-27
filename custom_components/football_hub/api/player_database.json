@@ -46605,6 +46605,22 @@
         "full_name": "Ali Abdi",
         "nationality": "Tunisia"
       }
+    },
+    "ls:7630": {
+      "transfermarkt": {
+        "source_player_id": "76326",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/76326-1755697389.jpg",
+        "full_name": "Tjaronn Chery",
+        "nationality": "Suriname  Netherlands"
+      }
+    },
+    "ls:20347": {
+      "transfermarkt": {
+        "source_player_id": "584452",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/584452-1700856777.png",
+        "full_name": "Nikolaos Michelis",
+        "nationality": "Greece"
+      }
     }
   }
 }
