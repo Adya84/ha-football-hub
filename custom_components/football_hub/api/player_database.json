@@ -48363,6 +48363,70 @@
         "full_name": "Kyle Vassell",
         "nationality": "Northern Ireland  England"
       }
+    },
+    "ls:13433": {
+      "transfermarkt": {
+        "source_player_id": "189018",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/189018-1712912673.jpg",
+        "full_name": "Tyler Pasher",
+        "nationality": "Canada"
+      }
+    },
+    "ls:3827": {
+      "transfermarkt": {
+        "source_player_id": "458345",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/458345-1713028831.jpg",
+        "full_name": "Ronaldo Damus",
+        "nationality": "Haiti"
+      }
+    },
+    "ls:18609": {
+      "transfermarkt": {
+        "source_player_id": "387313",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/387313-1741202099.jpg",
+        "full_name": "Samuel Shashoua",
+        "nationality": "England  Venezuela"
+      }
+    },
+    "ls:33235": {
+      "transfermarkt": {
+        "source_player_id": "573222",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/573222-1648422211.jpg",
+        "full_name": "Peter-Lee Vassell",
+        "nationality": "Jamaica"
+      }
+    },
+    "ls:59953": {
+      "transfermarkt": {
+        "source_player_id": "635633",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/635633-1678523128.jpg",
+        "full_name": "Laurence Wyke",
+        "nationality": "England"
+      }
+    },
+    "ls:62073": {
+      "transfermarkt": {
+        "source_player_id": "654974",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/654974-1711315759.jpg",
+        "full_name": "Ilijah Paul",
+        "nationality": "United States"
+      }
+    },
+    "ls:44800": {
+      "transfermarkt": {
+        "source_player_id": "733300",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/733300-1675156492.png",
+        "full_name": "Nico Gordon",
+        "nationality": "Montserrat  England"
+      }
+    },
+    "ls:92171": {
+      "transfermarkt": {
+        "source_player_id": "1001790",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1001790-1679093459.jpg",
+        "full_name": "Dallas Odle",
+        "nationality": "United States"
+      }
     }
   }
 }
