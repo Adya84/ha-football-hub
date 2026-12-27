@@ -43239,6 +43239,20 @@
       "full_name": "Alex Bannon",
       "nationality": "Scotland",
       "date_of_birth": "2003-09-16"
+    },
+    "ls:67940": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cvfctn1735135984.jpg",
+      "secondary_player_id": "34258714",
+      "full_name": "Aaron Reid",
+      "nationality": "Scotland",
+      "date_of_birth": "2004-03-13"
+    },
+    "ls:36242": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/agy4jx1734888193.jpg",
+      "secondary_player_id": "34258659",
+      "full_name": "Matthew Clarke",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1994-03-03"
     }
   }
 }
