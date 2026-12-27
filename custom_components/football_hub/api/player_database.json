@@ -43974,6 +43974,34 @@
       "full_name": "Jessie Fleming",
       "nationality": "Canada",
       "date_of_birth": "1998-03-11"
+    },
+    "ls:79175": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/rh6jka1702657422.jpg",
+      "secondary_player_id": "34226190",
+      "full_name": "Isabella Obaze",
+      "nationality": "Denmark",
+      "date_of_birth": "2002-10-30"
+    },
+    "ls:27577": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wdot1y1552304866.jpg",
+      "secondary_player_id": "34166272",
+      "full_name": "Arin Wright",
+      "nationality": "United States",
+      "date_of_birth": "1992-12-25"
+    },
+    "ls:12625": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fopscl1653665358.jpg",
+      "secondary_player_id": "34198744",
+      "full_name": "Courtney Petersen",
+      "nationality": "United States",
+      "date_of_birth": "1997-10-28"
+    },
+    "ls:55691": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/qxwdvc1654722443.jpg",
+      "secondary_player_id": "34199232",
+      "full_name": "Savannah DeMelo",
+      "nationality": "United States",
+      "date_of_birth": "1998-03-26"
     }
   }
 }
