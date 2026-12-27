@@ -47919,6 +47919,70 @@
         "full_name": "Santiago Patino",
         "nationality": "Colombia  United States"
       }
+    },
+    "ls:40242": {
+      "transfermarkt": {
+        "source_player_id": "749605",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/749605-1678522082.jpg",
+        "full_name": "Luke Haakenson",
+        "nationality": "United States"
+      }
+    },
+    "ls:13572": {
+      "transfermarkt": {
+        "source_player_id": "636487",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/636487-1645957297.jpg",
+        "full_name": "Nicky Hernandez",
+        "nationality": "United States  Mexico"
+      }
+    },
+    "ls:10968": {
+      "transfermarkt": {
+        "source_player_id": "835410",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/835410-1736535072.jpg",
+        "full_name": "Alex Greive",
+        "nationality": "New Zealand  England"
+      }
+    },
+    "ls:63517": {
+      "transfermarkt": {
+        "source_player_id": "1089575",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1089575-1711186644.jpg",
+        "full_name": "Abdi Salim",
+        "nationality": "Somalia  United States"
+      }
+    },
+    "ls:10583": {
+      "transfermarkt": {
+        "source_player_id": "291428",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/291428-1648859778.JPG",
+        "full_name": "Alexis Souahy",
+        "nationality": "Comoros  France"
+      }
+    },
+    "ls:13574": {
+      "transfermarkt": {
+        "source_player_id": "686941",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/686941-1678032194.jpg",
+        "full_name": "Collin Smith",
+        "nationality": "United States"
+      }
+    },
+    "ls:99342": {
+      "transfermarkt": {
+        "source_player_id": "909429",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/909429-1740776249.jpg",
+        "full_name": "Ascel Essengue",
+        "nationality": "Cameroon"
+      }
+    },
+    "ls:80394": {
+      "transfermarkt": {
+        "source_player_id": "863782",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/863782-1732103554.jpg",
+        "full_name": "Jean Eric Moursou",
+        "nationality": "Cameroon"
+      }
     }
   }
 }
