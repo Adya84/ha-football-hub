@@ -48102,6 +48102,78 @@
         "full_name": "Jean Eric Moursou",
         "nationality": "Cameroon"
       }
+    },
+    "ls:13373": {
+      "transfermarkt": {
+        "source_player_id": "84150",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/84150-1709392773.jpg",
+        "full_name": "Rafael Czichos",
+        "nationality": "Germany"
+      }
+    },
+    "ls:2664": {
+      "transfermarkt": {
+        "source_player_id": "412095",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/412095-1669140969.png",
+        "full_name": "Ihsan Sacko",
+        "nationality": "France  Algeria"
+      }
+    },
+    "ls:6631": {
+      "transfermarkt": {
+        "source_player_id": "321048",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/321048-1690132422.jpg",
+        "full_name": "Kelvin Arase",
+        "nationality": "Austria  Nigeria"
+      }
+    },
+    "ls:13459": {
+      "transfermarkt": {
+        "source_player_id": "676099",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/676099-1678033560.jpg",
+        "full_name": "Roberto Avila",
+        "nationality": "United States  Mexico"
+      }
+    },
+    "ls:4932": {
+      "transfermarkt": {
+        "source_player_id": "238155",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/238155-1650586133.jpg",
+        "full_name": "Arturo Ortiz",
+        "nationality": "Mexico"
+      }
+    },
+    "ls:13319": {
+      "transfermarkt": {
+        "source_player_id": "417616",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/417616-1713045210.JPG",
+        "full_name": "Tony Alfaro",
+        "nationality": "Mexico  United States"
+      }
+    },
+    "ls:62068": {
+      "transfermarkt": {
+        "source_player_id": "986204",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/986204-1709400378.jpg",
+        "full_name": "Isaiah Foster",
+        "nationality": "United States"
+      }
+    },
+    "ls:66830": {
+      "transfermarkt": {
+        "source_player_id": "637025",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/637025-1678462241.jpg",
+        "full_name": "Tyler Clegg",
+        "nationality": "United States"
+      }
+    },
+    "ls:60079": {
+      "transfermarkt": {
+        "source_player_id": "293002",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/293002-1666636053.jpg",
+        "full_name": "Kyle Vassell",
+        "nationality": "Northern Ireland  England"
+      }
     }
   }
 }
