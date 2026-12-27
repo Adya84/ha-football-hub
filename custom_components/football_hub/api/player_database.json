@@ -43148,6 +43148,41 @@
       "full_name": "Jamie Mulgrew",
       "nationality": "Northern Ireland",
       "date_of_birth": "1986-06-05"
+    },
+    "ls:11115": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d0alvj1642849091.jpg",
+      "secondary_player_id": "34165441",
+      "full_name": "Adam Frizzell",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1998-01-22"
+    },
+    "ls:36240": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5lu20q1619899409.jpg",
+      "secondary_player_id": "34158864",
+      "full_name": "Kirk Millar",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1992-07-07"
+    },
+    "ls:36244": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/bbh9mz1619896698.jpg",
+      "secondary_player_id": "34179833",
+      "full_name": "Chris Johns",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1995-05-13"
+    },
+    "ls:36248": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hvb9k91619898964.jpg",
+      "secondary_player_id": "34179839",
+      "full_name": "Kyle McClean",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1998-10-03"
+    },
+    "ls:72679": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/nuk3gy1734708794.jpg",
+      "secondary_player_id": "34258562",
+      "full_name": "Adam Brooks",
+      "nationality": "Scotland",
+      "date_of_birth": "2004-02-09"
     }
   }
 }
