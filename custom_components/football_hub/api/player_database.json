@@ -49681,6 +49681,134 @@
         "full_name": "Gedion Zelalem",
         "nationality": "United States  Germany"
       }
+    },
+    "ls:29931": {
+      "sportscore": {
+        "source_player_id": "2e0d0415905ce57674221f03aca010ac",
+        "photo": "https://img.thesports.com/football/player/2e0d0415905ce57674221f03aca010ac.png",
+        "full_name": "Marcus Bettinelli",
+        "nationality": null
+      }
+    },
+    "ls:28465": {
+      "sportscore": {
+        "source_player_id": "8f308a3f99adfba0e9cdb0186a9130ee",
+        "photo": "https://img.thesports.com/football/player/8f308a3f99adfba0e9cdb0186a9130ee.png",
+        "full_name": "Josko Gvardiol",
+        "nationality": null
+      }
+    },
+    "ls:32355": {
+      "sportscore": {
+        "source_player_id": "e31a94339731830317a7cc63c9d62b75",
+        "photo": "https://img.thesports.com/football/player/e31a94339731830317a7cc63c9d62b75.png",
+        "full_name": "Marc Guehi",
+        "nationality": null
+      }
+    },
+    "ls:3250": {
+      "sportscore": {
+        "source_player_id": "a21308e3048cc08658dea7a25b3de02c",
+        "photo": "https://img.thesports.com/football/player/a21308e3048cc08658dea7a25b3de02c.png",
+        "full_name": "Rúben Dias",
+        "nationality": null
+      }
+    },
+    "ls:2574": {
+      "sportscore": {
+        "source_player_id": "9f1e7b5313528eb1159a601ed21ca4ce",
+        "photo": "https://img.thesports.com/football/player/9f1e7b5313528eb1159a601ed21ca4ce.jpg",
+        "full_name": "Jeremy Doku",
+        "nationality": null
+      }
+    },
+    "ls:29924": {
+      "sportscore": {
+        "source_player_id": "725cf17196009e574d89b4edb6c3383f",
+        "photo": "https://img.thesports.com/football/player/725cf17196009e574d89b4edb6c3383f.png",
+        "full_name": "Mateo Kovacic",
+        "nationality": null
+      }
+    },
+    "ls:18773": {
+      "sportscore": {
+        "source_player_id": "9490ab61a41ec4760d56de0f7141fcb7",
+        "photo": "https://img.thesports.com/football/player/9490ab61a41ec4760d56de0f7141fcb7.png",
+        "full_name": "Andriy Lunin",
+        "nationality": "Ukraine"
+      }
+    },
+    "ls:18761": {
+      "sportscore": {
+        "source_player_id": "86949116968b247baf46e77ee6f8602d",
+        "photo": "https://img.thesports.com/football/player/86949116968b247baf46e77ee6f8602d.png",
+        "full_name": "Thibaut Courtois",
+        "nationality": "Belgium"
+      }
+    },
+    "ls:18771": {
+      "sportscore": {
+        "source_player_id": "1c8403fbbf0e5d4928a925b9a2f4137f",
+        "photo": "https://img.thesports.com/football/player/1c8403fbbf0e5d4928a925b9a2f4137f.png",
+        "full_name": "Ferland Mendy",
+        "nationality": "France"
+      }
+    },
+    "ls:31495": {
+      "sportscore": {
+        "source_player_id": "bee6bee918d34d27f5ab0f7aee922927",
+        "photo": "https://img.thesports.com/football/player/bee6bee918d34d27f5ab0f7aee922927.png",
+        "full_name": "Trent Alexander-Arnold",
+        "nationality": "England"
+      }
+    },
+    "ls:27786": {
+      "sportscore": {
+        "source_player_id": "307e20246985bfb0554b3c2b744de680",
+        "photo": "https://img.thesports.com/football/player/307e20246985bfb0554b3c2b744de680.png",
+        "full_name": "Álvaro Fernández Carreras",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18772": {
+      "sportscore": {
+        "source_player_id": "89296ff810a3052bc98579c267b410c5",
+        "photo": "https://img.thesports.com/football/player/89296ff810a3052bc98579c267b410c5.png",
+        "full_name": "Éder Militão",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:18774": {
+      "sportscore": {
+        "source_player_id": "e392d6da29a3a90987cbd5b2e46110fd",
+        "photo": "https://img.thesports.com/football/player/e392d6da29a3a90987cbd5b2e46110fd.png",
+        "full_name": "Federico Valverde",
+        "nationality": "Uruguay"
+      }
+    },
+    "ls:8531": {
+      "sportscore": {
+        "source_player_id": "94f55fba192f1422dc316a3eab2e5808",
+        "photo": "https://img.thesports.com/football/player/94f55fba192f1422dc316a3eab2e5808.png",
+        "full_name": "Dávid Hancko",
+        "nationality": "Slovakia"
+      }
+    },
+    "ls:18645": {
+      "sportscore": {
+        "source_player_id": "3e90755e8c2d0b84f554d359ab399306",
+        "photo": "https://img.thesports.com/football/player/3e90755e8c2d0b84f554d359ab399306.png",
+        "full_name": "Robin Le Normand",
+        "nationality": "Spain"
+      }
+    },
+    "ls:5618": {
+      "sportscore": {
+        "source_player_id": "b7e143763670fe5ad81d928adf2c85e4",
+        "photo": "https://img.thesports.com/football/player/b7e143763670fe5ad81d928adf2c85e4.png",
+        "full_name": "Johnny Cardoso",
+        "nationality": "United States"
+      }
     }
   }
 }
