@@ -1142,7 +1142,16 @@ class FootballHubPanel extends HTMLElement {
     if (!competition) return [];
     const roundStarted = this._lmsEffectiveRoundStarted();
     return this._lmsTeamGroups().map((league) => {
-      const candidates = (league.fixtures || [])
+      const distinct = new Map();
+      for (const fixture of league.fixtures || []) {
+        const teamKey = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        const key = `${teamKey(fixture.home_team)}|${teamKey(fixture.away_team)}|${Math.floor(this._lmsFixtureTimestamp(fixture) / 86400)}`;
+        const previous = distinct.get(key);
+        const isFinal = (item) => ["FT", "AET", "PEN"].includes(String(item?.status_short || item?.status || "").toUpperCase()) && item.home_goals != null && item.away_goals != null;
+        if (previous && isFinal(previous) && !isFinal(fixture)) continue;
+        distinct.set(key, { ...previous, ...fixture });
+      }
+      const candidates = [...distinct.values()]
         .filter((fixture) => {
           const timestamp = this._lmsFixtureTimestamp(fixture);
           // Provider schedules can contain cup/friendly matches for clubs in a
@@ -1161,7 +1170,8 @@ class FootballHubPanel extends HTMLElement {
         const timestamp = this._lmsFixtureTimestamp(fixture);
         const fixtureTeams = [fixture.home_team, fixture.away_team].map((team) => String(team || "").trim().toLowerCase()).filter(Boolean);
         let group = value !== undefined && value !== null && value !== ""
-          ? groups.find((item) => item.key === `round:${String(value)}`)
+          ? groups.find((item) => item.key === `round:${String(value)}` && timestamp <= item.firstTimestamp + (4 * 86400)
+            && !fixtureTeams.some((team) => item.teams.has(team)))
           : groups.find((item) => item.key.startsWith("date:") && timestamp <= item.firstTimestamp + (4 * 86400)
             && !fixtureTeams.some((team) => item.teams.has(team)));
         if (!group) {
@@ -1712,7 +1722,8 @@ class FootballHubPanel extends HTMLElement {
         const isFinal = (item) => ["FT", "AET", "PEN"].includes(String(item.status_short || item.status || "").toUpperCase())
           && item.home_goals != null && item.away_goals != null;
         for (const item of [...(previous.fixtures || []), ...data.fixtures]) {
-          const key = `${String(item.home_team || "").toLowerCase()}|${String(item.away_team || "").toLowerCase()}|${this._lmsFixtureTimestamp(item)}`;
+          const teamKey = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+          const key = `${teamKey(item.home_team)}|${teamKey(item.away_team)}|${Math.floor(this._lmsFixtureTimestamp(item) / 86400)}`;
           const old = fixtures.get(key);
           if (old && isFinal(old) && !isFinal(item)) continue;
           fixtures.set(key, { ...old, ...item });
