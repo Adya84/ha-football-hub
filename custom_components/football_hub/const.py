@@ -4,9 +4,10 @@ DOMAIN = "football_hub"
 
 NAME = "Football Hub"
 
-VERSION = "0.10.0"
+VERSION = "0.10.1b14"
 
 DEFAULT_SCAN_INTERVAL = 60
 
 API_BASE = "https://v3.football.api-sports.io"
+
 
