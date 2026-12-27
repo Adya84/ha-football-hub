@@ -44758,6 +44758,27 @@
       "full_name": "Thiago Fernández",
       "nationality": "Argentina",
       "date_of_birth": "2004-04-03"
+    },
+    "ls:85819": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f63ir71741452482.jpg",
+      "secondary_player_id": "34154987",
+      "full_name": "Julian Schuster",
+      "nationality": "Germany",
+      "date_of_birth": "1985-04-15"
+    },
+    "ls:19535": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/61nzv01711379522.jpg",
+      "secondary_player_id": "34145594",
+      "full_name": "Vincent Kompany",
+      "nationality": "Belgium",
+      "date_of_birth": "1986-04-10"
+    },
+    "ls:59573": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/t40rtx1787417354.jpg",
+      "secondary_player_id": "34145598",
+      "full_name": "Martin Demichelis",
+      "nationality": "Argentina",
+      "date_of_birth": "1980-12-20"
     }
   }
 }
