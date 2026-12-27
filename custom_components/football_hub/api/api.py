@@ -836,12 +836,6 @@ class FootballHubAPI(FMProvider):
         if not str(team_id).startswith("ls:"):
             return await super().get_squad(team_id)
         shared = await self._v2_team(team_id)
-        if shared and not shared.get("refresh_required", True):
-            team = shared.get("team") or {}
-            records = shared.get("players") or []
-            if str(team.get("ls_id")) == str(team_id).split(":", 1)[1] and records and all(isinstance(p, dict) and p.get("ls_id") and p.get("name") and p.get("verified") == 1 for p in records):
-                return [{"team": {"id": team_id, "name": team.get("name"), "logo": None},
-                         "players": [self._v2_profile(p) for p in records]}]
         try:
             raw = await self.ls.squad(str(team_id).split(":", 1)[1])
         except LSError:
