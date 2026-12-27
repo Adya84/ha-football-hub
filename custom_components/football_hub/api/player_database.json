@@ -48770,6 +48770,14 @@
         "full_name": "Harvey St Clair",
         "nationality": "Scotland  England"
       }
+    },
+    "ls:59243": {
+      "transfermarkt": {
+        "source_player_id": "857412",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/857412-1721043139.jpg",
+        "full_name": "Edward Kizza",
+        "nationality": "Uganda"
+      }
     }
   }
 }
