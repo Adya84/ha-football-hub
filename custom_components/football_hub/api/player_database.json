@@ -48312,6 +48312,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/211474-1756827001.jpg",
         "full_name": "Ali Abdi",
         "nationality": "Tunisia"
+      },
+      "sportscore": {
+        "source_player_id": "fd95be8dd1c979b01c4a0682b8b24d5c",
+        "photo": "https://img.thesports.com/football/player/fd95be8dd1c979b01c4a0682b8b24d5c.jpg",
+        "full_name": "Ali Abdi",
+        "nationality": "Tunisia"
       }
     },
     "ls:7630": {
@@ -54048,6 +54054,302 @@
         "photo": "https://img.thesports.com/football/player/9d025e576a438eaa5b0313cabaab4900.png",
         "full_name": "Odsonne Édouard",
         "nationality": "France"
+      }
+    },
+    "ls:2260": {
+      "sportscore": {
+        "source_player_id": "e6f134f8a7c80074dde9431fe785335a",
+        "photo": "https://img.thesports.com/football/player/e6f134f8a7c80074dde9431fe785335a.png",
+        "full_name": "Jonathan Clauss",
+        "nationality": "France"
+      }
+    },
+    "ls:30499": {
+      "sportscore": {
+        "source_player_id": "84977823bdafdee98eaf3952e00fdfcc",
+        "photo": "https://img.thesports.com/football/player/84977823bdafdee98eaf3952e00fdfcc.png",
+        "full_name": "Morgan Sanson",
+        "nationality": "France"
+      }
+    },
+    "ls:2996": {
+      "sportscore": {
+        "source_player_id": "0655f6d108a83f04676d31c615c1793c",
+        "photo": "https://img.thesports.com/football/player/0655f6d108a83f04676d31c615c1793c.png",
+        "full_name": "Salis Abdul Samed",
+        "nationality": "Ghana"
+      }
+    },
+    "ls:22610": {
+      "sportscore": {
+        "source_player_id": "fdec75a7d4f3d11318c2669a71965ba6",
+        "photo": "https://img.thesports.com/football/player/fdec75a7d4f3d11318c2669a71965ba6.png",
+        "full_name": "Youssouf Ndayishimiye",
+        "nationality": "Burundi"
+      }
+    },
+    "ls:4455": {
+      "sportscore": {
+        "source_player_id": "b7181023fea494fe2aca4404eea30937",
+        "photo": "https://img.thesports.com/football/player/b7181023fea494fe2aca4404eea30937.png",
+        "full_name": "Isak Jansson",
+        "nationality": "Sweden"
+      }
+    },
+    "ls:2077": {
+      "sportscore": {
+        "source_player_id": "9439bc1331c9f60e00971ad44033dc31",
+        "photo": "https://img.thesports.com/football/player/9439bc1331c9f60e00971ad44033dc31.png",
+        "full_name": "Sepe Elye Wahi",
+        "nationality": "Ivory Coast"
+      }
+    },
+    "ls:2422": {
+      "sportscore": {
+        "source_player_id": "03308d52374fc998190dbfdec58814e0",
+        "photo": "https://img.thesports.com/football/player/03308d52374fc998190dbfdec58814e0.png",
+        "full_name": "Sofiane Diop",
+        "nationality": "Morocco"
+      }
+    },
+    "ls:3017": {
+      "sportscore": {
+        "source_player_id": "dd58e35e4a7951c068c2b05976fd6383",
+        "photo": "https://img.thesports.com/football/player/dd58e35e4a7951c068c2b05976fd6383.png",
+        "full_name": "Rasmus Nicolaisen",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:1247": {
+      "sportscore": {
+        "source_player_id": "a48971a621c380a91e397ac37d8081c7",
+        "photo": "https://img.thesports.com/football/player/a48971a621c380a91e397ac37d8081c7.png",
+        "full_name": "Abu Francis",
+        "nationality": "Ghana"
+      }
+    },
+    "ls:13410": {
+      "sportscore": {
+        "source_player_id": "2ce0c4820d21a03f88d8fba715542c62",
+        "photo": "https://img.thesports.com/football/player/2ce0c4820d21a03f88d8fba715542c62.png",
+        "full_name": "Cristian Casseres",
+        "nationality": "Venezuela"
+      }
+    },
+    "ls:63975": {
+      "sportscore": {
+        "source_player_id": "cb247b702e62724929ab7408b1efbfd4",
+        "photo": "https://img.thesports.com/football/player/cb247b702e62724929ab7408b1efbfd4.png",
+        "full_name": "Augustin Delbecque",
+        "nationality": "France"
+      }
+    },
+    "ls:105930": {
+      "sportscore": {
+        "source_player_id": "06c27f899b890b5bddd27014c24c51ad",
+        "photo": "https://img.thesports.com/football/player/06c27f899b890b5bddd27014c24c51ad.png",
+        "full_name": "Ewan Hatfout",
+        "nationality": "France"
+      }
+    },
+    "ls:50973": {
+      "sportscore": {
+        "source_player_id": "de88ff563e906a36cec4e6054e890eed",
+        "photo": "https://img.thesports.com/football/player/de88ff563e906a36cec4e6054e890eed.png",
+        "full_name": "Nicolas Kocik",
+        "nationality": "France"
+      }
+    },
+    "ls:40755": {
+      "sportscore": {
+        "source_player_id": "c2f825a24d2197f37922e5f3d5aa10eb",
+        "photo": "https://img.thesports.com/football/player/c2f825a24d2197f37922e5f3d5aa10eb.png",
+        "full_name": "Samuel Yohou",
+        "nationality": "France"
+      }
+    },
+    "ls:105932": {
+      "sportscore": {
+        "source_player_id": "6575ecb2399bb42d0a3dbeba5ebb7d86",
+        "photo": "https://img.thesports.com/football/player/6575ecb2399bb42d0a3dbeba5ebb7d86.png",
+        "full_name": "Théo Eyoum",
+        "nationality": "France"
+      }
+    },
+    "ls:40791": {
+      "sportscore": {
+        "source_player_id": "4a2bb1276b1dd7852960456a1a429186",
+        "photo": "https://img.thesports.com/football/player/4a2bb1276b1dd7852960456a1a429186.png",
+        "full_name": "Lucas Buades",
+        "nationality": "France"
+      }
+    },
+    "ls:70455": {
+      "sportscore": {
+        "source_player_id": "64b63e40e4f14611d06bd11de5f18fd2",
+        "photo": "https://img.thesports.com/football/player/64b63e40e4f14611d06bd11de5f18fd2.png",
+        "full_name": "Antoine Rabillard",
+        "nationality": "France"
+      }
+    },
+    "ls:105927": {
+      "sportscore": {
+        "source_player_id": "5847db7d0e3b1c8a0ba64a61368abfe7",
+        "photo": "https://img.thesports.com/football/player/5847db7d0e3b1c8a0ba64a61368abfe7.png",
+        "full_name": "Dame Gueye",
+        "nationality": "Senegal"
+      }
+    },
+    "ls:35120": {
+      "sportscore": {
+        "source_player_id": "195990bf3ca45d76f0a86e05fe074c48",
+        "photo": "https://img.thesports.com/football/player/195990bf3ca45d76f0a86e05fe074c48.png",
+        "full_name": "Hillel Konate",
+        "nationality": "Burkina Faso"
+      }
+    },
+    "ls:2475": {
+      "sportscore": {
+        "source_player_id": "6b6d5b675d65899b32182877f2aae642",
+        "photo": "https://img.thesports.com/football/player/6b6d5b675d65899b32182877f2aae642.png",
+        "full_name": "Zacharie Boucher",
+        "nationality": "France"
+      }
+    },
+    "ls:2815": {
+      "sportscore": {
+        "source_player_id": "1e2d84d75fba1d947d38fca285dfc0e9",
+        "photo": "https://img.thesports.com/football/player/1e2d84d75fba1d947d38fca285dfc0e9.png",
+        "full_name": "Adrien Monfray",
+        "nationality": "France"
+      }
+    },
+    "ls:2449": {
+      "sportscore": {
+        "source_player_id": "56c94b5467f65f96a47ddb4994434b52",
+        "photo": "https://img.thesports.com/football/player/56c94b5467f65f96a47ddb4994434b52.png",
+        "full_name": "Lucas Maronnier",
+        "nationality": "France"
+      }
+    },
+    "ls:112817": {
+      "sportscore": {
+        "source_player_id": "8179ad1738641d3742866bddbbd4d05b",
+        "photo": "https://img.thesports.com/football/player/8179ad1738641d3742866bddbbd4d05b.png",
+        "full_name": "Noah Donkor",
+        "nationality": "France"
+      }
+    },
+    "ls:9301": {
+      "sportscore": {
+        "source_player_id": "e35ca141b1e2be60fd05743df9aee7d8",
+        "photo": "https://img.thesports.com/football/player/e35ca141b1e2be60fd05743df9aee7d8.png",
+        "full_name": "Paolo Gozzi Iweru",
+        "nationality": "Italy"
+      }
+    },
+    "ls:53099": {
+      "sportscore": {
+        "source_player_id": "fb3cfa951fcbca426bb271193bc2c815",
+        "photo": "https://img.thesports.com/football/player/fb3cfa951fcbca426bb271193bc2c815.png",
+        "full_name": "Alexandre Philiponeau",
+        "nationality": "France"
+      }
+    },
+    "ls:90081": {
+      "sportscore": {
+        "source_player_id": "8fd474775b7d1e4d5db569c5398a8975",
+        "photo": "https://img.thesports.com/football/player/8fd474775b7d1e4d5db569c5398a8975.png",
+        "full_name": "Antoine Mille",
+        "nationality": "France"
+      }
+    },
+    "ls:2365": {
+      "sportscore": {
+        "source_player_id": "e133cfdb7a945b3f67dfdf5ad7e02ed5",
+        "photo": "https://img.thesports.com/football/player/e133cfdb7a945b3f67dfdf5ad7e02ed5.png",
+        "full_name": "Renaud Ripart",
+        "nationality": "France"
+      }
+    },
+    "ls:2611": {
+      "sportscore": {
+        "source_player_id": "b4f97d3e00ac4088290b5cd10e23461c",
+        "photo": "https://img.thesports.com/football/player/b4f97d3e00ac4088290b5cd10e23461c.jpg",
+        "full_name": "Ismael doukoure",
+        "nationality": "France"
+      }
+    },
+    "ls:4491": {
+      "sportscore": {
+        "source_player_id": "4f783e88fafe5e6a6c8f861ebbd5da37",
+        "photo": "https://img.thesports.com/football/player/4f783e88fafe5e6a6c8f861ebbd5da37.png",
+        "full_name": "Sebastian Nanasi",
+        "nationality": "Sweden"
+      }
+    },
+    "ls:72222": {
+      "sportscore": {
+        "source_player_id": "ee4bb27a0c755e3f85dd72059cefe1bc",
+        "photo": "https://img.thesports.com/football/player/ee4bb27a0c755e3f85dd72059cefe1bc.png",
+        "full_name": "Clément Akpa",
+        "nationality": "Ivory Coast"
+      }
+    },
+    "ls:2803": {
+      "sportscore": {
+        "source_player_id": "dbb23e557b44320307b67b12741cdd96",
+        "photo": "https://img.thesports.com/football/player/dbb23e557b44320307b67b12741cdd96.png",
+        "full_name": "Lamine Sy",
+        "nationality": "France"
+      }
+    },
+    "ls:2948": {
+      "sportscore": {
+        "source_player_id": "98078602ca99904e5dfed417040cc7b0",
+        "photo": "https://img.thesports.com/football/player/98078602ca99904e5dfed417040cc7b0.png",
+        "full_name": "Assane Dioussé",
+        "nationality": "Senegal"
+      }
+    },
+    "ls:9069": {
+      "sportscore": {
+        "source_player_id": "0f85dcc172c79a13b68c0f1a26837c88",
+        "photo": "https://img.thesports.com/football/player/0f85dcc172c79a13b68c0f1a26837c88.png",
+        "full_name": "Naouirou Ahamada",
+        "nationality": "France"
+      }
+    },
+    "ls:2306": {
+      "sportscore": {
+        "source_player_id": "f56a6decd12aa459aa99ef1da3cba281",
+        "photo": "https://img.thesports.com/football/player/f56a6decd12aa459aa99ef1da3cba281.png",
+        "full_name": "Romain Faivre",
+        "nationality": "France"
+      }
+    },
+    "ls:53818": {
+      "sportscore": {
+        "source_player_id": "42327e2215131bce98e1b9d2b813bcd2",
+        "photo": "https://img.thesports.com/football/player/42327e2215131bce98e1b9d2b813bcd2.png",
+        "full_name": "Melvin Zinga",
+        "nationality": "France"
+      }
+    },
+    "ls:3008": {
+      "sportscore": {
+        "source_player_id": "24602d8be198f878548dde97e11709d9",
+        "photo": "https://img.thesports.com/football/player/24602d8be198f878548dde97e11709d9.png",
+        "full_name": "Branco Van den Boomen",
+        "nationality": "Netherlands"
+      }
+    },
+    "ls:3367": {
+      "sportscore": {
+        "source_player_id": "da2b4a26438644d53b870b88389c0773",
+        "photo": "https://img.thesports.com/football/player/da2b4a26438644d53b870b88389c0773.png",
+        "full_name": "Haris Belkebla",
+        "nationality": "Algeria"
       }
     }
   }
