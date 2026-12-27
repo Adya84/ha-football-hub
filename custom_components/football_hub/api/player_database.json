@@ -49202,6 +49202,254 @@
         "full_name": "Karim Zedadka",
         "nationality": null
       }
+    },
+    "ls:16042": {
+      "sportscore": {
+        "source_player_id": "aaa64d86e322f7259330e46c10a5fc6d",
+        "photo": "https://img.thesports.com/football/player/aaa64d86e322f7259330e46c10a5fc6d.png",
+        "full_name": "Andrea Fulignati",
+        "nationality": null
+      }
+    },
+    "ls:16053": {
+      "sportscore": {
+        "source_player_id": "4e9d787bb2d4eae8720232f98c9b3b75",
+        "photo": "https://img.thesports.com/football/player/4e9d787bb2d4eae8720232f98c9b3b75.png",
+        "full_name": "Manuel De Luca",
+        "nationality": null
+      }
+    },
+    "ls:16962": {
+      "sportscore": {
+        "source_player_id": "95b63d45f3eeb82e50925c72d06ca5c9",
+        "photo": "https://img.thesports.com/football/player/95b63d45f3eeb82e50925c72d06ca5c9.png",
+        "full_name": "Simone Pontisso",
+        "nationality": null
+      }
+    },
+    "ls:16479": {
+      "sportscore": {
+        "source_player_id": "b791981e74c01d8abf0be00a6fa3f89c",
+        "photo": "https://img.thesports.com/football/player/b791981e74c01d8abf0be00a6fa3f89c.png",
+        "full_name": "Morten Thorsby",
+        "nationality": null
+      }
+    },
+    "ls:15909": {
+      "sportscore": {
+        "source_player_id": "c9063793f7c1af38658de8938cdf47cc",
+        "photo": "https://img.thesports.com/football/player/c9063793f7c1af38658de8938cdf47cc.png",
+        "full_name": "Lorenzo Venuti",
+        "nationality": null
+      }
+    },
+    "ls:16601": {
+      "sportscore": {
+        "source_player_id": "293bbe38e8b922141c5a54c1a625d393",
+        "photo": "https://img.thesports.com/football/player/293bbe38e8b922141c5a54c1a625d393.png",
+        "full_name": "Matteo Brunori",
+        "nationality": null
+      }
+    },
+    "ls:18227": {
+      "sportscore": {
+        "source_player_id": "66102a4d78426362d06029890196c146",
+        "photo": "https://img.thesports.com/football/player/66102a4d78426362d06029890196c146.png",
+        "full_name": "Matteo Ricci",
+        "nationality": null
+      }
+    },
+    "ls:24275": {
+      "sportscore": {
+        "source_player_id": "2abbd532e8a110c6c985d959a0eeab24",
+        "photo": "https://img.thesports.com/football/player/2abbd532e8a110c6c985d959a0eeab24.png",
+        "full_name": "Federico Gattoni",
+        "nationality": null
+      }
+    },
+    "ls:16895": {
+      "sportscore": {
+        "source_player_id": "9243f742b18b0701d4ccf270756c443a",
+        "photo": "https://img.thesports.com/football/player/9243f742b18b0701d4ccf270756c443a.png",
+        "full_name": "Gian Marco Crespi",
+        "nationality": null
+      }
+    },
+    "ls:13684": {
+      "sportscore": {
+        "source_player_id": "b497caeee3f1fbb67fa9cd5d1262ce54",
+        "photo": "https://img.thesports.com/football/player/b497caeee3f1fbb67fa9cd5d1262ce54.jpg",
+        "full_name": "Tommaso Milanese",
+        "nationality": null
+      }
+    },
+    "ls:17644": {
+      "sportscore": {
+        "source_player_id": "c916a71efb906129969e0aa9f1ea4a98",
+        "photo": "https://img.thesports.com/football/player/c916a71efb906129969e0aa9f1ea4a98.png",
+        "full_name": "Leonardo Sernicola",
+        "nationality": null
+      }
+    },
+    "ls:17011": {
+      "sportscore": {
+        "source_player_id": "fc239c1204c43149e206dea25bd93d23",
+        "photo": "https://img.thesports.com/football/player/fc239c1204c43149e206dea25bd93d23.png",
+        "full_name": "Antonis Siatounis",
+        "nationality": null
+      }
+    },
+    "ls:230": {
+      "sportscore": {
+        "source_player_id": "96639baa86060b666593c0f36fe41ac5",
+        "photo": "https://img.thesports.com/football/player/96639baa86060b666593c0f36fe41ac5.png",
+        "full_name": "Christian Dalle Mura",
+        "nationality": null
+      }
+    },
+    "ls:17229": {
+      "sportscore": {
+        "source_player_id": "02de4c8bf88ab1a98a51509c36ee08d5",
+        "photo": "https://img.thesports.com/football/player/02de4c8bf88ab1a98a51509c36ee08d5.png",
+        "full_name": "Pietro Beruatto",
+        "nationality": null
+      }
+    },
+    "ls:16241": {
+      "sportscore": {
+        "source_player_id": "2aec9257b8fbd13525edd7aede7405db",
+        "photo": "https://img.thesports.com/football/player/2aec9257b8fbd13525edd7aede7405db.png",
+        "full_name": "Ettore Gliozzi",
+        "nationality": null
+      }
+    },
+    "ls:15991": {
+      "sportscore": {
+        "source_player_id": "4e530a0a51ba4f3d95c9879d2826ab36",
+        "photo": "https://img.thesports.com/football/player/4e530a0a51ba4f3d95c9879d2826ab36.png",
+        "full_name": "Luca Gemello",
+        "nationality": null
+      }
+    },
+    "ls:15953": {
+      "sportscore": {
+        "source_player_id": "b4517d1c5009fb8806c9339124b7c1f7",
+        "photo": "https://img.thesports.com/football/player/b4517d1c5009fb8806c9339124b7c1f7.png",
+        "full_name": "Manuel Gasparini",
+        "nationality": null
+      }
+    },
+    "ls:52996": {
+      "sportscore": {
+        "source_player_id": "866348955a06deec5e5a41a4ce9ccf3b",
+        "photo": "https://img.thesports.com/football/player/866348955a06deec5e5a41a4ce9ccf3b.png",
+        "full_name": "Vanja Vlahovic",
+        "nationality": null
+      }
+    },
+    "ls:31539": {
+      "sportscore": {
+        "source_player_id": "16f1542aca2d7c3a9855d52a8932defb",
+        "photo": "https://img.thesports.com/football/player/16f1542aca2d7c3a9855d52a8932defb.png",
+        "full_name": "Andrea Giorgini",
+        "nationality": null
+      }
+    },
+    "ls:28718": {
+      "sportscore": {
+        "source_player_id": "a90e2e3c80726e0733831d7c49e813ef",
+        "photo": "https://img.thesports.com/football/player/a90e2e3c80726e0733831d7c49e813ef.png",
+        "full_name": "Semuel Pizzignacco",
+        "nationality": null
+      }
+    },
+    "ls:6953": {
+      "sportscore": {
+        "source_player_id": "75b24c1b3b6e49ee48680acdf05c179f",
+        "photo": "https://img.thesports.com/football/player/75b24c1b3b6e49ee48680acdf05c179f.png",
+        "full_name": "Matthias Braunöder",
+        "nationality": null
+      }
+    },
+    "ls:2142": {
+      "sportscore": {
+        "source_player_id": "e37d92f6a23e11251a385497b3f599a0",
+        "photo": "https://img.thesports.com/football/player/e37d92f6a23e11251a385497b3f599a0.png",
+        "full_name": "Colin Dagba",
+        "nationality": null
+      }
+    },
+    "ls:16309": {
+      "sportscore": {
+        "source_player_id": "27a636d32fdda4e4ba23efed3e3afbbd",
+        "photo": "https://img.thesports.com/football/player/27a636d32fdda4e4ba23efed3e3afbbd.png",
+        "full_name": "Nicholas Bonfanti",
+        "nationality": null
+      }
+    },
+    "ls:9504": {
+      "sportscore": {
+        "source_player_id": "fff96fc20bcfbda52926b4099c88a3d5",
+        "photo": "https://img.thesports.com/football/player/fff96fc20bcfbda52926b4099c88a3d5.png",
+        "full_name": "Nicolo Cudrig",
+        "nationality": null
+      }
+    },
+    "ls:41589": {
+      "transfermarkt": {
+        "source_player_id": "628133",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/628133-1655908765.JPG",
+        "full_name": "Luther Archimede",
+        "nationality": "Guadeloupe  France"
+      }
+    },
+    "ls:2887": {
+      "transfermarkt": {
+        "source_player_id": "532097",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/532097-1645986246.jpg",
+        "full_name": "Chris Gloster",
+        "nationality": "United States"
+      }
+    },
+    "ls:12788": {
+      "transfermarkt": {
+        "source_player_id": "370980",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/370980-1685374015.jpg",
+        "full_name": "Zico Bailey",
+        "nationality": "Philippines  United States"
+      }
+    },
+    "ls:89560": {
+      "transfermarkt": {
+        "source_player_id": "673961",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/673961-1666990604.jpg",
+        "full_name": "Dayonn Harris",
+        "nationality": "Antigua and Barbuda  Canada"
+      }
+    },
+    "ls:43272": {
+      "transfermarkt": {
+        "source_player_id": "649399",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/649399-1741201864.jpg",
+        "full_name": "Kipp Keller",
+        "nationality": "United States"
+      }
+    },
+    "ls:63681": {
+      "transfermarkt": {
+        "source_player_id": "1114686",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1114686-1740597232.jpg",
+        "full_name": "Ousman Jabang",
+        "nationality": "United States"
+      }
+    },
+    "ls:2880": {
+      "transfermarkt": {
+        "source_player_id": "228370",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/228370-1645986386.jpg",
+        "full_name": "Gedion Zelalem",
+        "nationality": "United States  Germany"
+      }
     }
   }
 }
