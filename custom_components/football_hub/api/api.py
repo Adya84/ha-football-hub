@@ -847,7 +847,7 @@ class FootballHubAPI(FMProvider):
                     continue
                 players.append({"id": "sportscore:" + str(p["sportscore_id"]), "name": p["name"],
                                 "number": p.get("shirt_number"), "position": p.get("position"),
-                                "nationality": p.get("nationality"), "photo": p.get("photo_url"),
+                                "nationality": p.get("nationality"), "photo": p.get("photo_url"), "photo_source": "DB2" if p.get("photo_url") else None,
                                 "height": p.get("height_cm"), "date_of_birth": p.get("date_of_birth")})
             return [{"team": {"id": team_id, "name": team.get("name"), "logo": None}, "players": players}] if players else None
         shared = await self._v2_team(team_id)
@@ -910,6 +910,8 @@ class FootballHubAPI(FMProvider):
             for target, source in (("photo", "photo_url"), ("height", "height_cm"), ("nationality", "nationality"), ("date_of_birth", "date_of_birth")):
                 if not p.get(target) and record.get(source) not in (None, ""):
                     p[target] = record[source]
+                    if target == "photo":
+                        p["photo_source"] = "DB2"
         await self._load_photos()
         await self._refresh_shared_players()
         for player in players:
@@ -917,6 +919,7 @@ class FootballHubAPI(FMProvider):
             photo = old.get("photo")
             if not player.get("photo") and isinstance(photo, str) and photo.startswith("https://"):
                 player["photo"] = photo
+                player["photo_source"] = "DB1"
             for field in ("nationality", "height", "date_of_birth", "full_name"):
                 if not player.get(field) and old.get(field):
                     player[field] = old[field]
