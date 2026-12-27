@@ -324,74 +324,29 @@ class FootballHubAPI(FMProvider):
         self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 11, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
-        # Only verified V2 records may enrich LS actors.
+        await self._load_photos()
         records = {}
         for entry in self._v2_team_cache.values():
             data = entry[1] or {}
             for record in data.get("players") or []:
-                if record.get("verified") == 1 and record.get("ls_id"):
-                    records["ls:" + str(record["ls_id"])] = record
+                if str(record.get("verified")) == "1" and record.get("ls_id"):
+                    records["ls:" + str(record["ls_id"]).removeprefix("ls:")] = record
         for player in players:
-            if not str(player.get("id") or "").startswith("ls:"):
-                continue
-            player["photo"] = None
-            record = records.get(str(player.get("id")))
-            if record:
-                for key, value in self._v2_profile(record).items():
-                    if key not in ("id", "name", "number", "position") and value is not None:
-                        player[key] = value
+            identity = str(player.get("id") or "")
+            record = records.get(identity) or {}
+            old = self._shared_players.get(identity) or {}
+            if player.get("photo") and player.get("photo_source") == "DB2":
+                pass
+            elif record.get("photo_url"):
+                player["photo"] = record["photo_url"]
+                player["photo_source"] = "DB2"
+            elif old.get("photo"):
+                player["photo"] = old["photo"]
+                player["photo_source"] = "DB1"
+            for field in ("nationality", "height", "date_of_birth", "full_name"):
+                if not player.get(field) and old.get(field):
+                    player[field] = old[field]
 
-
-        changed = False
-        for player in players:
-            if not self._photo_normalize(player.get('name')):
-                continue
-            key = self._photo_key(player, club)
-            cached = self._photo_cache.get(key)
-            if cached and cached[1]:
-                player['photo'] = cached[1]
-            shared = self._shared_players.get(str(player.get('id'))) if player.get('id') else None
-            if isinstance(shared, dict):
-                photo = shared.get('photo')
-                if isinstance(photo, str) and photo.startswith('https://'):
-                    player['photo'] = photo
-                    if not cached or cached[1] != photo:
-                        self._photo_cache[key] = [0, photo, 0]
-                        changed = True
-                fields = ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'biography', 'secondary_player_id')
-                shared_profile = {field: shared[field] for field in fields if shared.get(field)}
-                if shared_profile:
-                    merged = {**self._photo_profiles.get(key, {}), **shared_profile}
-                    if merged != self._photo_profiles.get(key):
-                        self._photo_profiles[key] = merged
-                        changed = True
-            profile = self._photo_profiles.get(key)
-            if profile:
-                for field in ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'biography', 'secondary_player_id'):
-                    if not player.get(field) and profile.get(field):
-                        player[field] = profile[field]
-            if player.get('photo') and key in self._photo_profiles:
-                if self._photo_queue.pop(key, None) is not None:
-                    changed = True
-                continue
-            if priority == 0 and club and str(player.get('id', '')).startswith('ls:') and not player.get('photo'):
-                self._shared_requested = True
-            old = self._photo_queue.get(key)
-            record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name'), 'number': player.get('number'), 'dob': player.get('date_of_birth')}
-            if old and old['priority'] < priority:
-                continue
-            if old:
-                # A sparse leaderboard row must not discard a richer squad identity.
-                for field in ('nationality', 'full_name', 'number', 'dob'):
-                    if record[field] in (None, '') and old.get(field) not in (None, ''):
-                        record[field] = old[field]
-            if old and old.get('query_offset') is not None:
-                record['query_offset'] = old['query_offset']
-            if old != record:
-                self._photo_queue[key] = record
-                changed = True
-        if changed:
-            self._save_photos()
 
     async def fill_leaderboard_photos(self, leaderboards):
         """Reuse the squad portrait cache and background queue for LS rankings."""
