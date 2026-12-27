@@ -47459,6 +47459,30 @@
         "full_name": "Aidan Keena",
         "nationality": "Ireland"
       }
+    },
+    "ls:29088": {
+      "transfermarkt": {
+        "source_player_id": "104564",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/104564-1718383534.jpg",
+        "full_name": "Joseph David Day",
+        "nationality": "England"
+      }
+    },
+    "ls:49054": {
+      "transfermarkt": {
+        "source_player_id": "538678",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/538678-1718371791.jpg",
+        "full_name": "Macauley Southam-Hales",
+        "nationality": "Wales"
+      }
+    },
+    "ls:45089": {
+      "transfermarkt": {
+        "source_player_id": "503683",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/503683-1722351207.jpg",
+        "full_name": "Anthony Driscoll-Glennon",
+        "nationality": "England"
+      }
     }
   }
 }
