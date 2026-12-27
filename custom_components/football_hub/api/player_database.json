@@ -49106,6 +49106,102 @@
         "full_name": "Zachary Herivaux",
         "nationality": "Haiti  United States"
       }
+    },
+    "ls:17322": {
+      "sportscore": {
+        "source_player_id": "ce38fbc3e241f263e8b07de2d32d60dc",
+        "photo": "https://img.thesports.com/football/player/ce38fbc3e241f263e8b07de2d32d60dc.png",
+        "full_name": "Marco Imperiale",
+        "nationality": null
+      }
+    },
+    "ls:32773": {
+      "sportscore": {
+        "source_player_id": "4e829802d95ebb64f7048cc5f8b408bb",
+        "photo": "https://img.thesports.com/football/player/4e829802d95ebb64f7048cc5f8b408bb.png",
+        "full_name": "Emanuele Pecorino",
+        "nationality": null
+      }
+    },
+    "ls:16303": {
+      "sportscore": {
+        "source_player_id": "2102358f023bafe07c72f9bf7da2d29c",
+        "photo": "https://img.thesports.com/football/player/2102358f023bafe07c72f9bf7da2d29c.png",
+        "full_name": "Nicola Mosti",
+        "nationality": null
+      }
+    },
+    "ls:44010": {
+      "sportscore": {
+        "source_player_id": "c0c3c0bbada66f5b61bed19c3d3606f0",
+        "photo": "https://img.thesports.com/football/player/c0c3c0bbada66f5b61bed19c3d3606f0.png",
+        "full_name": "Nicolo Buso",
+        "nationality": null
+      }
+    },
+    "ls:9505": {
+      "sportscore": {
+        "source_player_id": "b6492482d80737306aa1c583933dbfc3",
+        "photo": "https://img.thesports.com/football/player/b6492482d80737306aa1c583933dbfc3.png",
+        "full_name": "Samuel Giovane",
+        "nationality": null
+      }
+    },
+    "ls:17269": {
+      "sportscore": {
+        "source_player_id": "85cc9e5e7d60843e8bfb8fb205e242cd",
+        "photo": "https://img.thesports.com/football/player/85cc9e5e7d60843e8bfb8fb205e242cd.png",
+        "full_name": "Marco Ruggero",
+        "nationality": null
+      }
+    },
+    "ls:218": {
+      "sportscore": {
+        "source_player_id": "1ee9f97ec9e809b126d89bdbdec26ac9",
+        "photo": "https://img.thesports.com/football/player/1ee9f97ec9e809b126d89bdbdec26ac9.png",
+        "full_name": "Samuele Perisan",
+        "nationality": null
+      }
+    },
+    "ls:16258": {
+      "sportscore": {
+        "source_player_id": "45a3a15325460582df9e54304b2ab30d",
+        "photo": "https://img.thesports.com/football/player/45a3a15325460582df9e54304b2ab30d.png",
+        "full_name": "Simone Romagnoli",
+        "nationality": null
+      }
+    },
+    "ls:15930": {
+      "sportscore": {
+        "source_player_id": "0b0dfd83fb5e638f5db42de14263ce0e",
+        "photo": "https://img.thesports.com/football/player/0b0dfd83fb5e638f5db42de14263ce0e.png",
+        "full_name": "Filippo Di Stefano",
+        "nationality": null
+      }
+    },
+    "ls:17747": {
+      "sportscore": {
+        "source_player_id": "78ac25941920d6a60ce1420466c3dcfd",
+        "photo": "https://img.thesports.com/football/player/78ac25941920d6a60ce1420466c3dcfd.png",
+        "full_name": "Luca Belardinelli",
+        "nationality": null
+      }
+    },
+    "ls:9310": {
+      "sportscore": {
+        "source_player_id": "53ebd17a2a73d50a05670be0e396e88f",
+        "photo": "https://img.thesports.com/football/player/53ebd17a2a73d50a05670be0e396e88f.png",
+        "full_name": "Niccolo Corrado",
+        "nationality": null
+      }
+    },
+    "ls:19486": {
+      "sportscore": {
+        "source_player_id": "12f4099a636ce2df96bfc1f82f611bf3",
+        "photo": "https://img.thesports.com/football/player/12f4099a636ce2df96bfc1f82f611bf3.png",
+        "full_name": "Karim Zedadka",
+        "nationality": null
+      }
     }
   }
 }
