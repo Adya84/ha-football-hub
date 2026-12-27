@@ -43190,6 +43190,27 @@
       "full_name": "Dylan Boyle",
       "nationality": "Northern Ireland",
       "date_of_birth": "2002-01-15"
+    },
+    "ls:50021": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lefwez1688239975.jpg",
+      "secondary_player_id": "34218360",
+      "full_name": "Sam McClelland",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "2002-01-04"
+    },
+    "ls:10631": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/nmq3m91734962812.jpg",
+      "secondary_player_id": "34227846",
+      "full_name": "Kevin O'Hara",
+      "nationality": "Scotland",
+      "date_of_birth": "1998-08-11"
+    },
+    "ls:10879": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/m01w4c1629232170.jpg",
+      "secondary_player_id": "34192632",
+      "full_name": "Zeno Ibsen Rossi",
+      "nationality": "England",
+      "date_of_birth": "2000-10-28"
     }
   }
 }
