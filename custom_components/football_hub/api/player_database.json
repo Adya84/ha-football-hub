@@ -46186,6 +46186,20 @@
       "full_name": "Bruno Génésio",
       "nationality": "France",
       "date_of_birth": "1966-09-01"
+    },
+    "ls:51255": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/pl9ra61771428608.jpg",
+      "secondary_player_id": "34145867",
+      "full_name": "Liam Rosenior",
+      "nationality": "England",
+      "date_of_birth": "1984-07-09"
+    },
+    "ls:49994": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/whp7wu1723487113.jpg",
+      "secondary_player_id": "34246419",
+      "full_name": "Carlos Vicens",
+      "nationality": "Spain",
+      "date_of_birth": "1983-02-12"
     }
   }
 }
