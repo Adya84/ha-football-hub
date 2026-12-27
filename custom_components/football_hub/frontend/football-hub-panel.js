@@ -73,6 +73,7 @@ class FootballHubPanel extends HTMLElement {
     this._selectedFixtureTeam = localStorage.getItem("football_hub_fixture_team") || "__all__";
     this._fixturePage = 0;
     this._selectedLiveMatch = "";
+    this._matchTimelineTabs = { live: "events", details: "events" };
     this._selectedMatchDetailsId = "";
     this._selectedMatchDetails = null;
     this._matchDetailsCache = new Map();
@@ -3894,6 +3895,28 @@ class FootballHubPanel extends HTMLElement {
     `;
   }
 
+  _matchHighlightActions(match) {
+    const links = (Array.isArray(match.highlights) ? match.highlights : []).filter((item) =>
+      /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(String(item?.url || "")) ||
+      /^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/[0-9]{1,25}$/.test(String(item?.url || ""))
+    ).slice(0, 8).map((item) => {
+      const youtube = item.url.startsWith("https://www.youtube.com/");
+      const publisher = youtube ? "YouTube" : (item.publisher || "X");
+      return `<a class="match-highlight-button" href="${this._escape(item.url)}" target="_blank" rel="noopener noreferrer" title="${this._escape(item.title || "Match highlights")}"><ha-icon icon="${youtube ? "mdi:youtube" : "mdi:play-circle-outline"}"></ha-icon><span><strong>Watch highlights</strong><small>${this._escape(publisher)} · Opens in a new tab</small></span><ha-icon class="highlight-open-icon" icon="mdi:open-in-new"></ha-icon></a>`;
+    }).join("");
+    return links ? `<div class="match-actions shared-detail-actions">${links}</div>` : "";
+  }
+
+  _matchTimeline(match, events, scope) {
+    const rows = Array.isArray(match.commentary) ? match.commentary.filter((row) => row && typeof row.text === "string" && row.text.trim()) : [];
+    const summary = typeof match.live_summary === "string" ? match.live_summary : "";
+    if (!rows.length && !summary) return `<h2>Match timeline</h2>${this._eventRows(events)}`;
+    const commentarySelected = this._matchTimelineTabs?.[scope] === "commentary";
+    const tabs = `<div class="match-timeline-tabs" role="group" aria-label="Match timeline view"><button type="button" data-match-timeline-view="events" data-match-timeline-scope="${scope}" aria-pressed="${!commentarySelected}">Events</button><button type="button" data-match-timeline-view="commentary" data-match-timeline-scope="${scope}" aria-pressed="${commentarySelected}">Commentary</button></div>`;
+    const comments = rows.map((row) => `<div class="match-comment"><time>${/^\d{1,3}(?:\+\d{1,2})?$/.test(String(row.minute || "")) ? this._escape(row.minute) + "'" : "–"}</time><span>${this._escape(row.text)}</span></div>`).join("");
+    return `<h2>Match timeline</h2>${tabs}${commentarySelected ? `${summary ? `<div class="match-comment-summary"><strong>Match summary</strong><p>${this._escape(summary)}</p></div>` : ""}${comments}` : this._eventRows(events)}`;
+  }
+
   _selectedMatchDetailsCard() {
     if (!this._selectedMatchDetailsId) return "";
     const basicDetails = this._selectedMatchDetails || {};
@@ -3910,13 +3933,8 @@ class FootballHubPanel extends HTMLElement {
       ? `${String(selected.elapsed).replace(/'+$/, "")}'`
       : "";
     const bannerStatus = isLive ? `LIVE${elapsed ? ` · ${elapsed}` : ""}` : status;
-    const highlights = (Array.isArray(selected.highlights) ? selected.highlights : [])
-      .filter((item) => /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(String(item?.url || "")))
-      .slice(0, 3)
-      .map((item) => `<a class="match-highlight-button" href="${this._escape(item.url)}" target="_blank" rel="noopener noreferrer" title="${this._escape(item.title || "Watch match highlights on YouTube")}" aria-label="Watch ${this._escape(selected.home_team || "Home")} versus ${this._escape(selected.away_team || "Away")} highlights on YouTube"><ha-icon icon="mdi:youtube"></ha-icon><span><strong>Watch highlights</strong><small>YouTube · Opens in a new tab</small></span><ha-icon class="highlight-open-icon" icon="mdi:open-in-new"></ha-icon></a>`)
-      .join("");
-    const highlightActions = highlights ? `<div class="match-actions shared-detail-actions">${highlights}</div>` : "";
-    return `<section class="live-centre-card shared-match-details" id="football-hub-match-details"><button type="button" id="match-details-close" class="live-close-match"><ha-icon icon="mdi:arrow-left"></ha-icon> Back to matches</button><div class="live-banner">${this._escape(competition)} · ${this._escape(bannerStatus)}</div><div class="live-matchup"><div class="live-team">${this._logo(selected.home_logo, selected.home_team, "76")}<h2>${this._teamLink(selected.home_team || "Home", selected.league || selected.competition)}</h2></div><div class="score-board"><strong>${this._score(selected.home_goals)} – ${this._score(selected.away_goals)}</strong><span>${this._escape(this._formatDate(selected.kickoff))}</span></div><div class="live-team">${this._logo(selected.away_logo, selected.away_team, "76")}<h2>${this._teamLink(selected.away_team || "Away", selected.league || selected.competition)}</h2></div></div><div class="live-details"><span><ha-icon icon="mdi:stadium"></ha-icon>${this._escape(selected.stadium || "Venue to be confirmed")}</span>${selected.city ? `<span><ha-icon icon="mdi:map-marker-outline"></ha-icon>${this._escape(selected.city)}</span>` : ""}${selected.referee ? `<span><ha-icon icon="mdi:whistle"></ha-icon>${this._escape(selected.referee)}</span>` : ""}</div>${selected.nuvio_watch_url ? `<div class="match-actions shared-detail-actions"><a class="match-details-button nuvio-watch-button" href="${this._escape(selected.nuvio_watch_url)}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:play-circle-outline"></ha-icon> Watch in Stremio</a></div>` : ""}${highlightActions}${!isSelectedLiveMatch ? `<p role="status" class="live-details">Loading match details…</p>` : ""}<div class="live-detail-grid"><article class="page-card"><h2>Match timeline</h2>${this._eventRows(selected.events || [])}</article><article class="page-card"><h2>Statistics</h2>${this._statRows(selected.statistics || [], selected)}</article><article class="page-card lineup-panel"><h2>Starting line-ups</h2>${this._lineupCards(selected.lineups || [])}</article></div></section>`;
+    const highlightActions = this._matchHighlightActions(selected);
+    return `<section class="live-centre-card shared-match-details" id="football-hub-match-details"><button type="button" id="match-details-close" class="live-close-match"><ha-icon icon="mdi:arrow-left"></ha-icon> Back to matches</button><div class="live-banner">${this._escape(competition)} · ${this._escape(bannerStatus)}</div><div class="live-matchup"><div class="live-team">${this._logo(selected.home_logo, selected.home_team, "76")}<h2>${this._teamLink(selected.home_team || "Home", selected.league || selected.competition)}</h2></div><div class="score-board"><strong>${this._score(selected.home_goals)} – ${this._score(selected.away_goals)}</strong><span>${this._escape(this._formatDate(selected.kickoff))}</span></div><div class="live-team">${this._logo(selected.away_logo, selected.away_team, "76")}<h2>${this._teamLink(selected.away_team || "Away", selected.league || selected.competition)}</h2></div></div><div class="live-details"><span><ha-icon icon="mdi:stadium"></ha-icon>${this._escape(selected.stadium || "Venue to be confirmed")}</span>${selected.city ? `<span><ha-icon icon="mdi:map-marker-outline"></ha-icon>${this._escape(selected.city)}</span>` : ""}${selected.referee ? `<span><ha-icon icon="mdi:whistle"></ha-icon>${this._escape(selected.referee)}</span>` : ""}</div>${selected.nuvio_watch_url ? `<div class="match-actions shared-detail-actions"><a class="match-details-button nuvio-watch-button" href="${this._escape(selected.nuvio_watch_url)}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:play-circle-outline"></ha-icon> Watch in Stremio</a></div>` : ""}${highlightActions}${!isSelectedLiveMatch ? `<p role="status" class="live-details">Loading match details…</p>` : ""}<div class="live-detail-grid"><article class="page-card">${this._matchTimeline(selected, selected.events || [], "details")}</article><article class="page-card"><h2>Statistics</h2>${this._statRows(selected.statistics || [], selected)}</article><article class="page-card lineup-panel"><h2>Starting line-ups</h2>${this._lineupCards(selected.lineups || [])}</article></div></section>`;
   }
 
   _hero() {
@@ -4580,8 +4598,9 @@ class FootballHubPanel extends HTMLElement {
         </div>
       </section>
 
+      ${this._matchHighlightActions(live)}
       <section class="live-detail-grid">
-        <article class="page-card"><h2>Match timeline</h2>${this._eventRows(events)}</article>
+        <article class="page-card">${this._matchTimeline(live, events, "live")}</article>
         <article class="page-card"><h2>Statistics</h2>${this._statRows(stats, live)}</article>
         <article class="page-card lineup-panel"><h2>Starting line-ups</h2>${this._lineupCards(lineups)}</article>
       </section>
@@ -5509,6 +5528,7 @@ class FootballHubPanel extends HTMLElement {
     this.shadowRoot.querySelectorAll("[data-live-score]").forEach((button) => {
       button.addEventListener("click", async () => {
         this._selectedLiveMatch = button.dataset.liveScore;
+        this._matchTimelineTabs.live = "events";
         localStorage.setItem("football_hub_live_match", this._selectedLiveMatch);
         this._render();
         requestAnimationFrame(() => {
@@ -5527,9 +5547,19 @@ class FootballHubPanel extends HTMLElement {
       localStorage.removeItem("football_hub_live_match");
       this._render();
     });
+    this.shadowRoot.querySelectorAll("[data-match-timeline-view]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const scope = button.dataset.matchTimelineScope;
+        const view = button.dataset.matchTimelineView;
+        if (!["live", "details"].includes(scope) || !["events", "commentary"].includes(view)) return;
+        this._matchTimelineTabs[scope] = view;
+        this._render();
+      });
+    });
     this.shadowRoot.querySelectorAll("[data-match-details]").forEach((button) => {
       button.addEventListener("click", () => {
         this._selectedMatchDetailsId = button.dataset.matchDetails || "";
+        this._matchTimelineTabs.details = "events";
         this._selectedMatchDetails = this._matchDetailsCache.get(this._selectedMatchDetailsId) || null;
         this._render();
         this._hass?.callService("football_hub", "select_live_match", { fixture_id: this._selectedMatchDetailsId }).catch((error) => console.warn("Football Hub match details request failed", error));
@@ -7234,6 +7264,13 @@ class FootballHubPanel extends HTMLElement {
       .live-schedule-row > strong i { opacity:.55; font-style:normal; }
       .live-schedule-row > ha-icon { --mdc-icon-size:18px; opacity:.5; }
       .shared-detail-actions { justify-content:center; margin:0 0 18px; }
+      .match-timeline-tabs { display:flex; gap:8px; margin:0 0 12px; }
+      .match-timeline-tabs button { cursor:pointer; color:inherit; background:transparent; border:1px solid var(--divider-color, #56606f); border-radius:9px; padding:7px 12px; font:inherit; }
+      .match-timeline-tabs button[aria-pressed="true"] { background:rgba(0,174,239,.18); border-color:#00aeef; }
+      .match-comment-summary { padding:10px; border-radius:10px; background:rgba(0,174,239,.08); margin:0 0 8px; }
+      .match-comment-summary p { margin:5px 0 0; line-height:1.5; }
+      .match-comment { display:grid; grid-template-columns:42px 1fr; gap:8px; padding:9px 0; border-bottom:1px solid var(--divider-color, #56606f); line-height:1.45; }
+      .match-comment time { font-weight:700; color:var(--primary-color, #00aeef); }
       .match-highlight-button { display:inline-flex; align-items:center; gap:12px; min-width:230px; max-width:min(100%,360px); padding:11px 14px; border:1px solid rgba(255,91,91,.55); border-radius:14px; color:#fff; background:linear-gradient(135deg,rgba(187,32,45,.27),rgba(52,15,31,.65)); text-decoration:none; box-shadow:0 8px 24px rgba(0,0,0,.18); transition:transform .15s ease,background .15s ease; }
       .match-highlight-button:hover { transform:translateY(-2px); background:linear-gradient(135deg,rgba(210,35,47,.4),rgba(70,19,35,.8)); }
       .match-highlight-button > ha-icon:first-child { --mdc-icon-size:28px; color:#ff6464; }

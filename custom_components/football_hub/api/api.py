@@ -12,6 +12,7 @@ import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES, ESPN_LEAGUES
 from .ls import LSClient, LSError
+from .ls_match_media import commentary, social_highlights
 from ..competitions.competitions import COMPETITIONS
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
@@ -859,7 +860,13 @@ class FootballHubAPI(FMProvider):
     async def _ls_match(self, fixture_id, section):
         try:
             event_id = str(fixture_id).split(":", 1)[1]
-            return await (self.ls.highlights(event_id) if section == "highlights" else self.ls.match(event_id, section))
+            if section == "highlights":
+                return await self.ls.highlights(event_id)
+            if section == "commentary":
+                return await self.ls.commentary(event_id)
+            if section == "social_highlights":
+                return await self.ls.social_highlights(event_id)
+            return await self.ls.match(event_id, section)
         except LSError as exc:
             _LOGGER.debug("LS match section %s unavailable: %s", section, exc)
             return {}
@@ -899,6 +906,14 @@ class FootballHubAPI(FMProvider):
         row = fixture(board, 0, "", "")
         status = row["fixture"]["status"] if row else {}
         highlights = []
+        text_details = {}
+        if status.get("short") in {"LIVE", "1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "FT", "AET", "PEN"}:
+            comments, posts = await asyncio.gather(
+                self._ls_match(fixture_id, "commentary"),
+                self._ls_match(fixture_id, "social_highlights"),
+            )
+            text_details = commentary(comments, str(fixture_id).split(":", 1)[1])
+            highlights.extend(social_highlights(posts))
         if status.get("short") in {"FT", "AET", "PEN"}:
             media = await self._ls_match(fixture_id, "highlights")
             for section in media.get("sections", []):
@@ -910,7 +925,7 @@ class FootballHubAPI(FMProvider):
         return {"elapsed": status.get("elapsed"), "status_short": status.get("short"),
                 "status": status.get("long"), "referee": (info.get("Refs") or [{}])[0].get("Nm"),
                 "stadium": info.get("Vnm"), "city": info.get("Vcy"), "capacity": info.get("Vsp"),
-                "highlights": highlights}
+                "highlights": highlights, **text_details}
 
     async def get_fixture_statistics(self, fixture_id):
         if not str(fixture_id).startswith("ls:"):
