@@ -44779,6 +44779,34 @@
       "full_name": "Martin Demichelis",
       "nationality": "Argentina",
       "date_of_birth": "1980-12-20"
+    },
+    "ls:95000": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0ee7fx1765836070.jpg",
+      "secondary_player_id": "34250444",
+      "full_name": "Juma Bah",
+      "nationality": "Sierra Leone",
+      "date_of_birth": "2006-04-11"
+    },
+    "ls:98949": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/mz2ydq1798313538.jpg",
+      "secondary_player_id": "34419730",
+      "full_name": "Uchenna Ogundu",
+      "nationality": "Nigeria",
+      "date_of_birth": "2006-05-12"
+    },
+    "ls:114920": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lci0cl1798313664.jpg",
+      "secondary_player_id": "34441169",
+      "full_name": "Manuel Baum",
+      "nationality": "Germany",
+      "date_of_birth": "1979-08-30"
+    },
+    "ls:105994": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9exzak1772549016.jpg",
+      "secondary_player_id": "34434502",
+      "full_name": "Vincent Wagner",
+      "nationality": "Germany",
+      "date_of_birth": "1986-04-05"
     }
   }
 }
