@@ -260,6 +260,9 @@ class FootballHubPanel extends HTMLElement {
   }
 
   disconnectedCallback() {
+    for (const record of this._liveActionFrames?.values() || []) record.frame.remove();
+    this._liveActionFrames?.clear();
+    this._liveActionRequested?.clear();
     clearInterval(this._lmsCountdownTimer);
     this._lmsCountdownTimer = null;
     clearInterval(this._lmsReminderTimer);
@@ -3907,14 +3910,110 @@ class FootballHubPanel extends HTMLElement {
     return links ? `<div class="match-actions shared-detail-actions">${links}</div>` : "";
   }
 
+  _liveActionFixture(match) {
+    const id = String(match.fixture_id || match.id || "");
+    const live = ["LIVE", "1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT"].includes(String(match.status_short || "").toUpperCase());
+    const normalize = (value) => typeof value === "string" ? value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";
+    const home = normalize(match.home_team);
+    const away = normalize(match.away_team);
+    const kickoff = Date.parse(match.kickoff);
+    if (!live || !id || !home || !away || home === away || !Number.isFinite(kickoff)) return null;
+    return { key: JSON.stringify([id, home, away, kickoff]), home, away, kickoff, normalize };
+  }
+
+  async _lookupLiveAction(fixture) {
+    // Resolve a public match first; never embed a guessed match or a URL from the feed.
+    for (const slug of [fixture.home + "-vs-" + fixture.away, fixture.away + "-vs-" + fixture.home]) {
+      const query = new URLSearchParams({sport: "football", slug});
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch("https://sportscore.com/api/widget/match/?" + query, {
+          signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
+        });
+        if (response.status === 429 || response.status >= 500) return null;
+        if (!response.ok) continue;
+        const data = await response.json();
+        const match = data?.match;
+        const id = data?.tracker?.id;
+        if (data?.sport === "football" && match?.coverage_mlive === true && match.status === "live" &&
+            data.tracker?.sport === "football" && typeof id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(id) &&
+            id === match.id && fixture.normalize(match.home) === fixture.home && fixture.normalize(match.away) === fixture.away &&
+            Math.abs(Date.parse(match.time) - fixture.kickoff) <= 5 * 60 * 1000) return id;
+      } catch (_) { /* The tracker is optional; other match data stays available. */ }
+      finally { clearTimeout(timer); }
+    }
+    return null;
+  }
+
+  _mountLiveAction() {
+    const requested = this._liveActionRequested;
+    const frames = this._liveActionFrames ||= new Map();
+    const cache = this._liveActionCache ||= new Map();
+    for (const [scope, record] of frames) {
+      if (requested.get(scope)?.key !== record.key) {
+        record.frame.remove();
+        frames.delete(scope);
+      }
+    }
+    for (const [scope, fixture] of requested) {
+      const host = this.shadowRoot.querySelector("#live-action-" + scope);
+      if (!host) continue;
+      let entry = cache.get(fixture.key);
+      if (!entry || (!entry.pending && !entry.id && Date.now() - entry.checked > 120000)) {
+        entry = { pending: true, id: null, checked: Date.now() };
+        // Bound cache size; only a selected tab can start a lookup.
+        if (cache.size >= 100) cache.delete(cache.keys().next().value);
+        cache.set(fixture.key, entry);
+        this._lookupLiveAction(fixture).then((id) => {
+          entry.id = id;
+          entry.pending = false;
+          entry.checked = Date.now();
+          if (this.isConnected && [...(this._liveActionRequested || new Map()).values()].some((f) => f.key === fixture.key)) this._render();
+        });
+      }
+      if (entry.pending) { host.textContent = "Finding live tracker…"; continue; }
+      if (!entry.id) { host.textContent = "Live Action is not available for this match."; continue; }
+      // Keep the iframe in the panel's light DOM, outside the replaced shadow
+      // content, so ordinary score updates do not reload the live animation.
+      let record = frames.get(scope);
+      if (!record) {
+        const frame = document.createElement("iframe");
+        frame.title = "Live football match tracker";
+        frame.slot = "football-hub-live-action-" + scope;
+        frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+        frame.referrerPolicy = "no-referrer";
+        frame.style.width = "100%";
+        frame.style.height = "420px";
+        frame.style.border = "0";
+        frame.style.display = "block";
+        frame.src = "https://sportscore.com/api/widget/tracker/?sport=football&id=" + encodeURIComponent(entry.id);
+        this.append(frame);
+        record = {key: fixture.key, frame};
+        frames.set(scope, record);
+      }
+      const slot = document.createElement("slot");
+      slot.name = record.frame.slot;
+      host.replaceChildren(slot);
+    }
+  }
+
   _matchTimeline(match, events, scope) {
     const rows = Array.isArray(match.commentary) ? match.commentary.filter((row) => row && typeof row.text === "string" && row.text.trim()) : [];
     const summary = typeof match.live_summary === "string" ? match.live_summary : "";
-    if (!rows.length && !summary) return `<h2>Match timeline</h2>${this._eventRows(events)}`;
-    const commentarySelected = this._matchTimelineTabs?.[scope] === "commentary";
-    const tabs = `<div class="match-timeline-tabs" role="group" aria-label="Match timeline view"><button type="button" data-match-timeline-view="events" data-match-timeline-scope="${scope}" aria-pressed="${!commentarySelected}">Events</button><button type="button" data-match-timeline-view="commentary" data-match-timeline-scope="${scope}" aria-pressed="${commentarySelected}">Commentary</button></div>`;
+    const hasCommentary = Boolean(rows.length || summary);
+    const tracker = this._liveActionFixture(match);
+    if (!hasCommentary && !tracker) return `<h2>Match timeline</h2>${this._eventRows(events)}`;
+    const view = this._matchTimelineTabs?.[scope];
+    const active = view === "commentary" && hasCommentary || view === "action" && tracker ? view : "events";
+    const tab = (value, label) => `<button type="button" data-match-timeline-view="${value}" data-match-timeline-scope="${scope}" aria-pressed="${active === value}">${label}</button>`;
+    const tabs = `<div class="match-timeline-tabs" role="group" aria-label="Match timeline view">${tab("events", "Events")}${hasCommentary ? tab("commentary", "Commentary") : ""}${tracker ? tab("action", "Live Action") : ""}</div>`;
+    if (active === "action") {
+      (this._liveActionRequested ||= new Map()).set(scope, tracker);
+      return `<h2>Match timeline</h2>${tabs}<div class="match-live-action" id="live-action-${scope}" role="status">Finding live tracker…</div><small><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a></small>`;
+    }
     const comments = rows.map((row) => `<div class="match-comment"><time>${/^\d{1,3}(?:\+\d{1,2})?$/.test(String(row.minute || "")) ? this._escape(row.minute) + "'" : "–"}</time><span>${this._escape(row.text)}</span></div>`).join("");
-    return `<h2>Match timeline</h2>${tabs}${commentarySelected ? `${summary ? `<div class="match-comment-summary"><strong>Match summary</strong><p>${this._escape(summary)}</p></div>` : ""}${comments}` : this._eventRows(events)}`;
+    return `<h2>Match timeline</h2>${tabs}${active === "commentary" ? `${summary ? `<div class="match-comment-summary"><strong>Match summary</strong><p>${this._escape(summary)}</p></div>` : ""}${comments}` : this._eventRows(events)}`;
   }
 
   _selectedMatchDetailsCard() {
@@ -5268,6 +5367,7 @@ class FootballHubPanel extends HTMLElement {
   _render() {
     if (!this.shadowRoot) return;
     this._liveFilterEntries = [];
+    this._liveActionRequested = new Map();
     const style = document.createElement("style");
     style.textContent = this._styles();
     const content = this._safeMarkup(`
@@ -5284,6 +5384,7 @@ class FootballHubPanel extends HTMLElement {
     content.querySelectorAll("img.team-logo").forEach((image) => image.addEventListener("error", () => image.remove(), { once: true }));
     content.querySelectorAll("img[data-hide-on-error]").forEach((image) => image.addEventListener("error", () => { image.style.display = "none"; }, { once: true }));
     this.shadowRoot.replaceChildren(style, content);
+    this._mountLiveAction();
     this.shadowRoot.querySelectorAll("[data-ticker-league]").forEach((input) => input.addEventListener("change", () => {
       this._tickerLeagueChoices = { ...this._tickerLeagueChoices, [input.dataset.tickerLeague]: input.checked };
       localStorage.setItem("football_hub_ticker_leagues", JSON.stringify(this._tickerLeagueChoices));
@@ -5551,7 +5652,7 @@ class FootballHubPanel extends HTMLElement {
       button.addEventListener("click", () => {
         const scope = button.dataset.matchTimelineScope;
         const view = button.dataset.matchTimelineView;
-        if (!["live", "details"].includes(scope) || !["events", "commentary"].includes(view)) return;
+        if (!["live", "details"].includes(scope) || !["events", "commentary", "action"].includes(view)) return;
         this._matchTimelineTabs[scope] = view;
         this._render();
       });
@@ -7264,7 +7365,8 @@ class FootballHubPanel extends HTMLElement {
       .live-schedule-row > strong i { opacity:.55; font-style:normal; }
       .live-schedule-row > ha-icon { --mdc-icon-size:18px; opacity:.5; }
       .shared-detail-actions { justify-content:center; margin:0 0 18px; }
-      .match-timeline-tabs { display:flex; gap:8px; margin:0 0 12px; }
+      .match-timeline-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+      .match-live-action { min-width:0; margin:0 0 8px; border-radius:10px; overflow:hidden; }
       .match-timeline-tabs button { cursor:pointer; color:inherit; background:transparent; border:1px solid var(--divider-color, #56606f); border-radius:9px; padding:7px 12px; font:inherit; }
       .match-timeline-tabs button[aria-pressed="true"] { background:rgba(0,174,239,.18); border-color:#00aeef; }
       .match-comment-summary { padding:10px; border-radius:10px; background:rgba(0,174,239,.08); margin:0 0 8px; }
