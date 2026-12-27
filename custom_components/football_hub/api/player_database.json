@@ -42707,6 +42707,34 @@
       "full_name": "Cherif Ndiaye",
       "nationality": "Senegal",
       "date_of_birth": "1996-01-23"
+    },
+    "ls:24812": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cfhp471715702962.jpg",
+      "secondary_player_id": "34218760",
+      "full_name": "Thiago Nuss",
+      "nationality": "Argentina",
+      "date_of_birth": "2001-02-02"
+    },
+    "ls:25369": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/no8arf1508162106.jpg",
+      "secondary_player_id": "34156313",
+      "full_name": "Andreas Bouchalakis",
+      "nationality": "Greece",
+      "date_of_birth": "1993-04-05"
+    },
+    "ls:13313": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/26uu321652783398.jpg",
+      "secondary_player_id": "34156192",
+      "full_name": "Taxiarchis Fountas",
+      "nationality": "Greece",
+      "date_of_birth": "1995-09-04"
+    },
+    "ls:308": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4n81tj1747501040.jpg",
+      "secondary_player_id": "34174262",
+      "full_name": "Lorenzo Dickmann",
+      "nationality": "Italy",
+      "date_of_birth": "1996-09-24"
     }
   }
 }
