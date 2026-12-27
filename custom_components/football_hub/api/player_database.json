@@ -46874,6 +46874,30 @@
         "full_name": "Matheus Sampaio",
         "nationality": "Brazil"
       }
+    },
+    "ls:100096": {
+      "transfermarkt": {
+        "source_player_id": "1296109",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1296109-1725054369.jpeg",
+        "full_name": "Omer Arda Kara",
+        "nationality": "TÃƒÂ¼rkiye"
+      }
+    },
+    "ls:37075": {
+      "transfermarkt": {
+        "source_player_id": "136212",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/136212-1727300122.png",
+        "full_name": "Eren Tozlu",
+        "nationality": "TÃ¼rkiye"
+      }
+    },
+    "ls:15171": {
+      "transfermarkt": {
+        "source_player_id": "330277",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/330277-1661533470.png",
+        "full_name": "Guram Giorbelidze",
+        "nationality": "Georgia"
+      }
     }
   }
 }
