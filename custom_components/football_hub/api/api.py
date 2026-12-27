@@ -223,11 +223,15 @@ class FootballHubAPI(FMProvider):
             self._photo_loaded = True
 
     def shared_refresh_due(self):
-        now = time.monotonic()
+        return False
+
+
         return now >= self._shared_next or (self._shared_requested and now >= self._shared_on_demand_next)
 
     async def _refresh_shared_players(self):
-        now = time.monotonic()
+        return
+
+
         if not self.shared_refresh_due():
             return
         self._shared_requested = False
@@ -320,7 +324,24 @@ class FootballHubAPI(FMProvider):
         self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 11, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
     async def _fill_photos(self, players, club=None, priority=0):
-        await self._load_photos()
+        # Only verified V2 records may enrich LS actors.
+        records = {}
+        for entry in self._v2_team_cache.values():
+            data = entry[1] or {}
+            for record in data.get("players") or []:
+                if record.get("verified") == 1 and record.get("ls_id"):
+                    records["ls:" + str(record["ls_id"])] = record
+        for player in players:
+            if not str(player.get("id") or "").startswith("ls:"):
+                continue
+            player["photo"] = None
+            record = records.get(str(player.get("id")))
+            if record:
+                for key, value in self._v2_profile(record).items():
+                    if key not in ("id", "name", "number", "position") and value is not None:
+                        player[key] = value
+
+
         changed = False
         for player in players:
             if not self._photo_normalize(player.get('name')):
@@ -532,7 +553,9 @@ class FootballHubAPI(FMProvider):
         return (matches[0] if len(matches) == 1 else None), False
 
     async def process_photo_queue(self):
-        await self._load_photos()
+        return
+
+
         if self._photo_worker_running:
             return
         self._photo_worker_running = True
@@ -740,7 +763,7 @@ class FootballHubAPI(FMProvider):
             self._v2_submit_next = {}
         if self._v2_submit_next.get(raw_id, 0) > time.monotonic():
             return
-        self._v2_submit_next[raw_id] = time.monotonic() + 3600
+        self._v2_submit_next[raw_id] = time.monotonic() + 60
         base = "https://football-hub-v2.graffidoodle.workers.dev"
         team = {"ls_id": raw_id, "name": name}
         lease = None
@@ -756,9 +779,9 @@ class FootballHubAPI(FMProvider):
                 _LOGGER.warning("V2 team verification: team=%s id=%s HTTP=%s response=%s", name, raw_id, response.status, body[:2000])
                 if response.status == 200:
                     result = json.loads(body)
-                    if result.get("success"):
+                    if isinstance(result, dict):
                         self._v2_team_cache.pop(raw_id, None)
-                        self._v2_submit_next[raw_id] = time.monotonic() + (43200 if result.get("complete") or result.get("cached") else 3600)
+                        self._v2_submit_next[raw_id] = time.monotonic() + (43200 if result.get("complete") else 300)
         except Exception as exc:
             _LOGGER.debug("Shared team verification failed: %s", exc)
         finally:
@@ -840,36 +863,9 @@ class FootballHubAPI(FMProvider):
                             "photo_full_name": " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))})
         if not players:
             return []
-        self._photo_hass.async_create_task(self._v2_submit_team(team_id, raw.get("Nm")))
-        enriched = await self._v2_sportscore_squad(raw.get("Nm"))
-        if enriched:
-            def norm(value):
-                return "".join(c for c in unicodedata.normalize("NFKD", str(value or "")).casefold() if c.isalnum())
-            candidates = {}
-            for item in enriched["squad"]:
-                if not isinstance(item, dict):
-                    continue
-                profile = item.get("player") or item
-                if not isinstance(profile, dict):
-                    continue
-                key = norm(profile.get("name") or profile.get("full_name"))
-                if key:
-                    candidates.setdefault(key, []).append(profile)
-            for player in players:
-                key = norm(player.get("photo_full_name") or player.get("name"))
-                matches = candidates.get(key, [])
-                if len(matches) != 1:
-                    continue
-                profile = matches[0]
-                nationality = profile.get("nationality")
-                if isinstance(nationality, str) and player.get("nationality") and norm(nationality) != norm(player["nationality"]):
-                    continue
-                photo = profile.get("photo_url") or profile.get("photo") or profile.get("image")
-                if isinstance(photo, str) and photo.startswith("https://"):
-                    player["photo"] = photo
-        missing = [p for p in players if not p.get("photo")]
-        if missing:
-            await self._fill_photos(missing, raw.get("Nm"), photo_priority)
+        await self._v2_submit_team(team_id, raw.get("Nm"))
+        shared = await self._v2_team(team_id)
+        await self._fill_photos(players, raw.get("Nm"), photo_priority)
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
@@ -1208,7 +1204,7 @@ class FootballHubAPI(FMProvider):
         if not str(team_id).startswith("ls:"):
             return await super().get_coach(team_id)
         shared = await self._v2_team(team_id)
-        if shared and not shared.get("refresh_required", True):
+        if shared:
             team = shared.get("team") or {}
             manager = shared.get("manager") or {}
             if str(team.get("ls_id")) == str(team_id).split(":", 1)[1] and isinstance(manager, dict) and manager.get("ls_id") and manager.get("name") and manager.get("verified") == 1:
@@ -1231,21 +1227,12 @@ class FootballHubAPI(FMProvider):
             if str(raw.get("ID")) == raw_id:
                 found = coaches(raw.get("Ps", []))
                 if found:
-                    enriched = await self._v2_sportscore_squad(raw.get("Nm"))
-                    if enriched:
-                        club = enriched.get("team") or {}
-                        manager = enriched.get("manager") or enriched.get("coach") or (club.get("manager") if isinstance(club, dict) else None)
-                        if isinstance(manager, dict):
-                            def norm(value):
-                                return "".join(c for c in unicodedata.normalize("NFKD", str(value or "")).casefold() if c.isalnum())
-                            for coach in found:
-                                if norm(coach.get("name")) == norm(manager.get("name") or manager.get("full_name")):
-                                    photo = manager.get("photo_url") or manager.get("photo") or manager.get("image")
-                                    if isinstance(photo, str) and photo.startswith("https://"):
-                                        coach["photo"] = photo
-                    missing = [coach for coach in found if not coach.get("photo")]
-                    if missing:
-                        await self._fill_photos(missing)
+                    await self._v2_submit_team(team_id, raw.get("Nm"))
+                    shared = await self._v2_team(team_id)
+                    manager = (shared or {}).get("manager") or {}
+                    for coach in found:
+                        if manager.get("verified") == 1 and str(coach.get("id")) == "ls:" + str(manager.get("ls_id")):
+                            coach.update({k: v for k, v in self._v2_profile(manager).items() if v is not None})
                     return found
         except LSError:
             pass
