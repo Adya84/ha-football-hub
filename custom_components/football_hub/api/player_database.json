@@ -42112,6 +42112,34 @@
       "full_name": "Anıl Yaşar",
       "nationality": "Turkey",
       "date_of_birth": "2002-07-01"
+    },
+    "ls:16147": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hez1pc1697181937.jpg",
+      "secondary_player_id": "34220128",
+      "full_name": "Simone Giordano",
+      "nationality": "Italy",
+      "date_of_birth": "2001-12-21"
+    },
+    "ls:53710": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/tpube11790314941.jpg",
+      "secondary_player_id": "34259792",
+      "full_name": "Hamza Akman",
+      "nationality": "Turkey",
+      "date_of_birth": "2004-09-27"
+    },
+    "ls:22102": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5e2q1d1790097840.jpg",
+      "secondary_player_id": "34278439",
+      "full_name": "Talha Ülvan",
+      "nationality": "Turkey",
+      "date_of_birth": "2001-04-20"
+    },
+    "ls:62549": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ieehth1739976231.jpg",
+      "secondary_player_id": "34295213",
+      "full_name": "Ahmed Abdullahi",
+      "nationality": "Nigeria",
+      "date_of_birth": "2004-06-19"
     }
   }
 }
