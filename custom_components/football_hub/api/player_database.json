@@ -48483,6 +48483,78 @@
         "full_name": "Dallas Odle",
         "nationality": "United States"
       }
+    },
+    "ls:48237": {
+      "transfermarkt": {
+        "source_player_id": "857395",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/857395-1689929136.jpg",
+        "full_name": "Danny Trejo",
+        "nationality": "United States  Mexico"
+      }
+    },
+    "ls:12858": {
+      "transfermarkt": {
+        "source_player_id": "111428",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/111428-1510676224.jpg",
+        "full_name": "Raphael Simon Spiegel",
+        "nationality": "Switzerland"
+      }
+    },
+    "ls:49922": {
+      "transfermarkt": {
+        "source_player_id": "221735",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/221735-1618606820.JPG",
+        "full_name": "Jurgen Damm",
+        "nationality": "Mexico  Germany"
+      }
+    },
+    "ls:13468": {
+      "transfermarkt": {
+        "source_player_id": "189890",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/189890-1678213634.jpg",
+        "full_name": "Kendall Mcintosh",
+        "nationality": "United States"
+      }
+    },
+    "ls:35684": {
+      "transfermarkt": {
+        "source_player_id": "354585",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/354585-1666121596.jpg",
+        "full_name": "Neveal Hackshaw",
+        "nationality": "Trinidad and Tobago"
+      }
+    },
+    "ls:39682": {
+      "transfermarkt": {
+        "source_player_id": "612163",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/612163-1743875274.jpg",
+        "full_name": "Faysal Bettache",
+        "nationality": "England  Algeria"
+      }
+    },
+    "ls:2899": {
+      "transfermarkt": {
+        "source_player_id": "469786",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/469786-1678632703.jpg",
+        "full_name": "Nico Benalcazar",
+        "nationality": "United States  Ecuador"
+      }
+    },
+    "ls:80679": {
+      "transfermarkt": {
+        "source_player_id": "1215598",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1215598-1710100588.jpg",
+        "full_name": "Grayson Doody",
+        "nationality": "United States"
+      }
+    },
+    "ls:40238": {
+      "transfermarkt": {
+        "source_player_id": "375617",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/375617-1678523184.jpg",
+        "full_name": "Ethan Zubak",
+        "nationality": "United States"
+      }
     }
   }
 }
