@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.10.1b14-blue)
+![Version](https://img.shields.io/badge/version-v0.10.1b15-blue)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -13,7 +13,9 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## Beta v0.10.1b14
+## Beta v0.10.1b15
+
+- Invalidate old squad snapshots on upgrade, refresh roster data regularly and label confirmed LS squads.
 
 - LS is the authoritative squad list, including players without photographs.
 - Duplicate LS actors are collapsed; photo databases enrich existing squad members only.
