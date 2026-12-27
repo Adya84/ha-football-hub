@@ -46231,6 +46231,126 @@
         "full_name": "Matthew Edwards",
         "nationality": "United States"
       }
+    },
+    "ls:101079": {
+      "transfermarkt": {
+        "source_player_id": "1190006",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1190006-1740822703.jpg",
+        "full_name": "Dominik Chong-Qui",
+        "nationality": "United States"
+      }
+    },
+    "ls:101949": {
+      "transfermarkt": {
+        "source_player_id": "1054467",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1054467-1754590038.jpg",
+        "full_name": "Cooper Sanchez",
+        "nationality": "United States"
+      }
+    },
+    "ls:15667": {
+      "transfermarkt": {
+        "source_player_id": "255450",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/255450-1740823096.jpg",
+        "full_name": "Aleksey Miranchuk",
+        "nationality": "Russia"
+      }
+    },
+    "ls:83114": {
+      "transfermarkt": {
+        "source_player_id": "633785",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/633785-1740673785.jpg",
+        "full_name": "William Conner Antley",
+        "nationality": "United States"
+      }
+    },
+    "ls:101052": {
+      "transfermarkt": {
+        "source_player_id": "565014",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/565014-1740674090.jpg",
+        "full_name": "Jordan Farr",
+        "nationality": "United States"
+      }
+    },
+    "ls:42138": {
+      "transfermarkt": {
+        "source_player_id": "627227",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/627227-1740674340.jpg",
+        "full_name": "Peglow",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:13338": {
+      "transfermarkt": {
+        "source_player_id": "912098",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/912098-1740674156.jpg",
+        "full_name": "Jackson Hopkins",
+        "nationality": "United States"
+      }
+    },
+    "ls:13576": {
+      "transfermarkt": {
+        "source_player_id": "972456",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/972456-1740673896.jpg",
+        "full_name": "Lucas Bartlett",
+        "nationality": "United States"
+      }
+    },
+    "ls:80414": {
+      "transfermarkt": {
+        "source_player_id": "1214955",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1214955-1740674230.jpg",
+        "full_name": "Hosei Kijima",
+        "nationality": "Japan"
+      }
+    },
+    "ls:32719": {
+      "transfermarkt": {
+        "source_player_id": "399990",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/399990-1740674501.jpg",
+        "full_name": "Kye Rowles",
+        "nationality": "Australia"
+      }
+    },
+    "ls:43266": {
+      "transfermarkt": {
+        "source_player_id": "573442",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/573442-1740674602.jpg",
+        "full_name": "Jared Stroud",
+        "nationality": "United States"
+      }
+    },
+    "ls:13484": {
+      "transfermarkt": {
+        "source_player_id": "658053",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/658053-1741026195.jpg",
+        "full_name": "Jacob Davis",
+        "nationality": "United States"
+      }
+    },
+    "ls:13482": {
+      "transfermarkt": {
+        "source_player_id": "577858",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/577858-1741026411.jpg",
+        "full_name": "John Pulskamp",
+        "nationality": "United States"
+      }
+    },
+    "ls:98575": {
+      "transfermarkt": {
+        "source_player_id": "1130945",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1130945-1741026164.jpg",
+        "full_name": "Jacob Bartlett",
+        "nationality": "United States"
+      }
+    },
+    "ls:37367": {
+      "transfermarkt": {
+        "source_player_id": "335725",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/335725-1741026671.jpg",
+        "full_name": "Shapi Suleymanov",
+        "nationality": "Russia"
+      }
     }
   }
 }
