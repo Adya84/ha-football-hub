@@ -681,9 +681,50 @@ class FootballHubAPI(FMProvider):
         self._club_lookup_cache[key] = (time.monotonic() + (86400 if result else 300), result)
         return result
 
+    async def _v2_team(self, team_id):
+        """Read verified team records; failures must not break the LS fallback."""
+        raw_id = str(team_id).removeprefix("ls:")
+        if not raw_id.isdigit():
+            return None
+        if not hasattr(self, "_v2_team_cache"):
+            self._v2_team_cache = {}
+            self._v2_team_lock = asyncio.Lock()
+        async with self._v2_team_lock:
+            cached = self._v2_team_cache.get(raw_id)
+            if cached and cached[0] > time.monotonic():
+                return cached[1]
+            try:
+                async with self._photo_session.get(
+                    "https://football-hub-v2.graffidoodle.workers.dev/team",
+                    params={"ls_id": raw_id}, timeout=8,
+                ) as response:
+                    data = await response.json() if response.status == 200 else None
+                if not isinstance(data, dict):
+                    data = None
+                self._v2_team_cache[raw_id] = (time.monotonic() + (300 if data else 30), data)
+                return data
+            except (Exception) as exc:
+                _LOGGER.debug("Shared team database unavailable: %s", exc)
+                return None
+
+    @staticmethod
+    def _v2_profile(record):
+        return {"id": "ls:" + str(record["ls_id"]),
+                "name": record["name"], "number": record.get("shirt_number"),
+                "position": record.get("position"), "nationality": record.get("nationality"),
+                "photo": record.get("photo_url"), "height": record.get("height_cm"),
+                "date_of_birth": record.get("date_of_birth")}
+
     async def get_squad(self, team_id, photo_priority=0):
         if not str(team_id).startswith("ls:"):
             return await super().get_squad(team_id)
+        shared = await self._v2_team(team_id)
+        if shared and not shared.get("refresh_required", True):
+            team = shared.get("team") or {}
+            records = shared.get("players") or []
+            if str(team.get("ls_id")) == str(team_id).split(":", 1)[1] and records and all(isinstance(p, dict) and p.get("ls_id") and p.get("name") and p.get("verified") == 1 for p in records):
+                return [{"team": {"id": team_id, "name": team.get("name"), "logo": None},
+                         "players": [self._v2_profile(p) for p in records]}]
         try:
             raw = await self.ls.squad(str(team_id).split(":", 1)[1])
         except LSError:
@@ -1043,6 +1084,12 @@ class FootballHubAPI(FMProvider):
     async def get_coach(self, team_id):
         if not str(team_id).startswith("ls:"):
             return await super().get_coach(team_id)
+        shared = await self._v2_team(team_id)
+        if shared and not shared.get("refresh_required", True):
+            team = shared.get("team") or {}
+            manager = shared.get("manager") or {}
+            if str(team.get("ls_id")) == str(team_id).split(":", 1)[1] and isinstance(manager, dict) and manager.get("ls_id") and manager.get("name") and manager.get("verified") == 1:
+                return [{**self._v2_profile(manager), "career": []}]
         from .ls_mapping import competition_fixtures
         def coaches(items):
             output = []
