@@ -47574,6 +47574,78 @@
         "full_name": "Anthony Driscoll-Glennon",
         "nationality": "England"
       }
+    },
+    "ls:64440": {
+      "transfermarkt": {
+        "source_player_id": "636422",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/636422-1709364743.jpg",
+        "full_name": "Nick Firmino",
+        "nationality": "Brazil  United States"
+      }
+    },
+    "ls:81662": {
+      "transfermarkt": {
+        "source_player_id": "708664",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/708664-1711616663.jpg",
+        "full_name": "Braudilio Rodrigues",
+        "nationality": "Portugal  Guinea-Bissau"
+      }
+    },
+    "ls:13328": {
+      "transfermarkt": {
+        "source_player_id": "684181",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/684181-1678030102.jpg",
+        "full_name": "Jacob Greene",
+        "nationality": "United States"
+      }
+    },
+    "ls:13397": {
+      "transfermarkt": {
+        "source_player_id": "972462",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/972462-1678135236.jpg",
+        "full_name": "Kendall Burks",
+        "nationality": "United States"
+      }
+    },
+    "ls:30419": {
+      "transfermarkt": {
+        "source_player_id": "408051",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/408051-1710581245.jpg",
+        "full_name": "Cory Burke",
+        "nationality": "Jamaica"
+      }
+    },
+    "ls:7933": {
+      "transfermarkt": {
+        "source_player_id": "493563",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/493563-1710100225.jpg",
+        "full_name": "Logan Ketterer",
+        "nationality": "United States"
+      }
+    },
+    "ls:22291": {
+      "transfermarkt": {
+        "source_player_id": "637705",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/637705-1709364181.jpg",
+        "full_name": "Aiden McFadden",
+        "nationality": "United States"
+      }
+    },
+    "ls:56535": {
+      "transfermarkt": {
+        "source_player_id": "482667",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/482667-1711315935.jpg",
+        "full_name": "Kevon Lambert",
+        "nationality": "Jamaica"
+      }
+    },
+    "ls:13327": {
+      "transfermarkt": {
+        "source_player_id": "564971",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/564971-1709490028.jpg",
+        "full_name": "Luis Zamudio",
+        "nationality": "United States  Mexico"
+      }
     }
   }
 }
