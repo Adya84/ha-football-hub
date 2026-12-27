@@ -51873,6 +51873,342 @@
         "full_name": "Kenan Karaman",
         "nationality": "Turkey"
       }
+    },
+    "ls:13736": {
+      "sportscore": {
+        "source_player_id": "5b55b179a449237fd9d7774ef4d1e942",
+        "photo": "https://img.thesports.com/football/player/5b55b179a449237fd9d7774ef4d1e942.png",
+        "full_name": "Carl Klaus",
+        "nationality": "Germany"
+      }
+    },
+    "ls:15477": {
+      "sportscore": {
+        "source_player_id": "839bf52c82c9d1184c9f336379aee994",
+        "photo": "https://img.thesports.com/football/player/839bf52c82c9d1184c9f336379aee994.png",
+        "full_name": "Matheo Raab",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14234": {
+      "sportscore": {
+        "source_player_id": "01fd08b491acba3454ac479be60e14e5",
+        "photo": "https://img.thesports.com/football/player/01fd08b491acba3454ac479be60e14e5.png",
+        "full_name": "Christopher Trimmel",
+        "nationality": "Austria"
+      }
+    },
+    "ls:19335": {
+      "sportscore": {
+        "source_player_id": "04b668966dec6d5f6533792049865745",
+        "photo": "https://img.thesports.com/football/player/04b668966dec6d5f6533792049865745.png",
+        "full_name": "Stanley N'Soki",
+        "nationality": "France"
+      }
+    },
+    "ls:15427": {
+      "sportscore": {
+        "source_player_id": "8a0c14973f68ec1fc0432e39dea4e5a5",
+        "photo": "https://img.thesports.com/football/player/8a0c14973f68ec1fc0432e39dea4e5a5.png",
+        "full_name": "Tom Alexander Rothe",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14052": {
+      "sportscore": {
+        "source_player_id": "7698be2257c0f8ee5deb032c1bcb0d43",
+        "photo": "https://img.thesports.com/football/player/7698be2257c0f8ee5deb032c1bcb0d43.png",
+        "full_name": "Janik Haberer",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14732": {
+      "sportscore": {
+        "source_player_id": "b464187eef947c46bb81c7605dad543b",
+        "photo": "https://img.thesports.com/football/player/b464187eef947c46bb81c7605dad543b.png",
+        "full_name": "Robert Skov",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:12088": {
+      "sportscore": {
+        "source_player_id": "3836789b2fe6fea2efc2621c3fda361d",
+        "photo": "https://img.thesports.com/football/player/3836789b2fe6fea2efc2621c3fda361d.png",
+        "full_name": "Woo-Yeong Jeong",
+        "nationality": "South Korea"
+      }
+    },
+    "ls:47717": {
+      "sportscore": {
+        "source_player_id": "0f87d42b65d6c1ad0e56d0786cf654c5",
+        "photo": "https://img.thesports.com/football/player/0f87d42b65d6c1ad0e56d0786cf654c5.png",
+        "full_name": "Andrej Ilić",
+        "nationality": "Serbia"
+      }
+    },
+    "ls:13838": {
+      "sportscore": {
+        "source_player_id": "4fb9910e97910ead8169bffd49339a02",
+        "photo": "https://img.thesports.com/football/player/4fb9910e97910ead8169bffd49339a02.png",
+        "full_name": "Jan Jakob Olschowsky",
+        "nationality": "Germany"
+      }
+    },
+    "ls:36661": {
+      "sportscore": {
+        "source_player_id": "8a0bf9cca3d2e8d428f3e682e959888d",
+        "photo": "https://img.thesports.com/football/player/8a0bf9cca3d2e8d428f3e682e959888d.png",
+        "full_name": "Moritz Nicolas",
+        "nationality": "Germany"
+      }
+    },
+    "ls:13817": {
+      "sportscore": {
+        "source_player_id": "2663f5bb968a21de2b9a9b0a7c19f73d",
+        "photo": "https://img.thesports.com/football/player/2663f5bb968a21de2b9a9b0a7c19f73d.png",
+        "full_name": "Tobias Sippel",
+        "nationality": "Germany"
+      }
+    },
+    "ls:13837": {
+      "sportscore": {
+        "source_player_id": "716979fe996e1f185216aec41350af8b",
+        "photo": "https://img.thesports.com/football/player/716979fe996e1f185216aec41350af8b.png",
+        "full_name": "Joe Scally",
+        "nationality": "United States"
+      }
+    },
+    "ls:13833": {
+      "sportscore": {
+        "source_player_id": "51cbfb7614407ae9f97a420f6b17788c",
+        "photo": "https://img.thesports.com/football/player/51cbfb7614407ae9f97a420f6b17788c.png",
+        "full_name": "Florian Neuhaus",
+        "nationality": "Germany"
+      }
+    },
+    "ls:115190": {
+      "sportscore": {
+        "source_player_id": "bcbeb2ba43b7492cbc51d737d55212a8",
+        "photo": "https://img.thesports.com/football/player/bcbeb2ba43b7492cbc51d737d55212a8.png",
+        "full_name": "Fritz Fleck",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14493": {
+      "sportscore": {
+        "source_player_id": "fafc257acce6500514634a975a35ae00",
+        "photo": "https://img.thesports.com/football/player/fafc257acce6500514634a975a35ae00.png",
+        "full_name": "Kevin Stöger",
+        "nationality": "Austria"
+      }
+    },
+    "ls:14775": {
+      "sportscore": {
+        "source_player_id": "4d8c95c8b4477aa90dcc42ed84887cb1",
+        "photo": "https://img.thesports.com/football/player/4d8c95c8b4477aa90dcc42ed84887cb1.png",
+        "full_name": "Philipp Sander",
+        "nationality": "Germany"
+      }
+    },
+    "ls:37496": {
+      "sportscore": {
+        "source_player_id": "40647a3ea9c98571c1646a296f111c60",
+        "photo": "https://img.thesports.com/football/player/40647a3ea9c98571c1646a296f111c60.png",
+        "full_name": "Tim Kleindienst",
+        "nationality": "Germany"
+      }
+    },
+    "ls:16085": {
+      "sportscore": {
+        "source_player_id": "b79c829d496c0951901531d63af0d916",
+        "photo": "https://img.thesports.com/football/player/b79c829d496c0951901531d63af0d916.png",
+        "full_name": "Alessio Furlanetto",
+        "nationality": "Italy"
+      }
+    },
+    "ls:63138": {
+      "sportscore": {
+        "source_player_id": "f89c8790523e2cacb77948450f505bd0",
+        "photo": "https://img.thesports.com/football/player/f89c8790523e2cacb77948450f505bd0.png",
+        "full_name": "Davide renzetti",
+        "nationality": "Italy"
+      }
+    },
+    "ls:15705": {
+      "sportscore": {
+        "source_player_id": "9a02d7aabe1c4589eb687867a14882e4",
+        "photo": "https://img.thesports.com/football/player/9a02d7aabe1c4589eb687867a14882e4.png",
+        "full_name": "Luca Pellegrini",
+        "nationality": "Italy"
+      }
+    },
+    "ls:15986": {
+      "sportscore": {
+        "source_player_id": "0b3b296e8b4bc83f74603996f36abf38",
+        "photo": "https://img.thesports.com/football/player/0b3b296e8b4bc83f74603996f36abf38.png",
+        "full_name": "Mohamed Fares",
+        "nationality": "Algeria"
+      }
+    },
+    "ls:9351": {
+      "sportscore": {
+        "source_player_id": "29fb81f5b9a657c154ebdc1b7e4723c0",
+        "photo": "https://img.thesports.com/football/player/29fb81f5b9a657c154ebdc1b7e4723c0.png",
+        "full_name": "Nuno Tavares",
+        "nationality": "Portugal"
+      }
+    },
+    "ls:34163": {
+      "sportscore": {
+        "source_player_id": "c35fed71ee5bd0cb6d3c2b994f8f4ba5",
+        "photo": "https://img.thesports.com/football/player/c35fed71ee5bd0cb6d3c2b994f8f4ba5.png",
+        "full_name": "Oliver Provstgaard",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:16073": {
+      "sportscore": {
+        "source_player_id": "0a1f264d0d1c832000a9d5f74d0117ab",
+        "photo": "https://img.thesports.com/football/player/0a1f264d0d1c832000a9d5f74d0117ab.png",
+        "full_name": "Adam Marušić",
+        "nationality": "Montenegro"
+      }
+    },
+    "ls:16076": {
+      "sportscore": {
+        "source_player_id": "750cb85e08c99caf2ce43a1331bb754f",
+        "photo": "https://img.thesports.com/football/player/750cb85e08c99caf2ce43a1331bb754f.png",
+        "full_name": "Danilo Cataldi",
+        "nationality": "Italy"
+      }
+    },
+    "ls:9093": {
+      "sportscore": {
+        "source_player_id": "7657b70d596e297b5015d129c466d6ad",
+        "photo": "https://img.thesports.com/football/player/7657b70d596e297b5015d129c466d6ad.png",
+        "full_name": "Kenneth Taylor",
+        "nationality": "Netherlands"
+      }
+    },
+    "ls:16074": {
+      "sportscore": {
+        "source_player_id": "96b57236a802ba7a5982e751ad09bdab",
+        "photo": "https://img.thesports.com/football/player/96b57236a802ba7a5982e751ad09bdab.png",
+        "full_name": "Manuel Lazzari",
+        "nationality": "Italy"
+      }
+    },
+    "ls:16556": {
+      "sportscore": {
+        "source_player_id": "a8d27bb01a737bcfda8c9827fe3d0f7a",
+        "photo": "https://img.thesports.com/football/player/a8d27bb01a737bcfda8c9827fe3d0f7a.png",
+        "full_name": "Nicolò Rovella",
+        "nationality": "Italy"
+      }
+    },
+    "ls:111251": {
+      "sportscore": {
+        "source_player_id": "844993e6c159264aa00a8ac2a287abab",
+        "photo": "https://img.thesports.com/football/player/844993e6c159264aa00a8ac2a287abab.png",
+        "full_name": "Valerio Farcomeni",
+        "nationality": "Italy"
+      }
+    },
+    "ls:1164": {
+      "sportscore": {
+        "source_player_id": "3a492744c0e08c6f3b2ea6760c4473ba",
+        "photo": "https://img.thesports.com/football/player/3a492744c0e08c6f3b2ea6760c4473ba.png",
+        "full_name": "Gustav Isaksen",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:16183": {
+      "sportscore": {
+        "source_player_id": "eb8cddfaf80c3e84e073d7ca091cf303",
+        "photo": "https://img.thesports.com/football/player/eb8cddfaf80c3e84e073d7ca091cf303.png",
+        "full_name": "Matteo Cancellieri",
+        "nationality": "Italy"
+      }
+    },
+    "ls:28463": {
+      "sportscore": {
+        "source_player_id": "f59f5d4c00337163d985dd2921e706a3",
+        "photo": "https://img.thesports.com/football/player/f59f5d4c00337163d985dd2921e706a3.png",
+        "full_name": "Josep Martinez",
+        "nationality": "Spain"
+      }
+    },
+    "ls:16958": {
+      "sportscore": {
+        "source_player_id": "af054e5e4bcd3ba14bbf40aff0f8a5e4",
+        "photo": "https://img.thesports.com/football/player/af054e5e4bcd3ba14bbf40aff0f8a5e4.png",
+        "full_name": "Raffaele Di Gennaro",
+        "nationality": "Italy"
+      }
+    },
+    "ls:16026": {
+      "sportscore": {
+        "source_player_id": "4fdb939c31727ab57933d0570e6640f9",
+        "photo": "https://img.thesports.com/football/player/4fdb939c31727ab57933d0570e6640f9.jpg",
+        "full_name": "Alessandro Bastoni",
+        "nationality": "Italy"
+      }
+    },
+    "ls:17007": {
+      "sportscore": {
+        "source_player_id": "e83381759466dddc2a016e9a0796d311",
+        "photo": "https://img.thesports.com/football/player/e83381759466dddc2a016e9a0796d311.png",
+        "full_name": "Carlos Augusto",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:1217": {
+      "sportscore": {
+        "source_player_id": "5f947928bdb2c1d3f37b30d0b2cb5478",
+        "photo": "https://img.thesports.com/football/player/5f947928bdb2c1d3f37b30d0b2cb5478.png",
+        "full_name": "Yann Bisseck",
+        "nationality": "Germany"
+      }
+    },
+    "ls:16192": {
+      "sportscore": {
+        "source_player_id": "0a58e861ca6485a643684b89dfdf934d",
+        "photo": "https://img.thesports.com/football/player/0a58e861ca6485a643684b89dfdf934d.png",
+        "full_name": "Henrikh Mkhitaryan",
+        "nationality": "Armenia"
+      }
+    },
+    "ls:15826": {
+      "sportscore": {
+        "source_player_id": "4d24b9b118579a5fc9071be09017cfd4",
+        "photo": "https://img.thesports.com/football/player/4d24b9b118579a5fc9071be09017cfd4.png",
+        "full_name": "Ange-Yoan Bonny",
+        "nationality": "Ivory Coast"
+      }
+    },
+    "ls:16025": {
+      "sportscore": {
+        "source_player_id": "536e899fcccad0f3df4ed1d5c4d188ea",
+        "photo": "https://img.thesports.com/football/player/536e899fcccad0f3df4ed1d5c4d188ea.png",
+        "full_name": "Lautaro Martínez",
+        "nationality": "Argentina"
+      }
+    },
+    "ls:2036": {
+      "sportscore": {
+        "source_player_id": "e09f29a8103cd1354f7e2f56fafd12c1",
+        "photo": "https://img.thesports.com/football/player/e09f29a8103cd1354f7e2f56fafd12c1.png",
+        "full_name": "Luis Henrique",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:13831": {
+      "sportscore": {
+        "source_player_id": "3d6f4db2ff5e951777fd7530f06824f8",
+        "photo": "https://img.thesports.com/football/player/3d6f4db2ff5e951777fd7530f06824f8.png",
+        "full_name": "Marcus Thuram",
+        "nationality": "France"
+      }
     }
   }
 }
