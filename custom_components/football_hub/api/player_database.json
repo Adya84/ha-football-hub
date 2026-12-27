@@ -48682,6 +48682,94 @@
         "full_name": "Tom Brewitt",
         "nationality": "England  United States"
       }
+    },
+    "ls:39934": {
+      "transfermarkt": {
+        "source_player_id": "794699",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/794699-1720856376.jpg",
+        "full_name": "Edison Azcona",
+        "nationality": "Dominican Republic  United States"
+      }
+    },
+    "ls:80413": {
+      "transfermarkt": {
+        "source_player_id": "1214905",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1214905-1709402953.jpg",
+        "full_name": "Nate Jones",
+        "nationality": "United States"
+      }
+    },
+    "ls:12502": {
+      "transfermarkt": {
+        "source_player_id": "387984",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/387984-1720856253.jpeg",
+        "full_name": "Nicholas Ammeter",
+        "nationality": "Switzerland  United States"
+      }
+    },
+    "ls:13548": {
+      "transfermarkt": {
+        "source_player_id": "709179",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/709179-1710269187.jpg",
+        "full_name": "Ryan Spaulding",
+        "nationality": "United States  Italy"
+      }
+    },
+    "ls:27746": {
+      "transfermarkt": {
+        "source_player_id": "806792",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/806792-1604261136.jpg",
+        "full_name": "Rayan Djedje",
+        "nationality": "France  Cote d'Ivoire"
+      }
+    },
+    "ls:59290": {
+      "transfermarkt": {
+        "source_player_id": "636198",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/636198-1712906229.jpg",
+        "full_name": "Freddy Kleemann",
+        "nationality": "United States  Germany"
+      }
+    },
+    "ls:8008": {
+      "transfermarkt": {
+        "source_player_id": "705864",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/705864-1678301241.jpg",
+        "full_name": "Abdoulaye Cissoko",
+        "nationality": "France  Senegal"
+      }
+    },
+    "ls:13571": {
+      "transfermarkt": {
+        "source_player_id": "637479",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/637479-1713629269.jpg",
+        "full_name": "Kalil ElMedkhar",
+        "nationality": "United States  Syria"
+      }
+    },
+    "ls:63680": {
+      "transfermarkt": {
+        "source_player_id": "982596",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/982596-1678217631.jpg",
+        "full_name": "Michael Creek",
+        "nationality": "United States"
+      }
+    },
+    "ls:60862": {
+      "transfermarkt": {
+        "source_player_id": "346067",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/346067-1662655483.jpg",
+        "full_name": "Marcos Serrato",
+        "nationality": "Brazil  Italy"
+      }
+    },
+    "ls:16935": {
+      "transfermarkt": {
+        "source_player_id": "339238",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/339238-1677926607.jpg",
+        "full_name": "Harvey St Clair",
+        "nationality": "Scotland  England"
+      }
     }
   }
 }
