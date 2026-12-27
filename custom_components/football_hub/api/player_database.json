@@ -46351,6 +46351,38 @@
         "full_name": "Shapi Suleymanov",
         "nationality": "Russia"
       }
+    },
+    "ls:13605": {
+      "transfermarkt": {
+        "source_player_id": "724439",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/724439-1740597307.jpg",
+        "full_name": "Jalen Neal",
+        "nationality": "United States"
+      }
+    },
+    "ls:35383": {
+      "transfermarkt": {
+        "source_player_id": "763768",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/763768-1711315428.jpg",
+        "full_name": "Bode Hidalgo",
+        "nationality": "United States"
+      }
+    },
+    "ls:13374": {
+      "transfermarkt": {
+        "source_player_id": "196077",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/196077-1740597116.jpg",
+        "full_name": "Fabian Herbers",
+        "nationality": "Germany"
+      }
+    },
+    "ls:40944": {
+      "transfermarkt": {
+        "source_player_id": "484387",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/484387-1740819531.jpg",
+        "full_name": "Matty Longstaff",
+        "nationality": "England"
+      }
     }
   }
 }
