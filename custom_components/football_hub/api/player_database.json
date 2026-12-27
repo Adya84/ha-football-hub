@@ -44744,6 +44744,20 @@
       "full_name": "Javier Aguirre",
       "nationality": "Mexico",
       "date_of_birth": "1958-12-01"
+    },
+    "ls:84040": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4vdb3s1723549271.jpg",
+      "secondary_player_id": "34246481",
+      "full_name": "Claudio Giráldez",
+      "nationality": "Spain",
+      "date_of_birth": "1988-02-24"
+    },
+    "ls:82102": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/s7q7o41716985594.jpg",
+      "secondary_player_id": "34236962",
+      "full_name": "Thiago Fernández",
+      "nationality": "Argentina",
+      "date_of_birth": "2004-04-03"
     }
   }
 }
