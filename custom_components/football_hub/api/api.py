@@ -858,8 +858,19 @@ class FootballHubAPI(FMProvider):
         if not players:
             return []
         await self._v2_submit_team(team_id, raw.get("Nm"))
-        shared = await self._v2_team(team_id)
-        await self._fill_photos(players, raw.get("Nm"), photo_priority)
+        shared = await self._v2_team(team_id) or shared or {}
+        # Merge only this team's verified records; never replace the LS roster.
+        records = {}
+        if str((shared.get("team") or {}).get("ls_id", "")).removeprefix("ls:") == str(team_id).removeprefix("ls:"):
+            for record in shared.get("players") or []:
+                if isinstance(record, dict) and str(record.get("verified")) == "1" and record.get("ls_id"):
+                    records[str(record["ls_id"]).removeprefix("ls:")] = record
+        for player in players:
+            record = records.get(str(player.get("id") or "").removeprefix("ls:"))
+            if record:
+                for target, source in (("photo", "photo_url"), ("height", "height_cm"), ("nationality", "nationality"), ("date_of_birth", "date_of_birth")):
+                    if record.get(source) not in (None, ""):
+                        player[target] = record[source]
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
