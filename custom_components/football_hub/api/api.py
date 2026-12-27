@@ -685,6 +685,46 @@ class FootballHubAPI(FMProvider):
         self._club_lookup_cache[key] = (time.monotonic() + (86400 if result else 300), result)
         return result
 
+    async def _v2_sportscore_squad(self, team_name):
+        """Fetch a whole squad only for an unambiguous exact club search."""
+        if not team_name:
+            return None
+        if not hasattr(self, "_v2_provider_lock"):
+            self._v2_provider_lock = asyncio.Lock()
+            self._v2_provider_next = 0
+        async with self._v2_provider_lock:
+            async def request(endpoint, params):
+                await asyncio.sleep(max(0, self._v2_provider_next - time.monotonic()))
+                self._v2_provider_next = time.monotonic() + 6
+                async with self._photo_session.get(
+                    "https://sportscore.com/api/v1/" + endpoint + "/",
+                    params=params, timeout=15,
+                ) as response:
+                    if response.status == 429:
+                        self._v2_provider_next = time.monotonic() + 180
+                    if response.status != 200:
+                        return None
+                    return await response.json()
+            def normal(value):
+                return "".join(c for c in unicodedata.normalize("NFKD", str(value)).casefold() if c.isalnum())
+            try:
+                result = await request("search", {"sport": "football", "q": team_name, "limit": 20})
+                if isinstance(result, dict):
+                    result = result.get("teams") or result.get("results") or result.get("data") or []
+                if not isinstance(result, list):
+                    return None
+                matches = [r for r in result if isinstance(r, dict) and r.get("slug") and normal(r.get("name", "")) == normal(team_name)]
+                if len(matches) != 1:
+                    return None
+                slug = matches[0]["slug"]
+                data = await request("team", {"sport": "football", "slug": slug, "limit": 5})
+                if not isinstance(data, dict) or not isinstance(data.get("squad"), list):
+                    return None
+                return data
+            except Exception as exc:
+                _LOGGER.debug("SportScore squad lookup failed: %s", exc)
+                return None
+
     async def _v2_team(self, team_id):
         """Read verified team records; failures must not break the LS fallback."""
         raw_id = str(team_id).removeprefix("ls:")
