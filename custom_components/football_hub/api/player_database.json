@@ -44289,6 +44289,27 @@
       "full_name": "Mark Ferrie",
       "nationality": "United Kingdom",
       "date_of_birth": "2006-12-02"
+    },
+    "ls:12282": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2b7a5cfecdedda19582278afb267ef45.jpg",
+      "secondary_player_id": "34193650",
+      "full_name": "Robert Navarro",
+      "nationality": "Spain",
+      "date_of_birth": "2002-04-12"
+    },
+    "ls:18554": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8l56811701091739.jpg",
+      "secondary_player_id": "34193684",
+      "full_name": "Jesús Areso",
+      "nationality": "Spain",
+      "date_of_birth": "1999-07-02"
+    },
+    "ls:9417": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7afeaceb271b07f853910e59a7872a85.jpg",
+      "secondary_player_id": "34193011",
+      "full_name": "Aitor Paredes",
+      "nationality": "Spain",
+      "date_of_birth": "2000-04-29"
     }
   }
 }
