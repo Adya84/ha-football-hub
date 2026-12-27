@@ -143,6 +143,10 @@ class FootballHubAPI(FMProvider):
         self._shared_store = Store(hass, 1, 'football_hub.shared_players')
         self._photo_hass = hass
         self._photo_store = Store(hass, 1, 'football_hub.player_photos')
+        self._v2_store = Store(hass, 1, "football_hub.v2_teams")
+        self._v2_team_cache = {}
+        self._v2_team_lock = asyncio.Lock()
+        self._v2_loaded = False
         self._photo_loaded = False
         self._photo_queue = {}
         self._photo_worker_running = False
@@ -686,12 +690,15 @@ class FootballHubAPI(FMProvider):
         raw_id = str(team_id).removeprefix("ls:")
         if not raw_id.isdigit():
             return None
-        if not hasattr(self, "_v2_team_cache"):
-            self._v2_team_cache = {}
-            self._v2_team_lock = asyncio.Lock()
         async with self._v2_team_lock:
+            if not self._v2_loaded:
+                try:
+                    self._v2_team_cache = await self._v2_store.async_load() or {}
+                except Exception:
+                    self._v2_team_cache = {}
+                self._v2_loaded = True
             cached = self._v2_team_cache.get(raw_id)
-            if cached and cached[0] > time.monotonic():
+            if cached and cached[0] > time.time():
                 return cached[1]
             try:
                 async with self._photo_session.get(
@@ -701,7 +708,10 @@ class FootballHubAPI(FMProvider):
                     data = await response.json() if response.status == 200 else None
                 if not isinstance(data, dict):
                     data = None
-                self._v2_team_cache[raw_id] = (time.monotonic() + (300 if data else 30), data)
+                complete = data and not data.get("refresh_required", True)
+                self._v2_team_cache[raw_id] = (time.time() + (43200 if complete else 60), data)
+                if complete:
+                    self._v2_store.async_delay_save(lambda: {k: v for k, v in self._v2_team_cache.items() if v[0] > time.time() and v[1] and not v[1].get("refresh_required", True)}, 5)
                 return data
             except (Exception) as exc:
                 _LOGGER.debug("Shared team database unavailable: %s", exc)
