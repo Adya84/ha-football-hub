@@ -229,11 +229,10 @@ class FootballHubAPI(FMProvider):
         return now >= self._shared_next or (self._shared_requested and now >= self._shared_on_demand_next)
 
     async def _refresh_shared_players(self):
-        return
-
-
-        if not self.shared_refresh_due():
+        now = time.time()
+        if now < getattr(self, '_legacy_photo_next', 0):
             return
+        self._legacy_photo_next = now + 3600
         self._shared_requested = False
         self._shared_next = now + 3600
         self._shared_on_demand_next = now + 3600
@@ -256,6 +255,7 @@ class FootballHubAPI(FMProvider):
                 raise ValueError('Invalid shared player records')
             self._shared_players = records
             await self._shared_store.async_save({'schema_version': 1, 'players': records})
+            self._legacy_photo_next = now + 43200
             self._shared_next = now + 43200
             self._shared_on_demand_next = now + 300
             _LOGGER.debug('Shared player database synced: %s records', len(records))
@@ -910,6 +910,16 @@ class FootballHubAPI(FMProvider):
             for target, source in (("photo", "photo_url"), ("height", "height_cm"), ("nationality", "nationality"), ("date_of_birth", "date_of_birth")):
                 if not p.get(target) and record.get(source) not in (None, ""):
                     p[target] = record[source]
+        await self._load_photos()
+        await self._refresh_shared_players()
+        for player in players:
+            old = self._shared_players.get(str(player.get("id"))) or {}
+            photo = old.get("photo")
+            if not player.get("photo") and isinstance(photo, str) and photo.startswith("https://"):
+                player["photo"] = photo
+            for field in ("nationality", "height", "date_of_birth", "full_name"):
+                if not player.get(field) and old.get(field):
+                    player[field] = old[field]
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
