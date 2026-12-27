@@ -46151,6 +46151,41 @@
       "full_name": "Enrico Del Prato",
       "nationality": "Italy",
       "date_of_birth": "1999-11-10"
+    },
+    "ls:15813": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8eb15ce77563fc5fbfe0bdf3b1857bc2.jpg",
+      "secondary_player_id": "34229856",
+      "full_name": "Adrián Bernabé",
+      "nationality": "Spain",
+      "date_of_birth": "2001-05-26"
+    },
+    "ls:59249": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/i8f65w1686654293.jpg",
+      "secondary_player_id": "34147150",
+      "full_name": "Alberto Gilardino",
+      "nationality": "Italy",
+      "date_of_birth": "1982-07-05"
+    },
+    "ls:32246": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/71ahru1586684452.jpg",
+      "secondary_player_id": "34164051",
+      "full_name": "Luis Enrique",
+      "nationality": "Spain",
+      "date_of_birth": "1970-05-08"
+    },
+    "ls:26054": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/95dff2d0361683ca021d008d6c785077.jpg",
+      "secondary_player_id": "34146701",
+      "full_name": "Pierre Hojbjerg",
+      "nationality": "Denmark",
+      "date_of_birth": "1995-08-05"
+    },
+    "ls:2559": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5a97e4b5f1ff7276eaa1d0e0b09598fb.jpg",
+      "secondary_player_id": "34165658",
+      "full_name": "Bruno Génésio",
+      "nationality": "France",
+      "date_of_birth": "1966-09-01"
     }
   }
 }
