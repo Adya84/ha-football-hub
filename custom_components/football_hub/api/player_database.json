@@ -57457,6 +57457,294 @@
         "full_name": "Lorenzo Pirola",
         "nationality": "Italy"
       }
+    },
+    "ls:25440": {
+      "sportscore": {
+        "source_player_id": "692cc6095541181f96ccec8600a18b87",
+        "photo": "https://img.thesports.com/football/player/692cc6095541181f96ccec8600a18b87.png",
+        "full_name": "Alberto Brignoli",
+        "nationality": "Italy"
+      }
+    },
+    "ls:16072": {
+      "sportscore": {
+        "source_player_id": "d14b2afdc8ce4a2dbbe19c9a4afc8a18",
+        "photo": "https://img.thesports.com/football/player/d14b2afdc8ce4a2dbbe19c9a4afc8a18.png",
+        "full_name": "Thomas Strakosha",
+        "nationality": "Albania"
+      }
+    },
+    "ls:21959": {
+      "sportscore": {
+        "source_player_id": "154fa9334cf15e30688c85399e2c18d3",
+        "photo": "https://img.thesports.com/football/player/154fa9334cf15e30688c85399e2c18d3.png",
+        "full_name": "Domagoj Vida",
+        "nationality": "Croatia"
+      }
+    },
+    "ls:2945": {
+      "sportscore": {
+        "source_player_id": "5914a692c89fa9c3c773107275e5efcf",
+        "photo": "https://img.thesports.com/football/player/5914a692c89fa9c3c773107275e5efcf.png",
+        "full_name": "Harold Moukoudi",
+        "nationality": "Cameroon"
+      }
+    },
+    "ls:51130": {
+      "sportscore": {
+        "source_player_id": "f6169604161e38944a02242d87e00083",
+        "photo": "https://img.thesports.com/football/player/f6169604161e38944a02242d87e00083.png",
+        "full_name": "Stavros Pilios",
+        "nationality": "Albania"
+      }
+    },
+    "ls:25444": {
+      "sportscore": {
+        "source_player_id": "1329f75284ae6fd8b38e276ed97dd025",
+        "photo": "https://img.thesports.com/football/player/1329f75284ae6fd8b38e276ed97dd025.png",
+        "full_name": "Mijat Gaćinović",
+        "nationality": "Serbia"
+      }
+    },
+    "ls:18767": {
+      "sportscore": {
+        "source_player_id": "2cff4c59d3f1f052403d84454702388a",
+        "photo": "https://img.thesports.com/football/player/2cff4c59d3f1f052403d84454702388a.png",
+        "full_name": "Luka Jovic",
+        "nationality": "Serbia"
+      }
+    },
+    "ls:72003": {
+      "sportscore": {
+        "source_player_id": "b277ff38d785ec93db945cafc0247c1a",
+        "photo": "https://img.thesports.com/football/player/b277ff38d785ec93db945cafc0247c1a.png",
+        "full_name": "Panagiotis Katsikas",
+        "nationality": "Greece"
+      }
+    },
+    "ls:25451": {
+      "sportscore": {
+        "source_player_id": "b20afce1386a8e351f111597ccc0f69c",
+        "photo": "https://img.thesports.com/football/player/b20afce1386a8e351f111597ccc0f69c.png",
+        "full_name": "Achilleas Poungouras",
+        "nationality": "Greece"
+      }
+    },
+    "ls:50655": {
+      "sportscore": {
+        "source_player_id": "02a1b7d6789aaacca091d2483e92193f",
+        "photo": "https://img.thesports.com/football/player/02a1b7d6789aaacca091d2483e92193f.png",
+        "full_name": "Borja González",
+        "nationality": "Spain"
+      }
+    },
+    "ls:31418": {
+      "sportscore": {
+        "source_player_id": "129667c681a45bfd0051beadd3c47bcc",
+        "photo": "https://img.thesports.com/football/player/129667c681a45bfd0051beadd3c47bcc.png",
+        "full_name": "Krešimir Krizmanić",
+        "nationality": "Croatia"
+      }
+    },
+    "ls:50978": {
+      "sportscore": {
+        "source_player_id": "3f5415e9890ac096fa1c2bfd4df5551c",
+        "photo": "https://img.thesports.com/football/player/3f5415e9890ac096fa1c2bfd4df5551c.png",
+        "full_name": "Nikolaos Athanasiou",
+        "nationality": "Greece"
+      }
+    },
+    "ls:25333": {
+      "sportscore": {
+        "source_player_id": "5db7b7c44d9498b17b4c825874a3be64",
+        "photo": "https://img.thesports.com/football/player/5db7b7c44d9498b17b4c825874a3be64.png",
+        "full_name": "Nikolaos Marinakis",
+        "nationality": "Greece"
+      }
+    },
+    "ls:39491": {
+      "sportscore": {
+        "source_player_id": "377581745add43925d8b98a03e16aeb2",
+        "photo": "https://img.thesports.com/football/player/377581745add43925d8b98a03e16aeb2.png",
+        "full_name": "Zisis Karachalios",
+        "nationality": "Greece"
+      }
+    },
+    "ls:9561": {
+      "sportscore": {
+        "source_player_id": "11a7948669f0b80c282730ed10174b38",
+        "photo": "https://img.thesports.com/football/player/11a7948669f0b80c282730ed10174b38.png",
+        "full_name": "Aaron Leya Iseka",
+        "nationality": "Belgium"
+      }
+    },
+    "ls:13313": {
+      "sportscore": {
+        "source_player_id": "4d1977c593e395f6195b05a3b257e039",
+        "photo": "https://img.thesports.com/football/player/4d1977c593e395f6195b05a3b257e039.png",
+        "full_name": "Taxiarchis Fountas",
+        "nationality": "Greece"
+      }
+    },
+    "ls:24812": {
+      "sportscore": {
+        "source_player_id": "d9a81e51162552ba9e4527e6da3ec144",
+        "photo": "https://img.thesports.com/football/player/d9a81e51162552ba9e4527e6da3ec144.png",
+        "full_name": "Thiago Nuss",
+        "nationality": "Argentina"
+      }
+    },
+    "ls:71590": {
+      "sportscore": {
+        "source_player_id": "40edb348199490e81b33768674297448",
+        "photo": "https://img.thesports.com/football/player/40edb348199490e81b33768674297448.png",
+        "full_name": "Georgios Giannoutsos",
+        "nationality": "Greece"
+      }
+    },
+    "ls:43463": {
+      "sportscore": {
+        "source_player_id": "6b0fab279d7792ee2e7d6d3a598d76fe",
+        "photo": "https://img.thesports.com/football/player/6b0fab279d7792ee2e7d6d3a598d76fe.png",
+        "full_name": "Marco Krainz",
+        "nationality": "Austria"
+      }
+    },
+    "ls:114896": {
+      "sportscore": {
+        "source_player_id": "630584a09e844a14940df2a83799bb7d",
+        "photo": "https://img.thesports.com/football/player/630584a09e844a14940df2a83799bb7d.png",
+        "full_name": "Nikolaos Anastasiadis",
+        "nationality": "Greece"
+      }
+    },
+    "ls:73670": {
+      "sportscore": {
+        "source_player_id": "d2ae2d4fca1544b5e3b08c37a9e8102b",
+        "photo": "https://img.thesports.com/football/player/d2ae2d4fca1544b5e3b08c37a9e8102b.png",
+        "full_name": "Lucas Nunes Anacker",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:25593": {
+      "sportscore": {
+        "source_player_id": "4a4b5583cee407e90ad841674bdef642",
+        "photo": "https://img.thesports.com/football/player/4a4b5583cee407e90ad841674bdef642.png",
+        "full_name": "Georgios Kornezos",
+        "nationality": "Greece"
+      }
+    },
+    "ls:44303": {
+      "sportscore": {
+        "source_player_id": "2719bd1127bdd1fbbe4448f4bbb13586",
+        "photo": "https://img.thesports.com/football/player/2719bd1127bdd1fbbe4448f4bbb13586.png",
+        "full_name": "Giannis Tsivelekidis",
+        "nationality": "Greece"
+      }
+    },
+    "ls:52980": {
+      "sportscore": {
+        "source_player_id": "eb96eb80e5c61e2b7157f00d806eb9c4",
+        "photo": "https://img.thesports.com/football/player/eb96eb80e5c61e2b7157f00d806eb9c4.png",
+        "full_name": "Marios Vichos",
+        "nationality": "Greece"
+      }
+    },
+    "ls:52975": {
+      "sportscore": {
+        "source_player_id": "4d4b8f89e8eeff70afed2fc89071bcb6",
+        "photo": "https://img.thesports.com/football/player/4d4b8f89e8eeff70afed2fc89071bcb6.png",
+        "full_name": "Panagiotis Liagas",
+        "nationality": "Greece"
+      }
+    },
+    "ls:52972": {
+      "sportscore": {
+        "source_player_id": "c3857a79b78ec1f522ec1258892dd97b",
+        "photo": "https://img.thesports.com/football/player/c3857a79b78ec1f522ec1258892dd97b.png",
+        "full_name": "Giorgos Nikas",
+        "nationality": "Greece"
+      }
+    },
+    "ls:7205": {
+      "sportscore": {
+        "source_player_id": "cd18a429222f53d73443e41a24d72dfc",
+        "photo": "https://img.thesports.com/football/player/cd18a429222f53d73443e41a24d72dfc.png",
+        "full_name": "Ognjen Ožegović",
+        "nationality": "Serbia"
+      }
+    },
+    "ls:25537": {
+      "sportscore": {
+        "source_player_id": "44cfccc81be0f27842e6ccdac6814c3d",
+        "photo": "https://img.thesports.com/football/player/44cfccc81be0f27842e6ccdac6814c3d.png",
+        "full_name": "Lefteris Choutesiotis",
+        "nationality": "Greece"
+      }
+    },
+    "ls:39494": {
+      "sportscore": {
+        "source_player_id": "8c92700f6a1d9ec03109d3c7dd9436da",
+        "photo": "https://img.thesports.com/football/player/8c92700f6a1d9ec03109d3c7dd9436da.png",
+        "full_name": "Vasilios Athanasiou",
+        "nationality": "Greece"
+      }
+    },
+    "ls:8788": {
+      "sportscore": {
+        "source_player_id": "d54a355b704385b66ea487125a686482",
+        "photo": "https://img.thesports.com/football/player/d54a355b704385b66ea487125a686482.png",
+        "full_name": "Dimitrios Stavropoulos",
+        "nationality": "Greece"
+      }
+    },
+    "ls:25588": {
+      "sportscore": {
+        "source_player_id": "89e5bb2b5c4914e83f4bea86dbbe92ea",
+        "photo": "https://img.thesports.com/football/player/89e5bb2b5c4914e83f4bea86dbbe92ea.png",
+        "full_name": "Gerasimos Mitoglou",
+        "nationality": "Greece"
+      }
+    },
+    "ls:3361": {
+      "sportscore": {
+        "source_player_id": "30bd7c8254cc22294eadd415766b9f3e",
+        "photo": "https://img.thesports.com/football/player/30bd7c8254cc22294eadd415766b9f3e.png",
+        "full_name": "Jere Uronen",
+        "nationality": "Finland"
+      }
+    },
+    "ls:2243": {
+      "sportscore": {
+        "source_player_id": "e0b786eb7bc1c72afa68f0181e87fe67",
+        "photo": "https://img.thesports.com/football/player/e0b786eb7bc1c72afa68f0181e87fe67.png",
+        "full_name": "Samuel Moutoussamy",
+        "nationality": "Democratic Republic of the Congo"
+      }
+    },
+    "ls:25620": {
+      "sportscore": {
+        "source_player_id": "0b95342823fe037b6f789ea16ddb4b4e",
+        "photo": "https://img.thesports.com/football/player/0b95342823fe037b6f789ea16ddb4b4e.png",
+        "full_name": "Theocharis Tsingaras",
+        "nationality": "Greece"
+      }
+    },
+    "ls:35163": {
+      "sportscore": {
+        "source_player_id": "d4ae97694d0f338dab09edbcb42f573c",
+        "photo": "https://img.thesports.com/football/player/d4ae97694d0f338dab09edbcb42f573c.png",
+        "full_name": "Georgios Tzovaras",
+        "nationality": "Greece"
+      }
+    },
+    "ls:40889": {
+      "sportscore": {
+        "source_player_id": "6ae3149db9d0cf867c3b14a39d3d0805",
+        "photo": "https://img.thesports.com/football/player/6ae3149db9d0cf867c3b14a39d3d0805.png",
+        "full_name": "Sotiris Tsiloulis",
+        "nationality": "Greece"
+      }
     }
   }
 }
