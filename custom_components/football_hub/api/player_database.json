@@ -48802,6 +48802,22 @@
         "full_name": "Drew Skundrich",
         "nationality": "United States"
       }
+    },
+    "ls:40162": {
+      "transfermarkt": {
+        "source_player_id": "596655",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/596655-1607981160.JPG",
+        "full_name": "Kobe Hernandez-Foster",
+        "nationality": "United States  Honduras"
+      }
+    },
+    "ls:37578": {
+      "transfermarkt": {
+        "source_player_id": "235687",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/235687-1561194949.jpg",
+        "full_name": "Ryan Anthony Williams",
+        "nationality": "England"
+      }
     }
   }
 }
