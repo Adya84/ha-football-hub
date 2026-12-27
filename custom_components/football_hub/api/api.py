@@ -12,10 +12,12 @@ import unicodedata
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES, ESPN_LEAGUES
 from .ls import LSClient, LSError
+from .ls_match_media import commentary, social_highlights
 from ..competitions.competitions import COMPETITIONS
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
+from .ls_stages import LS_STAGES, stage_payload, stage_fixtures, stage_live_mapping, stage_standings
 from homeassistant.util import dt as dt_util
 
 _LOGGER = logging.getLogger(__name__)
@@ -107,6 +109,7 @@ LS_NAMES = {
     "3013": "MLS Next Pro",
     "3014": "NISA",
     "3015": "NWSL",
+    "3016": "USL League Two",
     "3101": "US Open Cup",
     "3102": "USL Cup",
     "3103": "NWSL Challenge Cup"
@@ -736,7 +739,23 @@ class FootballHubAPI(FMProvider):
             _LOGGER.warning("LS competition discovery failed: %s", exc)
         return None
 
+    async def _ls_stage_payload(self, league_id, *, playoffs=False):
+        """Use the confirmed stage route; never send Sid to a competition endpoint."""
+        country, name, stages = LS_STAGES[int(league_id)]
+        payloads = []
+        for index, (slug, sid) in enumerate(stages if playoffs else stages[:1]):
+            try:
+                raw = await self.ls.stage(country, slug)
+                payloads.append(stage_payload(raw, country, slug, sid))
+            except (LSError, ValueError) as exc:
+                if index == 0:
+                    raise LSError(f"LS stage unavailable for {name}: {exc}") from exc
+                _LOGGER.warning("LS optional stage unavailable for %s: %s", name, exc)
+        return {"Stages": [stage for payload in payloads for stage in payload["Stages"]]}
+
     async def get_fixtures(self, league_id, season):
+        if int(league_id) in LS_STAGES:
+            return stage_fixtures(await self._ls_stage_payload(league_id, playoffs=True), int(league_id), season)
         competition = await self._ls_competition(league_id)
         if competition:
             try:
@@ -753,6 +772,8 @@ class FootballHubAPI(FMProvider):
         return await super().get_fixtures(league_id, season)
 
     async def get_standings(self, league_id, season):
+        if int(league_id) in LS_STAGES:
+            return stage_standings(await self._ls_stage_payload(league_id), int(league_id), season)
         competition = await self._ls_competition(league_id)
         if competition:
             try:
@@ -765,6 +786,10 @@ class FootballHubAPI(FMProvider):
         return await super().get_standings(league_id, season)
 
     async def get_player_leaderboards(self, league_id, season):
+        if int(league_id) in LS_STAGES:
+            # No confirmed competition-level stats ID for these stage-only leagues.
+            return {key: [] for key in ("top_scorers", "top_assists", "top_yellow_cards",
+                                       "top_red_cards", "top_ratings", "top_appearances", "top_minutes")}
         competition = await self._ls_competition(league_id)
         if not competition:
             if LS_NAMES.get(str(league_id)):
@@ -788,13 +813,13 @@ class FootballHubAPI(FMProvider):
     async def get_live_feed(self, league_id, season):
         """Return LS daily matches for resolved competitions."""
         try:
-            competition = await self._ls_competition(league_id)
+            competition = None if int(league_id) in LS_STAGES else await self._ls_competition(league_id)
             payload = await self.ls.daily_matches(dt_util.now().date())
             reverse = {str(value[0]): (key, value) for key, value in self._ls_competitions.items()}
             rows = {}
             for section in payload.get("Sctns", []):
                 for stage in [section.get("Ts", {})]:
-                    match = reverse.get(str(stage.get("CompId")))
+                    match = stage_live_mapping(stage) or reverse.get(str(stage.get("CompId")))
                     if not match:
                         continue
                     key, (_, country, name) = match
@@ -803,7 +828,7 @@ class FootballHubAPI(FMProvider):
                         if row:
                             row["league"]["country_code"] = FM_COUNTRY_CODES.get(key, "")
                             rows[row["fixture"]["id"]] = row
-            if rows or (competition and isinstance(payload.get("Sctns"), list)):
+            if rows or ((competition or int(league_id) in LS_STAGES) and isinstance(payload.get("Sctns"), list)):
                 return list(rows.values())
         except LSError as exc:
             _LOGGER.warning("LS daily feed unavailable: %s", exc)
@@ -835,7 +860,13 @@ class FootballHubAPI(FMProvider):
     async def _ls_match(self, fixture_id, section):
         try:
             event_id = str(fixture_id).split(":", 1)[1]
-            return await (self.ls.highlights(event_id) if section == "highlights" else self.ls.match(event_id, section))
+            if section == "highlights":
+                return await self.ls.highlights(event_id)
+            if section == "commentary":
+                return await self.ls.commentary(event_id)
+            if section == "social_highlights":
+                return await self.ls.social_highlights(event_id)
+            return await self.ls.match(event_id, section)
         except LSError as exc:
             _LOGGER.debug("LS match section %s unavailable: %s", section, exc)
             return {}
@@ -875,6 +906,14 @@ class FootballHubAPI(FMProvider):
         row = fixture(board, 0, "", "")
         status = row["fixture"]["status"] if row else {}
         highlights = []
+        text_details = {}
+        if status.get("short") in {"LIVE", "1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "FT", "AET", "PEN"}:
+            comments, posts = await asyncio.gather(
+                self._ls_match(fixture_id, "commentary"),
+                self._ls_match(fixture_id, "social_highlights"),
+            )
+            text_details = commentary(comments, str(fixture_id).split(":", 1)[1])
+            highlights.extend(social_highlights(posts))
         if status.get("short") in {"FT", "AET", "PEN"}:
             media = await self._ls_match(fixture_id, "highlights")
             for section in media.get("sections", []):
@@ -886,7 +925,7 @@ class FootballHubAPI(FMProvider):
         return {"elapsed": status.get("elapsed"), "status_short": status.get("short"),
                 "status": status.get("long"), "referee": (info.get("Refs") or [{}])[0].get("Nm"),
                 "stadium": info.get("Vnm"), "city": info.get("Vcy"), "capacity": info.get("Vsp"),
-                "highlights": highlights}
+                "highlights": highlights, **text_details}
 
     async def get_fixture_statistics(self, fixture_id):
         if not str(fixture_id).startswith("ls:"):
@@ -932,6 +971,20 @@ class FootballHubAPI(FMProvider):
         return output
 
     async def get_teams(self, league_id, season):
+        if int(league_id) in LS_STAGES:
+            payload = await self._ls_stage_payload(league_id)
+            found = {}
+            tables = stage_standings(payload, int(league_id), season)
+            for result in tables:
+                for group in result["league"]["standings"]:
+                    for row in group:
+                        team = row["team"]
+                        found[team["id"]] = {"team": team, "venue": {}}
+            for row in stage_fixtures(payload, int(league_id), season):
+                for team in row["teams"].values():
+                    found.setdefault(team["id"], {"team": team, "venue": {}})
+            self._team_names.update({key: item["team"]["name"] for key, item in found.items()})
+            return sorted(found.values(), key=lambda item: item["team"]["name"].casefold())
         competition = await self._ls_competition(league_id)
         if competition:
             try:

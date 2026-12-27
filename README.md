@@ -1,12 +1,12 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.5-blue)
+![Version](https://img.shields.io/badge/version-v0.10.0-blue)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
 
-Football Hub is a football dashboard and private competition manager for Home Assistant. Follow live scores, fixtures, results, tables, teams, cups, players, news, TV listings and transfers in one football-themed interface.
+Football Hub is a football dashboard and private competition manager for Home Assistant. Follow live scores, animated match action, text commentary, highlights, fixtures, results, tables, teams, cups, players, news, TV listings and transfers in one football-themed interface.
 
 
 It also includes Last Man Standing (LMS) and Acca League tools, with private player links, automatic fixture checking, payments, reminders and shared public pages.
@@ -15,6 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
+- [What's new in v0.10.0](#whats-new-in-v0100)
 - [What's new in v0.9.5](#whats-new-in-v095)
 - [What's new in v0.9.2](#whats-new-in-v092)
 - [What's new in v0.9.1](#whats-new-in-v091)
@@ -23,9 +24,24 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 - [First-time setup](#first-time-setup)
 - [Updating Football Hub](#updating-football-hub)
 - [What Football Hub includes](#what-football-hub-includes)
+- [Live Action, commentary and highlights](#live-action-commentary-and-highlights)
+- [Supported football coverage](#supported-football-coverage)
 - [Data refresh and troubleshooting](#data-refresh-and-troubleshooting)
 
 ---
+
+## What's new in v0.10.0
+
+This stable release brings together the improvements from the 0.9.6 beta series.
+
+- **Live Action:** An optional animated pitch tracker with live attacking action, match clock, score, momentum and player information where available. The tracker loads only when its tab is selected and the correct fixture has been verified.
+- **Live commentary:** Follow minute-by-minute text commentary and an evolving match summary, alongside the existing match events, statistics and line-ups.
+- **In-game highlights:** Official publisher clips can appear during a match. X links are labelled **Watch highlights via X**; existing YouTube highlights remain supported.
+- **Expanded US football coverage:** Improved support for USL Championship, USL League One, USL League Two and MLS Next Pro, including season selection and regional standings where available. NISA is historical coverage only.
+- **Shared player photographs:** The latest verified player database is included, with existing background synchronisation, local caching and player identity checks preserved.
+- **Reliability:** Improved fixture matching for the tracker, frontend cache versioning and preservation of existing security protections and preferences.
+
+No additional API key or paid tracker subscription is required for normal setup. Live Action has been tested during an active match in Home Assistant; commentary, highlights and tracker coverage vary by fixture. The regular release does not require enabling pre-releases.
 
 ## What's new in v0.9.5
 
@@ -72,10 +88,6 @@ Photographs are retrieved in the background, with up to 12 lookups per minute. S
 
 Optional contribution uploads remain a maintainer test, disabled by default. When explicitly enabled, only player identifiers, image URLs and available name, nationality and birth-date fields are submitted to the shared service. No Home Assistant credentials or raw cache are uploaded. Submissions are subject to verification before publication; availability and processing speed are not guaranteed.
 
-### Updating Football Hub
-
-Back up your Home Assistant configuration, install the regular release through Marketplace or HACS, restart Home Assistant and hard-refresh the dashboard. Report problems with the installed version, competition, club or match and redacted logs.
-
 ---
 
 ## Install Football Hub
@@ -88,7 +100,7 @@ Back up your Home Assistant configuration, install the regular release through M
 4. Open **Football Hub** in the Marketplace list and select **Install**. Complete the setup flow if it opens.
 5. Open **Football Hub** from the Home Assistant sidebar. If setup did not open automatically, follow [First-time setup](#first-time-setup).
 
-Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.9.5; enabling pre-releases is not required.
+Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.10.0; enabling pre-releases is not required.
 
 ### Home Assistant 2026.10 or older — HACS
 
@@ -123,6 +135,8 @@ On Home Assistant 2026.11 or newer, installed HACS repositories migrate to the M
 
 ### Updating Football Hub
 
+Back up your Home Assistant configuration before updating. Report problems with the installed version, competition, club or match and redacted logs.
+
 **Marketplace (Home Assistant 2026.11 or newer):** Open **Settings → Updates**, install the Football Hub update, then restart Home Assistant. You can also open its page under **Settings → Marketplace**.
 
 **HACS (Home Assistant 2026.10 or older):** Open **HACS → Integrations**, select Football Hub, install the update, then restart Home Assistant.
@@ -153,7 +167,18 @@ Completed-match details are available where supplied; if a match cannot be loade
 - A green LIVE badge during play, plus clear half-time, full-time and extra-time states
 - Online/offline status, live-match count and an update-age timer
 - Match details with timeline, statistics, line-ups, venue, referee and weather where available
+- Separate Events, Commentary and Live Action tabs for supported matches
+- Live match summaries and official publisher highlight links where available
 - Optional Sports Streams hand-off links for exact football-event matches (requires Sports Streams to be installed in Stremio)
+
+### Live Action, commentary and highlights
+
+1. Open **Football Hub → Live** and select a match.
+2. In **Match timeline**, choose **Events** for goals, cards and substitutions or **Commentary** for minute-by-minute text updates and any available match summary.
+3. Select **Live Action** to load the animated pitch tracker for a supported live match. It can display attacking movements, the score and clock, player names, available portraits and match momentum.
+4. When official in-game highlights are available, choose **Watch highlights via X**. Existing YouTube highlights remain available where supplied.
+
+Live Action is an external embedded tracker, not a live television broadcast. Football Hub checks the teams and kickoff before displaying it and shows the tracker attribution in the panel. Coverage and update timing vary, and halftime may temporarily pause the animation. The Events and Commentary views remain available independently of the tracker. The browser needs internet access to load it.
 
 ### Watch live matches with Stremio + Sports Streams
 
@@ -265,7 +290,7 @@ Each favourite club is also available through Home Assistant sensors. Removing a
 
 ## Supported football coverage
 
-Football Hub supports a wide range of domestic leagues, cups, UEFA competitions and international football, including England, Scotland, Wales, Ireland, major European leagues and United States coverage. Available details depend on the data available for each fixture and competition.
+Football Hub supports a wide range of domestic leagues, cups, UEFA competitions and international football, including England, Scotland, Wales, Ireland, major European leagues and United States coverage. US coverage includes USL Championship, USL League One, USL League Two and MLS Next Pro, with historical NISA data where available. Season selection and regional standings are supported where supplied. Available details, photographs, commentary, highlights and Live Action depend on each fixture and competition.
 
 ---
 
@@ -276,7 +301,8 @@ Live scores refresh more often than fixtures, tables and club information. If a 
 1. Restart Home Assistant.
 2. Hard-refresh Football Hub with **Ctrl+F5**.
 3. Open **Live** and press **Refresh** if needed.
-4. Check **Settings → System → Logs** for a Football Hub error and include it in an [issue](https://github.com/Adya84/ha-football-hub/issues).
+4. If Live Action is unavailable, check the match is live, the browser can reach the internet and the fixture has tracker coverage. Football Hub will not load an ambiguous or unverified match. Use Events or Commentary in the meantime.
+5. Check **Settings → System → Logs** for a Football Hub error and include it in an [issue](https://github.com/Adya84/ha-football-hub/issues).
 
 ---
 

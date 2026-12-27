@@ -1,6 +1,6 @@
 import DOMPurify from "./football-hub-dompurify-3.5.1.js";
 
-const PANEL_VERSION = "0.9.5";
+const PANEL_VERSION = "0.10.0";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -21,7 +21,7 @@ const FULL_COMPETITION_CATALOGUE = {
   Belgium: ["Jupiler Pro League", "Belgian Cup", "Belgian Super Cup"],
   Türkiye: ["Süper Lig", "Turkish Cup", "Turkish Super Cup"],
   Greece: ["Super League 1", "Greece Cup"],
-  "United States": ["MLS", "USL Championship", "USL League One", "MLS Next Pro", "NISA", "NWSL", "US Open Cup", "USL Cup", "NWSL Challenge Cup"],
+  "United States": ["MLS", "USL Championship", "USL League One", "USL League Two", "MLS Next Pro", "NISA", "NWSL", "US Open Cup", "USL Cup", "NWSL Challenge Cup"],
   Europe: ["UEFA Champions League", "UEFA Europa League", "UEFA Conference League"],
 };
 const OPTIONAL_SIDEBAR_TABS = new Set([
@@ -73,6 +73,7 @@ class FootballHubPanel extends HTMLElement {
     this._selectedFixtureTeam = localStorage.getItem("football_hub_fixture_team") || "__all__";
     this._fixturePage = 0;
     this._selectedLiveMatch = "";
+    this._matchTimelineTabs = { live: "events", details: "events" };
     this._selectedMatchDetailsId = "";
     this._selectedMatchDetails = null;
     this._matchDetailsCache = new Map();
@@ -259,6 +260,9 @@ class FootballHubPanel extends HTMLElement {
   }
 
   disconnectedCallback() {
+    for (const record of this._liveActionFrames?.values() || []) record.frame.remove();
+    this._liveActionFrames?.clear();
+    this._liveActionRequested?.clear();
     clearInterval(this._lmsCountdownTimer);
     this._lmsCountdownTimer = null;
     clearInterval(this._lmsReminderTimer);
@@ -3894,6 +3898,128 @@ class FootballHubPanel extends HTMLElement {
     `;
   }
 
+  _matchHighlightActions(match) {
+    const links = (Array.isArray(match.highlights) ? match.highlights : []).filter((item) =>
+      /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(String(item?.url || "")) ||
+      /^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/[0-9]{1,25}$/.test(String(item?.url || ""))
+    ).slice(0, 8).map((item) => {
+      const youtube = item.url.startsWith("https://www.youtube.com/");
+      const publisher = youtube ? "YouTube" : (item.publisher || "X");
+      return `<a class="match-highlight-button" href="${this._escape(item.url)}" target="_blank" rel="noopener noreferrer" title="${this._escape(item.title || "Match highlights")}"><ha-icon icon="${youtube ? "mdi:youtube" : "mdi:play-circle-outline"}"></ha-icon><span><strong>${youtube ? "Watch highlights" : "Watch highlights via X"}</strong><small>${this._escape(publisher)} · Opens in a new tab</small></span><ha-icon class="highlight-open-icon" icon="mdi:open-in-new"></ha-icon></a>`;
+    }).join("");
+    return links ? `<div class="match-actions shared-detail-actions">${links}</div>` : "";
+  }
+
+  _liveActionFixture(match) {
+    const id = String(match.fixture_id || match.id || "");
+    const live = ["LIVE", "1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT"].includes(String(match.status_short || "").toUpperCase());
+    const normalize = (value) => typeof value === "string" ? value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";
+    const home = normalize(match.home_team);
+    const away = normalize(match.away_team);
+    const kickoff = Date.parse(match.kickoff);
+    if (!live || !id || !home || !away || home === away || !Number.isFinite(kickoff)) return null;
+    return { key: JSON.stringify([id, home, away, kickoff]), home, away, kickoff, normalize };
+  }
+
+  async _lookupLiveAction(fixture) {
+    // Resolve a public match first; never embed a guessed match or a URL from the feed.
+    for (const slug of [fixture.home + "-vs-" + fixture.away, fixture.away + "-vs-" + fixture.home]) {
+      const query = new URLSearchParams({sport: "football", slug});
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch("https://sportscore.com/api/widget/match/?" + query, {
+          signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
+        });
+        if (response.status === 429 || response.status >= 500) return null;
+        if (!response.ok) continue;
+        const data = await response.json();
+        const match = data?.match;
+        // The documented tracker endpoint takes the exact match ID. Some
+        // valid match responses omit the optional tracker metadata.
+        const id = match?.id;
+        const tracker = data?.tracker;
+        const trackerAgrees = tracker == null || (tracker.sport === "football" && tracker.id === id);
+        if (data?.sport === "football" && match?.coverage_mlive === true && match.status === "live" &&
+            trackerAgrees && typeof id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(id) &&
+            fixture.normalize(match.home) === fixture.home && fixture.normalize(match.away) === fixture.away &&
+            Math.abs(Date.parse(match.time) - fixture.kickoff) <= 5 * 60 * 1000) return id;
+      } catch (_) { /* The tracker is optional; other match data stays available. */ }
+      finally { clearTimeout(timer); }
+    }
+    return null;
+  }
+
+  _mountLiveAction() {
+    const requested = this._liveActionRequested;
+    const frames = this._liveActionFrames ||= new Map();
+    const cache = this._liveActionCache ||= new Map();
+    for (const [scope, record] of frames) {
+      if (requested.get(scope)?.key !== record.key) {
+        record.frame.remove();
+        frames.delete(scope);
+      }
+    }
+    for (const [scope, fixture] of requested) {
+      const host = this.shadowRoot.querySelector("#live-action-" + scope);
+      if (!host) continue;
+      let entry = cache.get(fixture.key);
+      if (!entry || (!entry.pending && !entry.id && Date.now() - entry.checked > 120000)) {
+        entry = { pending: true, id: null, checked: Date.now() };
+        // Bound cache size; only a selected tab can start a lookup.
+        if (cache.size >= 100) cache.delete(cache.keys().next().value);
+        cache.set(fixture.key, entry);
+        this._lookupLiveAction(fixture).then((id) => {
+          entry.id = id;
+          entry.pending = false;
+          entry.checked = Date.now();
+          if (this.isConnected && [...(this._liveActionRequested || new Map()).values()].some((f) => f.key === fixture.key)) this._render();
+        });
+      }
+      if (entry.pending) { host.textContent = "Finding live tracker…"; continue; }
+      if (!entry.id) { host.textContent = "Live Action is not available for this match."; continue; }
+      // Keep the iframe in the panel's light DOM, outside the replaced shadow
+      // content, so ordinary score updates do not reload the live animation.
+      let record = frames.get(scope);
+      if (!record) {
+        const frame = document.createElement("iframe");
+        frame.title = "Live football match tracker";
+        frame.slot = "football-hub-live-action-" + scope;
+        frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+        frame.referrerPolicy = "no-referrer";
+        frame.style.width = "100%";
+        frame.style.height = "420px";
+        frame.style.border = "0";
+        frame.style.display = "block";
+        frame.src = "https://sportscore.com/api/widget/tracker/?sport=football&id=" + encodeURIComponent(entry.id);
+        this.append(frame);
+        record = {key: fixture.key, frame};
+        frames.set(scope, record);
+      }
+      const slot = document.createElement("slot");
+      slot.name = record.frame.slot;
+      host.replaceChildren(slot);
+    }
+  }
+
+  _matchTimeline(match, events, scope) {
+    const rows = Array.isArray(match.commentary) ? match.commentary.filter((row) => row && typeof row.text === "string" && row.text.trim()) : [];
+    const summary = typeof match.live_summary === "string" ? match.live_summary : "";
+    const hasCommentary = Boolean(rows.length || summary);
+    const tracker = this._liveActionFixture(match);
+    if (!hasCommentary && !tracker) return `<h2>Match timeline</h2>${this._eventRows(events)}`;
+    const view = this._matchTimelineTabs?.[scope];
+    const active = view === "commentary" && hasCommentary || view === "action" && tracker ? view : "events";
+    const tab = (value, label) => `<button type="button" data-match-timeline-view="${value}" data-match-timeline-scope="${scope}" aria-pressed="${active === value}">${label}</button>`;
+    const tabs = `<div class="match-timeline-tabs" role="group" aria-label="Match timeline view">${tab("events", "Events")}${hasCommentary ? tab("commentary", "Commentary") : ""}${tracker ? tab("action", "Live Action") : ""}</div>`;
+    if (active === "action") {
+      (this._liveActionRequested ||= new Map()).set(scope, tracker);
+      return `<h2>Match timeline</h2>${tabs}<div class="match-live-action" id="live-action-${scope}" role="status">Finding live tracker…</div><small><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a></small>`;
+    }
+    const comments = rows.map((row) => `<div class="match-comment"><time>${/^\d{1,3}(?:\+\d{1,2})?$/.test(String(row.minute || "")) ? this._escape(row.minute) + "'" : "–"}</time><span>${this._escape(row.text)}</span></div>`).join("");
+    return `<h2>Match timeline</h2>${tabs}${active === "commentary" ? `${summary ? `<div class="match-comment-summary"><strong>Match summary</strong><p>${this._escape(summary)}</p></div>` : ""}${comments}` : this._eventRows(events)}`;
+  }
+
   _selectedMatchDetailsCard() {
     if (!this._selectedMatchDetailsId) return "";
     const basicDetails = this._selectedMatchDetails || {};
@@ -3910,13 +4036,8 @@ class FootballHubPanel extends HTMLElement {
       ? `${String(selected.elapsed).replace(/'+$/, "")}'`
       : "";
     const bannerStatus = isLive ? `LIVE${elapsed ? ` · ${elapsed}` : ""}` : status;
-    const highlights = (Array.isArray(selected.highlights) ? selected.highlights : [])
-      .filter((item) => /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(String(item?.url || "")))
-      .slice(0, 3)
-      .map((item) => `<a class="match-highlight-button" href="${this._escape(item.url)}" target="_blank" rel="noopener noreferrer" title="${this._escape(item.title || "Watch match highlights on YouTube")}" aria-label="Watch ${this._escape(selected.home_team || "Home")} versus ${this._escape(selected.away_team || "Away")} highlights on YouTube"><ha-icon icon="mdi:youtube"></ha-icon><span><strong>Watch highlights</strong><small>YouTube · Opens in a new tab</small></span><ha-icon class="highlight-open-icon" icon="mdi:open-in-new"></ha-icon></a>`)
-      .join("");
-    const highlightActions = highlights ? `<div class="match-actions shared-detail-actions">${highlights}</div>` : "";
-    return `<section class="live-centre-card shared-match-details" id="football-hub-match-details"><button type="button" id="match-details-close" class="live-close-match"><ha-icon icon="mdi:arrow-left"></ha-icon> Back to matches</button><div class="live-banner">${this._escape(competition)} · ${this._escape(bannerStatus)}</div><div class="live-matchup"><div class="live-team">${this._logo(selected.home_logo, selected.home_team, "76")}<h2>${this._teamLink(selected.home_team || "Home", selected.league || selected.competition)}</h2></div><div class="score-board"><strong>${this._score(selected.home_goals)} – ${this._score(selected.away_goals)}</strong><span>${this._escape(this._formatDate(selected.kickoff))}</span></div><div class="live-team">${this._logo(selected.away_logo, selected.away_team, "76")}<h2>${this._teamLink(selected.away_team || "Away", selected.league || selected.competition)}</h2></div></div><div class="live-details"><span><ha-icon icon="mdi:stadium"></ha-icon>${this._escape(selected.stadium || "Venue to be confirmed")}</span>${selected.city ? `<span><ha-icon icon="mdi:map-marker-outline"></ha-icon>${this._escape(selected.city)}</span>` : ""}${selected.referee ? `<span><ha-icon icon="mdi:whistle"></ha-icon>${this._escape(selected.referee)}</span>` : ""}</div>${selected.nuvio_watch_url ? `<div class="match-actions shared-detail-actions"><a class="match-details-button nuvio-watch-button" href="${this._escape(selected.nuvio_watch_url)}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:play-circle-outline"></ha-icon> Watch in Stremio</a></div>` : ""}${highlightActions}${!isSelectedLiveMatch ? `<p role="status" class="live-details">Loading match details…</p>` : ""}<div class="live-detail-grid"><article class="page-card"><h2>Match timeline</h2>${this._eventRows(selected.events || [])}</article><article class="page-card"><h2>Statistics</h2>${this._statRows(selected.statistics || [], selected)}</article><article class="page-card lineup-panel"><h2>Starting line-ups</h2>${this._lineupCards(selected.lineups || [])}</article></div></section>`;
+    const highlightActions = this._matchHighlightActions(selected);
+    return `<section class="live-centre-card shared-match-details" id="football-hub-match-details"><button type="button" id="match-details-close" class="live-close-match"><ha-icon icon="mdi:arrow-left"></ha-icon> Back to matches</button><div class="live-banner">${this._escape(competition)} · ${this._escape(bannerStatus)}</div><div class="live-matchup"><div class="live-team">${this._logo(selected.home_logo, selected.home_team, "76")}<h2>${this._teamLink(selected.home_team || "Home", selected.league || selected.competition)}</h2></div><div class="score-board"><strong>${this._score(selected.home_goals)} – ${this._score(selected.away_goals)}</strong><span>${this._escape(this._formatDate(selected.kickoff))}</span></div><div class="live-team">${this._logo(selected.away_logo, selected.away_team, "76")}<h2>${this._teamLink(selected.away_team || "Away", selected.league || selected.competition)}</h2></div></div><div class="live-details"><span><ha-icon icon="mdi:stadium"></ha-icon>${this._escape(selected.stadium || "Venue to be confirmed")}</span>${selected.city ? `<span><ha-icon icon="mdi:map-marker-outline"></ha-icon>${this._escape(selected.city)}</span>` : ""}${selected.referee ? `<span><ha-icon icon="mdi:whistle"></ha-icon>${this._escape(selected.referee)}</span>` : ""}</div>${selected.nuvio_watch_url ? `<div class="match-actions shared-detail-actions"><a class="match-details-button nuvio-watch-button" href="${this._escape(selected.nuvio_watch_url)}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:play-circle-outline"></ha-icon> Watch in Stremio</a></div>` : ""}${highlightActions}${!isSelectedLiveMatch ? `<p role="status" class="live-details">Loading match details…</p>` : ""}<div class="live-detail-grid"><article class="page-card">${this._matchTimeline(selected, selected.events || [], "details")}</article><article class="page-card"><h2>Statistics</h2>${this._statRows(selected.statistics || [], selected)}</article><article class="page-card lineup-panel"><h2>Starting line-ups</h2>${this._lineupCards(selected.lineups || [])}</article></div></section>`;
   }
 
   _hero() {
@@ -3932,7 +4053,7 @@ class FootballHubPanel extends HTMLElement {
     }
     // My Club follows the active competition. Include cups here as well as
     // domestic leagues so a club can be followed in Europe and cup ties.
-    const competitionOrder = ["premier_league", "championship", "league_one", "league_two", "national_league", "scottish_premiership", "scottish_championship", "scottish_league_one", "scottish_league_two", "scottish_highland_lowland", "cymru_premier", "cymru_north", "cymru_south", "northern_ireland_premiership", "irish_premier_division", "laliga", "la_liga", "bundesliga", "serie_a", "ligue_1", "eredivisie", "primeira_liga", "belgian_pro_league", "turkish_super_lig", "greek_super_league", "mls", "usl_championship", "usl_league_one", "mls_next_pro", "nisa", "nwsl", "champions_league", "europa_league", "conference_league", "fa_cup", "efl_cup", "community_shield", "scottish_cup", "scottish_league_cup", "welsh_cup", "irish_cup", "fai_cup", "copa_del_rey", "spanish_super_cup", "dfb_pokal", "german_super_cup", "coppa_italia", "supercoppa_italiana", "coupe_de_france", "trophee_des_champions", "knvb_cup", "johan_cruyff_shield", "taca_de_portugal", "portuguese_league_cup", "portuguese_super_cup", "belgian_cup", "belgian_super_cup", "turkish_cup", "turkish_super_cup", "greece_cup", "us_open_cup", "usl_cup", "nwsl_challenge_cup"];
+    const competitionOrder = ["premier_league", "championship", "league_one", "league_two", "national_league", "scottish_premiership", "scottish_championship", "scottish_league_one", "scottish_league_two", "scottish_highland_lowland", "cymru_premier", "cymru_north", "cymru_south", "northern_ireland_premiership", "irish_premier_division", "laliga", "la_liga", "bundesliga", "serie_a", "ligue_1", "eredivisie", "primeira_liga", "belgian_pro_league", "turkish_super_lig", "greek_super_league", "mls", "usl_championship", "usl_league_one", "usl_league_two", "mls_next_pro", "nisa", "nwsl", "champions_league", "europa_league", "conference_league", "fa_cup", "efl_cup", "community_shield", "scottish_cup", "scottish_league_cup", "welsh_cup", "irish_cup", "fai_cup", "copa_del_rey", "spanish_super_cup", "dfb_pokal", "german_super_cup", "coppa_italia", "supercoppa_italiana", "coupe_de_france", "trophee_des_champions", "knvb_cup", "johan_cruyff_shield", "taca_de_portugal", "portuguese_league_cup", "portuguese_super_cup", "belgian_cup", "belgian_super_cup", "turkish_cup", "turkish_super_cup", "greece_cup", "us_open_cup", "usl_cup", "nwsl_challenge_cup"];
     const rank = (item) => { const index = competitionOrder.indexOf(item.key); return index < 0 ? 999 : index; };
     const countryCompetitions = catalogue
       .filter((item) => item.country === this._selectedCountry)
@@ -4580,8 +4701,9 @@ class FootballHubPanel extends HTMLElement {
         </div>
       </section>
 
+      ${this._matchHighlightActions(live)}
       <section class="live-detail-grid">
-        <article class="page-card"><h2>Match timeline</h2>${this._eventRows(events)}</article>
+        <article class="page-card">${this._matchTimeline(live, events, "live")}</article>
         <article class="page-card"><h2>Statistics</h2>${this._statRows(stats, live)}</article>
         <article class="page-card lineup-panel"><h2>Starting line-ups</h2>${this._lineupCards(lineups)}</article>
       </section>
@@ -4685,7 +4807,18 @@ class FootballHubPanel extends HTMLElement {
     `;
   }
 
-  _tableRows(table) {
+  _tableRows(table, grouped = false) {
+    if (!grouped && table.some((row) => row.group)) {
+      const groups = new Map();
+      for (const row of table) {
+        const name = row.group || "Standings";
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(row);
+      }
+      return [...groups.entries()].map(([name, rows]) =>
+        `<h3>${this._escape(name)}</h3>${this._tableRows(rows, true)}`
+      ).join("");
+    }
     if (!table.length) return `<div class="empty">The league table is not available yet.</div>`;
 
     return `
@@ -5238,6 +5371,7 @@ class FootballHubPanel extends HTMLElement {
   _render() {
     if (!this.shadowRoot) return;
     this._liveFilterEntries = [];
+    this._liveActionRequested = new Map();
     const style = document.createElement("style");
     style.textContent = this._styles();
     const content = this._safeMarkup(`
@@ -5254,6 +5388,7 @@ class FootballHubPanel extends HTMLElement {
     content.querySelectorAll("img.team-logo").forEach((image) => image.addEventListener("error", () => image.remove(), { once: true }));
     content.querySelectorAll("img[data-hide-on-error]").forEach((image) => image.addEventListener("error", () => { image.style.display = "none"; }, { once: true }));
     this.shadowRoot.replaceChildren(style, content);
+    this._mountLiveAction();
     this.shadowRoot.querySelectorAll("[data-ticker-league]").forEach((input) => input.addEventListener("change", () => {
       this._tickerLeagueChoices = { ...this._tickerLeagueChoices, [input.dataset.tickerLeague]: input.checked };
       localStorage.setItem("football_hub_ticker_leagues", JSON.stringify(this._tickerLeagueChoices));
@@ -5498,6 +5633,7 @@ class FootballHubPanel extends HTMLElement {
     this.shadowRoot.querySelectorAll("[data-live-score]").forEach((button) => {
       button.addEventListener("click", async () => {
         this._selectedLiveMatch = button.dataset.liveScore;
+        this._matchTimelineTabs.live = "events";
         localStorage.setItem("football_hub_live_match", this._selectedLiveMatch);
         this._render();
         requestAnimationFrame(() => {
@@ -5516,9 +5652,19 @@ class FootballHubPanel extends HTMLElement {
       localStorage.removeItem("football_hub_live_match");
       this._render();
     });
+    this.shadowRoot.querySelectorAll("[data-match-timeline-view]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const scope = button.dataset.matchTimelineScope;
+        const view = button.dataset.matchTimelineView;
+        if (!["live", "details"].includes(scope) || !["events", "commentary", "action"].includes(view)) return;
+        this._matchTimelineTabs[scope] = view;
+        this._render();
+      });
+    });
     this.shadowRoot.querySelectorAll("[data-match-details]").forEach((button) => {
       button.addEventListener("click", () => {
         this._selectedMatchDetailsId = button.dataset.matchDetails || "";
+        this._matchTimelineTabs.details = "events";
         this._selectedMatchDetails = this._matchDetailsCache.get(this._selectedMatchDetailsId) || null;
         this._render();
         this._hass?.callService("football_hub", "select_live_match", { fixture_id: this._selectedMatchDetailsId }).catch((error) => console.warn("Football Hub match details request failed", error));
@@ -7223,6 +7369,14 @@ class FootballHubPanel extends HTMLElement {
       .live-schedule-row > strong i { opacity:.55; font-style:normal; }
       .live-schedule-row > ha-icon { --mdc-icon-size:18px; opacity:.5; }
       .shared-detail-actions { justify-content:center; margin:0 0 18px; }
+      .match-timeline-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+      .match-live-action { min-width:0; margin:0 0 8px; border-radius:10px; overflow:hidden; }
+      .match-timeline-tabs button { cursor:pointer; color:inherit; background:transparent; border:1px solid var(--divider-color, #56606f); border-radius:9px; padding:7px 12px; font:inherit; }
+      .match-timeline-tabs button[aria-pressed="true"] { background:rgba(0,174,239,.18); border-color:#00aeef; }
+      .match-comment-summary { padding:10px; border-radius:10px; background:rgba(0,174,239,.08); margin:0 0 8px; }
+      .match-comment-summary p { margin:5px 0 0; line-height:1.5; }
+      .match-comment { display:grid; grid-template-columns:42px 1fr; gap:8px; padding:9px 0; border-bottom:1px solid var(--divider-color, #56606f); line-height:1.45; }
+      .match-comment time { font-weight:700; color:var(--primary-color, #00aeef); }
       .match-highlight-button { display:inline-flex; align-items:center; gap:12px; min-width:230px; max-width:min(100%,360px); padding:11px 14px; border:1px solid rgba(255,91,91,.55); border-radius:14px; color:#fff; background:linear-gradient(135deg,rgba(187,32,45,.27),rgba(52,15,31,.65)); text-decoration:none; box-shadow:0 8px 24px rgba(0,0,0,.18); transition:transform .15s ease,background .15s ease; }
       .match-highlight-button:hover { transform:translateY(-2px); background:linear-gradient(135deg,rgba(210,35,47,.4),rgba(70,19,35,.8)); }
       .match-highlight-button > ha-icon:first-child { --mdc-icon-size:28px; color:#ff6464; }

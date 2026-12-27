@@ -22,9 +22,9 @@ api = methods("api.py", "FootballHubAPI", {"find_team_id"}, {"COMPETITIONS": cat
 coord = methods("coordinator.py", "FootballHubCoordinator", {"_resolve_club_data_id", "_store"}, {"Any": Any, "_LOGGER": Mock(), "monotonic": lambda: 100, "time": lambda: 100})
 
 class ClubLinks(unittest.IsolatedAsyncioTestCase):
-    async def test_all_30_leagues_without_competition_lookup(self):
+    async def test_all_leagues_without_competition_lookup(self):
         leagues = [c for c in catalogue.values() if c["type"] == "league"]
-        self.assertEqual(len(leagues), 30)
+        self.assertEqual(len(leagues), 31)
         for league in leagues:
             with self.subTest(league=league["name"]):
                 country = {"United States": "USA", "Türkiye": "Turkiye"}.get(league["country"], league["country"])

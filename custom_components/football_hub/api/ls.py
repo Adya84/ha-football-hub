@@ -14,6 +14,7 @@ MATCHES = "https://prod-cdn-mev-api.lsmedia1.com/api/v2"
 SEARCH = "https://prod-cdn-search-api.lsmedia1.com/api/v2"
 TEAM = "https://prod-cdn-team-api.lsmedia1.com/v1/api/app"
 MEDIA = "https://prod-cdn-media-api.lsmedia1.com/api/v1"
+COMMENTARY = "https://prod-cdn-commentary-api.lsmedia1.com/v1/api/app"
 STATS = "https://prod-cdn-stats-api.lsmedia1.com/api/v1"
 
 
@@ -34,12 +35,21 @@ class LSClient:
         params.setdefault("locale", "en")
         key = (url, tuple(sorted(params.items())))
         ttl = 15 if "/scoreboard/" in url or "/incidents/" in url or "/statistics/" in url or "/date/" in url else 300
+        if url.startswith(COMMENTARY + "/") or "/media/twitter-highlights/" in url:
+            ttl = 60
         lock = self._locks.setdefault(key, asyncio.Lock())
         async with lock:
             cached = self._cache.get(key)
             if cached and time.monotonic() - cached[0] < ttl:
                 return cached[1]
-            data = await self._request(url, params)
+            try:
+                data = await self._request(url, params)
+            except LSError:
+                if url.startswith(COMMENTARY + "/") or "/media/twitter-highlights/" in url:
+                    # Optional feed failures must not interrupt match data or trigger repeated requests.
+                    data = cached[1] if cached else {}
+                else:
+                    raise
             self._cache[key] = (time.monotonic(), data)
             return data
 
@@ -79,6 +89,12 @@ class LSClient:
     async def fixtures(self, competition_id: int) -> dict:
         return await self._get(f"{PUBLIC}/competition/{int(competition_id)}/details/0")
 
+    async def stage(self, country: str, slug: str) -> dict:
+        """Fetch a confirmed competition stage by its slugs, not its numeric ID."""
+        return await self._get(
+            f"{PUBLIC}/stage/soccer/{country}/{slug}/0", countryCode="GB"
+        )
+
     async def standings(self, competition_id: int) -> dict:
         return await self._get(f"{PUBLIC}/competition/{int(competition_id)}/leagueTable")
 
@@ -98,6 +114,12 @@ class LSClient:
             f"{MEDIA}/event/{int(event_id)}",
             countryCode="GB", ageRestricted="true", platform="web",
         )
+
+    async def commentary(self, event_id: int) -> dict:
+        return await self._get(f"{COMMENTARY}/event/{int(event_id)}/comments")
+
+    async def social_highlights(self, event_id: int) -> dict:
+        return await self._get(f"{MEDIA}/media/twitter-highlights/{int(event_id)}", countryCode="GB")
 
     async def player_leaders(self, competition_id: int, group: str) -> dict:
         if group not in {"goals", "assist", "yellow_cards", "red_cards"}:

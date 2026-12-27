@@ -400,7 +400,7 @@ class FootballHubLiveSensor(FootballHubBaseSensor):
 class FootballHubLiveMatchSensor(FootballHubBaseSensor):
     """Expose detailed data for the match selected in the panel."""
 
-    _unrecorded_attributes = frozenset({"events", "statistics", "lineups"})
+    _unrecorded_attributes = frozenset({"events", "statistics", "lineups", "commentary", "live_summary", "highlights"})
 
     def __init__(self, coordinator, entry):
         super().__init__(coordinator, entry, "live_match", "Live Match")
