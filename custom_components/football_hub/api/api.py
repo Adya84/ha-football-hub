@@ -689,10 +689,15 @@ class FootballHubAPI(FMProvider):
         """Fetch a whole squad only for an unambiguous exact club search."""
         if not team_name:
             return None
+        if not hasattr(self, "_v2_provider_cache"):
+            self._v2_provider_cache = {}
         if not hasattr(self, "_v2_provider_lock"):
             self._v2_provider_lock = asyncio.Lock()
             self._v2_provider_next = 0
         async with self._v2_provider_lock:
+            cached = self._v2_provider_cache.get(team_name)
+            if cached and cached[0] > time.monotonic():
+                return cached[1]
             async def request(endpoint, params):
                 await asyncio.sleep(max(0, self._v2_provider_next - time.monotonic()))
                 self._v2_provider_next = time.monotonic() + 6
@@ -720,6 +725,7 @@ class FootballHubAPI(FMProvider):
                 data = await request("team", {"sport": "football", "slug": slug, "limit": 5})
                 if not isinstance(data, dict) or not isinstance(data.get("squad"), list):
                     return None
+                self._v2_provider_cache[team_name] = (time.monotonic() + 43200, data)
                 return data
             except Exception as exc:
                 _LOGGER.debug("SportScore squad lookup failed: %s", exc)
@@ -1186,7 +1192,21 @@ class FootballHubAPI(FMProvider):
             if str(raw.get("ID")) == raw_id:
                 found = coaches(raw.get("Ps", []))
                 if found:
-                    await self._fill_photos(found)
+                    enriched = await self._v2_sportscore_squad(raw.get("Nm"))
+                    if enriched:
+                        club = enriched.get("team") or {}
+                        manager = enriched.get("manager") or enriched.get("coach") or (club.get("manager") if isinstance(club, dict) else None)
+                        if isinstance(manager, dict):
+                            def norm(value):
+                                return "".join(c for c in unicodedata.normalize("NFKD", str(value or "")).casefold() if c.isalnum())
+                            for coach in found:
+                                if norm(coach.get("name")) == norm(manager.get("name") or manager.get("full_name")):
+                                    photo = manager.get("photo_url") or manager.get("photo") or manager.get("image")
+                                    if isinstance(photo, str) and photo.startswith("https://"):
+                                        coach["photo"] = photo
+                    missing = [coach for coach in found if not coach.get("photo")]
+                    if missing:
+                        await self._fill_photos(missing)
                     return found
         except LSError:
             pass
