@@ -48566,6 +48566,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/737861-1692188220.jpg",
         "full_name": "Romal Palmer",
         "nationality": "England"
+      },
+      "sportscore": {
+        "source_player_id": "ba654c63c63a6169b75a9162444317df",
+        "photo": "https://img.thesports.com/football/player/ba654c63c63a6169b75a9162444317df.png",
+        "full_name": "Romal Palmer",
+        "nationality": "England"
       }
     },
     "ls:18211": {
@@ -48574,12 +48580,24 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/614554-1755308792.jpg",
         "full_name": "Kian Leavy",
         "nationality": "Ireland"
+      },
+      "sportscore": {
+        "source_player_id": "63e7be0f79d4d50c392639937738d7a5",
+        "photo": "https://img.thesports.com/football/player/63e7be0f79d4d50c392639937738d7a5.png",
+        "full_name": "Kian Leavy",
+        "nationality": "Ireland"
       }
     },
     "ls:61670": {
       "transfermarkt": {
         "source_player_id": "401323",
         "photo": "https://img.a.transfermarkt.technology/portrait/header/401323-1696448156.png",
+        "full_name": "Aidan Keena",
+        "nationality": "Ireland"
+      },
+      "sportscore": {
+        "source_player_id": "c92833450a0b60671df862c4ddfc9ada",
+        "photo": "https://img.thesports.com/football/player/c92833450a0b60671df862c4ddfc9ada.png",
         "full_name": "Aidan Keena",
         "nationality": "Ireland"
       }
@@ -63870,6 +63888,230 @@
         "photo": "https://img.thesports.com/football/player/4e442dbe7ece7ef75d7c9209f5cd558d.png",
         "full_name": "Danny Mullen",
         "nationality": "Scotland"
+      }
+    },
+    "ls:101275": {
+      "sportscore": {
+        "source_player_id": "b65fcc2e12322574d295d805aee84f72",
+        "photo": "https://img.thesports.com/football/player/b65fcc2e12322574d295d805aee84f72.png",
+        "full_name": "Connor Barratt",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:72": {
+      "sportscore": {
+        "source_player_id": "d0bf41a24e565c96a7824d87183bb5d1",
+        "photo": "https://img.thesports.com/football/player/d0bf41a24e565c96a7824d87183bb5d1.png",
+        "full_name": "Jimmy Keohane",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:53411": {
+      "sportscore": {
+        "source_player_id": "6ab4544717d9558335ea232fbd7e1fc8",
+        "photo": "https://img.thesports.com/football/player/6ab4544717d9558335ea232fbd7e1fc8.png",
+        "full_name": "Edward McGinty",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:83411": {
+      "sportscore": {
+        "source_player_id": "dff457ba5ee75d89356f04676d93fae8",
+        "photo": "https://img.thesports.com/football/player/dff457ba5ee75d89356f04676d93fae8.png",
+        "full_name": "Lee Steacy",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:32253": {
+      "sportscore": {
+        "source_player_id": "9790dce572ab26cabba452c57b99dd08",
+        "photo": "https://img.thesports.com/football/player/9790dce572ab26cabba452c57b99dd08.png",
+        "full_name": "Adam Matthews",
+        "nationality": "Wales"
+      }
+    },
+    "ls:1682": {
+      "sportscore": {
+        "source_player_id": "131c5cb0b46f0fda369b653ef0786ad2",
+        "photo": "https://img.thesports.com/football/player/131c5cb0b46f0fda369b653ef0786ad2.png",
+        "full_name": "Enda Stevens",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:24156": {
+      "sportscore": {
+        "source_player_id": "9819ccc360948b0f030193b03e653642",
+        "photo": "https://img.thesports.com/football/player/9819ccc360948b0f030193b03e653642.png",
+        "full_name": "Lee Grace",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:71969": {
+      "sportscore": {
+        "source_player_id": "490ea0212274f40a16c8ac6a64964a10",
+        "photo": "https://img.thesports.com/football/player/490ea0212274f40a16c8ac6a64964a10.png",
+        "full_name": "Tunmise Sobowale",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:28228": {
+      "sportscore": {
+        "source_player_id": "f180c52c9101c16a057315c812c3866f",
+        "photo": "https://img.thesports.com/football/player/f180c52c9101c16a057315c812c3866f.png",
+        "full_name": "Connor Malley",
+        "nationality": "England"
+      }
+    },
+    "ls:24155": {
+      "sportscore": {
+        "source_player_id": "3eee996630113d4c1f49663dc0b62716",
+        "photo": "https://img.thesports.com/football/player/3eee996630113d4c1f49663dc0b62716.png",
+        "full_name": "Dylan Watts",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:24153": {
+      "sportscore": {
+        "source_player_id": "77bf0094274f6cb3199d8c84ad82bffa",
+        "photo": "https://img.thesports.com/football/player/77bf0094274f6cb3199d8c84ad82bffa.png",
+        "full_name": "Jack Byrne",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:24150": {
+      "sportscore": {
+        "source_player_id": "683a1c5484d0d197e0d7ab98ebd7bc38",
+        "photo": "https://img.thesports.com/football/player/683a1c5484d0d197e0d7ab98ebd7bc38.png",
+        "full_name": "Graham Burke",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:31505": {
+      "sportscore": {
+        "source_player_id": "3c041adfc41ba9432dfe9ba42195f68c",
+        "photo": "https://img.thesports.com/football/player/3c041adfc41ba9432dfe9ba42195f68c.png",
+        "full_name": "James Norris",
+        "nationality": "England"
+      }
+    },
+    "ls:24158": {
+      "sportscore": {
+        "source_player_id": "623eb6af8768c74385a0d78e16f12c1e",
+        "photo": "https://img.thesports.com/football/player/623eb6af8768c74385a0d78e16f12c1e.png",
+        "full_name": "Sean Gannon",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:103199": {
+      "sportscore": {
+        "source_player_id": "dcc6acafbabda9d1f56415aa192a5434",
+        "photo": "https://img.thesports.com/football/player/dcc6acafbabda9d1f56415aa192a5434.png",
+        "full_name": "Jack Henry-Francis",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:11038": {
+      "sportscore": {
+        "source_player_id": "a63debc9633a61fbc5fb86292f7fe4ad",
+        "photo": "https://img.thesports.com/football/player/a63debc9633a61fbc5fb86292f7fe4ad.jpg",
+        "full_name": "Kerr Mcinroy",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:44501": {
+      "sportscore": {
+        "source_player_id": "0dd583de1c0c06f8f4d6a8a29141192e",
+        "photo": "https://img.thesports.com/football/player/0dd583de1c0c06f8f4d6a8a29141192e.png",
+        "full_name": "Ademipo Odubeko",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:105357": {
+      "sportscore": {
+        "source_player_id": "9db467f08523f717a0e251b439a16514",
+        "photo": "https://img.thesports.com/football/player/9db467f08523f717a0e251b439a16514.jpg",
+        "full_name": "Daniel Kelly",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:32051": {
+      "sportscore": {
+        "source_player_id": "5b993cbadf27ba3cb01151e8e7b695f9",
+        "photo": "https://img.thesports.com/football/player/5b993cbadf27ba3cb01151e8e7b695f9.png",
+        "full_name": "James Brown",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:24154": {
+      "sportscore": {
+        "source_player_id": "af966a4b29349a75455dfcda8e23a06f",
+        "photo": "https://img.thesports.com/football/player/af966a4b29349a75455dfcda8e23a06f.png",
+        "full_name": "Sean Hoare",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:11493": {
+      "sportscore": {
+        "source_player_id": "fb56875fdef086106791de880ec90f91",
+        "photo": "https://img.thesports.com/football/player/fb56875fdef086106791de880ec90f91.png",
+        "full_name": "Barry Baggley",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:59257": {
+      "sportscore": {
+        "source_player_id": "08068556601198a019f28c317af5fffd",
+        "photo": "https://img.thesports.com/football/player/08068556601198a019f28c317af5fffd.png",
+        "full_name": "Darragh Nugent",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:1882": {
+      "sportscore": {
+        "source_player_id": "bd39be0c0c1098781063991c42881cdf",
+        "photo": "https://img.thesports.com/football/player/bd39be0c0c1098781063991c42881cdf.jpg",
+        "full_name": "Simon Power",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:66569": {
+      "sportscore": {
+        "source_player_id": "541c7686e045c7fe0f1c51cf74418de0",
+        "photo": "https://img.thesports.com/football/player/541c7686e045c7fe0f1c51cf74418de0.png",
+        "full_name": "Max Mata",
+        "nationality": "New Zealand"
+      }
+    },
+    "ls:37054": {
+      "sportscore": {
+        "source_player_id": "5be2197a3336baa974a070b7c926b47e",
+        "photo": "https://img.thesports.com/football/player/5be2197a3336baa974a070b7c926b47e.png",
+        "full_name": "Ryan Edmondson",
+        "nationality": "England"
+      }
+    },
+    "ls:105350": {
+      "sportscore": {
+        "source_player_id": "8a3fa88cb03d017c8b9f5df383062041",
+        "photo": "https://img.thesports.com/football/player/8a3fa88cb03d017c8b9f5df383062041.png",
+        "full_name": "Patrick Barrett",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:47824": {
+      "sportscore": {
+        "source_player_id": "d7639ab77d8803aab258bfb472e72e2f",
+        "photo": "https://img.thesports.com/football/player/d7639ab77d8803aab258bfb472e72e2f.png",
+        "full_name": "Louis Robles",
+        "nationality": "England"
+      }
+    },
+    "ls:47815": {
+      "sportscore": {
+        "source_player_id": "ac86a53c442ebe66c0bf19800e707a27",
+        "photo": "https://img.thesports.com/football/player/ac86a53c442ebe66c0bf19800e707a27.png",
+        "full_name": "Connor Roberts",
+        "nationality": "Wales"
       }
     }
   }
