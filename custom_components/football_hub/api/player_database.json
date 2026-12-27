@@ -48674,6 +48674,14 @@
         "full_name": "Ethan Zubak",
         "nationality": "United States"
       }
+    },
+    "ls:63850": {
+      "transfermarkt": {
+        "source_player_id": "258880",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/258880-1648421431.jpg",
+        "full_name": "Tom Brewitt",
+        "nationality": "England  United States"
+      }
     }
   }
 }
