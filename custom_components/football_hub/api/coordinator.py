@@ -43,6 +43,7 @@ LINEUPS_TTL = 5 * 60
 CLUB_PROFILE_TTL = 24 * 60 * 60
 CLUB_STATS_TTL = 12 * 60 * 60
 CLUB_SQUAD_TTL = 7 * 24 * 60 * 60
+CLUB_ROSTER_TTL = 12 * 60 * 60
 CLUB_INJURIES_TTL = 4 * 60 * 60
 CLUB_TRANSFERS_TTL = 24 * 60 * 60
 CLUB_HISTORY_TTL = 7 * 24 * 60 * 60
@@ -195,6 +196,10 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             return False
         if key not in self._cache or key not in self._updated_at:
             return True
+        if key == "club_squad":
+            rows = self._cache.get(key) or []
+            if not rows or rows[0].get("roster_stale"):
+                return True
         effective_ttl = ttl
         if randomise:
             effective_ttl = self._random_ttls.setdefault(
@@ -240,6 +245,19 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             return f"{self.competition_key}:{self.season}:v3:{club}"
         return f"{self.competition_key}:{self.season}:{club}"
 
+    @staticmethod
+    def _obsolete_ls_squad(rows):
+        """Reject pre-LS-authority squad snapshots, not other club datasets."""
+        if not isinstance(rows, list):
+            return True
+        for group in rows:
+            if not isinstance(group, dict):
+                return True
+            team = group.get("team") or {}
+            if str(team.get("id") or "").startswith("ls:") and group.get("roster_source") != "LS":
+                return True
+        return False
+
     async def _restore_club_page(self):
         if self._club_page_saved is None:
             self._club_page_saved = await self._club_page_store.async_load() or {}
@@ -254,6 +272,9 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         for namespace in (self._club_page_namespace("fixtures"), selection, *favourite_namespaces):
             for key, record in self._club_page_saved.get(namespace, {}).items():
                 if key not in self._cache and isinstance(record, dict) and "data" in record:
+                    if key == "club_squad" and self._obsolete_ls_squad(record["data"]):
+                        _LOGGER.info("Ignoring old club squad cache; refreshing from LS")
+                        continue
                     self._cache[key] = record["data"]
                     self._updated_at[key] = monotonic() - max(0, time() - record.get("checked", 0))
         self._club_page_restored = selection
@@ -751,6 +772,13 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                         self._cache.pop(cached_key, None)
                         self._updated_at.pop(cached_key, None)
                 break
+        if str(club_data_id).startswith("ls:"):
+            cached = self._cache.get("club_squad") or []
+            if cached and (self._obsolete_ls_squad(cached) or cached[0].get("roster_source") != "LS"):
+                self._cache.pop("club_squad", None)
+                self._updated_at.pop("club_squad", None)
+                self._refresh_retry_after.pop((self.competition_key, "club_squad"), None)
+                _LOGGER.info("Discarded obsolete club roster for %s", self.my_club)
         if not team_id:
             team_id = club_data_id
         if self.my_club and team_id:
@@ -758,7 +786,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             club_request_budget = 2
             club_requests = [
                 ("club_profile", CLUB_PROFILE_TTL, lambda: self.api.get_team(club_data_id, league_id)),
-                ("club_squad", CLUB_SQUAD_TTL, lambda: self.api.get_squad(club_data_id)),
+                ("club_squad", CLUB_ROSTER_TTL, lambda: self.api.get_squad(club_data_id)),
                 ("club_coach", CLUB_PROFILE_TTL, lambda: self.api.get_coach(club_data_id)),
                 ("club_statistics", CLUB_STATS_TTL, lambda: self.api.get_team_statistics(club_data_id, league_id, self.season)),
                 ("club_seasons", CLUB_PROFILE_TTL, lambda: self.api.get_team_seasons(club_data_id)),
@@ -839,6 +867,8 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                 else:
                     self._refresh_retry_after.pop((self.competition_key, key), None)
                     self._store(key, result)
+                    if key == "club_squad" and result and result[0].get("roster_stale"):
+                        self._refresh_retry_after[(self.competition_key, key)] = monotonic() + 300
                     if key == "live_feed" and isinstance(result, list):
                         self._merge_finished_live_friendlies(result)
 
@@ -1174,5 +1204,6 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         }
         self.engine.update(data)
         return data
+
 
 

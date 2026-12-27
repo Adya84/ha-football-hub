@@ -17,7 +17,9 @@ cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node
 methods = [node for node in cls.body if isinstance(node, ast.AsyncFunctionDef) and node.name in {"find_team_id", "get_squad", "get_fixture_details"}]
 namespace = {"COMPETITIONS": runpy.run_path(str(source.parents[1] / "competitions/competitions.py"))["COMPETITIONS"], "time": time, "LSError": Exception, "fixture": lambda *_: {"fixture": {"status": {"short": "FT", "long": "Full time", "elapsed": None}}}}
 media = runpy.run_path(str(source.with_name("ls_match_media.py")))
-namespace.update(asyncio=asyncio, commentary=media["commentary"], social_highlights=media["social_highlights"])
+identity = runpy.run_path(str(source.with_name("squad_identity.py")))
+namespace.update(asyncio=asyncio, commentary=media["commentary"], social_highlights=media["social_highlights"],
+                 enrich_ls_players=identity["enrich_ls_players"])
 exec(compile(ast.fix_missing_locations(ast.Module(body=methods, type_ignores=[])), str(source), "exec"), namespace)
 mapping_path = source.with_name("ls_mapping.py")
 spec = importlib.util.spec_from_file_location("ls_mapping_under_test", mapping_path)
@@ -77,12 +79,19 @@ class ClubMappingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await namespace["find_team_id"](api, "Doncaster Rovers", 41), "ls:2880")
 
     async def test_squad_excludes_manager_and_retains_player_identity(self):
-        api = SimpleNamespace(_fill_photos=AsyncMock(), ls=SimpleNamespace(squad=AsyncMock(return_value={
-            "ID": "2880", "Nm": "Doncaster Rovers", "Ps": [
-                {"Aid": "45094", "Pnm": "Robbie Gotts", "PosA": 3, "Snu": 22, "CoNm": "England"},
-                {"Aid": "123", "Pnm": "Grant McCann", "PosA": 10},
-            ],
-        })))
+        raw = {"ID": "2880", "Nm": "Doncaster Rovers", "Ps": [
+            {"Aid": "45094", "Pnm": "Robbie Gotts", "PosA": 3, "Snu": 22, "CoNm": "England"},
+            {"Aid": "123", "Pnm": "Grant McCann", "PosA": 10},
+        ]}
+        snapshot = identity["ls_squad"](raw, "ls:2880")
+        api = SimpleNamespace(
+            _ls_roster_snapshot=AsyncMock(return_value=snapshot),
+            _load_photos=AsyncMock(), _refresh_shared_players=AsyncMock(),
+            _v2_team=AsyncMock(return_value={"team": {"ls_id": "2880"}, "players": [
+                {"ls_id": "999", "name": "Other Player", "verified": 1, "photo_url": "https://example.com/photo.png"},
+            ]}),
+            _shared_players={}, _shared_alternate_photos={},
+        )
         result = await namespace["get_squad"](api, "ls:2880")
         self.assertEqual(result[0]["team"]["name"], "Doncaster Rovers")
         self.assertEqual(result[0]["players"], [{
@@ -111,3 +120,4 @@ class ClubMappingTests(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

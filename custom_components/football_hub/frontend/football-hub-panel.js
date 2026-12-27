@@ -1,6 +1,6 @@
 import DOMPurify from "./football-hub-dompurify-3.5.1.js";
 
-const PANEL_VERSION = "0.10.0";
+const PANEL_VERSION = "0.10.1";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -3922,6 +3922,35 @@ class FootballHubPanel extends HTMLElement {
   }
 
   async _lookupLiveAction(fixture) {
+    // Discover exact IDs from the documented live catalogue before slug fallback.
+    const aliases = (name) => name.replace(/^(racing|krc|kvsk|fc|afc|sc)-/, "").replace(/-(fc|afc|sc|sk)$/, "");
+    const same = (a, b) => a === b || aliases(a) === aliases(b);
+    const valid = (m) => m && typeof m.id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(m.id) &&
+      same(fixture.normalize(m.home), fixture.home) && same(fixture.normalize(m.away), fixture.away) &&
+      Math.abs(Date.parse(m.time) - fixture.kickoff) <= 5 * 60 * 1000;
+    const get = async (url) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch(url, {signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer", redirect: "error"});
+        return response.ok ? await response.json() : null;
+      } finally { clearTimeout(timer); }
+    };
+    try {
+      const now = Date.now();
+      if (!this._liveActionCatalogue || now - this._liveActionCatalogue.checked >= 60000) {
+        this._liveActionCatalogue = {checked: now, promise: get("https://sportscore.com/api/v1/football/live/").catch(() => null)};
+      }
+      const data = await this._liveActionCatalogue.promise;
+      const candidates = (Array.isArray(data?.matches) ? data.matches : []).map(m => ({...m, id: m.id || (typeof m.url === "string" ? m.url.match(/^\/football\/match\/[a-z0-9-]+\/([a-zA-Z0-9]{1,40})\/?$/)?.[1] : null)})).filter(valid);
+      if (candidates.length === 1) {
+        const detail = await get("https://sportscore.com/api/widget/match/?sport=football&id=" + encodeURIComponent(candidates[0].id));
+        const m = detail?.match;
+        if (detail?.sport === "football" && valid(m) && m.id === candidates[0].id &&
+            m.coverage_mlive === true && m.status === "live" &&
+            (detail.tracker == null || (detail.tracker.sport === "football" && detail.tracker.id === m.id))) return m.id;
+      }
+    } catch (_) { /* Preserve existing slug fallback. */ }
     // Resolve a public match first; never embed a guessed match or a URL from the feed.
     for (const slug of [fixture.home + "-vs-" + fixture.away, fixture.away + "-vs-" + fixture.home]) {
       const query = new URLSearchParams({sport: "football", slug});
@@ -3942,7 +3971,7 @@ class FootballHubPanel extends HTMLElement {
         const trackerAgrees = tracker == null || (tracker.sport === "football" && tracker.id === id);
         if (data?.sport === "football" && match?.coverage_mlive === true && match.status === "live" &&
             trackerAgrees && typeof id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(id) &&
-            fixture.normalize(match.home) === fixture.home && fixture.normalize(match.away) === fixture.away &&
+            same(fixture.normalize(match.home), fixture.home) && same(fixture.normalize(match.away), fixture.away) &&
             Math.abs(Date.parse(match.time) - fixture.kickoff) <= 5 * 60 * 1000) return id;
       } catch (_) { /* The tracker is optional; other match data stays available. */ }
       finally { clearTimeout(timer); }
@@ -3977,7 +4006,7 @@ class FootballHubPanel extends HTMLElement {
         });
       }
       if (entry.pending) { host.textContent = "Finding live tracker…"; continue; }
-      if (!entry.id) { host.textContent = "Live Action is not available for this match."; continue; }
+      if (!entry.id) { host.textContent = "Live tracker not resolved yet (coverage or lookup unavailable)."; continue; }
       // Keep the iframe in the panel's light DOM, outside the replaced shadow
       // content, so ordinary score updates do not reload the live animation.
       let record = frames.get(scope);
@@ -5095,7 +5124,7 @@ class FootballHubPanel extends HTMLElement {
           ${clubScorers.length ? `<article class="page-card"><h2>Club top scorers</h2>${this._playerRows(clubScorers, "goals")}</article>` : ""}
           ${clubAssists.length ? `<article class="page-card"><h2>Club top assists</h2>${this._playerRows(clubAssists, "assists")}</article>` : ""}
         ` : ""}
-        ${squad.length ? `<section class="section club-flow-wide"><div class="section-title-row"><div><span class="eyebrow">FIRST TEAM</span><h3>Current squad</h3></div><span>${squad.length} players</span></div>${squad.some((player) => !player.photo) ? `<p class="notice" style="font-size:12px; margin:0 0 12px;">Player photographs are retrieved in the background, with up to 12 lookups per minute. Missing photographs will update automatically as they become available.</p>` : ""}<div class="squad-grid">${squad.map((player) => `<article class="page-card squad-player">${this._logo(player.photo, player.name, "54")}<div><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape([player.number ? `#${player.number}` : "", player.position, player.nationality].filter(Boolean).join(" · "))}</small><small>${this._escape([player.age ? `Age ${player.age}` : "", player.height ? (() => { const raw = String(player.height).trim(); const m = raw.match(/^(\d+(?:[.,]\d+)?)\s*m\b/i); if (m) return Math.round(Number(m[1].replace(",", ".")) * 100) + " cm"; const cm = raw.match(/^(\d+(?:[.,]\d+)?)\s*(?:cm\b|$)/i); if (cm) { const n = Number(cm[1].replace(",", ".")); return Math.round(n < 3 ? n * 100 : n) + " cm"; } return raw; })() : "", money(player.transfer_value)].filter(Boolean).join(" · "))}</small>${player.injured ? `<em>Injured${player.expected_return ? ` · ${this._escape(player.expected_return)}` : ""}</em>` : ""}</div></article>`).join("")}</div></section>` : ""}
+        ${squad.length ? `<section class="section club-flow-wide"><div class="section-title-row"><div><span class="eyebrow">FIRST TEAM</span><h3>Current squad</h3></div><span>${squad.length} players${squadRecord.roster_source === "LS" ? " · LS" : ""}</span></div>${squadRecord.roster_stale ? `<p class="notice">Showing the last confirmed LS squad; refresh pending.</p>` : ""}${squad.some((player) => !player.photo) ? `<p class="notice" style="font-size:12px; margin:0 0 12px;">Some player photographs are not yet available in either database.</p>` : ""}<div class="squad-grid">${squad.map((player) => `<article class="page-card squad-player"><span style="position:relative;display:inline-flex;flex-shrink:0">${this._logo(player.photo, player.name, "54")}${player.photo && ["DB1","DB2","LS"].includes(player.photo_source) ? `<span title="${player.photo_source === "DB1" ? "Original verified database" : player.photo_source === "DB2" ? "New database" : "LS"}" style="position:absolute;right:-3px;bottom:-3px;background:#102438;color:#fff;border:1px solid #45617b;border-radius:4px;padding:1px 3px;font-size:9px;font-weight:700;line-height:12px">${player.photo_source}</span>` : ""}</span><div><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape([player.number ? `#${player.number}` : "", player.position, player.nationality].filter(Boolean).join(" · "))}</small><small>${this._escape([player.age ? `Age ${player.age}` : "", player.height ? (() => { const raw = String(player.height).trim(); const m = raw.match(/^(\d+(?:[.,]\d+)?)\s*m\b/i); if (m) return Math.round(Number(m[1].replace(",", ".")) * 100) + " cm"; const cm = raw.match(/^(\d+(?:[.,]\d+)?)\s*(?:cm\b|$)/i); if (cm) { const n = Number(cm[1].replace(",", ".")); return Math.round(n < 3 ? n * 100 : n) + " cm"; } return raw; })() : "", money(player.transfer_value)].filter(Boolean).join(" · "))}</small>${player.injured ? `<em>Injured${player.expected_return ? ` · ${this._escape(player.expected_return)}` : ""}</em>` : ""}</div></article>`).join("")}</div></section>` : ""}
           <article class="page-card ${injuries.length || sidelined.length ? "" : "no-data"}"><span class="eyebrow">AVAILABILITY</span><h2>Injuries & suspensions</h2><div class="player-list">${injuries.length ? injuries.map((item) => `<div class="player-row">${this._logo(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(item.reason || item.type || "Unavailable")}</small></span><strong>${this._escape(item.date || item.fixture?.date?.slice?.(0, 10) || "")}</strong></div>`).join("") : ""}${sidelined.length ? `<p class="notice">${sidelined.length} additional historical sidelined records available.</p>` : ""}</div></article>
           <article class="page-card ${transfers.length ? "" : "no-data"}"><span class="eyebrow">TRANSFER CENTRE</span><h2>Recent transfers</h2><div class="player-list">${transfers.slice(0, 10).map((item) => { const fee = item.fee_display || money(item.fee_value) || item.fee || (item.on_loan ? "On loan" : item.type) || "Fee undisclosed"; return `<div class="transfer-row">${this._logo(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(`${item.teams?.out?.name || "Unknown"} → ${item.teams?.in?.name || "Unknown"}`)}</small></span><span class="transfer-meta"><strong class="transfer-fee">${this._escape(fee)}</strong><time>${this._escape(String(item.date || "").slice(0, 10))}</time></span></div>`; }).join("")}</div></article>
 

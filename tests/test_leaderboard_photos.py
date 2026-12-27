@@ -1,8 +1,9 @@
-"""Verify leaderboard photo reuse with the actual cache methods, no HA required."""
+"""Verify shared DB1/DB2 portrait reuse without per-player discovery calls."""
 import ast
 import json
 from pathlib import Path
 import re
+import runpy
 import unicodedata
 import unittest
 
@@ -14,7 +15,7 @@ api_class = next(node for node in tree.body if isinstance(node, ast.ClassDef) an
 methods = {"_photo_normalize", "_photo_key", "_fill_photos", "fill_leaderboard_photos", "fill_match_photos"}
 api_class.bases = []
 api_class.body = [node for node in api_class.body if getattr(node, "name", None) in methods]
-namespace = {"json": json, "re": re, "unicodedata": unicodedata}
+namespace = {**runpy.run_path(str(api_path.with_name("squad_identity.py"))), "json": json, "re": re, "unicodedata": unicodedata}
 exec(compile(ast.Module(body=[api_class], type_ignores=[]), str(api_path), "exec"), namespace)
 FootballHubAPI = namespace["FootballHubAPI"]
 
@@ -29,6 +30,8 @@ class LeaderboardPhotoTests(unittest.IsolatedAsyncioTestCase):
         self.api = FootballHubAPI()
         self.api._photo_cache = {}
         self.api._shared_players = {}
+        self.api._shared_alternate_photos = {}
+        self.api._v2_team_cache = {}
         self.api._photo_profiles = {}
         self.api._photo_queue = {}
         self.saved = 0
@@ -50,20 +53,23 @@ class LeaderboardPhotoTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(rows[0]["player"]["photo"], "https://example.com/portrait.png")
         self.assertFalse(self.api._photo_queue)
 
-    async def test_same_player_one_queue_and_rich_squad_metadata(self):
+    async def test_same_player_reuses_verified_team_portrait_and_rich_metadata(self):
         squad = {"id": "ls:42303", "name": "Aaron Collins", "nationality": "Wales", "number": 10}
+        picture = "https://example.com/verified.png"
+        self.api._v2_team_cache["club"] = (9999999999, {"players": [
+            {"ls_id": "42303", "verified": 1, "photo_url": picture},
+            {"ls_id": "42304", "verified": 0, "photo_url": "https://example.com/unverified.png"},
+        ]})
         await self.api._fill_photos([squad], "MK Dons", priority=2)
-        leaders = {"top_scorers": [row()], "top_assists": [row()]}
+        leaders = {"top_scorers": [row()], "top_assists": [row()], "unverified": [row("ls:42304")]}
         await self.api.fill_leaderboard_photos(leaders)
-        self.assertEqual(len(self.api._photo_queue), 1)
-        key = self.api._photo_key(squad, "MK Dons")
-        self.assertEqual(self.api._photo_queue[key]["nationality"], "Wales")
-        self.assertEqual(self.api._photo_queue[key]["number"], 10)
-        self.api._photo_cache[key] = (0, "https://example.com/cached.png", 0)
-        self.api._photo_profiles[key] = {"secondary_player_id": "123"}
-        await self.api.fill_leaderboard_photos(leaders)
-        self.assertEqual(leaders["top_scorers"][0]["player"]["photo"], "https://example.com/cached.png")
-        self.assertEqual(leaders["top_assists"][0]["player"]["photo"], "https://example.com/cached.png")
+        self.assertEqual(squad["nationality"], "Wales")
+        self.assertEqual(squad["number"], 10)
+        for key in ("top_scorers", "top_assists"):
+            self.assertEqual(leaders[key][0]["player"]["photo"], picture)
+            self.assertEqual(leaders[key][0]["player"]["photo_source"], "DB2")
+        self.assertIsNone(leaders["unverified"][0]["player"]["photo"])
+        self.assertFalse(self.api._photo_queue)
 
     async def test_match_lineups_and_verified_events_reuse_same_id(self):
         picture = "https://example.com/portrait.png"
@@ -82,16 +88,17 @@ class LeaderboardPhotoTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(unverified["photo"])
         self.assertFalse(self.api._photo_queue)
 
-    async def test_fm_players_and_active_club_priority_preserved(self):
+    async def test_legacy_players_preserved_and_missing_portraits_do_not_queue(self):
         squad = {"id": "ls:42303", "name": "Aaron Collins", "nationality": "Wales"}
         await self.api._fill_photos([squad], "MK Dons", priority=0)
         legacy = row("123")
         legacy["player"]["photo"] = "https://example.com/fm.png"
         await self.api.fill_leaderboard_photos({"top_scorers": [row(), legacy]})
-        self.assertEqual(len(self.api._photo_queue), 1)
-        self.assertEqual(next(iter(self.api._photo_queue.values()))["priority"], 0)
+        self.assertFalse(self.api._photo_queue)
+        self.assertIsNone(squad.get("photo"))
         self.assertEqual(legacy["player"]["photo"], "https://example.com/fm.png")
 
 
 if __name__ == "__main__":
     unittest.main()
+
