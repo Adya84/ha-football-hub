@@ -143,7 +143,7 @@ class FootballHubAPI(FMProvider):
         self._shared_store = Store(hass, 1, 'football_hub.shared_players')
         self._photo_hass = hass
         self._photo_store = Store(hass, 1, 'football_hub.player_photos')
-        self._v2_store = Store(hass, 1, "football_hub.v2_teams")
+        self._v2_store = Store(hass, 1, "football_hub.v22_teams")
         self._v2_team_cache = {}
         self._v2_team_lock = asyncio.Lock()
         self._v2_loaded = False
@@ -815,7 +815,7 @@ class FootballHubAPI(FMProvider):
                     data = await response.json() if response.status == 200 else None
                 if not isinstance(data, dict):
                     data = None
-                complete = data and not data.get("refresh_required", True)
+                complete = data and data.get("source") == "sportscore" and not data.get("refresh_required", True)
                 self._v2_team_cache[raw_id] = (time.time() + (43200 if complete else 60), data)
                 if complete:
                     self._v2_store.async_delay_save(lambda: {k: v for k, v in self._v2_team_cache.items() if v[0] > time.time() and v[1] and not v[1].get("refresh_required", True)}, 5)
@@ -852,7 +852,7 @@ class FootballHubAPI(FMProvider):
             return [{"team": {"id": team_id, "name": team.get("name"), "logo": None}, "players": players}] if players else None
         shared = await self._v2_team(team_id)
         if shared and shared.get("source") == "sportscore":
-            if shared.get("refresh_required"):
+            if shared.get("refresh_required") or not any(p.get("photo_url") for p in shared.get("players") or []):
                 await self._v2_submit_team(team_id, (shared.get("team") or {}).get("name"))
                 shared = await self._v2_team(team_id) or shared
             direct = provider_squad(shared)
