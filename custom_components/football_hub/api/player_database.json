@@ -43372,6 +43372,20 @@
       "full_name": "Adam Matthews",
       "nationality": "Wales",
       "date_of_birth": "1992-01-13"
+    },
+    "ls:24145": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zx9gc41560957786.jpg",
+      "secondary_player_id": "34157516",
+      "full_name": "Rory Gaffney",
+      "nationality": "Ireland",
+      "date_of_birth": "1989-10-23"
+    },
+    "ls:35948": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2g6vgo1549470948.jpg",
+      "secondary_player_id": "34165520",
+      "full_name": "Jake Mulraney",
+      "nationality": "Ireland",
+      "date_of_birth": "1996-04-05"
     }
   }
 }
