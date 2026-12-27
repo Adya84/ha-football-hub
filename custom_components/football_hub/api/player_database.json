@@ -47228,6 +47228,14 @@
         "full_name": "Sefa Akgun",
         "nationality": "Türkiye"
       }
+    },
+    "ls:52723": {
+      "transfermarkt": {
+        "source_player_id": "271966",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/271966-1698422415.JPG",
+        "full_name": "Mbaye Diagne",
+        "nationality": "Senegal"
+      }
     }
   }
 }
