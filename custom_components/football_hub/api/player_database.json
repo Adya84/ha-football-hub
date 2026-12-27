@@ -43092,6 +43092,41 @@
       "full_name": "Theocharis Tsingaras",
       "nationality": "Greece",
       "date_of_birth": "2000-08-20"
+    },
+    "ls:39500": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/86ox7c1674561145.jpg",
+      "secondary_player_id": "34200361",
+      "full_name": "Juan José Perea",
+      "nationality": "Colombia",
+      "date_of_birth": "2000-02-23"
+    },
+    "ls:25558": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0jeegq1578089317.jpg",
+      "secondary_player_id": "34155164",
+      "full_name": "Steven Zuber",
+      "nationality": "Switzerland",
+      "date_of_birth": "1991-08-17"
+    },
+    "ls:18661": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/q20jbn1532078673.jpg",
+      "secondary_player_id": "34146469",
+      "full_name": "Dani Garcia",
+      "nationality": "Spain",
+      "date_of_birth": "1990-05-24"
+    },
+    "ls:3361": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2mh49c1623674010.jpg",
+      "secondary_player_id": "34175624",
+      "full_name": "Jere Uronen",
+      "nationality": "Finland",
+      "date_of_birth": "1994-07-13"
+    },
+    "ls:15": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6a334bb437477779af90d43c4f8fa568.jpg",
+      "secondary_player_id": "34194246",
+      "full_name": "Seny Dieng",
+      "nationality": "Senegal",
+      "date_of_birth": "1994-11-23"
     }
   }
 }
