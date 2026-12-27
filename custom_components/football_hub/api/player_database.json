@@ -46529,6 +46529,30 @@
         "full_name": "German Parreno Boix",
         "nationality": "Spain"
       }
+    },
+    "ls:89800": {
+      "transfermarkt": {
+        "source_player_id": "636385",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/636385-1742553017.jpg",
+        "full_name": "Yeremay Hernandez Cubas",
+        "nationality": "Spain"
+      }
+    },
+    "ls:9154": {
+      "transfermarkt": {
+        "source_player_id": "741256",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/741256-1733934484.jpg",
+        "full_name": "David Mella Boullon",
+        "nationality": "Spain"
+      }
+    },
+    "ls:54172": {
+      "transfermarkt": {
+        "source_player_id": "400104",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/400104-1694422710.jpg",
+        "full_name": "Miguel Loureiro Ameijenda",
+        "nationality": "Spain"
+      }
     }
   }
 }
