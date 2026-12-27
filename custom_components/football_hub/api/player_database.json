@@ -42476,6 +42476,48 @@
       "full_name": "Imanol Alguacil",
       "nationality": "Spain",
       "date_of_birth": "1971-07-04"
+    },
+    "ls:9333": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/slee8j1622647830.jpg",
+      "secondary_player_id": "34175996",
+      "full_name": "Marcus Pedersen",
+      "nationality": "Norway",
+      "date_of_birth": "2000-07-16"
+    },
+    "ls:9871": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0ea5122add0e15fa87c7f7a5a55068f4.jpg",
+      "secondary_player_id": "34172962",
+      "full_name": "Nair Tiknizyan",
+      "nationality": "Armenia",
+      "date_of_birth": "1999-05-12"
+    },
+    "ls:27739": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/9cd7a328fc1a7dc41332e4783c304d7d.jpg",
+      "secondary_player_id": "34218044",
+      "full_name": "Marius Mouandilmadji",
+      "nationality": "Chad",
+      "date_of_birth": "1998-01-22"
+    },
+    "ls:21112": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/1pyf9n1679050029.jpg",
+      "secondary_player_id": "34196517",
+      "full_name": "David Carmo",
+      "nationality": "Angola",
+      "date_of_birth": "1999-07-19"
+    },
+    "ls:21959": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/alikbk1622021520.jpg",
+      "secondary_player_id": "34157079",
+      "full_name": "Domagoj Vida",
+      "nationality": "Croatia",
+      "date_of_birth": "1989-04-29"
+    },
+    "ls:79854": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fcb2e5661a59ed481447a924caab74cd.jpg",
+      "secondary_player_id": "34230037",
+      "full_name": "Hakim Sahabo",
+      "nationality": "Belgium",
+      "date_of_birth": "2005-06-16"
     }
   }
 }
