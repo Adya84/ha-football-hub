@@ -44394,6 +44394,62 @@
       "full_name": "Mikel Jauregizar",
       "nationality": "Spain",
       "date_of_birth": "2003-11-13"
+    },
+    "ls:18664": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ranylg1723532557.jpg",
+      "secondary_player_id": "34164381",
+      "full_name": "Álex Berenguer",
+      "nationality": "Spain",
+      "date_of_birth": "1995-07-04"
+    },
+    "ls:18688": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/de5ff60c964af53ee3b87d4f31ede46a.jpg",
+      "secondary_player_id": "34175299",
+      "full_name": "Iñigo Ruiz de Galarreta",
+      "nationality": "Spain",
+      "date_of_birth": "1993-08-06"
+    },
+    "ls:3244": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5e4da830a957be3d49306d6fb2477a74.jpg",
+      "secondary_player_id": "34149296",
+      "full_name": "Aymeric Laporte",
+      "nationality": "Spain",
+      "date_of_birth": "1994-05-27"
+    },
+    "ls:18666": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4e85a7219515cd7d34f50d59ef0c94cb.jpg",
+      "secondary_player_id": "34149326",
+      "full_name": "Iñaki Williams",
+      "nationality": "Ghana",
+      "date_of_birth": "1994-06-15"
+    },
+    "ls:18670": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/983ca387c397457f545131eab004050f.jpg",
+      "secondary_player_id": "34161369",
+      "full_name": "Yeray Álvarez",
+      "nationality": "Spain",
+      "date_of_birth": "1995-01-24"
+    },
+    "ls:18668": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7e9f583562b98fa20e59472a0603a1f2.jpg",
+      "secondary_player_id": "34169616",
+      "full_name": "Unai Simón",
+      "nationality": "Spain",
+      "date_of_birth": "1997-06-11"
+    },
+    "ls:36892": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8dh8xp1678567565.jpg",
+      "secondary_player_id": "34169621",
+      "full_name": "Gorka Guruzeta",
+      "nationality": "Spain",
+      "date_of_birth": "1996-09-12"
+    },
+    "ls:18656": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/8fdccd0b2dc492f765275a5278242cc0.jpg",
+      "secondary_player_id": "34149699",
+      "full_name": "Yuri Berchiche",
+      "nationality": "Spain",
+      "date_of_birth": "1990-02-10"
     }
   }
 }
