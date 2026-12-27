@@ -47772,6 +47772,54 @@
         "full_name": "Luis Zamudio",
         "nationality": "United States  Mexico"
       }
+    },
+    "ls:13511": {
+      "transfermarkt": {
+        "source_player_id": "430863",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/430863-1679145558.jpg",
+        "full_name": "Jeremy Kelly",
+        "nationality": "United States"
+      }
+    },
+    "ls:62066": {
+      "transfermarkt": {
+        "source_player_id": "1088716",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1088716-1713106441.jpg",
+        "full_name": "Joey Akpunonu",
+        "nationality": "United States"
+      }
+    },
+    "ls:79411": {
+      "transfermarkt": {
+        "source_player_id": "443384",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/443384-1713564642.jpg",
+        "full_name": "Douglas Martinez",
+        "nationality": "Honduras"
+      }
+    },
+    "ls:13509": {
+      "transfermarkt": {
+        "source_player_id": "504146",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/504146-1709401918.jpg",
+        "full_name": "Sebastian Anderson",
+        "nationality": "United States  Hungary"
+      }
+    },
+    "ls:24909": {
+      "transfermarkt": {
+        "source_player_id": "984016",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/984016-1657542478.JPG",
+        "full_name": "Samuel Careaga",
+        "nationality": "Argentina"
+      }
+    },
+    "ls:61463": {
+      "transfermarkt": {
+        "source_player_id": "580812",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/580812-1713107153.jpg",
+        "full_name": "Michee Ngalina",
+        "nationality": "DR Congo"
+      }
     }
   }
 }
