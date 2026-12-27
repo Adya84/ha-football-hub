@@ -3922,6 +3922,35 @@ class FootballHubPanel extends HTMLElement {
   }
 
   async _lookupLiveAction(fixture) {
+    // Discover exact IDs from the documented live catalogue before slug fallback.
+    const aliases = (name) => name.replace(/^(racing|krc|kvsk|fc|afc|sc)-/, "").replace(/-(fc|afc|sc|sk)$/, "");
+    const same = (a, b) => a === b || aliases(a) === aliases(b);
+    const valid = (m) => m && typeof m.id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(m.id) &&
+      same(fixture.normalize(m.home), fixture.home) && same(fixture.normalize(m.away), fixture.away) &&
+      Math.abs(Date.parse(m.time) - fixture.kickoff) <= 5 * 60 * 1000;
+    const get = async (url) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch(url, {signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer", redirect: "error"});
+        return response.ok ? await response.json() : null;
+      } finally { clearTimeout(timer); }
+    };
+    try {
+      const now = Date.now();
+      if (!this._liveActionCatalogue || now - this._liveActionCatalogue.checked >= 60000) {
+        this._liveActionCatalogue = {checked: now, promise: get("https://sportscore.com/api/v1/football/live/").catch(() => null)};
+      }
+      const data = await this._liveActionCatalogue.promise;
+      const candidates = (Array.isArray(data?.matches) ? data.matches : []).filter(valid);
+      if (candidates.length === 1) {
+        const detail = await get("https://sportscore.com/api/widget/match/?sport=football&id=" + encodeURIComponent(candidates[0].id));
+        const m = detail?.match;
+        if (detail?.sport === "football" && valid(m) && m.id === candidates[0].id &&
+            m.coverage_mlive === true && m.status === "live" &&
+            (detail.tracker == null || (detail.tracker.sport === "football" && detail.tracker.id === m.id))) return m.id;
+      }
+    } catch (_) { /* Preserve existing slug fallback. */ }
     // Resolve a public match first; never embed a guessed match or a URL from the feed.
     for (const slug of [fixture.home + "-vs-" + fixture.away, fixture.away + "-vs-" + fixture.home]) {
       const query = new URLSearchParams({sport: "football", slug});
@@ -3977,7 +4006,7 @@ class FootballHubPanel extends HTMLElement {
         });
       }
       if (entry.pending) { host.textContent = "Finding live tracker…"; continue; }
-      if (!entry.id) { host.textContent = "Live Action is not available for this match."; continue; }
+      if (!entry.id) { host.textContent = "Live tracker not resolved yet (coverage or lookup unavailable)."; continue; }
       // Keep the iframe in the panel's light DOM, outside the replaced shadow
       // content, so ordinary score updates do not reload the live animation.
       let record = frames.get(scope);
