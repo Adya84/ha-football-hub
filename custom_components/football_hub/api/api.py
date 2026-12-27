@@ -835,7 +835,29 @@ class FootballHubAPI(FMProvider):
     async def get_squad(self, team_id, photo_priority=0):
         if not str(team_id).startswith("ls:"):
             return await super().get_squad(team_id)
+        def provider_squad(data):
+            if not data or data.get("source") != "sportscore":
+                return None
+            team = data.get("team") or {}
+            if str(team.get("ls_id")) != str(team_id).removeprefix("ls:"):
+                return None
+            players = []
+            for p in data.get("players") or []:
+                if not p.get("sportscore_id") or not p.get("name"):
+                    continue
+                players.append({"id": "sportscore:" + str(p["sportscore_id"]), "name": p["name"],
+                                "number": p.get("shirt_number"), "position": p.get("position"),
+                                "nationality": p.get("nationality"), "photo": p.get("photo_url"),
+                                "height": p.get("height_cm"), "date_of_birth": p.get("date_of_birth")})
+            return [{"team": {"id": team_id, "name": team.get("name"), "logo": None}, "players": players}] if players else None
         shared = await self._v2_team(team_id)
+        if shared and shared.get("source") == "sportscore":
+            if shared.get("refresh_required"):
+                await self._v2_submit_team(team_id, (shared.get("team") or {}).get("name"))
+                shared = await self._v2_team(team_id) or shared
+            direct = provider_squad(shared)
+            if direct:
+                return direct
         try:
             raw = await self.ls.squad(str(team_id).split(":", 1)[1])
         except LSError:
@@ -859,7 +881,10 @@ class FootballHubAPI(FMProvider):
             return []
         await self._v2_submit_team(team_id, raw.get("Nm"))
         shared = await self._v2_team(team_id) or shared or {}
-        # Merge only this team's verified records; never replace the LS roster.
+        direct = provider_squad(shared)
+        if direct:
+            return direct
+        # Legacy fallback.
         records = {}
         if str((shared.get("team") or {}).get("ls_id", "")).removeprefix("ls:") == str(team_id).removeprefix("ls:"):
             for record in shared.get("players") or []:
@@ -1212,8 +1237,8 @@ class FootballHubAPI(FMProvider):
         if shared:
             team = shared.get("team") or {}
             manager = shared.get("manager") or {}
-            if str(team.get("ls_id")) == str(team_id).split(":", 1)[1] and isinstance(manager, dict) and manager.get("ls_id") and manager.get("name") and manager.get("verified") == 1:
-                return [{**self._v2_profile(manager), "career": []}]
+            if str(team.get("ls_id")) == str(team_id).split(":", 1)[1] and isinstance(manager, dict) and (manager.get("ls_id") or manager.get("sportscore_id")) and manager.get("name") and manager.get("verified") == 1:
+                return [{**self._v2_profile(manager), "id": "sportscore:" + str(manager["sportscore_id"]) if manager.get("sportscore_id") else "ls:" + str(manager.get("ls_id")), "career": []}]
         from .ls_mapping import competition_fixtures
         def coaches(items):
             output = []
