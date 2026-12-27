@@ -47292,6 +47292,22 @@
         "full_name": "Mbaye Diagne",
         "nationality": "Senegal"
       }
+    },
+    "ls:39594": {
+      "transfermarkt": {
+        "source_player_id": "353863",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/353863-1691937268.png",
+        "full_name": "Arda Hilmi Sengul",
+        "nationality": "TÃ¼rkiye"
+      }
+    },
+    "ls:22346": {
+      "transfermarkt": {
+        "source_player_id": "573981",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/573981-1728055980.jpg",
+        "full_name": "Cemali Sertel",
+        "nationality": "Türkiye"
+      }
     }
   }
 }
