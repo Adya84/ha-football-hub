@@ -49090,6 +49090,22 @@
         "full_name": "Daan Heymans",
         "nationality": null
       }
+    },
+    "ls:40245": {
+      "transfermarkt": {
+        "source_player_id": "637652",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/637652-1646130193.jpg",
+        "full_name": "Will Meyer",
+        "nationality": "United States"
+      }
+    },
+    "ls:41485": {
+      "transfermarkt": {
+        "source_player_id": "354752",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/354752-1712906066.jpg",
+        "full_name": "Zachary Herivaux",
+        "nationality": "Haiti  United States"
+      }
     }
   }
 }
