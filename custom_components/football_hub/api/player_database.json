@@ -43351,6 +43351,27 @@
       "full_name": "Connor Barratt",
       "nationality": "England",
       "date_of_birth": "2004-04-05"
+    },
+    "ls:72": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/hb7yms1633015968.jpg",
+      "secondary_player_id": "34157356",
+      "full_name": "Jimmy Keohane",
+      "nationality": "Ireland",
+      "date_of_birth": "1991-01-22"
+    },
+    "ls:1682": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/2x8a6c1508439921.jpg",
+      "secondary_player_id": "34145476",
+      "full_name": "Enda Stevens",
+      "nationality": "Ireland",
+      "date_of_birth": "1990-07-09"
+    },
+    "ls:32253": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/tj6t6v1506348766.jpg",
+      "secondary_player_id": "34147018",
+      "full_name": "Adam Matthews",
+      "nationality": "Wales",
+      "date_of_birth": "1992-01-13"
     }
   }
 }
