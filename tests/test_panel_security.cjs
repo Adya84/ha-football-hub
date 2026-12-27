@@ -104,3 +104,32 @@ test("football category preferences serialize only fixed football labels", () =>
   panel._saveSharedPreferences();
   assert.deepEqual(shared.hiddenGenders, ["Women's"]);
 });
+
+test("photo fallback retries once, then preserves the existing placeholder", () => {
+  const { proto } = loadPanel();
+  const primary = "https://img.a.transfermarkt.technology/portrait/header/s_1.jpg";
+  const backup = "https://r2.thesportsdb.com/images/media/player/thumb/abcdef.jpg";
+  const api = "https://media.api-sports.io/football/players/123.png";
+  function image(next, logo = true) {
+    return {
+      src: primary, next, style: {}, removed: false,
+      getAttribute: () => next,
+      removeAttribute() { next = null; },
+      classList: { contains: () => logo },
+      addEventListener(_, callback) { this.fail = callback; },
+      remove() { this.removed = true; },
+    };
+  }
+  const legacy = image(backup), alternate = image(api), invalid = image("javascript:alert(1)"), hidden = image(backup, false), plain = image(null);
+  proto._bindPhotoFallbacks({querySelectorAll: () => [legacy, alternate, invalid, hidden, plain]});
+  assert.equal(legacy.src, primary);
+  assert.equal(legacy.removed, false);
+  legacy.fail(); assert.equal(legacy.src, backup); assert.equal(legacy.removed, false);
+  legacy.fail(); assert.equal(legacy.removed, true);
+  alternate.fail(); assert.equal(alternate.src, api);
+  invalid.fail(); assert.equal(invalid.src, primary); assert.equal(invalid.removed, true);
+  hidden.fail(); assert.equal(hidden.src, backup);
+  hidden.fail(); assert.equal(hidden.style.display, "none");
+  plain.fail(); assert.equal(plain.removed, true);
+  assert.match(proto._logo(primary, "Example", "54", backup), /data-photo-backup="https:\/\/r2\.thesportsdb\.com/);
+});

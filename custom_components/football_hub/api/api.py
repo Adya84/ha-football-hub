@@ -131,6 +131,7 @@ class FootballHubAPI(FMProvider):
         self._photo_teams = {}
         self._photo_profiles = {}
         self._shared_players = {}
+        self._shared_alternate_photos = {}
         self._upload_next = 0.0
         self._uploaded_players = set()
         self._upload_store = Store(hass, 1, 'football_hub.player_uploads')
@@ -198,6 +199,7 @@ class FootballHubAPI(FMProvider):
                 shared = json.loads(raw)
                 if shared.get('schema_version') == 1 and isinstance(shared.get('players'), dict):
                     self._shared_players = shared['players']
+                    self._shared_alternate_photos = self._valid_alternate_photos(shared.get('alternate_photos', {}))
                 _LOGGER.debug('Shared player database loaded: %s records', len(self._shared_players))
             except Exception as err:
                 _LOGGER.debug('Shared player database unavailable: %s', type(err).__name__)
@@ -205,6 +207,7 @@ class FootballHubAPI(FMProvider):
                 offline = await self._shared_store.async_load()
                 if isinstance(offline, dict) and offline.get('schema_version') == 1 and isinstance(offline.get('players'), dict):
                     self._shared_players.update(offline['players'])
+                    self._shared_alternate_photos.update(self._valid_alternate_photos(offline.get('alternate_photos', {})))
             except Exception as err:
                 _LOGGER.debug('Shared offline cache unavailable: %s', type(err).__name__)
             try:
@@ -244,7 +247,8 @@ class FootballHubAPI(FMProvider):
             if len(records) != len(data['players']):
                 raise ValueError('Invalid shared player records')
             self._shared_players = records
-            await self._shared_store.async_save({'schema_version': 1, 'players': records})
+            self._shared_alternate_photos = self._valid_alternate_photos(data.get('alternate_photos', {}))
+            await self._shared_store.async_save({'schema_version': 1, 'players': records, 'alternate_photos': self._shared_alternate_photos})
             self._shared_next = now + 43200
             self._shared_on_demand_next = now + 300
             _LOGGER.debug('Shared player database synced: %s records', len(records))
@@ -312,6 +316,36 @@ class FootballHubAPI(FMProvider):
     def _save_photos(self):
         self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 11, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
+    @staticmethod
+    def _is_legacy_portrait(url):
+        return isinstance(url, str) and bool(re.fullmatch(
+            r'https://r2[.]thesportsdb[.]com/images/media/player/(thumb|cutout)/[a-zA-Z0-9_-]+[.](png|jpg|jpeg|webp)', url))
+
+    @staticmethod
+    def _valid_alternate_photos(raw):
+        if not isinstance(raw, dict):
+            return {}
+        valid = {}
+        for pid, sources in raw.items():
+            if not re.fullmatch(r'ls:[0-9]{1,12}', str(pid)) or not isinstance(sources, dict):
+                continue
+            for source, record in sources.items():
+                if not isinstance(record, dict):
+                    continue
+                url = record.get('photo')
+                sid = record.get('source_player_id')
+                if not isinstance(url, str) or not isinstance(sid, str) or not re.fullmatch(r'[0-9]{1,12}', sid):
+                    continue
+                if source == 'transfermarkt':
+                    ok = bool(re.fullmatch(r'https://img\.a\.transfermarkt\.technology/portrait/(?:header|big|medium|small)/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp)(?:\?lm=[0-9]+)?', url, re.I)) and not re.search('default|placeholder', url, re.I)
+                elif source == 'api_football':
+                    ok = url == f'https://media.api-sports.io/football/players/{sid}.png'
+                else:
+                    ok = False
+                if ok:
+                    valid.setdefault(pid, {})[source] = record
+        return valid
+
     async def _fill_photos(self, players, club=None, priority=0):
         await self._load_photos()
         changed = False
@@ -342,11 +376,27 @@ class FootballHubAPI(FMProvider):
                 for field in ('nationality', 'full_name', 'date_of_birth', 'height', 'weight', 'biography', 'secondary_player_id'):
                     if not player.get(field) and profile.get(field):
                         player[field] = profile[field]
-            if player.get('photo') and key in self._photo_profiles:
+            # Display alternates independently of the legacy lookup/cache.
+            alternates = self._shared_alternate_photos.get(str(player.get('id')), {})
+            primary = alternates.get('transfermarkt', {}).get('photo')
+            api_photo = alternates.get('api_football', {}).get('photo')
+            legacy_photo = player.get('photo')
+            previous_backup = player.pop('photo_backup', None)
+            # A reused player dict can already contain an alternate from an earlier fill.
+            if isinstance(legacy_photo, str) and legacy_photo.startswith((
+                    'https://img.a.transfermarkt.technology/portrait/',
+                    'https://media.api-sports.io/football/players/')):
+                legacy_photo = previous_backup if self._is_legacy_portrait(previous_backup) else None
+            player['photo'] = primary or legacy_photo or api_photo
+            if primary:
+                backup = legacy_photo if self._is_legacy_portrait(legacy_photo) else api_photo
+                if backup and backup != primary:
+                    player['photo_backup'] = backup
+            if legacy_photo and key in self._photo_profiles:
                 if self._photo_queue.pop(key, None) is not None:
                     changed = True
                 continue
-            if priority == 0 and club and str(player.get('id', '')).startswith('ls:') and not player.get('photo'):
+            if priority == 0 and club and str(player.get('id', '')).startswith('ls:') and not legacy_photo and not player.get('photo'):
                 self._shared_requested = True
             old = self._photo_queue.get(key)
             record = {'name': player['name'], 'nationality': player.get('nationality'), 'club': club, 'priority': priority, 'full_name': player.get('photo_full_name'), 'number': player.get('number'), 'dob': player.get('date_of_birth')}

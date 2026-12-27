@@ -3780,13 +3780,13 @@ class FootballHubPanel extends HTMLElement {
     }
   }
 
-  _logo(url, name, size = "56") {
+  _logo(url, name, size = "56", backup = "") {
     const initials = this._escape((name || "?").slice(0, 2).toUpperCase());
     if (!url) {
       return `<div class="logo-placeholder" style="width:${size}px;height:${size}px">${initials}</div>`;
     }
 
-    return `<div class="logo-placeholder image-fallback" style="width:${size}px;height:${size}px">${initials}<img class="team-logo" style="width:${size}px;height:${size}px" src="${this._escape(url)}" alt="${this._escape(name || "Team")}" loading="lazy"></div>`;
+    return `<div class="logo-placeholder image-fallback" style="width:${size}px;height:${size}px">${initials}<img class="team-logo" style="width:${size}px;height:${size}px" src="${this._escape(url)}" data-photo-backup="${this._escape(backup)}" alt="${this._escape(name || "Team")}" loading="lazy"></div>`;
   }
 
   _score(value) {
@@ -4174,7 +4174,7 @@ class FootballHubPanel extends HTMLElement {
 
         <article class="stat-card mock-scorer">
           <div class="card-heading"><span><ha-icon icon="mdi:soccer"></ha-icon> Top scorer</span></div>
-          <div class="top-scorer-compact">${this._logo(topScorerPlayer.photo, topScorerPlayer.name, "64")}<span><strong>${this._escape(topScorerPlayer.name || "Not available")}</strong><small>${this._escape(topScorerTeam)}</small><b>${this._escape(topScorerGoals)} goals</b></span></div>
+          <div class="top-scorer-compact">${this._logo(topScorerPlayer.photo, topScorerPlayer.name, "64", topScorerPlayer.photo_backup)}<span><strong>${this._escape(topScorerPlayer.name || "Not available")}</strong><small>${this._escape(topScorerTeam)}</small><b>${this._escape(topScorerGoals)} goals</b></span></div>
           <button class="text-button" data-tab="players">View all players</button>
         </article>
 
@@ -4234,7 +4234,7 @@ class FootballHubPanel extends HTMLElement {
       return `<div class="event-row">
         <span class="event-minute">${this._escape(elapsed)}${this._escape(extra)}'</span>
         <span class="event-icon">${icon}</span>
-        <div class="event-player">${event.player?.photo ? this._logo(event.player.photo, player, "28") : ""}<span class="event-copy"><strong>${this._escape(title)}</strong><small>${this._escape(subtitle)}${eventText(event.assist) ? ` · Assist: ${this._escape(eventText(event.assist))}` : ""}</small></span></div>
+        <div class="event-player">${event.player?.photo ? this._logo(event.player.photo, player, "28", event.player.photo_backup) : ""}<span class="event-copy"><strong>${this._escape(title)}</strong><small>${this._escape(subtitle)}${eventText(event.assist) ? ` · Assist: ${this._escape(eventText(event.assist))}` : ""}</small></span></div>
       </div>`;
     }).join("")}</div>`;
   }
@@ -4307,9 +4307,9 @@ class FootballHubPanel extends HTMLElement {
         <div class="team-sheet-head">${this._logo(lineupLogo, lineupTeam, "38")}<span><strong>${this._escape(lineupTeam)}</strong><small>${this._escape(lineup.formation || "Formation TBC")}</small></span></div>
         <div class="starting-xi">${starters.map((entry) => {
           const player = entry.player || entry;
-          return `<div><span>${this._escape(player.number ?? "–")}</span><div class="lineup-player">${this._logo(player.photo, player.name, "28")}<strong>${this._escape(player.name || "Player")}</strong></div><small>${this._escape(player.pos || player.position || "")}</small></div>`;
+          return `<div><span>${this._escape(player.number ?? "–")}</span><div class="lineup-player">${this._logo(player.photo, player.name, "28", player.photo_backup)}<strong>${this._escape(player.name || "Player")}</strong></div><small>${this._escape(player.pos || player.position || "")}</small></div>`;
         }).join("")}</div>
-        ${substitutes.length ? `<h3>Substitutes</h3><div class="starting-xi">${substitutes.map((entry) => { const player = entry.player || entry; return `<div><span>${this._escape(player.number ?? "–")}</span><div class="lineup-player">${this._logo(player.photo, player.name, "28")}<strong>${this._escape(player.name || "Player")}</strong></div><small>${this._escape(player.pos || player.position || "")}</small></div>`; }).join("")}</div>` : ""}
+        ${substitutes.length ? `<h3>Substitutes</h3><div class="starting-xi">${substitutes.map((entry) => { const player = entry.player || entry; return `<div><span>${this._escape(player.number ?? "–")}</span><div class="lineup-player">${this._logo(player.photo, player.name, "28", player.photo_backup)}<strong>${this._escape(player.name || "Player")}</strong></div><small>${this._escape(player.pos || player.position || "")}</small></div>`; }).join("")}</div>` : ""}
       </div>`;
     }).join("")}</div>`;
   }
@@ -4751,7 +4751,7 @@ class FootballHubPanel extends HTMLElement {
             return `
               <div class="player-row">
                 <span class="rank">${index + 1}</span>
-                ${this._logo(player.photo || stats.team?.logo, player.name, "42")}
+                ${this._logo(player.photo || stats.team?.logo, player.name, "42", player.photo_backup)}
                 <span class="player-name"><strong>${this._escape(player.name || "Player")}</strong><small>${this._teamLink(stats.team?.name || (typeof item.team === "string" ? item.team : ""), this._statusInfo().competition)}</small></span>
                 <strong class="player-stat">${this._escape(value ?? 0)}</strong>
               </div>`;
@@ -4954,7 +4954,7 @@ class FootballHubPanel extends HTMLElement {
           ${clubFixtures.length ? `<article class="page-card"><span class="eyebrow">NEXT MATCH</span>${this._matchCard(clubFixtures[0])}</article>` : ""}
 
           <article class="page-card ${Object.keys(clubStats).length || standing ? "" : "no-data"}"><span class="eyebrow">SEASON RECORD</span><h2>Club statistics</h2><div class="settings-list"><div><span>Played</span><strong>${this._escape(clubStats.fixtures?.played?.total ?? standing?.played ?? 0)}</strong></div><div><span>Wins</span><strong>${this._escape(clubStats.fixtures?.wins?.total ?? 0)}</strong></div><div><span>Draws</span><strong>${this._escape(clubStats.fixtures?.draws?.total ?? 0)}</strong></div><div><span>Defeats</span><strong>${this._escape(clubStats.fixtures?.loses?.total ?? 0)}</strong></div><div><span>Goals scored</span><strong>${this._escape(clubStats.goals?.for?.total?.total ?? 0)}</strong></div><div><span>Clean sheets</span><strong>${this._escape(clubStats.clean_sheet?.total ?? 0)}</strong></div></div></article>
-          ${coach.name ? `<article class="page-card"><span class="eyebrow">MANAGER</span><div class="club-profile-head">${this._logo(coach.photo, coach.name, "72")}<div><h2>${this._escape(coach.name)}</h2><p>${this._escape(coach.nationality || coach.current_season || "")}</p></div></div></article>` : ""}
+          ${coach.name ? `<article class="page-card"><span class="eyebrow">MANAGER</span><div class="club-profile-head">${this._logo(coach.photo, coach.name, "72", coach.photo_backup)}<div><h2>${this._escape(coach.name)}</h2><p>${this._escape(coach.nationality || coach.current_season || "")}</p></div></div></article>` : ""}
 
         ${clubFixtures.length ? `<section class="section club-flow-wide"><div class="section-title-row"><div><span class="eyebrow">MATCH SCHEDULE</span><h3>Upcoming fixtures</h3></div><span>${clubFixtures.length} matches</span></div><div class="match-list">${clubFixtures.map((match) => this._matchCard(match)).join("")}</div></section>` : ""}
         ${clubResults.length ? `<section class="section club-flow-wide"><div class="section-title-row"><div><span class="eyebrow">LATEST SCORES</span><h3>Recent results</h3></div></div><div class="match-list">${clubResults.map((match) => this._matchCard(match, "result")).join("")}</div></section>` : ""}
@@ -4962,9 +4962,9 @@ class FootballHubPanel extends HTMLElement {
           ${clubScorers.length ? `<article class="page-card"><h2>Club top scorers</h2>${this._playerRows(clubScorers, "goals")}</article>` : ""}
           ${clubAssists.length ? `<article class="page-card"><h2>Club top assists</h2>${this._playerRows(clubAssists, "assists")}</article>` : ""}
         ` : ""}
-        ${squad.length ? `<section class="section club-flow-wide"><div class="section-title-row"><div><span class="eyebrow">FIRST TEAM</span><h3>Current squad</h3></div><span>${squad.length} players</span></div>${squad.some((player) => !player.photo) ? `<p class="notice" style="font-size:12px; margin:0 0 12px;">Player photographs are retrieved in the background, with up to 12 lookups per minute. Missing photographs will update automatically as they become available.</p>` : ""}<div class="squad-grid">${squad.map((player) => `<article class="page-card squad-player">${this._logo(player.photo, player.name, "54")}<div><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape([player.number ? `#${player.number}` : "", player.position, player.nationality].filter(Boolean).join(" · "))}</small><small>${this._escape([player.age ? `Age ${player.age}` : "", player.height ? (() => { const raw = String(player.height).trim(); const m = raw.match(/^(\d+(?:[.,]\d+)?)\s*m\b/i); if (m) return Math.round(Number(m[1].replace(",", ".")) * 100) + " cm"; const cm = raw.match(/^(\d+(?:[.,]\d+)?)\s*(?:cm\b|$)/i); if (cm) { const n = Number(cm[1].replace(",", ".")); return Math.round(n < 3 ? n * 100 : n) + " cm"; } return raw; })() : "", money(player.transfer_value)].filter(Boolean).join(" · "))}</small>${player.injured ? `<em>Injured${player.expected_return ? ` · ${this._escape(player.expected_return)}` : ""}</em>` : ""}</div></article>`).join("")}</div></section>` : ""}
-          <article class="page-card ${injuries.length || sidelined.length ? "" : "no-data"}"><span class="eyebrow">AVAILABILITY</span><h2>Injuries & suspensions</h2><div class="player-list">${injuries.length ? injuries.map((item) => `<div class="player-row">${this._logo(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(item.reason || item.type || "Unavailable")}</small></span><strong>${this._escape(item.date || item.fixture?.date?.slice?.(0, 10) || "")}</strong></div>`).join("") : ""}${sidelined.length ? `<p class="notice">${sidelined.length} additional historical sidelined records available.</p>` : ""}</div></article>
-          <article class="page-card ${transfers.length ? "" : "no-data"}"><span class="eyebrow">TRANSFER CENTRE</span><h2>Recent transfers</h2><div class="player-list">${transfers.slice(0, 10).map((item) => { const fee = item.fee_display || money(item.fee_value) || item.fee || (item.on_loan ? "On loan" : item.type) || "Fee undisclosed"; return `<div class="transfer-row">${this._logo(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(`${item.teams?.out?.name || "Unknown"} → ${item.teams?.in?.name || "Unknown"}`)}</small></span><span class="transfer-meta"><strong class="transfer-fee">${this._escape(fee)}</strong><time>${this._escape(String(item.date || "").slice(0, 10))}</time></span></div>`; }).join("")}</div></article>
+        ${squad.length ? `<section class="section club-flow-wide"><div class="section-title-row"><div><span class="eyebrow">FIRST TEAM</span><h3>Current squad</h3></div><span>${squad.length} players</span></div>${squad.some((player) => !player.photo) ? `<p class="notice" style="font-size:12px; margin:0 0 12px;">Player photographs are retrieved in the background, with up to 12 lookups per minute. Missing photographs will update automatically as they become available.</p>` : ""}<div class="squad-grid">${squad.map((player) => `<article class="page-card squad-player">${this._logo(player.photo, player.name, "54", player.photo_backup)}<div><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape([player.number ? `#${player.number}` : "", player.position, player.nationality].filter(Boolean).join(" · "))}</small><small>${this._escape([player.age ? `Age ${player.age}` : "", player.height ? (() => { const raw = String(player.height).trim(); const m = raw.match(/^(\d+(?:[.,]\d+)?)\s*m\b/i); if (m) return Math.round(Number(m[1].replace(",", ".")) * 100) + " cm"; const cm = raw.match(/^(\d+(?:[.,]\d+)?)\s*(?:cm\b|$)/i); if (cm) { const n = Number(cm[1].replace(",", ".")); return Math.round(n < 3 ? n * 100 : n) + " cm"; } return raw; })() : "", money(player.transfer_value)].filter(Boolean).join(" · "))}</small>${player.injured ? `<em>Injured${player.expected_return ? ` · ${this._escape(player.expected_return)}` : ""}</em>` : ""}</div></article>`).join("")}</div></section>` : ""}
+          <article class="page-card ${injuries.length || sidelined.length ? "" : "no-data"}"><span class="eyebrow">AVAILABILITY</span><h2>Injuries & suspensions</h2><div class="player-list">${injuries.length ? injuries.map((item) => `<div class="player-row">${this._logo(item.player?.photo, item.player?.name, "40", item.player?.photo_backup)}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(item.reason || item.type || "Unavailable")}</small></span><strong>${this._escape(item.date || item.fixture?.date?.slice?.(0, 10) || "")}</strong></div>`).join("") : ""}${sidelined.length ? `<p class="notice">${sidelined.length} additional historical sidelined records available.</p>` : ""}</div></article>
+          <article class="page-card ${transfers.length ? "" : "no-data"}"><span class="eyebrow">TRANSFER CENTRE</span><h2>Recent transfers</h2><div class="player-list">${transfers.slice(0, 10).map((item) => { const fee = item.fee_display || money(item.fee_value) || item.fee || (item.on_loan ? "On loan" : item.type) || "Fee undisclosed"; return `<div class="transfer-row">${this._logo(item.player?.photo, item.player?.name, "40", item.player?.photo_backup)}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(`${item.teams?.out?.name || "Unknown"} → ${item.teams?.in?.name || "Unknown"}`)}</small></span><span class="transfer-meta"><strong class="transfer-fee">${this._escape(fee)}</strong><time>${this._escape(String(item.date || "").slice(0, 10))}</time></span></div>`; }).join("")}</div></article>
 
           <article class="page-card ${prediction.teams ? "" : "no-data"}"><span class="eyebrow">NEXT MATCH</span><h2>Football Hub prediction</h2><p>${this._escape(prediction.teams?.home?.name || "")} ${prediction.teams ? "vs" : ""} ${this._escape(prediction.teams?.away?.name || "")}</p><p>${this._escape(prediction.method || "Waiting for enough completed league results.")}</p><p>${prediction.sample_matches ? `Recent matches used: ${prediction.sample_matches.join(" / ")}` : ""}</p><div class="settings-list"><div><span>Estimate</span><strong>${this._escape(prediction.predictions?.advice || "Not available")}</strong></div><div><span>Home chance</span><strong>${this._escape(prediction.predictions?.percent?.home || "—")}</strong></div><div><span>Draw chance</span><strong>${this._escape(prediction.predictions?.percent?.draw || "—")}</strong></div><div><span>Away chance</span><strong>${this._escape(prediction.predictions?.percent?.away || "—")}</strong></div></div></article>
           <article class="page-card ${clubTrophies.length || leagueHistory.length || headToHead.length ? "" : "no-data"}"><span class="eyebrow">CLUB HISTORY</span><h2>Records</h2><div class="settings-list"><div><span>Total trophies</span><strong>${this._escape(totalTrophies)}</strong></div><div><span>Competitions won</span><strong>${this._escape(clubTrophies.filter((item) => Number(Array.isArray(item.won) ? item.won[0] : item.won || 0) > 0).length)}</strong></div><div><span>League seasons recorded</span><strong>${this._escape(leagueHistory.length)}</strong></div><div><span>Head-to-head matches</span><strong>${this._escape(headToHead.length)}</strong></div></div>${clubTrophies.length ? `<div class="trophy-list">${clubTrophies.slice(0, 6).map((item) => { const seasons = String(Array.isArray(item.season_won) ? item.season_won[0] : item.season_won || "").split(",").filter(Boolean); return `<div class="trophy-row"><span><strong>${this._escape(Array.isArray(item.name) ? item.name[0] : item.name || "Competition")}</strong><small>${this._escape(seasons.slice(0, 3).join(", "))}${seasons.length > 3 ? ` +${seasons.length - 3} more` : ""}</small></span><b>${this._escape(Array.isArray(item.won) ? item.won[0] : item.won || 0)}</b></div>`; }).join("")}</div>` : ""}</article>
@@ -5097,7 +5097,7 @@ class FootballHubPanel extends HTMLElement {
       <section class="transfer-market-grid">
         ${items.length ? items.map((item) => `
           <article class="page-card market-transfer">
-            ${item.player?.photo ? `<img src="${this._escape(item.player.photo)}" alt="" loading="lazy" data-hide-on-error="true">` : `<span class="player-fallback">${this._escape((item.player?.name || "?").slice(0, 2).toUpperCase())}</span>`}
+            ${item.player?.photo ? `<img src="${this._escape(item.player.photo)}" data-photo-backup="${this._escape(item.player.photo_backup || "")}" alt="" loading="lazy" data-hide-on-error="true">` : `<span class="player-fallback">${this._escape((item.player?.name || "?").slice(0, 2).toUpperCase())}</span>`}
             <div class="market-player"><strong>${this._escape(item.player?.name || "Unknown player")}</strong><span>${this._escape(item.date ? this._formatTransferDate(item.date) : (item.type || ""))}</span></div>
             <div class="market-route"><span>${this._escape(item.from?.name || "Free agent")}</span><ha-icon icon="mdi:arrow-right"></ha-icon><strong>${this._escape(item.to?.name || "Free agent")}</strong></div>
             <strong class="market-fee">${this._escape(item.fee_display || item.type || "Undisclosed")}</strong>
@@ -5235,6 +5235,24 @@ class FootballHubPanel extends HTMLElement {
     return fragment;
   }
 
+  _bindPhotoFallbacks(content) {
+    content.querySelectorAll("img.team-logo, img[data-hide-on-error]").forEach((image) => {
+      image.addEventListener("error", () => {
+        const backup = image.getAttribute("data-photo-backup");
+        image.removeAttribute("data-photo-backup");
+        // Validate the fallback instead of assigning an arbitrary URL from markup.
+        if (backup && backup !== image.src && (
+          /^https:\/\/r2\.thesportsdb\.com\/images\/media\/player\/(thumb|cutout)\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(backup) ||
+          /^https:\/\/media\.api-sports\.io\/football\/players\/[0-9]{1,12}\.png$/.test(backup))) {
+          image.src = backup;
+          return;
+        }
+        if (image.classList.contains("team-logo")) image.remove();
+        else image.style.display = "none";
+      });
+    });
+  }
+
   _render() {
     if (!this.shadowRoot) return;
     this._liveFilterEntries = [];
@@ -5250,9 +5268,7 @@ class FootballHubPanel extends HTMLElement {
       </div>
       <aside id="football-hub-live-alerts" class="football-hub-live-alerts" aria-live="polite"></aside>
     `);
-    // Attach fallback listeners before the images enter the document.
-    content.querySelectorAll("img.team-logo").forEach((image) => image.addEventListener("error", () => image.remove(), { once: true }));
-    content.querySelectorAll("img[data-hide-on-error]").forEach((image) => image.addEventListener("error", () => { image.style.display = "none"; }, { once: true }));
+    this._bindPhotoFallbacks(content);
     this.shadowRoot.replaceChildren(style, content);
     this.shadowRoot.querySelectorAll("[data-ticker-league]").forEach((input) => input.addEventListener("change", () => {
       this._tickerLeagueChoices = { ...this._tickerLeagueChoices, [input.dataset.tickerLeague]: input.checked };
