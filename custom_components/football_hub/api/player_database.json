@@ -47038,6 +47038,70 @@
         "full_name": "Guram Giorbelidze",
         "nationality": "Georgia"
       }
+    },
+    "ls:44795": {
+      "transfermarkt": {
+        "source_player_id": "348863",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/348863-1752243536.jpg",
+        "full_name": "Juninho Bacuna",
+        "nationality": "Curacao  Netherlands"
+      }
+    },
+    "ls:15816": {
+      "transfermarkt": {
+        "source_player_id": "614742",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/614742-1756729981.jpg",
+        "full_name": "Drissa Camara",
+        "nationality": "Cote d'Ivoire  Italy"
+      }
+    },
+    "ls:22122": {
+      "transfermarkt": {
+        "source_player_id": "403834",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/403834-1696346477.png",
+        "full_name": "Kahraman Demirtas",
+        "nationality": "TÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼rkiye  Belgium"
+      }
+    },
+    "ls:51077": {
+      "transfermarkt": {
+        "source_player_id": "620111",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/620111-1693295830.png",
+        "full_name": "Cengizhan Bayrak",
+        "nationality": "TÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼rkiye"
+      }
+    },
+    "ls:37076": {
+      "transfermarkt": {
+        "source_player_id": "76176",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/76176-1693295787.png",
+        "full_name": "Mustafa Yumlu",
+        "nationality": "TÃƒÆ’Ã‚Â¼rkiye"
+      }
+    },
+    "ls:37093": {
+      "transfermarkt": {
+        "source_player_id": "587903",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/587903-1696866141.png",
+        "full_name": "Erkan Anapa",
+        "nationality": "TÃƒÂ¼rkiye"
+      }
+    },
+    "ls:6724": {
+      "transfermarkt": {
+        "source_player_id": "358025",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/358025-1706693621.jpg",
+        "full_name": "Brandon Baiye",
+        "nationality": "Belgium"
+      }
+    },
+    "ls:54790": {
+      "transfermarkt": {
+        "source_player_id": "321705",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/321705-1693295965.png",
+        "full_name": "Sefa Akgun",
+        "nationality": "Türkiye"
+      }
     }
   }
 }
