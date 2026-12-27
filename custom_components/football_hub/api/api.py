@@ -796,7 +796,35 @@ class FootballHubAPI(FMProvider):
                             "photo_full_name": " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))})
         if not players:
             return []
-        await self._fill_photos(players, raw.get("Nm"), photo_priority)
+        enriched = await self._v2_sportscore_squad(raw.get("Nm"))
+        if enriched:
+            def norm(value):
+                return "".join(c for c in unicodedata.normalize("NFKD", str(value or "")).casefold() if c.isalnum())
+            candidates = {}
+            for item in enriched["squad"]:
+                if not isinstance(item, dict):
+                    continue
+                profile = item.get("player") or item
+                if not isinstance(profile, dict):
+                    continue
+                key = norm(profile.get("name") or profile.get("full_name"))
+                if key:
+                    candidates.setdefault(key, []).append(profile)
+            for player in players:
+                key = norm(player.get("photo_full_name") or player.get("name"))
+                matches = candidates.get(key, [])
+                if len(matches) != 1:
+                    continue
+                profile = matches[0]
+                nationality = profile.get("nationality")
+                if isinstance(nationality, str) and player.get("nationality") and norm(nationality) != norm(player["nationality"]):
+                    continue
+                photo = profile.get("photo_url") or profile.get("photo") or profile.get("image")
+                if isinstance(photo, str) and photo.startswith("https://"):
+                    player["photo"] = photo
+        missing = [p for p in players if not p.get("photo")]
+        if missing:
+            await self._fill_photos(missing, raw.get("Nm"), photo_priority)
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
