@@ -48358,6 +48358,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/136212-1727300122.png",
         "full_name": "Eren Tozlu",
         "nationality": "TÃ¼rkiye"
+      },
+      "sportscore": {
+        "source_player_id": "71d32fecafa1a113bbc405a7ba3fb050",
+        "photo": "https://img.thesports.com/football/player/71d32fecafa1a113bbc405a7ba3fb050.png",
+        "full_name": "Eren Tozlu",
+        "nationality": "Turkey"
       }
     },
     "ls:15171": {
@@ -48382,6 +48388,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/614742-1756729981.jpg",
         "full_name": "Drissa Camara",
         "nationality": "Cote d'Ivoire  Italy"
+      },
+      "sportscore": {
+        "source_player_id": "d2e83586b35610d428e54779c4fdf9c5",
+        "photo": "https://img.thesports.com/football/player/d2e83586b35610d428e54779c4fdf9c5.png",
+        "full_name": "Drissa Camara",
+        "nationality": "Ivory Coast"
       }
     },
     "ls:22122": {
@@ -48398,6 +48410,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/620111-1693295830.png",
         "full_name": "Cengizhan Bayrak",
         "nationality": "TÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼rkiye"
+      },
+      "sportscore": {
+        "source_player_id": "84d77c36096c3f279df67980cfc5e106",
+        "photo": "https://img.thesports.com/football/player/84d77c36096c3f279df67980cfc5e106.png",
+        "full_name": "Cengizhan Bayrak",
+        "nationality": "Turkey"
       }
     },
     "ls:37076": {
@@ -48406,6 +48424,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/76176-1693295787.png",
         "full_name": "Mustafa Yumlu",
         "nationality": "TÃƒÆ’Ã‚Â¼rkiye"
+      },
+      "sportscore": {
+        "source_player_id": "62bea9169f1a3dfa61435c518087872b",
+        "photo": "https://img.thesports.com/football/player/62bea9169f1a3dfa61435c518087872b.png",
+        "full_name": "Mustafa Yumlu",
+        "nationality": "Turkey"
       }
     },
     "ls:37093": {
@@ -48414,12 +48438,24 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/587903-1696866141.png",
         "full_name": "Erkan Anapa",
         "nationality": "TÃƒÂ¼rkiye"
+      },
+      "sportscore": {
+        "source_player_id": "e5fe7ef774d70a9a158e2a17fd658203",
+        "photo": "https://img.thesports.com/football/player/e5fe7ef774d70a9a158e2a17fd658203.png",
+        "full_name": "Erkan Anapa",
+        "nationality": "Turkey"
       }
     },
     "ls:6724": {
       "transfermarkt": {
         "source_player_id": "358025",
         "photo": "https://img.a.transfermarkt.technology/portrait/header/358025-1706693621.jpg",
+        "full_name": "Brandon Baiye",
+        "nationality": "Belgium"
+      },
+      "sportscore": {
+        "source_player_id": "0dde2f74fb4090d67d6a57e28ffcbd6a",
+        "photo": "https://img.thesports.com/football/player/0dde2f74fb4090d67d6a57e28ffcbd6a.png",
         "full_name": "Brandon Baiye",
         "nationality": "Belgium"
       }
@@ -48430,6 +48466,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/321705-1693295965.png",
         "full_name": "Sefa Akgun",
         "nationality": "Türkiye"
+      },
+      "sportscore": {
+        "source_player_id": "60dab27c8898b448b49b26a6cdb4d6ea",
+        "photo": "https://img.thesports.com/football/player/60dab27c8898b448b49b26a6cdb4d6ea.png",
+        "full_name": "Sefa Akgün",
+        "nationality": "Turkey"
       }
     },
     "ls:52723": {
@@ -57126,6 +57168,294 @@
         "photo": "https://img.thesports.com/football/player/0d13c23c6e52208875fd56ae43ce2579.png",
         "full_name": "Jackson Muleka",
         "nationality": "Democratic Republic of the Congo"
+      }
+    },
+    "ls:28398": {
+      "sportscore": {
+        "source_player_id": "87e54206a3b6dfd7c3bbae5eb7478d99",
+        "photo": "https://img.thesports.com/football/player/87e54206a3b6dfd7c3bbae5eb7478d99.png",
+        "full_name": "Matija Orbanić",
+        "nationality": "Croatia"
+      }
+    },
+    "ls:22472": {
+      "sportscore": {
+        "source_player_id": "c9baa36aba48200a8d158b436ebad51a",
+        "photo": "https://img.thesports.com/football/player/c9baa36aba48200a8d158b436ebad51a.png",
+        "full_name": "Martín Rodríguez",
+        "nationality": "Chile"
+      }
+    },
+    "ls:94010": {
+      "sportscore": {
+        "source_player_id": "e676e9a055811b26b45839219207332b",
+        "photo": "https://img.thesports.com/football/player/e676e9a055811b26b45839219207332b.png",
+        "full_name": "Mustafa Fettahoglu",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:21399": {
+      "sportscore": {
+        "source_player_id": "6b154bdfdf08c8ba5bc690d28c2b35b5",
+        "photo": "https://img.thesports.com/football/player/6b154bdfdf08c8ba5bc690d28c2b35b5.png",
+        "full_name": "Paulo Victor",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:39521": {
+      "sportscore": {
+        "source_player_id": "480a337bcbd2576d4193ae24db4c0a87",
+        "photo": "https://img.thesports.com/football/player/480a337bcbd2576d4193ae24db4c0a87.png",
+        "full_name": "Fatih Aksoy",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:1826": {
+      "sportscore": {
+        "source_player_id": "31c66c2a62a60577bbd37c08ef6d049c",
+        "photo": "https://img.thesports.com/football/player/31c66c2a62a60577bbd37c08ef6d049c.png",
+        "full_name": "Fidan Aliti",
+        "nationality": "Kosovo"
+      }
+    },
+    "ls:1824": {
+      "sportscore": {
+        "source_player_id": "e5dc5274cbb88f3d87fdc63fb26c47d9",
+        "photo": "https://img.thesports.com/football/player/e5dc5274cbb88f3d87fdc63fb26c47d9.png",
+        "full_name": "Florent Hadergjonaj",
+        "nationality": "Kosovo"
+      }
+    },
+    "ls:21282": {
+      "sportscore": {
+        "source_player_id": "8fbcea4ff5cbeca56e1d306954739df0",
+        "photo": "https://img.thesports.com/football/player/8fbcea4ff5cbeca56e1d306954739df0.png",
+        "full_name": "Nuno Miguel Reis Lima",
+        "nationality": "Portugal"
+      }
+    },
+    "ls:21039": {
+      "sportscore": {
+        "source_player_id": "dd33cd7f249ce801b04d35d9421f8596",
+        "photo": "https://img.thesports.com/football/player/dd33cd7f249ce801b04d35d9421f8596.png",
+        "full_name": "Gaius Makouta",
+        "nationality": "Congo"
+      }
+    },
+    "ls:70931": {
+      "sportscore": {
+        "source_player_id": "4136744fa184f34abc551298bda7c461",
+        "photo": "https://img.thesports.com/football/player/4136744fa184f34abc551298bda7c461.png",
+        "full_name": "Izzet Çelik",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:2167": {
+      "sportscore": {
+        "source_player_id": "f9e1981f6a0e63d02a0e048a8b68ee75",
+        "photo": "https://img.thesports.com/football/player/f9e1981f6a0e63d02a0e048a8b68ee75.png",
+        "full_name": "Hwang Ui-Jo",
+        "nationality": "South Korea"
+      }
+    },
+    "ls:12430": {
+      "sportscore": {
+        "source_player_id": "b9ec690bf6cf5c05fd894d3000cce75f",
+        "photo": "https://img.thesports.com/football/player/b9ec690bf6cf5c05fd894d3000cce75f.png",
+        "full_name": "Meschack Elia",
+        "nationality": "Democratic Republic of the Congo"
+      }
+    },
+    "ls:37359": {
+      "sportscore": {
+        "source_player_id": "51f2493a07086c3e3a1ec95c07caede8",
+        "photo": "https://img.thesports.com/football/player/51f2493a07086c3e3a1ec95c07caede8.png",
+        "full_name": "Okan Kocuk",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:81715": {
+      "sportscore": {
+        "source_player_id": "72924cef1f0fcfde3f8baf36d33c972a",
+        "photo": "https://img.thesports.com/football/player/72924cef1f0fcfde3f8baf36d33c972a.png",
+        "full_name": "Kerem Fidan",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:38189": {
+      "sportscore": {
+        "source_player_id": "ff6c576c32a19703fcfb8ddd97f49b7b",
+        "photo": "https://img.thesports.com/football/player/ff6c576c32a19703fcfb8ddd97f49b7b.png",
+        "full_name": "Logi Tomasson",
+        "nationality": "Iceland"
+      }
+    },
+    "ls:21305": {
+      "sportscore": {
+        "source_player_id": "68a308273e3e5c0dbff391cb76729060",
+        "photo": "https://img.thesports.com/football/player/68a308273e3e5c0dbff391cb76729060.png",
+        "full_name": "Afonso Sousa",
+        "nationality": "Portugal"
+      }
+    },
+    "ls:91711": {
+      "sportscore": {
+        "source_player_id": "b6a85ac79a96a9670688b98290607086",
+        "photo": "https://img.thesports.com/football/player/b6a85ac79a96a9670688b98290607086.png",
+        "full_name": "Anto Sekongo",
+        "nationality": "Mali"
+      }
+    },
+    "ls:22432": {
+      "sportscore": {
+        "source_player_id": "ef7943093c591ee95a7f9338d6effd26",
+        "photo": "https://img.thesports.com/football/player/ef7943093c591ee95a7f9338d6effd26.png",
+        "full_name": "Celil Yüksel",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:15545": {
+      "sportscore": {
+        "source_player_id": "e33b194cfe1a1d92b62dbac59a19ceb3",
+        "photo": "https://img.thesports.com/football/player/e33b194cfe1a1d92b62dbac59a19ceb3.png",
+        "full_name": "Tanguy Coulibaly",
+        "nationality": "France"
+      }
+    },
+    "ls:109754": {
+      "sportscore": {
+        "source_player_id": "ac7f009272fb2656f2a74a8f45a5200d",
+        "photo": "https://img.thesports.com/football/player/ac7f009272fb2656f2a74a8f45a5200d.png",
+        "full_name": "Ibrahim Kagan Alkis",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:43609": {
+      "sportscore": {
+        "source_player_id": "2e854e2c481bb807609e8e76de1f60d2",
+        "photo": "https://img.thesports.com/football/player/2e854e2c481bb807609e8e76de1f60d2.png",
+        "full_name": "Arda Kızıldag",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:18844": {
+      "sportscore": {
+        "source_player_id": "9e86e80764a6fca85ba8dc0cd5825618",
+        "photo": "https://img.thesports.com/football/player/9e86e80764a6fca85ba8dc0cd5825618.png",
+        "full_name": "Luis Pérez",
+        "nationality": "Spain"
+      }
+    },
+    "ls:31711": {
+      "sportscore": {
+        "source_player_id": "360e3d67e8e40e5ad68cb1f075cf881d",
+        "photo": "https://img.thesports.com/football/player/360e3d67e8e40e5ad68cb1f075cf881d.png",
+        "full_name": "Alexandru Maxim",
+        "nationality": "Romania"
+      }
+    },
+    "ls:50463": {
+      "sportscore": {
+        "source_player_id": "e1d0849c3b32771d608a8429d23328af",
+        "photo": "https://img.thesports.com/football/player/e1d0849c3b32771d608a8429d23328af.png",
+        "full_name": "Ogun Ozcicek",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:115675": {
+      "sportscore": {
+        "source_player_id": "2fba20483526bb0773b62478774dd8b5",
+        "photo": "https://img.thesports.com/football/player/2fba20483526bb0773b62478774dd8b5.png",
+        "full_name": "Berhan Kutlay Satli",
+        "nationality": "Turkey"
+      }
+    },
+    "ls:2305": {
+      "sportscore": {
+        "source_player_id": "bbb0cbf3e8906d91bed63cc9531e556a",
+        "photo": "https://img.thesports.com/football/player/bbb0cbf3e8906d91bed63cc9531e556a.png",
+        "full_name": "Lenny Pintor",
+        "nationality": "France"
+      }
+    },
+    "ls:114210": {
+      "sportscore": {
+        "source_player_id": "16b78f53f1dfd44f9cfe0144d45688dc",
+        "photo": "https://img.thesports.com/football/player/16b78f53f1dfd44f9cfe0144d45688dc.png",
+        "full_name": "Christos Geitonas",
+        "nationality": "Greece"
+      }
+    },
+    "ls:40883": {
+      "sportscore": {
+        "source_player_id": "abfd854e41a7aef8235cae9de9c64d6e",
+        "photo": "https://img.thesports.com/football/player/abfd854e41a7aef8235cae9de9c64d6e.png",
+        "full_name": "Konstantinos Kotsaris",
+        "nationality": "Greece"
+      }
+    },
+    "ls:24800": {
+      "sportscore": {
+        "source_player_id": "c8e45d7d598cc7d7101102f26700b974",
+        "photo": "https://img.thesports.com/football/player/c8e45d7d598cc7d7101102f26700b974.png",
+        "full_name": "Lucas Cháves",
+        "nationality": "Argentina"
+      }
+    },
+    "ls:15875": {
+      "sportscore": {
+        "source_player_id": "e699d9b56a592e6c20cb893ffaeed1af",
+        "photo": "https://img.thesports.com/football/player/e699d9b56a592e6c20cb893ffaeed1af.png",
+        "full_name": "Davide Calabria",
+        "nationality": "Italy"
+      }
+    },
+    "ls:2370": {
+      "sportscore": {
+        "source_player_id": "6325992ef0bbdb5e857c49ee2c992e2b",
+        "photo": "https://img.thesports.com/football/player/6325992ef0bbdb5e857c49ee2c992e2b.png",
+        "full_name": "Erik Palmer-Brown",
+        "nationality": "United States"
+      }
+    },
+    "ls:25605": {
+      "sportscore": {
+        "source_player_id": "3eb2f43b8bc908cec3202aed90f98352",
+        "photo": "https://img.thesports.com/football/player/3eb2f43b8bc908cec3202aed90f98352.png",
+        "full_name": "Sverrir Ingi Ingason",
+        "nationality": "Iceland"
+      }
+    },
+    "ls:11591": {
+      "sportscore": {
+        "source_player_id": "3d5ec8e1e31ed7b1447a04cdcb2daeda",
+        "photo": "https://img.thesports.com/football/player/3d5ec8e1e31ed7b1447a04cdcb2daeda.png",
+        "full_name": "Moussa Sissoko",
+        "nationality": "France"
+      }
+    },
+    "ls:2231": {
+      "sportscore": {
+        "source_player_id": "9974e88c8a421b8fddbf9ba945aac191",
+        "photo": "https://img.thesports.com/football/player/9974e88c8a421b8fddbf9ba945aac191.png",
+        "full_name": "Pedro Chirivella",
+        "nationality": "Spain"
+      }
+    },
+    "ls:20263": {
+      "sportscore": {
+        "source_player_id": "bb2381c51ee06e79fe3b3983700f3cca",
+        "photo": "https://img.thesports.com/football/player/bb2381c51ee06e79fe3b3983700f3cca.png",
+        "full_name": "Cyriel Dessers",
+        "nationality": "Nigeria"
+      }
+    },
+    "ls:17010": {
+      "sportscore": {
+        "source_player_id": "3ee661c2993519b3b90551cae8774cfb",
+        "photo": "https://img.thesports.com/football/player/3ee661c2993519b3b90551cae8774cfb.png",
+        "full_name": "Lorenzo Pirola",
+        "nationality": "Italy"
       }
     }
   }
