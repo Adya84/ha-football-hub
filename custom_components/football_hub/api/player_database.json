@@ -46088,6 +46088,34 @@
       "full_name": "Ivan Jurić",
       "nationality": "Croatia",
       "date_of_birth": "1975-08-25"
+    },
+    "ls:57101": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dv7m4e1721804669.jpg",
+      "secondary_player_id": "34147217",
+      "full_name": "Daniele De Rossi",
+      "nationality": "Italy",
+      "date_of_birth": "1983-07-24"
+    },
+    "ls:70886": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/f590a2d5c30622d2fae89983693b8725.jpg",
+      "secondary_player_id": "34192133",
+      "full_name": "Roberto D'Aversa",
+      "nationality": "Italy",
+      "date_of_birth": "1975-08-12"
+    },
+    "ls:70894": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cce01898e098e73d650a189243f77ccc.jpg",
+      "secondary_player_id": "34192137",
+      "full_name": "Eusebio Di Francesco",
+      "nationality": "Italy",
+      "date_of_birth": "1969-09-08"
+    },
+    "ls:9942": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/e132c2831d884f9cdb43b825cab28e62.jpg",
+      "secondary_player_id": "34334633",
+      "full_name": "Paolo Vanoli",
+      "nationality": "Italy",
+      "date_of_birth": "1972-08-12"
     }
   }
 }
