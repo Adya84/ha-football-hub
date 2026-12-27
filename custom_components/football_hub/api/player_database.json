@@ -63639,6 +63639,238 @@
         "full_name": "Paul O'Neill",
         "nationality": "Northern Ireland"
       }
+    },
+    "ls:11484": {
+      "sportscore": {
+        "source_player_id": "403744febf93bb4c8ee0977a8aac70a8",
+        "photo": "https://img.thesports.com/football/player/403744febf93bb4c8ee0977a8aac70a8.png",
+        "full_name": "Dylan Boyle",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:105474": {
+      "sportscore": {
+        "source_player_id": "8c33c25eff1d608669b948bfe00d57ee",
+        "photo": "https://img.thesports.com/football/player/8c33c25eff1d608669b948bfe00d57ee.png",
+        "full_name": "Darragh McBrien",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:4213": {
+      "sportscore": {
+        "source_player_id": "218dbddd4b14e4684e7860ef29fed7ea",
+        "photo": "https://img.thesports.com/football/player/218dbddd4b14e4684e7860ef29fed7ea.png",
+        "full_name": "Andrew Mills",
+        "nationality": "England"
+      }
+    },
+    "ls:48507": {
+      "sportscore": {
+        "source_player_id": "613d31b5c0af2640312d49da6ac661c6",
+        "photo": "https://img.thesports.com/football/player/613d31b5c0af2640312d49da6ac661c6.png",
+        "full_name": "PJ Morrison",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:10677": {
+      "sportscore": {
+        "source_player_id": "6c33f4eebe1c3b6da585d32b549f790d",
+        "photo": "https://img.thesports.com/football/player/6c33f4eebe1c3b6da585d32b549f790d.png",
+        "full_name": "Kyle McClelland",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:71629": {
+      "sportscore": {
+        "source_player_id": "7261404cc8160985beffc47cc11ba509",
+        "photo": "https://img.thesports.com/football/player/7261404cc8160985beffc47cc11ba509.png",
+        "full_name": "Thomas Maguire",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:69544": {
+      "sportscore": {
+        "source_player_id": "564f9d8debb23ab9312590d7621d285a",
+        "photo": "https://img.thesports.com/football/player/564f9d8debb23ab9312590d7621d285a.jfif",
+        "full_name": "Andrew Scott",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:6915": {
+      "sportscore": {
+        "source_player_id": "bfb0c9874014afc4dd1fbe23e4e0df01",
+        "photo": "https://img.thesports.com/football/player/bfb0c9874014afc4dd1fbe23e4e0df01.png",
+        "full_name": "Matthew Olosunde",
+        "nationality": "United States"
+      }
+    },
+    "ls:44125": {
+      "sportscore": {
+        "source_player_id": "78145551b8f9a078b4da01d17ab3be9e",
+        "photo": "https://img.thesports.com/football/player/78145551b8f9a078b4da01d17ab3be9e.png",
+        "full_name": "Rayhaan Tulloch",
+        "nationality": "England"
+      }
+    },
+    "ls:26892": {
+      "sportscore": {
+        "source_player_id": "ede7cd55ebfa4d21f4c34804c91c2b3b",
+        "photo": "https://img.thesports.com/football/player/ede7cd55ebfa4d21f4c34804c91c2b3b.png",
+        "full_name": "Kacper Chorazka",
+        "nationality": "Poland"
+      }
+    },
+    "ls:98399": {
+      "sportscore": {
+        "source_player_id": "6dc07648dafcfdb3b6fde4d2ceb1c8e6",
+        "photo": "https://img.thesports.com/football/player/6dc07648dafcfdb3b6fde4d2ceb1c8e6.png",
+        "full_name": "Darragh Power",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:95547": {
+      "sportscore": {
+        "source_player_id": "8e7d4a6c045e5caaf02ff95e2e5f6a44",
+        "photo": "https://img.thesports.com/football/player/8e7d4a6c045e5caaf02ff95e2e5f6a44.jpg",
+        "full_name": "Sam Todd",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:51891": {
+      "sportscore": {
+        "source_player_id": "62cc6ff755975b5fa7ab7193050e092a",
+        "photo": "https://img.thesports.com/football/player/62cc6ff755975b5fa7ab7193050e092a.png",
+        "full_name": "Dawson Devoy",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:9384": {
+      "sportscore": {
+        "source_player_id": "1d5111949416f63d00795bc89137f43f",
+        "photo": "https://img.thesports.com/football/player/1d5111949416f63d00795bc89137f43f.png",
+        "full_name": "Ross Tierney",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:54581": {
+      "sportscore": {
+        "source_player_id": "241ac61f96234e3127d42387cf21d2af",
+        "photo": "https://img.thesports.com/football/player/241ac61f96234e3127d42387cf21d2af.png",
+        "full_name": "James Taylor",
+        "nationality": "England"
+      }
+    },
+    "ls:7905": {
+      "sportscore": {
+        "source_player_id": "ef7b8b1189245149b89956ba4f26b660",
+        "photo": "https://img.thesports.com/football/player/ef7b8b1189245149b89956ba4f26b660.png",
+        "full_name": "Fiacre Kelleher",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:60614": {
+      "sportscore": {
+        "source_player_id": "7bcf50f784965454bd36fbcae06e74e0",
+        "photo": "https://img.thesports.com/football/player/7bcf50f784965454bd36fbcae06e74e0.png",
+        "full_name": "Rory Feely",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:6903": {
+      "sportscore": {
+        "source_player_id": "d9ae46d4488f4933074db6a1793b9f91",
+        "photo": "https://img.thesports.com/football/player/d9ae46d4488f4933074db6a1793b9f91.png",
+        "full_name": "Sean Maguire",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:45054": {
+      "sportscore": {
+        "source_player_id": "fdefd1f6e7940b94fbee64d3aec67a38",
+        "photo": "https://img.thesports.com/football/player/fdefd1f6e7940b94fbee64d3aec67a38.png",
+        "full_name": "Brandon Fleming",
+        "nationality": "England"
+      }
+    },
+    "ls:49052": {
+      "sportscore": {
+        "source_player_id": "33368253a856c0dbbc4bf3dc0ef37909",
+        "photo": "https://img.thesports.com/football/player/33368253a856c0dbbc4bf3dc0ef37909.png",
+        "full_name": "Jamie Stott",
+        "nationality": "England"
+      }
+    },
+    "ls:53547": {
+      "sportscore": {
+        "source_player_id": "03483677a5aae002da517224ebbf07aa",
+        "photo": "https://img.thesports.com/football/player/03483677a5aae002da517224ebbf07aa.png",
+        "full_name": "Adam O'Reilly",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:30800": {
+      "sportscore": {
+        "source_player_id": "ebc30d55c167491b505fca380b549470",
+        "photo": "https://img.thesports.com/football/player/ebc30d55c167491b505fca380b549470.png",
+        "full_name": "Carl Winchester",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:32220": {
+      "sportscore": {
+        "source_player_id": "94297bf9e93d95be77323082b484c811",
+        "photo": "https://img.thesports.com/football/player/94297bf9e93d95be77323082b484c811.png",
+        "full_name": "James McClean",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:55901": {
+      "sportscore": {
+        "source_player_id": "4ad0da02110031eabf86e79ab5ab1803",
+        "photo": "https://img.thesports.com/football/player/4ad0da02110031eabf86e79ab5ab1803.png",
+        "full_name": "James Olayinka",
+        "nationality": "England"
+      }
+    },
+    "ls:33518": {
+      "sportscore": {
+        "source_player_id": "b10d095adf73cefd84e66fa22f3b28df",
+        "photo": "https://img.thesports.com/football/player/b10d095adf73cefd84e66fa22f3b28df.png",
+        "full_name": "Gavin Whyte",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:10732": {
+      "sportscore": {
+        "source_player_id": "ee26385f786aea08df80c1ff91b51936",
+        "photo": "https://img.thesports.com/football/player/ee26385f786aea08df80c1ff91b51936.jpg",
+        "full_name": "Liam Boyce",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:32225": {
+      "sportscore": {
+        "source_player_id": "4e675f02804f6077bccc57dbe8568d9a",
+        "photo": "https://img.thesports.com/football/player/4e675f02804f6077bccc57dbe8568d9a.png",
+        "full_name": "Daryl Horgan",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:10865": {
+      "sportscore": {
+        "source_player_id": "02553bb769cee99f9db118584ce4cde0",
+        "photo": "https://img.thesports.com/football/player/02553bb769cee99f9db118584ce4cde0.jpg",
+        "full_name": "Declan McDaid",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:10866": {
+      "sportscore": {
+        "source_player_id": "4e442dbe7ece7ef75d7c9209f5cd558d",
+        "photo": "https://img.thesports.com/football/player/4e442dbe7ece7ef75d7c9209f5cd558d.png",
+        "full_name": "Danny Mullen",
+        "nationality": "Scotland"
+      }
     }
   }
 }
