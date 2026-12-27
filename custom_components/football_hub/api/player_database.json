@@ -46553,6 +46553,30 @@
         "full_name": "Miguel Loureiro Ameijenda",
         "nationality": "Spain"
       }
+    },
+    "ls:11150": {
+      "transfermarkt": {
+        "source_player_id": "465952",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/465952-1728392436.jpg",
+        "full_name": "Solomon Brynn",
+        "nationality": "England"
+      }
+    },
+    "ls:42316": {
+      "transfermarkt": {
+        "source_player_id": "698895",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/698895-1757442926.jpg",
+        "full_name": "Luca Hoole",
+        "nationality": "Wales"
+      }
+    },
+    "ls:2785": {
+      "transfermarkt": {
+        "source_player_id": "211474",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/211474-1756827001.jpg",
+        "full_name": "Ali Abdi",
+        "nationality": "Tunisia"
+      }
     }
   }
 }
