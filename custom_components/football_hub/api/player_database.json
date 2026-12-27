@@ -48818,6 +48818,22 @@
         "full_name": "Ryan Anthony Williams",
         "nationality": "England"
       }
+    },
+    "ls:59144": {
+      "transfermarkt": {
+        "source_player_id": "420810",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/420810-1678995586.jpg",
+        "full_name": "Ben Morris",
+        "nationality": "England"
+      }
+    },
+    "ls:23786": {
+      "transfermarkt": {
+        "source_player_id": "220753",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/220753-1708593571.png",
+        "full_name": "Lucas Melano",
+        "nationality": "Argentina  Italy"
+      }
     }
   }
 }
