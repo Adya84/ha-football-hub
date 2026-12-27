@@ -752,8 +752,10 @@ class FootballHubAPI(FMProvider):
             if not lease.get("acquired") or not lease.get("lock_token"):
                 return
             async with self._photo_session.post(base + "/submit", json={"team": team, "lock_token": lease["lock_token"]}, timeout=120) as response:
+                body = await response.text()
+                _LOGGER.warning("V2 team verification: team=%s id=%s HTTP=%s response=%s", name, raw_id, response.status, body[:2000])
                 if response.status == 200:
-                    result = await response.json()
+                    result = json.loads(body)
                     if result.get("success"):
                         self._v2_team_cache.pop(raw_id, None)
                         self._v2_submit_next[raw_id] = time.monotonic() + (43200 if result.get("complete") or result.get("cached") else 3600)
