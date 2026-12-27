@@ -60521,6 +60521,46 @@
         "full_name": "Ryan John Giles",
         "nationality": "England"
       }
+    },
+    "ls:21153": {
+      "sportscore": {
+        "source_player_id": "7667ebceef8516effd3bde5797601b77",
+        "photo": "https://img.thesports.com/football/player/7667ebceef8516effd3bde5797601b77.png",
+        "full_name": "Pedro Neto",
+        "nationality": null
+      }
+    },
+    "ls:13388": {
+      "sportscore": {
+        "source_player_id": "ba5a777f0f1572b1ea558ba9a8561b2e",
+        "photo": "https://img.thesports.com/football/player/ba5a777f0f1572b1ea558ba9a8561b2e.png",
+        "full_name": "Gaga Slonina",
+        "nationality": null
+      }
+    },
+    "ls:37568": {
+      "sportscore": {
+        "source_player_id": "cfe03525033852f69f60cd50b00a6bf5",
+        "photo": "https://img.thesports.com/football/player/cfe03525033852f69f60cd50b00a6bf5.png",
+        "full_name": "Levi Colwill",
+        "nationality": null
+      }
+    },
+    "ls:29942": {
+      "sportscore": {
+        "source_player_id": "bdcb920a11de9e2f5223deec4b7485d1",
+        "photo": "https://img.thesports.com/football/player/bdcb920a11de9e2f5223deec4b7485d1.png",
+        "full_name": "Reece James",
+        "nationality": null
+      }
+    },
+    "ls:18671": {
+      "sportscore": {
+        "source_player_id": "5e600e72d04746da742415d2cb7a6bd8",
+        "photo": "https://img.thesports.com/football/player/5e600e72d04746da742415d2cb7a6bd8.png",
+        "full_name": "Dani Vivian",
+        "nationality": "Spain"
+      }
     }
   }
 }
