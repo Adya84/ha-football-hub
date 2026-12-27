@@ -44534,6 +44534,41 @@
       "full_name": "Jorge de Frutos",
       "nationality": "Spain",
       "date_of_birth": "1997-02-20"
+    },
+    "ls:18488": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/4c731bafa8fb6a8fd624ae151e52fc4e.jpg",
+      "secondary_player_id": "34175165",
+      "full_name": "Óscar Valentín",
+      "nationality": "Spain",
+      "date_of_birth": "1994-08-20"
+    },
+    "ls:12156": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/qo4bxk1643235335.jpg",
+      "secondary_player_id": "34174210",
+      "full_name": "Andrei Rațiu",
+      "nationality": "Romania",
+      "date_of_birth": "1998-06-20"
+    },
+    "ls:58022": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xc7mc11784896326.jpg",
+      "secondary_player_id": "34239011",
+      "full_name": "Giorgi Guliashvili",
+      "nationality": "Georgia",
+      "date_of_birth": "2001-09-05"
+    },
+    "ls:49175": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ksxyfh1784896831.jpg",
+      "secondary_player_id": "34216933",
+      "full_name": "Íñigo Sainz-Maza",
+      "nationality": "Spain",
+      "date_of_birth": "1998-06-16"
+    },
+    "ls:49178": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/0w25b61784896507.jpg",
+      "secondary_player_id": "34258877",
+      "full_name": "Álvaro Mantilla",
+      "nationality": "Spain",
+      "date_of_birth": "2000-05-09"
     }
   }
 }
