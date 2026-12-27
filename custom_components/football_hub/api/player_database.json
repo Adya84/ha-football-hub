@@ -43036,6 +43036,20 @@
       "full_name": "Mohamed Elneny",
       "nationality": "Egypt",
       "date_of_birth": "1992-07-11"
+    },
+    "ls:1613": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/5n8kwg1607948602.jpg",
+      "secondary_player_id": "34173294",
+      "full_name": "Jonathan Panzo",
+      "nationality": "England",
+      "date_of_birth": "2000-10-25"
+    },
+    "ls:24933": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/i5du0v1716472077.jpg",
+      "secondary_player_id": "34218897",
+      "full_name": "Agustín Urzi",
+      "nationality": "Argentina",
+      "date_of_birth": "2000-05-04"
     }
   }
 }
