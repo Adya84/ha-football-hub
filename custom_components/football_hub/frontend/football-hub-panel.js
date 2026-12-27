@@ -1,6 +1,6 @@
 import DOMPurify from "./football-hub-dompurify-3.5.1.js";
 
-const PANEL_VERSION = "0.10.1b1";
+const PANEL_VERSION = "0.10.1b2";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -3942,7 +3942,7 @@ class FootballHubPanel extends HTMLElement {
         this._liveActionCatalogue = {checked: now, promise: get("https://sportscore.com/api/v1/football/live/").catch(() => null)};
       }
       const data = await this._liveActionCatalogue.promise;
-      const candidates = (Array.isArray(data?.matches) ? data.matches : []).filter(valid);
+      const candidates = (Array.isArray(data?.matches) ? data.matches : []).map(m => ({...m, id: m.id || (typeof m.url === "string" ? m.url.match(/^\/football\/match\/[a-z0-9-]+\/([a-zA-Z0-9]{1,40})\/?$/)?.[1] : null)})).filter(valid);
       if (candidates.length === 1) {
         const detail = await get("https://sportscore.com/api/widget/match/?sport=football&id=" + encodeURIComponent(candidates[0].id));
         const m = detail?.match;
@@ -3971,7 +3971,7 @@ class FootballHubPanel extends HTMLElement {
         const trackerAgrees = tracker == null || (tracker.sport === "football" && tracker.id === id);
         if (data?.sport === "football" && match?.coverage_mlive === true && match.status === "live" &&
             trackerAgrees && typeof id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(id) &&
-            fixture.normalize(match.home) === fixture.home && fixture.normalize(match.away) === fixture.away &&
+            same(fixture.normalize(match.home), fixture.home) && same(fixture.normalize(match.away), fixture.away) &&
             Math.abs(Date.parse(match.time) - fixture.kickoff) <= 5 * 60 * 1000) return id;
       } catch (_) { /* The tracker is optional; other match data stays available. */ }
       finally { clearTimeout(timer); }
