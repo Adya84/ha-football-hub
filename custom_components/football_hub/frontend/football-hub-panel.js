@@ -88,7 +88,7 @@ class FootballHubPanel extends HTMLElement {
       this._hiddenLiveCountries = new Set();
     }
     try {
-      this._hiddenLiveGenders = new Set(JSON.parse(localStorage.getItem("football_hub_hidden_live_genders") || "[]"));
+      this._hiddenLiveGenders = this._readFootballCategories(JSON.parse(localStorage.getItem("football_hub_hidden_live_genders") || "[]"));
     } catch (_error) {
       this._hiddenLiveGenders = new Set();
     }
@@ -3107,7 +3107,7 @@ class FootballHubPanel extends HTMLElement {
     if (!hasLocalLiveSettings) {
       this._hiddenLiveCountries = new Set(prefs.hiddenCountries || []);
       this._hiddenLiveCompetitions = new Set(prefs.hiddenCompetitions || []);
-      this._hiddenLiveGenders = new Set(prefs.hiddenGenders || []);
+      this._hiddenLiveGenders = this._readFootballCategories(prefs.hiddenGenders);
       this._favouriteLiveCompetitions = new Set(prefs.favouriteCompetitions || []);
       this._liveDisplayMode = prefs.displayMode || this._liveDisplayMode;
       this._liveStatusFilter = prefs.statusFilter || this._liveStatusFilter;
@@ -3123,7 +3123,7 @@ class FootballHubPanel extends HTMLElement {
   _saveSharedPreferences() {
     const preferences = {
       hiddenCountries: [...this._hiddenLiveCountries], hiddenCompetitions: [...this._hiddenLiveCompetitions],
-      hiddenGenders: [...this._hiddenLiveGenders], favouriteCompetitions: [...this._favouriteLiveCompetitions],
+      hiddenGenders: this._selectedFootballCategories(), favouriteCompetitions: [...this._favouriteLiveCompetitions],
       displayMode: this._liveDisplayMode, statusFilter: this._liveStatusFilter,
       timezone: this._liveTimezone, filtersOpen: this._liveFiltersOpen, notifications: this._liveNotifications,
       nuvioManifestUrl: this._nuvioManifestUrl,
@@ -3212,8 +3212,26 @@ class FootballHubPanel extends HTMLElement {
     });
   }
 
+  // This setting describes match categories, never a person’s gender.
+  // Decode and encode only the two supported public football labels.
+  _readFootballCategories(values) {
+    const categories = new Set();
+    if (!Array.isArray(values)) return categories;
+    if (values.includes("Men's")) categories.add("Men's");
+    if (values.includes("Women's")) categories.add("Women's");
+    return categories;
+  }
+
+  _selectedFootballCategories() {
+    const categories = [];
+    if (this._hiddenLiveGenders.has("Men's")) categories.push("Men's");
+    if (this._hiddenLiveGenders.has("Women's")) categories.push("Women's");
+    return categories;
+  }
+
   _changeLiveFilter(entry, enabled) {
     const { kind, value } = entry;
+    if (kind === "gender" && value !== "Men's" && value !== "Women's") return;
     const filters = kind === "country" ? this._hiddenLiveCountries : kind === "gender" ? this._hiddenLiveGenders : this._hiddenLiveCompetitions;
     if (enabled) filters.delete(value);
     else filters.add(value);
@@ -3223,7 +3241,7 @@ class FootballHubPanel extends HTMLElement {
     // Keep the existing per-browser storage keys and format for upgrades.
     localStorage.setItem("football_hub_hidden_live_countries", JSON.stringify([...this._hiddenLiveCountries]));
     localStorage.setItem("football_hub_hidden_live_competitions", JSON.stringify([...this._hiddenLiveCompetitions]));
-    localStorage.setItem("football_hub_hidden_live_genders", JSON.stringify([...this._hiddenLiveGenders]));
+    localStorage.setItem("football_hub_hidden_live_genders", JSON.stringify(this._selectedFootballCategories()));
   }
 
   _setAllLiveFilters(enabled) {
