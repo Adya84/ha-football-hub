@@ -79,6 +79,12 @@ class LSClient:
     async def fixtures(self, competition_id: int) -> dict:
         return await self._get(f"{PUBLIC}/competition/{int(competition_id)}/details/0")
 
+    async def stage(self, country: str, slug: str) -> dict:
+        """Fetch a confirmed competition stage by its slugs, not its numeric ID."""
+        return await self._get(
+            f"{PUBLIC}/stage/soccer/{country}/{slug}/0", countryCode="GB"
+        )
+
     async def standings(self, competition_id: int) -> dict:
         return await self._get(f"{PUBLIC}/competition/{int(competition_id)}/leagueTable")
 

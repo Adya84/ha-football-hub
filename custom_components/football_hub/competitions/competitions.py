@@ -37,6 +37,7 @@ COMPETITIONS = {
     "mls": _league("MLS", "United States", 3010),
     "usl_championship": _league("USL Championship", "United States", 3011),
     "usl_league_one": _league("USL League One", "United States", 3012),
+    "usl_league_two": _league("USL League Two", "United States", 3016),
     "mls_next_pro": _league("MLS Next Pro", "United States", 3013),
     "nisa": _league("NISA", "United States", 3014),
     "nwsl": _league("NWSL", "United States", 3015),

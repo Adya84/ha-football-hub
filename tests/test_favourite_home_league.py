@@ -59,7 +59,7 @@ class FavouriteHomeLeagueTests(unittest.IsolatedAsyncioTestCase):
         coordinator = SimpleNamespace(
             competition_key="premier_league", my_club="Chelsea",
             my_clubs={"premier_league": "Chelsea"}, favourite_clubs=[favourite],
-            _cache={}, _updated_at={}, _club_page_restored=None,
+            _cache={}, _updated_at={}, _refresh_retry_after={}, _club_page_restored=None,
             entry=SimpleNamespace(options={}),
             hass=SimpleNamespace(config_entries=SimpleNamespace(async_update_entry=update_entry)),
             async_set_competition=AsyncMock(), async_request_refresh=AsyncMock(),

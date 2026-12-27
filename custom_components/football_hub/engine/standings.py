@@ -12,7 +12,10 @@ def league_table(raw_standings: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
     league = raw_standings[0].get("league", {}) or {}
     standings = league.get("standings") or []
-    rows = standings[0] if standings else []
+    # Named regional groups must not be collapsed into a single ranked table.
+    rows = ([row for group in standings for row in group]
+            if league.get("regional")
+            else standings[0] if standings else [])
 
     table = []
     for row in rows:

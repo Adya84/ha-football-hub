@@ -60,25 +60,26 @@ def competition_fixtures(payload, league_id, country):
                 result[item["fixture"]["id"]] = item
     return sorted(result.values(), key=lambda item: item["fixture"]["timestamp"])
 
-def standings(payload):
+def standings(payload, *, regional=False):
     groups = []
     for stage in payload.get("Stages", []):
         for group in stage.get("LeagueTable", {}).get("L", []):
             for table in group.get("Tables", []):
-                if _number(table.get("LTT")) != 1:
+                if _number(table.get("LTT")) not in ({1, 11, 21} if regional else {1}):
                     continue
                 rows = []
                 for item in table.get("team", []):
                     if not item.get("Tid") or not item.get("Tnm"):
                         continue
-                    rows.append({"rank": item.get("rnk"), "team": _team({"ID": item["Tid"], "Nm": item["Tnm"], "Img": item.get("Img")}),
+                    rows.append({"rank": item.get("rnk"),
+                                 **({"group": table.get("name")} if regional and table.get("name") else {}), "team": _team({"ID": item["Tid"], "Nm": item["Tnm"], "Img": item.get("Img")}),
                                  "points": _number(item.get("pts")), "goalsDiff": _number(item.get("gd")),
                                  "all": {"played": _number(item.get("pld")), "win": _number(item.get("win")),
                                          "draw": _number(item.get("drw")), "lose": _number(item.get("lst")),
                                          "goals": {"for": _number(item.get("gf")), "against": _number(item.get("ga"))}}})
                 if rows:
                     groups.append(rows)
-    return [{"league": {"standings": groups}}] if groups else []
+    return [{"league": {"standings": groups, **({"regional": True} if regional else {})}}] if groups else []
 
 
 def player_leaders(payload, group):

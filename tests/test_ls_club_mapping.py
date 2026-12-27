@@ -5,6 +5,8 @@ import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+import runpy
+import time
 from unittest.mock import AsyncMock
 
 
@@ -12,7 +14,7 @@ source = Path(__file__).parents[1] / "custom_components/football_hub/api/api.py"
 tree = ast.parse(source.read_text())
 cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "FootballHubAPI")
 methods = [node for node in cls.body if isinstance(node, ast.AsyncFunctionDef) and node.name in {"find_team_id", "get_squad", "get_fixture_details"}]
-namespace = {"LSError": Exception, "fixture": lambda *_: {"fixture": {"status": {"short": "FT", "long": "Full time", "elapsed": None}}}}
+namespace = {"COMPETITIONS": runpy.run_path(str(source.parents[1] / "competitions/competitions.py"))["COMPETITIONS"], "time": time, "LSError": Exception, "fixture": lambda *_: {"fixture": {"status": {"short": "FT", "long": "Full time", "elapsed": None}}}}
 exec(compile(ast.fix_missing_locations(ast.Module(body=methods, type_ignores=[])), str(source), "exec"), namespace)
 mapping_path = source.with_name("ls_mapping.py")
 spec = importlib.util.spec_from_file_location("ls_mapping_under_test", mapping_path)
@@ -62,6 +64,7 @@ class ClubMappingTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_exact_country_team_lookup(self):
         api = SimpleNamespace(
+            _club_lookup_cache={},
             _ls_competition=AsyncMock(return_value=(71, "England", "League One")),
             ls=SimpleNamespace(search_teams=AsyncMock(return_value={"Teams": [
                 {"ID": "2880", "Nm": "Doncaster Rovers", "CoNm": "England"},

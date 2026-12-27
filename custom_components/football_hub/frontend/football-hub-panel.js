@@ -21,7 +21,7 @@ const FULL_COMPETITION_CATALOGUE = {
   Belgium: ["Jupiler Pro League", "Belgian Cup", "Belgian Super Cup"],
   Türkiye: ["Süper Lig", "Turkish Cup", "Turkish Super Cup"],
   Greece: ["Super League 1", "Greece Cup"],
-  "United States": ["MLS", "USL Championship", "USL League One", "MLS Next Pro", "NISA", "NWSL", "US Open Cup", "USL Cup", "NWSL Challenge Cup"],
+  "United States": ["MLS", "USL Championship", "USL League One", "USL League Two", "MLS Next Pro", "NISA", "NWSL", "US Open Cup", "USL Cup", "NWSL Challenge Cup"],
   Europe: ["UEFA Champions League", "UEFA Europa League", "UEFA Conference League"],
 };
 const OPTIONAL_SIDEBAR_TABS = new Set([
@@ -3932,7 +3932,7 @@ class FootballHubPanel extends HTMLElement {
     }
     // My Club follows the active competition. Include cups here as well as
     // domestic leagues so a club can be followed in Europe and cup ties.
-    const competitionOrder = ["premier_league", "championship", "league_one", "league_two", "national_league", "scottish_premiership", "scottish_championship", "scottish_league_one", "scottish_league_two", "scottish_highland_lowland", "cymru_premier", "cymru_north", "cymru_south", "northern_ireland_premiership", "irish_premier_division", "laliga", "la_liga", "bundesliga", "serie_a", "ligue_1", "eredivisie", "primeira_liga", "belgian_pro_league", "turkish_super_lig", "greek_super_league", "mls", "usl_championship", "usl_league_one", "mls_next_pro", "nisa", "nwsl", "champions_league", "europa_league", "conference_league", "fa_cup", "efl_cup", "community_shield", "scottish_cup", "scottish_league_cup", "welsh_cup", "irish_cup", "fai_cup", "copa_del_rey", "spanish_super_cup", "dfb_pokal", "german_super_cup", "coppa_italia", "supercoppa_italiana", "coupe_de_france", "trophee_des_champions", "knvb_cup", "johan_cruyff_shield", "taca_de_portugal", "portuguese_league_cup", "portuguese_super_cup", "belgian_cup", "belgian_super_cup", "turkish_cup", "turkish_super_cup", "greece_cup", "us_open_cup", "usl_cup", "nwsl_challenge_cup"];
+    const competitionOrder = ["premier_league", "championship", "league_one", "league_two", "national_league", "scottish_premiership", "scottish_championship", "scottish_league_one", "scottish_league_two", "scottish_highland_lowland", "cymru_premier", "cymru_north", "cymru_south", "northern_ireland_premiership", "irish_premier_division", "laliga", "la_liga", "bundesliga", "serie_a", "ligue_1", "eredivisie", "primeira_liga", "belgian_pro_league", "turkish_super_lig", "greek_super_league", "mls", "usl_championship", "usl_league_one", "usl_league_two", "mls_next_pro", "nisa", "nwsl", "champions_league", "europa_league", "conference_league", "fa_cup", "efl_cup", "community_shield", "scottish_cup", "scottish_league_cup", "welsh_cup", "irish_cup", "fai_cup", "copa_del_rey", "spanish_super_cup", "dfb_pokal", "german_super_cup", "coppa_italia", "supercoppa_italiana", "coupe_de_france", "trophee_des_champions", "knvb_cup", "johan_cruyff_shield", "taca_de_portugal", "portuguese_league_cup", "portuguese_super_cup", "belgian_cup", "belgian_super_cup", "turkish_cup", "turkish_super_cup", "greece_cup", "us_open_cup", "usl_cup", "nwsl_challenge_cup"];
     const rank = (item) => { const index = competitionOrder.indexOf(item.key); return index < 0 ? 999 : index; };
     const countryCompetitions = catalogue
       .filter((item) => item.country === this._selectedCountry)
@@ -4685,7 +4685,18 @@ class FootballHubPanel extends HTMLElement {
     `;
   }
 
-  _tableRows(table) {
+  _tableRows(table, grouped = false) {
+    if (!grouped && table.some((row) => row.group)) {
+      const groups = new Map();
+      for (const row of table) {
+        const name = row.group || "Standings";
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(row);
+      }
+      return [...groups.entries()].map(([name, rows]) =>
+        `<h3>${this._escape(name)}</h3>${this._tableRows(rows, true)}`
+      ).join("");
+    }
     if (!table.length) return `<div class="empty">The league table is not available yet.</div>`;
 
     return `
