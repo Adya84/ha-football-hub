@@ -49809,6 +49809,358 @@
         "full_name": "Johnny Cardoso",
         "nationality": "United States"
       }
+    },
+    "ls:39873": {
+      "sportscore": {
+        "source_player_id": "63edb582d1ccb3d54fca10497d70f15f",
+        "photo": "https://img.thesports.com/football/player/63edb582d1ccb3d54fca10497d70f15f.png",
+        "full_name": "Álvaro Vallés",
+        "nationality": "Spain"
+      }
+    },
+    "ls:27023": {
+      "sportscore": {
+        "source_player_id": "0a65befb7e659bcefbb7fcfc3c6b4f20",
+        "photo": "https://img.thesports.com/football/player/0a65befb7e659bcefbb7fcfc3c6b4f20.png",
+        "full_name": "Diego Llorente",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18410": {
+      "sportscore": {
+        "source_player_id": "25fb59dc61840bd763409a94fc725245",
+        "photo": "https://img.thesports.com/football/player/25fb59dc61840bd763409a94fc725245.png",
+        "full_name": "Héctor Bellerín",
+        "nationality": "Spain"
+      }
+    },
+    "ls:27031": {
+      "sportscore": {
+        "source_player_id": "01b380fd51165a15036be81401b4900e",
+        "photo": "https://img.thesports.com/football/player/01b380fd51165a15036be81401b4900e.png",
+        "full_name": "Junior Firpo",
+        "nationality": "Dominican Republic"
+      }
+    },
+    "ls:18404": {
+      "sportscore": {
+        "source_player_id": "47dec1a64cb5f35c6f872baa84ad1d44",
+        "photo": "https://img.thesports.com/football/player/47dec1a64cb5f35c6f872baa84ad1d44.png",
+        "full_name": "Marc Bartra",
+        "nationality": "Spain"
+      }
+    },
+    "ls:25137": {
+      "sportscore": {
+        "source_player_id": "c1f2f4a2b1b824c5bee8fedd5867843a",
+        "photo": "https://img.thesports.com/football/player/c1f2f4a2b1b824c5bee8fedd5867843a.png",
+        "full_name": "Facundo Bernal Cruz",
+        "nationality": "Uruguay"
+      }
+    },
+    "ls:18515": {
+      "sportscore": {
+        "source_player_id": "cc8d0f1c37fb5beb04540e8f2e529606",
+        "photo": "https://img.thesports.com/football/player/cc8d0f1c37fb5beb04540e8f2e529606.png",
+        "full_name": "Giovani Lo Celso",
+        "nationality": "Argentina"
+      }
+    },
+    "ls:15388": {
+      "sportscore": {
+        "source_player_id": "7882aa03339a4b39c93156132cbb2283",
+        "photo": "https://img.thesports.com/football/player/7882aa03339a4b39c93156132cbb2283.png",
+        "full_name": "Marc Roca",
+        "nationality": "Spain"
+      }
+    },
+    "ls:5047": {
+      "sportscore": {
+        "source_player_id": "0fd078a9f3cbc0aff12a30d083922c41",
+        "photo": "https://img.thesports.com/football/player/0fd078a9f3cbc0aff12a30d083922c41.png",
+        "full_name": "Álvaro Fidalgo",
+        "nationality": "Mexico"
+      }
+    },
+    "ls:11609": {
+      "sportscore": {
+        "source_player_id": "044f104c2f32866f21d53999cd1dfb6e",
+        "photo": "https://img.thesports.com/football/player/044f104c2f32866f21d53999cd1dfb6e.png",
+        "full_name": "Cucho Hernández",
+        "nationality": "Colombia"
+      }
+    },
+    "ls:27816": {
+      "sportscore": {
+        "source_player_id": "6227d0bd5d248ae55e7b29ea0bd6df00",
+        "photo": "https://img.thesports.com/football/player/6227d0bd5d248ae55e7b29ea0bd6df00.png",
+        "full_name": "Rodrigo Riquelme",
+        "nationality": "Spain"
+      }
+    },
+    "ls:21236": {
+      "sportscore": {
+        "source_player_id": "2a92ae0cdf1b370b68eb7f8e10cc8004",
+        "photo": "https://img.thesports.com/football/player/2a92ae0cdf1b370b68eb7f8e10cc8004.png",
+        "full_name": "Fabio Cardoso",
+        "nationality": "Portugal"
+      }
+    },
+    "ls:18899": {
+      "sportscore": {
+        "source_player_id": "d982f8f507a6b0506c02cf84b09b6861",
+        "photo": "https://img.thesports.com/football/player/d982f8f507a6b0506c02cf84b09b6861.png",
+        "full_name": "Kike Salas",
+        "nationality": "Spain"
+      }
+    },
+    "ls:3377": {
+      "sportscore": {
+        "source_player_id": "8cef26b6fb0496b249b6113465c976cd",
+        "photo": "https://img.thesports.com/football/player/8cef26b6fb0496b249b6113465c976cd.png",
+        "full_name": "Lucien Agoumé",
+        "nationality": "France"
+      }
+    },
+    "ls:9996": {
+      "sportscore": {
+        "source_player_id": "01365cbb38a92415e909cdbb1242fc90",
+        "photo": "https://img.thesports.com/football/player/01365cbb38a92415e909cdbb1242fc90.png",
+        "full_name": "Chidera Ejuke",
+        "nationality": "Nigeria"
+      }
+    },
+    "ls:9417": {
+      "sportscore": {
+        "source_player_id": "001a3054b18855a38c28630abea41bb1",
+        "photo": "https://img.thesports.com/football/player/001a3054b18855a38c28630abea41bb1.png",
+        "full_name": "Aitor Paredes",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18554": {
+      "sportscore": {
+        "source_player_id": "719c0b8fc25e0b2b95bf38d3379d1165",
+        "photo": "https://img.thesports.com/football/player/719c0b8fc25e0b2b95bf38d3379d1165.png",
+        "full_name": "Jesus Areso",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18670": {
+      "sportscore": {
+        "source_player_id": "f83d537c39967c3405cc8247081218bb",
+        "photo": "https://img.thesports.com/football/player/f83d537c39967c3405cc8247081218bb.png",
+        "full_name": "Yeray Álvarez",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18656": {
+      "sportscore": {
+        "source_player_id": "152a60cfacfa75f5b14cad07cdeeb0dd",
+        "photo": "https://img.thesports.com/football/player/152a60cfacfa75f5b14cad07cdeeb0dd.png",
+        "full_name": "Yuri Berchiche",
+        "nationality": "Spain"
+      }
+    },
+    "ls:52421": {
+      "sportscore": {
+        "source_player_id": "39642cc09b3608b740857a5aee21d669",
+        "photo": "https://img.thesports.com/football/player/39642cc09b3608b740857a5aee21d669.png",
+        "full_name": "Beñat Prados Díaz",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18688": {
+      "sportscore": {
+        "source_player_id": "3fcf90972b89c783b4cdb478afe96179",
+        "photo": "https://img.thesports.com/football/player/3fcf90972b89c783b4cdb478afe96179.png",
+        "full_name": "Iñigo Ruiz De Galarreta",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18673": {
+      "sportscore": {
+        "source_player_id": "a7b5c3dc3c8edcc90a90a925e883c826",
+        "photo": "https://img.thesports.com/football/player/a7b5c3dc3c8edcc90a90a925e883c826.png",
+        "full_name": "Oihan Sancet",
+        "nationality": "Spain"
+      }
+    },
+    "ls:12282": {
+      "sportscore": {
+        "source_player_id": "41f0310aa35beb23235c2d7ad262e543",
+        "photo": "https://img.thesports.com/football/player/41f0310aa35beb23235c2d7ad262e543.png",
+        "full_name": "Robert Navarro Muñoz",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18664": {
+      "sportscore": {
+        "source_player_id": "19d10a6ce179fceb541b17dd323adf3a",
+        "photo": "https://img.thesports.com/football/player/19d10a6ce179fceb541b17dd323adf3a.png",
+        "full_name": "Alex Berenguer",
+        "nationality": "Spain"
+      }
+    },
+    "ls:36892": {
+      "sportscore": {
+        "source_player_id": "5dc967762c930c8e355a7f1fbaf3290a",
+        "photo": "https://img.thesports.com/football/player/5dc967762c930c8e355a7f1fbaf3290a.png",
+        "full_name": "Gorka Guruzeta",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18680": {
+      "sportscore": {
+        "source_player_id": "e36e97779a3e59fda663500dd2806f29",
+        "photo": "https://img.thesports.com/football/player/e36e97779a3e59fda663500dd2806f29.png",
+        "full_name": "Nicolás Serrano Galdeano",
+        "nationality": "Spain"
+      }
+    },
+    "ls:34767": {
+      "sportscore": {
+        "source_player_id": "a58f938fb43170844ef688670675139c",
+        "photo": "https://img.thesports.com/football/player/a58f938fb43170844ef688670675139c.png",
+        "full_name": "Luíz Lúcio Reis Júnior",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:18523": {
+      "sportscore": {
+        "source_player_id": "7ab0db0f9ced7e8338601320c633a213",
+        "photo": "https://img.thesports.com/football/player/7ab0db0f9ced7e8338601320c633a213.png",
+        "full_name": "Juan Foyth",
+        "nationality": "Argentina"
+      }
+    },
+    "ls:3020": {
+      "sportscore": {
+        "source_player_id": "cbb4c855f41a15e18270a9b9e7b66566",
+        "photo": "https://img.thesports.com/football/player/cbb4c855f41a15e18270a9b9e7b66566.png",
+        "full_name": "Logan Costa",
+        "nationality": "Cape Verde"
+      }
+    },
+    "ls:39878": {
+      "sportscore": {
+        "source_player_id": "d323a6953e2a1679d90ba1bd4b23c10b",
+        "photo": "https://img.thesports.com/football/player/d323a6953e2a1679d90ba1bd4b23c10b.png",
+        "full_name": "Sergi Cardona Bermúdez",
+        "nationality": "Spain"
+      }
+    },
+    "ls:2030": {
+      "sportscore": {
+        "source_player_id": "1b5a82917c81b6753fe859300ff968b8",
+        "photo": "https://img.thesports.com/football/player/1b5a82917c81b6753fe859300ff968b8.png",
+        "full_name": "Pape Gueye",
+        "nationality": "Senegal"
+      }
+    },
+    "ls:18484": {
+      "sportscore": {
+        "source_player_id": "32e62e8b998288670cdad9ebff14df53",
+        "photo": "https://img.thesports.com/football/player/32e62e8b998288670cdad9ebff14df53.png",
+        "full_name": "Santi Comesaña",
+        "nationality": "Spain"
+      }
+    },
+    "ls:22666": {
+      "sportscore": {
+        "source_player_id": "711f0b157cf5dbc5103bb82bb0a4d384",
+        "photo": "https://img.thesports.com/football/player/711f0b157cf5dbc5103bb82bb0a4d384.png",
+        "full_name": "Ayoze Pérez",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18509": {
+      "sportscore": {
+        "source_player_id": "3e74f3c21487cd621f08f3a633675b80",
+        "photo": "https://img.thesports.com/football/player/3e74f3c21487cd621f08f3a633675b80.png",
+        "full_name": "Gerard Moreno",
+        "nationality": "Spain"
+      }
+    },
+    "ls:31019": {
+      "sportscore": {
+        "source_player_id": "9c7f21df1ac725bf1e794718ff2c1830",
+        "photo": "https://img.thesports.com/football/player/9c7f21df1ac725bf1e794718ff2c1830.png",
+        "full_name": "Nicolas Pépé",
+        "nationality": "Ivory Coast"
+      }
+    },
+    "ls:12293": {
+      "sportscore": {
+        "source_player_id": "7ecf3aa8677fb8f8d0dc5237c8f1a7de",
+        "photo": "https://img.thesports.com/football/player/7ecf3aa8677fb8f8d0dc5237c8f1a7de.png",
+        "full_name": "Unai Marrero",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18650": {
+      "sportscore": {
+        "source_player_id": "ef0d9e63b95c1e2344af8a2b250f3c5d",
+        "photo": "https://img.thesports.com/football/player/ef0d9e63b95c1e2344af8a2b250f3c5d.png",
+        "full_name": "Aihen Muñoz",
+        "nationality": "Spain"
+      }
+    },
+    "ls:15908": {
+      "sportscore": {
+        "source_player_id": "7b1c369cfac45c385f45836b3aad889e",
+        "photo": "https://img.thesports.com/football/player/7b1c369cfac45c385f45836b3aad889e.png",
+        "full_name": "Álvaro Odriozola",
+        "nationality": "Spain"
+      }
+    },
+    "ls:12285": {
+      "sportscore": {
+        "source_player_id": "b282899ed6160e2200d8e4159ae648c4",
+        "photo": "https://img.thesports.com/football/player/b282899ed6160e2200d8e4159ae648c4.png",
+        "full_name": "Beñat Turrientes",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18730": {
+      "sportscore": {
+        "source_player_id": "375ee7ecffde0df27b9bf0d5631dbe97",
+        "photo": "https://img.thesports.com/football/player/375ee7ecffde0df27b9bf0d5631dbe97.jpg",
+        "full_name": "Carlos Soler",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18344": {
+      "sportscore": {
+        "source_player_id": "ebfbc2d641e3889990de46b50dddc610",
+        "photo": "https://img.thesports.com/football/player/ebfbc2d641e3889990de46b50dddc610.png",
+        "full_name": "Yangel Herrera",
+        "nationality": "Venezuela"
+      }
+    },
+    "ls:18651": {
+      "sportscore": {
+        "source_player_id": "eb8f8a4939c72bfe75f257b7fa173232",
+        "photo": "https://img.thesports.com/football/player/eb8f8a4939c72bfe75f257b7fa173232.png",
+        "full_name": "Ander Barrenetxea",
+        "nationality": "Spain"
+      }
+    },
+    "ls:38198": {
+      "sportscore": {
+        "source_player_id": "13979aec01957d59f05723ec37c97ea8",
+        "photo": "https://img.thesports.com/football/player/13979aec01957d59f05723ec37c97ea8.png",
+        "full_name": "Orri Steinn Óskarsson",
+        "nationality": "Iceland"
+      }
+    },
+    "ls:18701": {
+      "sportscore": {
+        "source_player_id": "a66fc8e5b6323106050051ece02bcc9a",
+        "photo": "https://img.thesports.com/football/player/a66fc8e5b6323106050051ece02bcc9a.png",
+        "full_name": "Takefusa Kubo",
+        "nationality": "Japan"
+      }
     }
   }
 }
