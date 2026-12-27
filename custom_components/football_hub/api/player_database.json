@@ -46222,5 +46222,15 @@
       "nationality": "United States",
       "date_of_birth": "1994-10-05"
     }
+  },
+  "alternate_photos": {
+    "ls:85825": {
+      "transfermarkt": {
+        "source_player_id": "793359",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/793359-1740822757.jpg",
+        "full_name": "Matthew Edwards",
+        "nationality": "United States"
+      }
+    }
   }
 }
