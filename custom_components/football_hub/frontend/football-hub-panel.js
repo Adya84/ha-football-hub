@@ -3902,7 +3902,7 @@ class FootballHubPanel extends HTMLElement {
     ).slice(0, 8).map((item) => {
       const youtube = item.url.startsWith("https://www.youtube.com/");
       const publisher = youtube ? "YouTube" : (item.publisher || "X");
-      return `<a class="match-highlight-button" href="${this._escape(item.url)}" target="_blank" rel="noopener noreferrer" title="${this._escape(item.title || "Match highlights")}"><ha-icon icon="${youtube ? "mdi:youtube" : "mdi:play-circle-outline"}"></ha-icon><span><strong>Watch highlights</strong><small>${this._escape(publisher)} · Opens in a new tab</small></span><ha-icon class="highlight-open-icon" icon="mdi:open-in-new"></ha-icon></a>`;
+      return `<a class="match-highlight-button" href="${this._escape(item.url)}" target="_blank" rel="noopener noreferrer" title="${this._escape(item.title || "Match highlights")}"><ha-icon icon="${youtube ? "mdi:youtube" : "mdi:play-circle-outline"}"></ha-icon><span><strong>${youtube ? "Watch highlights" : "Watch highlights via X"}</strong><small>${this._escape(publisher)} · Opens in a new tab</small></span><ha-icon class="highlight-open-icon" icon="mdi:open-in-new"></ha-icon></a>`;
     }).join("");
     return links ? `<div class="match-actions shared-detail-actions">${links}</div>` : "";
   }

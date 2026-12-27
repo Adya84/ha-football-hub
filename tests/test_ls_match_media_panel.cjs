@@ -23,6 +23,8 @@ test('only official post and existing YouTube URL format pass; publisher escaped
   const p = panel();
   const html = p._matchHighlightActions({highlights:[{url:'https://x.com/Official/status/12',publisher:'<img>'}, {url:'https://www.youtube.com/watch?v=abcdefghijk'}, {url:'https://x.com.evil.test/Official/status/12'}, {url:'javascript:alert(1)'}]});
   assert.equal((html.match(/class="match-highlight-button"/g)||[]).length, 2);
+  assert.match(html, /<strong>Watch highlights via X<\/strong><small>&lt;img&gt; · Opens in a new tab<\/small>/);
+  assert.match(html, /<strong>Watch highlights<\/strong><small>YouTube · Opens in a new tab<\/small>/);
   assert.match(html, /&lt;img&gt;/);
   assert.doesNotMatch(html, /evil\.test|javascript:/);
 });
