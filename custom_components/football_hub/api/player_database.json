@@ -46319,6 +46319,34 @@
       "full_name": "Sam Kerr",
       "nationality": "Australia",
       "date_of_birth": "1993-09-10"
+    },
+    "ls:34820": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fv27i21654367524.jpg",
+      "secondary_player_id": "34166327",
+      "full_name": "Denise O'Sullivan",
+      "nationality": "Ireland",
+      "date_of_birth": "1994-02-04"
+    },
+    "ls:41952": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/h80xm91612449702.jpg",
+      "secondary_player_id": "34177104",
+      "full_name": "Guro Reiten",
+      "nationality": "Norway",
+      "date_of_birth": "1994-07-26"
+    },
+    "ls:1807": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/raxy7h1704399769.jpg",
+      "secondary_player_id": "34166227",
+      "full_name": "Emily Sonnett",
+      "nationality": "United States",
+      "date_of_birth": "1993-11-25"
+    },
+    "ls:47491": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/b6ua0l1736513254.jpg",
+      "secondary_player_id": "34177100",
+      "full_name": "Jess Carter",
+      "nationality": "England",
+      "date_of_birth": "1997-10-27"
     }
   },
   "alternate_photos": {
