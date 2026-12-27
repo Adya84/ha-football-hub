@@ -46497,6 +46497,38 @@
         "full_name": "Ianis Stoica",
         "nationality": "Romania"
       }
+    },
+    "ls:18449": {
+      "transfermarkt": {
+        "source_player_id": "388542",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/388542-1588012945.jpg",
+        "full_name": "Arnau Comas",
+        "nationality": "Spain"
+      }
+    },
+    "ls:18896": {
+      "transfermarkt": {
+        "source_player_id": "610461",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/610461-1647594517.jpg",
+        "full_name": "Luismi Cruz",
+        "nationality": "Spain"
+      }
+    },
+    "ls:101071": {
+      "transfermarkt": {
+        "source_player_id": "857949",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/857949-1702404739.jpg",
+        "full_name": "Dani Barcia",
+        "nationality": "Spain"
+      }
+    },
+    "ls:12322": {
+      "transfermarkt": {
+        "source_player_id": "126746",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/126746-1447228190.jpg",
+        "full_name": "German Parreno Boix",
+        "nationality": "Spain"
+      }
     }
   }
 }
