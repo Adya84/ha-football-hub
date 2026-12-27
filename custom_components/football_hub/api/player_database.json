@@ -43253,6 +43253,76 @@
       "full_name": "Matthew Clarke",
       "nationality": "Northern Ireland",
       "date_of_birth": "1994-03-03"
+    },
+    "ls:6903": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/snhyb81508264592.jpg",
+      "secondary_player_id": "34146005",
+      "full_name": "Sean Maguire",
+      "nationality": "Ireland",
+      "date_of_birth": "1994-05-01"
+    },
+    "ls:60614": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/dnjy2s1728135720.jpg",
+      "secondary_player_id": "34222298",
+      "full_name": "Rory Feely",
+      "nationality": "Ireland",
+      "date_of_birth": "1997-01-03"
+    },
+    "ls:7905": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/xow6hy1545308696.jpg",
+      "secondary_player_id": "34163643",
+      "full_name": "Fiacre Kelleher",
+      "nationality": "Ireland",
+      "date_of_birth": "1996-03-10"
+    },
+    "ls:50910": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/tmiigv1774698246.jpg",
+      "secondary_player_id": "34241149",
+      "full_name": "Darragh Burns",
+      "nationality": "Ireland",
+      "date_of_birth": "2002-08-06"
+    },
+    "ls:32220": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/zwtgwx1609962745.jpg",
+      "secondary_player_id": "34148530",
+      "full_name": "James McClean",
+      "nationality": "Ireland",
+      "date_of_birth": "1989-04-22"
+    },
+    "ls:10732": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/kb5xd11506527203.jpg",
+      "secondary_player_id": "34158383",
+      "full_name": "Liam Boyce",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1991-04-08"
+    },
+    "ls:30800": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ml7fy91545652380.jpg",
+      "secondary_player_id": "34158851",
+      "full_name": "Carl Winchester",
+      "nationality": "Northern Ireland",
+      "date_of_birth": "1993-04-12"
+    },
+    "ls:33518": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/lm92801535490699.jpg",
+      "secondary_player_id": "34163885",
+      "full_name": "Gavin Whyte",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1996-01-31"
+    },
+    "ls:49052": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/rq7u811545227148.jpg",
+      "secondary_player_id": "34163768",
+      "full_name": "Jamie Stott",
+      "nationality": "United Kingdom",
+      "date_of_birth": "1997-12-22"
+    },
+    "ls:45054": {
+      "photo": "https://r2.thesportsdb.com/images/media/player/thumb/d21q8l1697797031.jpg",
+      "secondary_player_id": "34222112",
+      "full_name": "Brandon Fleming",
+      "nationality": "England",
+      "date_of_birth": "1999-12-03"
     }
   }
 }
