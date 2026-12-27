@@ -51473,6 +51473,406 @@
         "full_name": "Tim Lemperle",
         "nationality": "Germany"
       }
+    },
+    "ls:31029": {
+      "sportscore": {
+        "source_player_id": "a0ae10c3d6f883a1ba9606b59a9e96b5",
+        "photo": "https://img.thesports.com/football/player/a0ae10c3d6f883a1ba9606b59a9e96b5.png",
+        "full_name": "Karl Hein",
+        "nationality": "Estonia"
+      }
+    },
+    "ls:13922": {
+      "sportscore": {
+        "source_player_id": "d5c0ee1c17181f8551b159b082891173",
+        "photo": "https://img.thesports.com/football/player/d5c0ee1c17181f8551b159b082891173.png",
+        "full_name": "Markus Kolke",
+        "nationality": "Germany"
+      }
+    },
+    "ls:13955": {
+      "sportscore": {
+        "source_player_id": "7d4a6e4d98c79f6b5cc58dea47a4ed75",
+        "photo": "https://img.thesports.com/football/player/7d4a6e4d98c79f6b5cc58dea47a4ed75.png",
+        "full_name": "Mitchell Weiser",
+        "nationality": "Germany"
+      }
+    },
+    "ls:13857": {
+      "sportscore": {
+        "source_player_id": "9969ca3a024d4b5ebdc00d16fc3e9694",
+        "photo": "https://img.thesports.com/football/player/9969ca3a024d4b5ebdc00d16fc3e9694.png",
+        "full_name": "Niklas Stark",
+        "nationality": "Germany"
+      }
+    },
+    "ls:1034": {
+      "sportscore": {
+        "source_player_id": "9b3a7ed1f71379f2d5e858c35898b553",
+        "photo": "https://img.thesports.com/football/player/9b3a7ed1f71379f2d5e858c35898b553.png",
+        "full_name": "Jens Stage",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:19728": {
+      "sportscore": {
+        "source_player_id": "4554d8892037fa6e7f89a4f717d29b7d",
+        "photo": "https://img.thesports.com/football/player/4554d8892037fa6e7f89a4f717d29b7d.jpg",
+        "full_name": "Olivier Deman",
+        "nationality": "Belgium"
+      }
+    },
+    "ls:34078": {
+      "sportscore": {
+        "source_player_id": "7192985c02226a50e35bd9723838d672",
+        "photo": "https://img.thesports.com/football/player/7192985c02226a50e35bd9723838d672.png",
+        "full_name": "Senne Lynen",
+        "nationality": "Belgium"
+      }
+    },
+    "ls:13916": {
+      "sportscore": {
+        "source_player_id": "62d7497f43c27592fa1248f9b205ddc8",
+        "photo": "https://img.thesports.com/football/player/62d7497f43c27592fa1248f9b205ddc8.png",
+        "full_name": "Keke Maximilian Topp",
+        "nationality": "Germany"
+      }
+    },
+    "ls:6630": {
+      "sportscore": {
+        "source_player_id": "737d929746ee733f2d3dc126526796d8",
+        "photo": "https://img.thesports.com/football/player/737d929746ee733f2d3dc126526796d8.png",
+        "full_name": "Marco Grüll",
+        "nationality": "Austria"
+      }
+    },
+    "ls:36464": {
+      "sportscore": {
+        "source_player_id": "11814e0fac9e49039bab3a29848e80fd",
+        "photo": "https://img.thesports.com/football/player/11814e0fac9e49039bab3a29848e80fd.png",
+        "full_name": "Maximilian Kinzig",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14500": {
+      "sportscore": {
+        "source_player_id": "0aa7bcf5400d92ee0bace07879b9af3b",
+        "photo": "https://img.thesports.com/football/player/0aa7bcf5400d92ee0bace07879b9af3b.png",
+        "full_name": "Robin Zentner",
+        "nationality": "Germany"
+      }
+    },
+    "ls:15435": {
+      "sportscore": {
+        "source_player_id": "6ddf6e63991bd9e5328f71fc6ab4ebb2",
+        "photo": "https://img.thesports.com/football/player/6ddf6e63991bd9e5328f71fc6ab4ebb2.png",
+        "full_name": "Danny da Costa",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14494": {
+      "sportscore": {
+        "source_player_id": "ff4eb19b189be793808ba1d1d45ada2b",
+        "photo": "https://img.thesports.com/football/player/ff4eb19b189be793808ba1d1d45ada2b.png",
+        "full_name": "Stefan Bell",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14497": {
+      "sportscore": {
+        "source_player_id": "23e29712afe4a72aaa98470dbe401d2d",
+        "photo": "https://img.thesports.com/football/player/23e29712afe4a72aaa98470dbe401d2d.png",
+        "full_name": "Dominik Kohr",
+        "nationality": "Germany"
+      }
+    },
+    "ls:23720": {
+      "sportscore": {
+        "source_player_id": "9c6a31d7c1a2f43b9b7dcf5db8873ac2",
+        "photo": "https://img.thesports.com/football/player/9c6a31d7c1a2f43b9b7dcf5db8873ac2.png",
+        "full_name": "Sota Kawasaki",
+        "nationality": "Japan"
+      }
+    },
+    "ls:15210": {
+      "sportscore": {
+        "source_player_id": "623366d4ef29acdb0653edc2407c5890",
+        "photo": "https://img.thesports.com/football/player/623366d4ef29acdb0653edc2407c5890.png",
+        "full_name": "Benedict Hollerbach",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14909": {
+      "sportscore": {
+        "source_player_id": "3df73a4f16aaec0b6b9f7fe6e5d2ff77",
+        "photo": "https://img.thesports.com/football/player/3df73a4f16aaec0b6b9f7fe6e5d2ff77.png",
+        "full_name": "Phillip Tietz",
+        "nationality": "Germany"
+      }
+    },
+    "ls:15523": {
+      "sportscore": {
+        "source_player_id": "9880fdf2d1770419f3ce6feb63e5c209",
+        "photo": "https://img.thesports.com/football/player/9880fdf2d1770419f3ce6feb63e5c209.png",
+        "full_name": "Fabian Bredlow",
+        "nationality": "Germany"
+      }
+    },
+    "ls:13992": {
+      "sportscore": {
+        "source_player_id": "89833bb9102a67204aa83b4fc84df30d",
+        "photo": "https://img.thesports.com/football/player/89833bb9102a67204aa83b4fc84df30d.png",
+        "full_name": "Stefan Drljaca",
+        "nationality": "Germany"
+      }
+    },
+    "ls:9532": {
+      "sportscore": {
+        "source_player_id": "d609b3d8f61c45d4981ef025ef0b47b9",
+        "photo": "https://img.thesports.com/football/player/d609b3d8f61c45d4981ef025ef0b47b9.png",
+        "full_name": "Dan-Axel Zagadou",
+        "nationality": "France"
+      }
+    },
+    "ls:2583": {
+      "sportscore": {
+        "source_player_id": "cc2fb5fa657a3ce1fb77fd68596bb6dc",
+        "photo": "https://img.thesports.com/football/player/cc2fb5fa657a3ce1fb77fd68596bb6dc.png",
+        "full_name": "Lorenz Assignon",
+        "nationality": "France"
+      }
+    },
+    "ls:13862": {
+      "sportscore": {
+        "source_player_id": "df6990aeae7e25c5a5b44d7699ff0039",
+        "photo": "https://img.thesports.com/football/player/df6990aeae7e25c5a5b44d7699ff0039.png",
+        "full_name": "Maximilian Mittelstädt",
+        "nationality": "Germany"
+      }
+    },
+    "ls:20273": {
+      "sportscore": {
+        "source_player_id": "26514f87b0077cc2b99d750931bc3d10",
+        "photo": "https://img.thesports.com/football/player/26514f87b0077cc2b99d750931bc3d10.png",
+        "full_name": "Ramon Hendriks",
+        "nationality": "Netherlands"
+      }
+    },
+    "ls:14741": {
+      "sportscore": {
+        "source_player_id": "59d38f8e194ff31995c7b9860d6de1fc",
+        "photo": "https://img.thesports.com/football/player/59d38f8e194ff31995c7b9860d6de1fc.png",
+        "full_name": "Angelo Stiller",
+        "nationality": "Germany"
+      }
+    },
+    "ls:15537": {
+      "sportscore": {
+        "source_player_id": "18df6949e7056a22725fda94889a949a",
+        "photo": "https://img.thesports.com/football/player/18df6949e7056a22725fda94889a949a.png",
+        "full_name": "Nikolas Nartey",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:14060": {
+      "sportscore": {
+        "source_player_id": "098fbb70dc232f5831906ee357aeaaeb",
+        "photo": "https://img.thesports.com/football/player/098fbb70dc232f5831906ee357aeaaeb.jpg",
+        "full_name": "Ermedin Demirovic",
+        "nationality": "Bosnia and Herzegovina"
+      }
+    },
+    "ls:14356": {
+      "sportscore": {
+        "source_player_id": "38d4c99d95cf44b7817a765642831118",
+        "photo": "https://img.thesports.com/football/player/38d4c99d95cf44b7817a765642831118.jpg",
+        "full_name": "Jamie Leweling",
+        "nationality": "Germany"
+      }
+    },
+    "ls:61449": {
+      "sportscore": {
+        "source_player_id": "e6c6c929f05eef511b0c2f5c50eeab96",
+        "photo": "https://img.thesports.com/football/player/e6c6c929f05eef511b0c2f5c50eeab96.png",
+        "full_name": "Justin Diehl",
+        "nationality": "Germany"
+      }
+    },
+    "ls:15546": {
+      "sportscore": {
+        "source_player_id": "09f2a69589f02db2f3b2a36f8b2134ff",
+        "photo": "https://img.thesports.com/football/player/09f2a69589f02db2f3b2a36f8b2134ff.png",
+        "full_name": "Tiago Tomas",
+        "nationality": "Portugal"
+      }
+    },
+    "ls:15492": {
+      "sportscore": {
+        "source_player_id": "f2883c6acb9aa4d0b192f468db155102",
+        "photo": "https://img.thesports.com/football/player/f2883c6acb9aa4d0b192f468db155102.png",
+        "full_name": "Daniel Fernandes",
+        "nationality": "Portugal"
+      }
+    },
+    "ls:2579": {
+      "sportscore": {
+        "source_player_id": "6e96d01ebc0a02c471bb94b764844cb7",
+        "photo": "https://img.thesports.com/football/player/6e96d01ebc0a02c471bb94b764844cb7.png",
+        "full_name": "Warmed Omari",
+        "nationality": "Comoros"
+      }
+    },
+    "ls:31027": {
+      "sportscore": {
+        "source_player_id": "7305fd43d536567ce717fe59755c1310",
+        "photo": "https://img.thesports.com/football/player/7305fd43d536567ce717fe59755c1310.png",
+        "full_name": "Albert Sambi Lokonga",
+        "nationality": "Belgium"
+      }
+    },
+    "ls:9355": {
+      "sportscore": {
+        "source_player_id": "0904cf282c27a1070fd73ffb08df3457",
+        "photo": "https://img.thesports.com/football/player/0904cf282c27a1070fd73ffb08df3457.png",
+        "full_name": "Fábio Vieira",
+        "nationality": "Portugal"
+      }
+    },
+    "ls:71332": {
+      "sportscore": {
+        "source_player_id": "4a30a5cddf9f52e2b12455e990f21e84",
+        "photo": "https://img.thesports.com/football/player/4a30a5cddf9f52e2b12455e990f21e84.png",
+        "full_name": "Nicolai Remberg",
+        "nationality": "Germany"
+      }
+    },
+    "ls:6486": {
+      "sportscore": {
+        "source_player_id": "524eb27acf5be57ce2878891e4c2e290",
+        "photo": "https://img.thesports.com/football/player/524eb27acf5be57ce2878891e4c2e290.png",
+        "full_name": "Nicolás Capaldo",
+        "nationality": "Argentina"
+      }
+    },
+    "ls:15504": {
+      "sportscore": {
+        "source_player_id": "a24bf0d7be0409539981ba590552895a",
+        "photo": "https://img.thesports.com/football/player/a24bf0d7be0409539981ba590552895a.png",
+        "full_name": "Bakery Jatta",
+        "nationality": "Gambia"
+      }
+    },
+    "ls:28451": {
+      "sportscore": {
+        "source_player_id": "229abbef10fe572dd07f6665ff328847",
+        "photo": "https://img.thesports.com/football/player/229abbef10fe572dd07f6665ff328847.png",
+        "full_name": "Yussuf Poulsen",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:37489": {
+      "sportscore": {
+        "source_player_id": "692f9e1af4eeba491c62f18182b910d2",
+        "photo": "https://img.thesports.com/football/player/692f9e1af4eeba491c62f18182b910d2.png",
+        "full_name": "Kevin Müller",
+        "nationality": "Germany"
+      }
+    },
+    "ls:31484": {
+      "sportscore": {
+        "source_player_id": "7beb31e8536bc84d3e489d600f249803",
+        "photo": "https://img.thesports.com/football/player/7beb31e8536bc84d3e489d600f249803.png",
+        "full_name": "Loris Karius",
+        "nationality": "Germany"
+      }
+    },
+    "ls:12887": {
+      "sportscore": {
+        "source_player_id": "8add61e10ced538610f1c7d6c456aad6",
+        "photo": "https://img.thesports.com/football/player/8add61e10ced538610f1c7d6c456aad6.png",
+        "full_name": "Adrian Tobias Gantenbein",
+        "nationality": "Switzerland"
+      }
+    },
+    "ls:15565": {
+      "sportscore": {
+        "source_player_id": "7e882c2963e6d595d5f11dd19386564b",
+        "photo": "https://img.thesports.com/football/player/7e882c2963e6d595d5f11dd19386564b.png",
+        "full_name": "Anton Donkor",
+        "nationality": "Germany"
+      }
+    },
+    "ls:13939": {
+      "sportscore": {
+        "source_player_id": "e5e499f5428f5fab81821c5d1f51b0c5",
+        "photo": "https://img.thesports.com/football/player/e5e499f5428f5fab81821c5d1f51b0c5.png",
+        "full_name": "Timo Becker",
+        "nationality": "Germany"
+      }
+    },
+    "ls:32360": {
+      "sportscore": {
+        "source_player_id": "287ef784ad8c79a50792b6b11c85563d",
+        "photo": "https://img.thesports.com/football/player/287ef784ad8c79a50792b6b11c85563d.png",
+        "full_name": "Tomáš Kalas",
+        "nationality": "Czech Republic"
+      }
+    },
+    "ls:15358": {
+      "sportscore": {
+        "source_player_id": "d703cbfde21221ddcd01c240ccdcee82",
+        "photo": "https://img.thesports.com/football/player/d703cbfde21221ddcd01c240ccdcee82.png",
+        "full_name": "Dejan Ljubičić",
+        "nationality": "Austria"
+      }
+    },
+    "ls:14769": {
+      "sportscore": {
+        "source_player_id": "06faf9d1294a6e93d793516393c87865",
+        "photo": "https://img.thesports.com/football/player/06faf9d1294a6e93d793516393c87865.png",
+        "full_name": "Finn Dominik Porath",
+        "nationality": "Germany"
+      }
+    },
+    "ls:39180": {
+      "sportscore": {
+        "source_player_id": "ec40b969706da3b429a62bec19153a54",
+        "photo": "https://img.thesports.com/football/player/ec40b969706da3b429a62bec19153a54.png",
+        "full_name": "Janik Bachmann",
+        "nationality": "Germany"
+      }
+    },
+    "ls:113094": {
+      "sportscore": {
+        "source_player_id": "56d79de08efc40b6bec76cd8cb6f5fb0",
+        "photo": "https://img.thesports.com/football/player/56d79de08efc40b6bec76cd8cb6f5fb0.png",
+        "full_name": "Luca Vozar",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14645": {
+      "sportscore": {
+        "source_player_id": "30b9390a95be521bd8e19860f5bff266",
+        "photo": "https://img.thesports.com/football/player/30b9390a95be521bd8e19860f5bff266.png",
+        "full_name": "Ron Schallenberg",
+        "nationality": "Germany"
+      }
+    },
+    "ls:14130": {
+      "sportscore": {
+        "source_player_id": "3a09357edb2c74cb67c9e9f628920201",
+        "photo": "https://img.thesports.com/football/player/3a09357edb2c74cb67c9e9f628920201.png",
+        "full_name": "Bryan Lasme",
+        "nationality": "France"
+      }
+    },
+    "ls:21968": {
+      "sportscore": {
+        "source_player_id": "e8d898a08c2a551ce1bc0ff63676d68c",
+        "photo": "https://img.thesports.com/football/player/e8d898a08c2a551ce1bc0ff63676d68c.png",
+        "full_name": "Kenan Karaman",
+        "nationality": "Turkey"
+      }
     }
   }
 }
