@@ -856,14 +856,12 @@ class FootballHubAPI(FMProvider):
                 await self._v2_submit_team(team_id, (shared.get("team") or {}).get("name"))
                 shared = await self._v2_team(team_id) or shared
             direct = provider_squad(shared)
-            if direct:
-                return direct
         try:
             raw = await self.ls.squad(str(team_id).split(":", 1)[1])
         except LSError:
-            return []
+            return provider_squad(shared) or []
         if str(raw.get("ID")) != str(team_id).split(":", 1)[1]:
-            return []
+            return provider_squad(shared) or []
         players = []
         for item in raw.get("Ps", []):
             position = str(item.get("PosA") or item.get("Pos") or "")
@@ -878,24 +876,40 @@ class FootballHubAPI(FMProvider):
                             "nationality": item.get("CoNm"), "photo": None,
                             "photo_full_name": " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))})
         if not players:
-            return []
+            return provider_squad(shared) or []
         await self._v2_submit_team(team_id, raw.get("Nm"))
         shared = await self._v2_team(team_id) or shared or {}
-        direct = provider_squad(shared)
-        if direct:
-            return direct
-        # Legacy fallback.
-        records = {}
-        if str((shared.get("team") or {}).get("ls_id", "")).removeprefix("ls:") == str(team_id).removeprefix("ls:"):
-            for record in shared.get("players") or []:
-                if isinstance(record, dict) and str(record.get("verified")) == "1" and record.get("ls_id"):
-                    records[str(record["ls_id"]).removeprefix("ls:")] = record
-        for player in players:
-            record = records.get(str(player.get("id") or "").removeprefix("ls:"))
-            if record:
-                for target, source in (("photo", "photo_url"), ("height", "height_cm"), ("nationality", "nationality"), ("date_of_birth", "date_of_birth")):
-                    if record.get(source) not in (None, ""):
-                        player[target] = record[source]
+        # LS defines membership; SportScore enriches only unambiguous identities.
+        import unicodedata
+        def norm(value):
+            value = unicodedata.normalize("NFKD", str(value or "").casefold())
+            return "".join(c for c in value if c.isalnum() and not unicodedata.combining(c))
+        def aliases(value):
+            words = str(value or "").split()
+            return {norm(value), norm(" ".join(reversed(words)))} - {""}
+        seen = set()
+        unique = []
+        for p in players:
+            key = p.get("id") or norm(p["name"])
+            if key not in seen:
+                seen.add(key)
+                unique.append(p)
+        players = unique
+        records = (shared.get("players") or []) if str((shared.get("team") or {}).get("ls_id", "")).removeprefix("ls:") == str(team_id).removeprefix("ls:") else []
+        for record in records:
+            if not isinstance(record, dict):
+                continue
+            rid = str(record.get("ls_id") or "").removeprefix("ls:")
+            candidates = [p for p in players if rid and str(p.get("id") or "").removeprefix("ls:") == rid]
+            if not candidates:
+                names = aliases(record.get("name"))
+                candidates = [p for p in players if names & (aliases(p["name"]) | aliases(p.get("photo_full_name")))]
+            if len(candidates) != 1:
+                continue
+            p = candidates[0]
+            for target, source in (("photo", "photo_url"), ("height", "height_cm"), ("nationality", "nationality"), ("date_of_birth", "date_of_birth")):
+                if not p.get(target) and record.get(source) not in (None, ""):
+                    p[target] = record[source]
         return [{"team": {"id": team_id, "name": raw.get("Nm"), "logo": None},
                  "players": players}]
 
