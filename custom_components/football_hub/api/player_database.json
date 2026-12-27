@@ -47322,6 +47322,38 @@
         "full_name": "Cemali Sertel",
         "nationality": "Türkiye"
       }
+    },
+    "ls:12779": {
+      "transfermarkt": {
+        "source_player_id": "351504",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/351504-1740776470.jpg",
+        "full_name": "John Nelson",
+        "nationality": "United States"
+      }
+    },
+    "ls:9582": {
+      "transfermarkt": {
+        "source_player_id": "737861",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/737861-1692188220.jpg",
+        "full_name": "Romal Palmer",
+        "nationality": "England"
+      }
+    },
+    "ls:18211": {
+      "transfermarkt": {
+        "source_player_id": "614554",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/614554-1755308792.jpg",
+        "full_name": "Kian Leavy",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:61670": {
+      "transfermarkt": {
+        "source_player_id": "401323",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/401323-1696448156.png",
+        "full_name": "Aidan Keena",
+        "nationality": "Ireland"
+      }
     }
   }
 }
