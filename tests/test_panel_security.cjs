@@ -82,3 +82,25 @@ test("invalid dates are escaped instead of reinterpreted as markup", () => {
   const { proto } = loadPanel();
   assert.equal(proto._formatDate("<b>not a date</b>"), "&lt;b&gt;not a date&lt;/b&gt;");
 });
+
+test("football category preferences serialize only fixed football labels", () => {
+  const { panel, stored } = filterHarness();
+  panel._hiddenLiveGenders.add("PRIVATE-INPUT-MUST-NOT-BE-SAVED");
+  panel._changeLiveFilter({kind:"gender", value:"arbitrary"}, false);
+  assert.equal(panel._hiddenLiveGenders.has("arbitrary"), false);
+  panel._changeLiveFilter({kind:"gender", value:"Women's"}, false);
+  panel._changeLiveFilter({kind:"gender", value:"Men's"}, false);
+  panel._saveLiveFilterPreferences();
+  assert.deepEqual(JSON.parse(stored.get("football_hub_hidden_live_genders")), ["Men's","Women's"]);
+  assert.deepEqual([...panel._readFootballCategories(["Women's", "arbitrary", "Men's", "Women's"])], ["Men's","Women's"]);
+  assert.equal(panel._readFootballCategories("Women's").size, 0);
+  panel._changeLiveFilter({kind:"gender", value:"Men's"}, true);
+  panel._saveLiveFilterPreferences();
+  assert.deepEqual(JSON.parse(stored.get("football_hub_hidden_live_genders")), ["Women's"]);
+  let shared;
+  panel._statusInfo = () => ({config_entry_id:"example"});
+  panel._favouriteLiveCompetitions = new Set();
+  panel._hass = {callService: (_domain, _service, value) => {shared = JSON.parse(value.preferences); return Promise.resolve();}};
+  panel._saveSharedPreferences();
+  assert.deepEqual(shared.hiddenGenders, ["Women's"]);
+});
