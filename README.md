@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.5-blue)
+![Version](https://img.shields.io/badge/version-v0.9.6b1-blue)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -15,6 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
+- [What's new in v0.9.6b1](#whats-new-in-v096b1)
 - [What's new in v0.9.5](#whats-new-in-v095)
 - [What's new in v0.9.2](#whats-new-in-v092)
 - [What's new in v0.9.1](#whats-new-in-v091)
@@ -26,6 +27,13 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 - [Data refresh and troubleshooting](#data-refresh-and-troubleshooting)
 
 ---
+
+## What's new in v0.9.6b1
+
+- New Events and Commentary views, with match summaries and live publisher highlight links when available.
+- Improved USL Championship, USL League One, USL League Two, MLS Next Pro and NISA competition coverage, season filtering and regional standings.
+- Existing security protections, shared player database and user preferences retained.
+- Beta testers can enable pre-releases in HACS. Live Home Assistant validation is pending; animated match tracking is not included.
 
 ## What's new in v0.9.5
 
