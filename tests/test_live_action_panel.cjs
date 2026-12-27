@@ -43,6 +43,15 @@ test("Lookup validates the exact teams, time, coverage, safe id and ordered home
     assert.equal(await invalid._lookupLiveAction(invalid._liveActionFixture(match)),null);
   }
 });
+test("Exact live match with tracker coverage works when optional tracker metadata is omitted",async()=>{
+  const {tracker, ...withoutTracker}=data;
+  let calls=0;
+  const p=panel(async()=>{calls++;return {ok:true,json:async()=>withoutTracker}});
+  assert.equal(await p._lookupLiveAction(p._liveActionFixture(match)),data.match.id);
+  assert.equal(calls,1);
+  const noCoverage=panel(async()=>({ok:true,json:async()=>({...withoutTracker,match:{...data.match,coverage_mlive:false}})}));
+  assert.equal(await noCoverage._lookupLiveAction(noCoverage._liveActionFixture(match)),null);
+});
 test("Rate limit stops lookup and does not try another slug",async()=>{
   let calls=0;const p=panel(async()=>{calls++;return {ok:false,status:429}});
   assert.equal(await p._lookupLiveAction(p._liveActionFixture(match)),null);

@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.9.6b3-blue)
+![Version](https://img.shields.io/badge/version-v0.9.6b4-blue)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -15,6 +15,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ## Contents
 
+- [What's new in v0.9.6b4](#whats-new-in-v096b4)
 - [What's new in v0.9.6b3](#whats-new-in-v096b3)
 - [What's new in v0.9.6b2](#whats-new-in-v096b2)
 - [What's new in v0.9.6b1](#whats-new-in-v096b1)
@@ -29,6 +30,10 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 - [Data refresh and troubleshooting](#data-refresh-and-troubleshooting)
 
 ---
+
+## What's new in v0.9.6b4
+
+- Fixed Live Action fixture resolution when optional tracker metadata is absent. The verified match ID and coverage flag now suffice; team and kickoff identity checks are preserved.
 
 ## What's new in v0.9.6b3
 
