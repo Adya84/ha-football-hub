@@ -731,6 +731,42 @@ class FootballHubAPI(FMProvider):
                 _LOGGER.debug("SportScore squad lookup failed: %s", exc)
                 return None
 
+    async def _v2_submit_team(self, team_id, name):
+        """Request independent server verification under a shared team lease."""
+        raw_id = str(team_id).removeprefix("ls:")
+        if not raw_id.isdigit() or not name:
+            return
+        if not hasattr(self, "_v2_submit_next"):
+            self._v2_submit_next = {}
+        if self._v2_submit_next.get(raw_id, 0) > time.monotonic():
+            return
+        self._v2_submit_next[raw_id] = time.monotonic() + 3600
+        base = "https://football-hub-v2.graffidoodle.workers.dev"
+        team = {"ls_id": raw_id, "name": name}
+        lease = None
+        try:
+            async with self._photo_session.post(base + "/lock", json={"team": team}, timeout=10) as response:
+                if response.status != 200:
+                    return
+                lease = await response.json()
+            if not lease.get("acquired") or not lease.get("lock_token"):
+                return
+            async with self._photo_session.post(base + "/submit", json={"team": team, "lock_token": lease["lock_token"]}, timeout=120) as response:
+                if response.status == 200:
+                    result = await response.json()
+                    if result.get("success"):
+                        self._v2_team_cache.pop(raw_id, None)
+                        self._v2_submit_next[raw_id] = time.monotonic() + (43200 if result.get("complete") or result.get("cached") else 3600)
+        except Exception as exc:
+            _LOGGER.debug("Shared team verification failed: %s", exc)
+        finally:
+            if lease and lease.get("lock_token"):
+                try:
+                    async with self._photo_session.post(base + "/unlock", json={"team_id": lease.get("team_id"), "lock_token": lease["lock_token"]}, timeout=10):
+                        pass
+                except Exception:
+                    pass
+
     async def _v2_team(self, team_id):
         """Read verified team records; failures must not break the LS fallback."""
         raw_id = str(team_id).removeprefix("ls:")
@@ -802,6 +838,7 @@ class FootballHubAPI(FMProvider):
                             "photo_full_name": " ".join(filter(None, (item.get("Fn"), item.get("Ln"))))})
         if not players:
             return []
+        self._photo_hass.async_create_task(self._v2_submit_team(team_id, raw.get("Nm")))
         enriched = await self._v2_sportscore_squad(raw.get("Nm"))
         if enriched:
             def norm(value):
