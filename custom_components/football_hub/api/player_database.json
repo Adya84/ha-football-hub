@@ -48778,6 +48778,30 @@
         "full_name": "Edward Kizza",
         "nationality": "Uganda"
       }
+    },
+    "ls:30425": {
+      "transfermarkt": {
+        "source_player_id": "659780",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/659780-1713630174.jpg",
+        "full_name": "Cole Turner",
+        "nationality": "United States"
+      }
+    },
+    "ls:13329": {
+      "transfermarkt": {
+        "source_player_id": "677834",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/677834-1710095953.jpg",
+        "full_name": "Moses Nyeman",
+        "nationality": "United States  Liberia"
+      }
+    },
+    "ls:13331": {
+      "transfermarkt": {
+        "source_player_id": "562499",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/562499-1713630087.jpg",
+        "full_name": "Drew Skundrich",
+        "nationality": "United States"
+      }
     }
   }
 }
