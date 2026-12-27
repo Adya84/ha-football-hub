@@ -46390,6 +46390,22 @@
         "full_name": "Matty Longstaff",
         "nationality": "England"
       }
+    },
+    "ls:41580": {
+      "transfermarkt": {
+        "source_player_id": "699632",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/699632-1612876843.jpg",
+        "full_name": "Abraham Marcus",
+        "nationality": "Nigeria"
+      }
+    },
+    "ls:26136": {
+      "transfermarkt": {
+        "source_player_id": "547754",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/547754-1753432042.png",
+        "full_name": "Ianis Stoica",
+        "nationality": "Romania"
+      }
     }
   }
 }
