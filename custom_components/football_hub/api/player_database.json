@@ -48240,6 +48240,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/724439-1740597307.jpg",
         "full_name": "Jalen Neal",
         "nationality": "United States"
+      },
+      "sportscore": {
+        "source_player_id": "80028491bf17bc0b9822f9fcd8bb3bcf",
+        "photo": "https://img.thesports.com/football/player/80028491bf17bc0b9822f9fcd8bb3bcf.png",
+        "full_name": "Jalen Neal",
+        "nationality": "United States"
       }
     },
     "ls:35383": {
@@ -70632,6 +70638,350 @@
         "photo": "https://img.thesports.com/football/player/81fc69c8b6e7fbf17f14f147d87e2636.png",
         "full_name": "Federico Macheda",
         "nationality": "Italy"
+      }
+    },
+    "ls:2892": {
+      "sportscore": {
+        "source_player_id": "d1369b8e418c5e8230c80d699d1f21ab",
+        "photo": "https://img.thesports.com/football/player/d1369b8e418c5e8230c80d699d1f21ab.png",
+        "full_name": "Tayvon Gray",
+        "nationality": "Jamaica"
+      }
+    },
+    "ls:2881": {
+      "sportscore": {
+        "source_player_id": "2d103a78799ec24d066de43c384a8acb",
+        "photo": "https://img.thesports.com/football/player/2d103a78799ec24d066de43c384a8acb.png",
+        "full_name": "Thiago Martins",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:35955": {
+      "sportscore": {
+        "source_player_id": "642f18121b3017047efd1999efda7439",
+        "photo": "https://img.thesports.com/football/player/642f18121b3017047efd1999efda7439.png",
+        "full_name": "Andrés Perea",
+        "nationality": "United States"
+      }
+    },
+    "ls:115523": {
+      "sportscore": {
+        "source_player_id": "d59066e4b260ae61d1e98ca0aed85917",
+        "photo": "https://img.thesports.com/football/player/d59066e4b260ae61d1e98ca0aed85917.png",
+        "full_name": "Cooper Flax",
+        "nationality": "United States"
+      }
+    },
+    "ls:37661": {
+      "sportscore": {
+        "source_player_id": "d89e724624d50719f1580b065b2494ce",
+        "photo": "https://img.thesports.com/football/player/d89e724624d50719f1580b065b2494ce.jpg",
+        "full_name": "Kai Trewin",
+        "nationality": "Australia"
+      }
+    },
+    "ls:2883": {
+      "sportscore": {
+        "source_player_id": "e72f87b2cdf988a1f2d00697630b1004",
+        "photo": "https://img.thesports.com/football/player/e72f87b2cdf988a1f2d00697630b1004.png",
+        "full_name": "Keaton Parks",
+        "nationality": "United States"
+      }
+    },
+    "ls:2873": {
+      "sportscore": {
+        "source_player_id": "1d154f86c26934cc5b27b5a4c3acd26d",
+        "photo": "https://img.thesports.com/football/player/1d154f86c26934cc5b27b5a4c3acd26d.png",
+        "full_name": "Maxi Moralez",
+        "nationality": "Argentina"
+      }
+    },
+    "ls:33020": {
+      "sportscore": {
+        "source_player_id": "771e3cd6800846a0c43605a69e99a001",
+        "photo": "https://img.thesports.com/football/player/771e3cd6800846a0c43605a69e99a001.png",
+        "full_name": "Alonso Martínez",
+        "nationality": "Costa Rica"
+      }
+    },
+    "ls:2891": {
+      "sportscore": {
+        "source_player_id": "23c2788654508a13c8f9572100ac81d5",
+        "photo": "https://img.thesports.com/football/player/23c2788654508a13c8f9572100ac81d5.png",
+        "full_name": "Talles Magno",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:7932": {
+      "sportscore": {
+        "source_player_id": "d5bf05ffdfda55d141520c1408bf218e",
+        "photo": "https://img.thesports.com/football/player/d5bf05ffdfda55d141520c1408bf218e.png",
+        "full_name": "Sebastian Breza",
+        "nationality": "Canada"
+      }
+    },
+    "ls:30428": {
+      "sportscore": {
+        "source_player_id": "2c112b5e14e3cef0e865042e20ac807f",
+        "photo": "https://img.thesports.com/football/player/2c112b5e14e3cef0e865042e20ac807f.png",
+        "full_name": "Brandan Craig",
+        "nationality": "United States"
+      }
+    },
+    "ls:38537": {
+      "sportscore": {
+        "source_player_id": "1fe8b5898319299f5bb68d4aa75911cc",
+        "photo": "https://img.thesports.com/football/player/1fe8b5898319299f5bb68d4aa75911cc.jpg",
+        "full_name": "Brayan Vera",
+        "nationality": "Colombia"
+      }
+    },
+    "ls:62072": {
+      "sportscore": {
+        "source_player_id": "491da01ab214228a0369b81e5e917ed2",
+        "photo": "https://img.thesports.com/football/player/491da01ab214228a0369b81e5e917ed2.png",
+        "full_name": "Efrain Morales",
+        "nationality": "Bolivia"
+      }
+    },
+    "ls:13416": {
+      "sportscore": {
+        "source_player_id": "00339780ca3cb48076a4afc420938838",
+        "photo": "https://img.thesports.com/football/player/00339780ca3cb48076a4afc420938838.png",
+        "full_name": "Frankie Amaya",
+        "nationality": "United States"
+      }
+    },
+    "ls:7925": {
+      "sportscore": {
+        "source_player_id": "cc61af701d7501d847f2694fc61b430e",
+        "photo": "https://img.thesports.com/football/player/cc61af701d7501d847f2694fc61b430e.png",
+        "full_name": "Samuel Piette",
+        "nationality": "Canada"
+      }
+    },
+    "ls:50401": {
+      "sportscore": {
+        "source_player_id": "2784f93a57438a5c18959ec91e911bd1",
+        "photo": "https://img.thesports.com/football/player/2784f93a57438a5c18959ec91e911bd1.png",
+        "full_name": "Victor Loturi",
+        "nationality": "Canada"
+      }
+    },
+    "ls:13423": {
+      "sportscore": {
+        "source_player_id": "9fb12338341fc0e98bd499dccf47b5b0",
+        "photo": "https://img.thesports.com/football/player/9fb12338341fc0e98bd499dccf47b5b0.png",
+        "full_name": "Wikelman Carmona",
+        "nationality": "Venezuela"
+      }
+    },
+    "ls:44625": {
+      "sportscore": {
+        "source_player_id": "8308580b23a5e649b07a47d6dd9f048c",
+        "photo": "https://img.thesports.com/football/player/8308580b23a5e649b07a47d6dd9f048c.png",
+        "full_name": "Daniel Rios",
+        "nationality": "Mexico"
+      }
+    },
+    "ls:151": {
+      "sportscore": {
+        "source_player_id": "50923a412619227e94926dbcdea35d21",
+        "photo": "https://img.thesports.com/football/player/50923a412619227e94926dbcdea35d21.png",
+        "full_name": "Jake Clarke-Salter",
+        "nationality": "England"
+      }
+    },
+    "ls:23": {
+      "sportscore": {
+        "source_player_id": "8289f81b6f82bdfc13c2c0b26dcced19",
+        "photo": "https://img.thesports.com/football/player/8289f81b6f82bdfc13c2c0b26dcced19.png",
+        "full_name": "Jimmy Dunne",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:22": {
+      "sportscore": {
+        "source_player_id": "db717fcb36bc0fbf388e934cb98c7967",
+        "photo": "https://img.thesports.com/football/player/db717fcb36bc0fbf388e934cb98c7967.png",
+        "full_name": "Ilias Chair",
+        "nationality": "Morocco"
+      }
+    },
+    "ls:10720": {
+      "sportscore": {
+        "source_player_id": "bbc02fb4caf4bb804989e0972976bc40",
+        "photo": "https://img.thesports.com/football/player/bbc02fb4caf4bb804989e0972976bc40.png",
+        "full_name": "Karamoko Dembélé",
+        "nationality": "England"
+      }
+    },
+    "ls:20434": {
+      "sportscore": {
+        "source_player_id": "423cd64248099bb7a4bdfa03d2ca07ce",
+        "photo": "https://img.thesports.com/football/player/423cd64248099bb7a4bdfa03d2ca07ce.png",
+        "full_name": "Nicolas Madsen",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:19583": {
+      "sportscore": {
+        "source_player_id": "f086ca9b42d2bfc804524df7c91d9da0",
+        "photo": "https://img.thesports.com/football/player/f086ca9b42d2bfc804524df7c91d9da0.jpg",
+        "full_name": "Nicolas Raskin",
+        "nationality": "Belgium"
+      }
+    },
+    "ls:1245": {
+      "sportscore": {
+        "source_player_id": "48a4a17877ec18112c8d2b4e8f0744dc",
+        "photo": "https://img.thesports.com/football/player/48a4a17877ec18112c8d2b4e8f0744dc.png",
+        "full_name": "Tochi Chukwuani",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:4583": {
+      "sportscore": {
+        "source_player_id": "743a13eb64b5c1f56bb10923776828bf",
+        "photo": "https://img.thesports.com/football/player/743a13eb64b5c1f56bb10923776828bf.png",
+        "full_name": "Bojan Miovski",
+        "nationality": "North Macedonia"
+      }
+    },
+    "ls:94291": {
+      "sportscore": {
+        "source_player_id": "854c6eeed854f1af8ee39675a047de1e",
+        "photo": "https://img.thesports.com/football/player/854c6eeed854f1af8ee39675a047de1e.png",
+        "full_name": "Ryan Naderi",
+        "nationality": "Germany"
+      }
+    },
+    "ls:11199": {
+      "sportscore": {
+        "source_player_id": "01e4018610aef0ca3a524c7d0f814194",
+        "photo": "https://img.thesports.com/football/player/01e4018610aef0ca3a524c7d0f814194.png",
+        "full_name": "Ryan Fulton",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:10743": {
+      "sportscore": {
+        "source_player_id": "77f46f7c85007ff94057f3de7da68bef",
+        "photo": "https://img.thesports.com/football/player/77f46f7c85007ff94057f3de7da68bef.png",
+        "full_name": "Craig Halkett",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:48275": {
+      "sportscore": {
+        "source_player_id": "8763fba81e4984b113a64e42199db22e",
+        "photo": "https://img.thesports.com/football/player/8763fba81e4984b113a64e42199db22e.png",
+        "full_name": "Harry Milne",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:10245": {
+      "sportscore": {
+        "source_player_id": "66c465ac585afbe31d2eadd2af231338",
+        "photo": "https://img.thesports.com/football/player/66c465ac585afbe31d2eadd2af231338.png",
+        "full_name": "Jamie McCart",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:10733": {
+      "sportscore": {
+        "source_player_id": "8f23f7cf046d26bb7680f4308de72745",
+        "photo": "https://img.thesports.com/football/player/8f23f7cf046d26bb7680f4308de72745.png",
+        "full_name": "Stephen Kingsley",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:30409": {
+      "sportscore": {
+        "source_player_id": "52c0340bfe9b089698d4decd2239c17b",
+        "photo": "https://img.thesports.com/football/player/52c0340bfe9b089698d4decd2239c17b.png",
+        "full_name": "Stuart Findlay",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:11061": {
+      "sportscore": {
+        "source_player_id": "8f966fd3409777c93ab27501f6ac090b",
+        "photo": "https://img.thesports.com/football/player/8f966fd3409777c93ab27501f6ac090b.png",
+        "full_name": "Blair Spittal",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:64541": {
+      "sportscore": {
+        "source_player_id": "ae4e6cac3a6c9f7ecb80433faac535b7",
+        "photo": "https://img.thesports.com/football/player/ae4e6cac3a6c9f7ecb80433faac535b7.png",
+        "full_name": "Claudio Rafael Soares Braga",
+        "nationality": "Portugal"
+      }
+    },
+    "ls:20339": {
+      "sportscore": {
+        "source_player_id": "6abd4d9ed1841eb9e1935c379c4168e4",
+        "photo": "https://img.thesports.com/football/player/6abd4d9ed1841eb9e1935c379c4168e4.png",
+        "full_name": "Elton Kabangu",
+        "nationality": "Belgium"
+      }
+    },
+    "ls:10256": {
+      "sportscore": {
+        "source_player_id": "a1ebef912f8cc65a7acff7240cf1fbed",
+        "photo": "https://img.thesports.com/football/player/a1ebef912f8cc65a7acff7240cf1fbed.png",
+        "full_name": "Ross Sinclair",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:82502": {
+      "sportscore": {
+        "source_player_id": "031d96c131e2579360a1ee3d51233033",
+        "photo": "https://img.thesports.com/football/player/031d96c131e2579360a1ee3d51233033.jpg",
+        "full_name": "Božo Mikulić",
+        "nationality": "Croatia"
+      }
+    },
+    "ls:44584": {
+      "sportscore": {
+        "source_player_id": "32776b4b13d7e2081fe172d100e0dddb",
+        "photo": "https://img.thesports.com/football/player/32776b4b13d7e2081fe172d100e0dddb.png",
+        "full_name": "Cheick Diabate",
+        "nationality": "England"
+      }
+    },
+    "ls:10492": {
+      "sportscore": {
+        "source_player_id": "430bce587fbea52413768ffd8ae1f053",
+        "photo": "https://img.thesports.com/football/player/430bce587fbea52413768ffd8ae1f053.jpg",
+        "full_name": "Liam Smith",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:10845": {
+      "sportscore": {
+        "source_player_id": "2da13a2959612f9bb132e7aad6e75e83",
+        "photo": "https://img.thesports.com/football/player/2da13a2959612f9bb132e7aad6e75e83.png",
+        "full_name": "Morgan Boyes",
+        "nationality": "Wales"
+      }
+    },
+    "ls:10826": {
+      "sportscore": {
+        "source_player_id": "4c8b72e489e746fcebd7a60219837ffc",
+        "photo": "https://img.thesports.com/football/player/4c8b72e489e746fcebd7a60219837ffc.jpg",
+        "full_name": "Jason Holt",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:11019": {
+      "sportscore": {
+        "source_player_id": "9d0725d4b823351d624cdefc912b006c",
+        "photo": "https://img.thesports.com/football/player/9d0725d4b823351d624cdefc912b006c.png",
+        "full_name": "Reece McAlear",
+        "nationality": "Scotland"
       }
     }
   }
