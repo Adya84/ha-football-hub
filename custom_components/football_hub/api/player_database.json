@@ -48254,6 +48254,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/763768-1711315428.jpg",
         "full_name": "Bode Hidalgo",
         "nationality": "United States"
+      },
+      "sportscore": {
+        "source_player_id": "14abb1e9a169123094064848ce421c76",
+        "photo": "https://img.thesports.com/football/player/14abb1e9a169123094064848ce421c76.png",
+        "full_name": "Bode Hidalgo",
+        "nationality": "United States"
       }
     },
     "ls:13374": {
@@ -48268,6 +48274,12 @@
       "transfermarkt": {
         "source_player_id": "484387",
         "photo": "https://img.a.transfermarkt.technology/portrait/header/484387-1740819531.jpg",
+        "full_name": "Matty Longstaff",
+        "nationality": "England"
+      },
+      "sportscore": {
+        "source_player_id": "cee9cacb6871682829f33d72d5e0d130",
+        "photo": "https://img.thesports.com/football/player/cee9cacb6871682829f33d72d5e0d130.png",
         "full_name": "Matty Longstaff",
         "nationality": "England"
       }
@@ -48320,6 +48332,12 @@
       "transfermarkt": {
         "source_player_id": "857949",
         "photo": "https://img.a.transfermarkt.technology/portrait/header/857949-1702404739.jpg",
+        "full_name": "Dani Barcia",
+        "nationality": "Spain"
+      },
+      "sportscore": {
+        "source_player_id": "441068e91c83b68e61697357479aa68a",
+        "photo": "https://img.thesports.com/football/player/441068e91c83b68e61697357479aa68a.png",
         "full_name": "Dani Barcia",
         "nationality": "Spain"
       }
@@ -72410,6 +72428,54 @@
         "photo": "https://img.thesports.com/football/player/31229c30d0f78f42c26ba50b95d305e8.png",
         "full_name": "Justin Garces",
         "nationality": "United States"
+      }
+    },
+    "ls:18188": {
+      "sportscore": {
+        "source_player_id": "f88acb2907281e5e9f457cd05cc56f15",
+        "photo": "https://img.thesports.com/football/player/f88acb2907281e5e9f457cd05cc56f15.png",
+        "full_name": "Rahman Baba",
+        "nationality": "Ghana"
+      }
+    },
+    "ls:41170": {
+      "sportscore": {
+        "source_player_id": "447d264e43963ace9136ae84b0d186c8",
+        "photo": "https://img.thesports.com/football/player/447d264e43963ace9136ae84b0d186c8.png",
+        "full_name": "Greg Ranjitsingh",
+        "nationality": "Trinidad and Tobago"
+      }
+    },
+    "ls:10980": {
+      "sportscore": {
+        "source_player_id": "246017e2a452ecb44d48fa08f3cec3f3",
+        "photo": "https://img.thesports.com/football/player/246017e2a452ecb44d48fa08f3cec3f3.png",
+        "full_name": "Samuel Stanton",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:27199": {
+      "sportscore": {
+        "source_player_id": "811ee1941698bd109ab23d7b5dc9de94",
+        "photo": "https://img.thesports.com/football/player/811ee1941698bd109ab23d7b5dc9de94.png",
+        "full_name": "Nikolaos Kaltsas",
+        "nationality": "Greece"
+      }
+    },
+    "ls:55741": {
+      "sportscore": {
+        "source_player_id": "f5f3b6e03af1b9d492a56d720115e6a1",
+        "photo": "https://img.thesports.com/football/player/f5f3b6e03af1b9d492a56d720115e6a1.png",
+        "full_name": "Finn Delap",
+        "nationality": "England"
+      }
+    },
+    "ls:31881": {
+      "sportscore": {
+        "source_player_id": "a57a74c11b806d4a8fa0d4055567a0e1",
+        "photo": "https://img.thesports.com/football/player/a57a74c11b806d4a8fa0d4055567a0e1.png",
+        "full_name": "Kgaogelo Chauke",
+        "nationality": "South Africa"
       }
     }
   }
