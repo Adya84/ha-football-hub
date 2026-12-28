@@ -71615,6 +71615,350 @@
         "full_name": "Nahikari Garcia",
         "nationality": "Spain"
       }
+    },
+    "ls:47509": {
+      "sportscore": {
+        "source_player_id": "e2e016b1249f6727d37e1a45ca05ed26",
+        "photo": "https://img.thesports.com/football/player/e2e016b1249f6727d37e1a45ca05ed26.png",
+        "full_name": "Ann Katrin Berger",
+        "nationality": "Germany"
+      }
+    },
+    "ls:1807": {
+      "sportscore": {
+        "source_player_id": "1d1a8e9630c7bc0087ca970ef72cf5d9",
+        "photo": "https://img.thesports.com/football/player/1d1a8e9630c7bc0087ca970ef72cf5d9.jpg",
+        "full_name": "Emily Sonnett",
+        "nationality": "United States"
+      }
+    },
+    "ls:47491": {
+      "sportscore": {
+        "source_player_id": "35faf1a7bd84144d936072cbc0b05964",
+        "photo": "https://img.thesports.com/football/player/35faf1a7bd84144d936072cbc0b05964.png",
+        "full_name": "Jess Carter",
+        "nationality": "England"
+      }
+    },
+    "ls:27578": {
+      "sportscore": {
+        "source_player_id": "17d41cf059926c0a33689252791c593b",
+        "photo": "https://img.thesports.com/football/player/17d41cf059926c0a33689252791c593b.png",
+        "full_name": "Tierna Davidson",
+        "nationality": "United States"
+      }
+    },
+    "ls:48094": {
+      "sportscore": {
+        "source_player_id": "76547bd05633a2b084dbf09c413226df",
+        "photo": "https://img.thesports.com/football/player/76547bd05633a2b084dbf09c413226df.png",
+        "full_name": "Jaelin Howell",
+        "nationality": "United States"
+      }
+    },
+    "ls:1719": {
+      "sportscore": {
+        "source_player_id": "991123d46c2e178da0a20fab810f0317",
+        "photo": "https://img.thesports.com/football/player/991123d46c2e178da0a20fab810f0317.png",
+        "full_name": "Jane Campbell",
+        "nationality": "United States"
+      }
+    },
+    "ls:8099": {
+      "sportscore": {
+        "source_player_id": "619bb77b86a69c4a60e1d31fe13a0a79",
+        "photo": "https://img.thesports.com/football/player/619bb77b86a69c4a60e1d31fe13a0a79.png",
+        "full_name": "Lisa Boattin",
+        "nationality": "Italy"
+      }
+    },
+    "ls:27084": {
+      "sportscore": {
+        "source_player_id": "b879f791e62efe39a3e26855c9e7db45",
+        "photo": "https://img.thesports.com/football/player/b879f791e62efe39a3e26855c9e7db45.png",
+        "full_name": "Sarah Puntigam",
+        "nationality": "Austria"
+      }
+    },
+    "ls:1714": {
+      "sportscore": {
+        "source_player_id": "76c4c76569a02c4b922ed4fb34d81f81",
+        "photo": "https://img.thesports.com/football/player/76c4c76569a02c4b922ed4fb34d81f81.png",
+        "full_name": "Sophie Schmidt",
+        "nationality": "Canada"
+      }
+    },
+    "ls:27576": {
+      "sportscore": {
+        "source_player_id": "7c31c2332cf4614b321cbbd90f47df1c",
+        "photo": "https://img.thesports.com/football/player/7c31c2332cf4614b321cbbd90f47df1c.png",
+        "full_name": "danielle colaprico",
+        "nationality": "United States"
+      }
+    },
+    "ls:92034": {
+      "sportscore": {
+        "source_player_id": "f4d556cc72e3e50887ced292036bbb43",
+        "photo": "https://img.thesports.com/football/player/f4d556cc72e3e50887ced292036bbb43.png",
+        "full_name": "Lorena da Silva Leite",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:1810": {
+      "sportscore": {
+        "source_player_id": "8e0c05e9f3d114bfe7475b1480d48105",
+        "photo": "https://img.thesports.com/football/player/8e0c05e9f3d114bfe7475b1480d48105.png",
+        "full_name": "Bayley Feist",
+        "nationality": "United States"
+      }
+    },
+    "ls:104288": {
+      "sportscore": {
+        "source_player_id": "8f29d7f1961228efc2893fe2a3d50945",
+        "photo": "https://img.thesports.com/football/player/8f29d7f1961228efc2893fe2a3d50945.png",
+        "full_name": "Lo’eau LaBonta",
+        "nationality": "United States"
+      }
+    },
+    "ls:27567": {
+      "sportscore": {
+        "source_player_id": "ad3709728efd7d2d878f7b618c66d82a",
+        "photo": "https://img.thesports.com/football/player/ad3709728efd7d2d878f7b618c66d82a.png",
+        "full_name": "Vanessa Di Bernardo",
+        "nationality": "United States"
+      }
+    },
+    "ls:27595": {
+      "sportscore": {
+        "source_player_id": "8c88b7117160ebc6ef98d7b986b9528b",
+        "photo": "https://img.thesports.com/football/player/8c88b7117160ebc6ef98d7b986b9528b.png",
+        "full_name": "Kailen Sheridan",
+        "nationality": "Canada"
+      }
+    },
+    "ls:91399": {
+      "sportscore": {
+        "source_player_id": "1d0da19194ea6628300ef45e407c9261",
+        "photo": "https://img.thesports.com/football/player/1d0da19194ea6628300ef45e407c9261.png",
+        "full_name": "Evelyn Ijeh",
+        "nationality": "Sweden"
+      }
+    },
+    "ls:56752": {
+      "sportscore": {
+        "source_player_id": "a91a9a61ffbcfed7ab4e00c315cfe98a",
+        "photo": "https://img.thesports.com/football/player/a91a9a61ffbcfed7ab4e00c315cfe98a.png",
+        "full_name": "Oihane Hernández Zurbano",
+        "nationality": "Spain"
+      }
+    },
+    "ls:78006": {
+      "sportscore": {
+        "source_player_id": "b545f01f75b2a16785993d86373c3ba1",
+        "photo": "https://img.thesports.com/football/player/b545f01f75b2a16785993d86373c3ba1.png",
+        "full_name": "Barbra Banda",
+        "nationality": "Zambia"
+      }
+    },
+    "ls:1761": {
+      "sportscore": {
+        "source_player_id": "569c3acb8f7a641a8d4ad7e94c2f28ac",
+        "photo": "https://img.thesports.com/football/player/569c3acb8f7a641a8d4ad7e94c2f28ac.png",
+        "full_name": "Bella Bixby",
+        "nationality": "United States"
+      }
+    },
+    "ls:41769": {
+      "sportscore": {
+        "source_player_id": "eef48cf03585713483e471e08e52f16e",
+        "photo": "https://img.thesports.com/football/player/eef48cf03585713483e471e08e52f16e.png",
+        "full_name": "Mackenzie Arnold",
+        "nationality": "Australia"
+      }
+    },
+    "ls:79175": {
+      "sportscore": {
+        "source_player_id": "23799983283d189e0b1767b5929fc84e",
+        "photo": "https://img.thesports.com/football/player/23799983283d189e0b1767b5929fc84e.png",
+        "full_name": "Isabella Obaze",
+        "nationality": "Denmark"
+      }
+    },
+    "ls:41808": {
+      "sportscore": {
+        "source_player_id": "eca8ffb201c6306ab3d2cf14d3e4e19a",
+        "photo": "https://img.thesports.com/football/player/eca8ffb201c6306ab3d2cf14d3e4e19a.png",
+        "full_name": "Jessie Fleming",
+        "nationality": "Canada"
+      }
+    },
+    "ls:1752": {
+      "sportscore": {
+        "source_player_id": "9787e293ccd43e103faad638012f3b03",
+        "photo": "https://img.thesports.com/football/player/9787e293ccd43e103faad638012f3b03.png",
+        "full_name": "Sophia Smith",
+        "nationality": "United States"
+      }
+    },
+    "ls:12625": {
+      "sportscore": {
+        "source_player_id": "e0de899a287a7075762435606a9dfe4a",
+        "photo": "https://img.thesports.com/football/player/e0de899a287a7075762435606a9dfe4a.png",
+        "full_name": "Courtney Petersen",
+        "nationality": "United States"
+      }
+    },
+    "ls:48730": {
+      "sportscore": {
+        "source_player_id": "cfe14e81e13d87a9c85e567f835a9b05",
+        "photo": "https://img.thesports.com/football/player/cfe14e81e13d87a9c85e567f835a9b05.png",
+        "full_name": "Taylor Kornieck",
+        "nationality": "United States"
+      }
+    },
+    "ls:50849": {
+      "sportscore": {
+        "source_player_id": "9f8b578d0f36445cd79732865839dc0f",
+        "photo": "https://img.thesports.com/football/player/9f8b578d0f36445cd79732865839dc0f.png",
+        "full_name": "Rachel Hill",
+        "nationality": "United States"
+      }
+    },
+    "ls:25518": {
+      "sportscore": {
+        "source_player_id": "fb8fe1c07d7da1699a3727b8e339d8d3",
+        "photo": "https://img.thesports.com/football/player/fb8fe1c07d7da1699a3727b8e339d8d3.png",
+        "full_name": "Perle Morroni",
+        "nationality": "France"
+      }
+    },
+    "ls:25498": {
+      "sportscore": {
+        "source_player_id": "1c494ccd22e5a6b137fee9c8302ae450",
+        "photo": "https://img.thesports.com/football/player/1c494ccd22e5a6b137fee9c8302ae450.png",
+        "full_name": "Kenza Dali",
+        "nationality": "France"
+      }
+    },
+    "ls:57441": {
+      "sportscore": {
+        "source_player_id": "9996c7a85696e0ebf919c47ba3beb912",
+        "photo": "https://img.thesports.com/football/player/9996c7a85696e0ebf919c47ba3beb912.png",
+        "full_name": "Laurina Fazer",
+        "nationality": "France"
+      }
+    },
+    "ls:64727": {
+      "sportscore": {
+        "source_player_id": "f1fc0aa0b3822f406afc8943ea46ab10",
+        "photo": "https://img.thesports.com/football/player/f1fc0aa0b3822f406afc8943ea46ab10.png",
+        "full_name": "Gabi Portilho",
+        "nationality": "Brazil"
+      }
+    },
+    "ls:1780": {
+      "sportscore": {
+        "source_player_id": "7b12b1b1905da4ea96f5d335116d276d",
+        "photo": "https://img.thesports.com/football/player/7b12b1b1905da4ea96f5d335116d276d.png",
+        "full_name": "Sofia Huerta",
+        "nationality": "United States"
+      }
+    },
+    "ls:97801": {
+      "sportscore": {
+        "source_player_id": "bcbeaff0a3bb3ba5a9d1f66814a6ff56",
+        "photo": "https://img.thesports.com/football/player/bcbeaff0a3bb3ba5a9d1f66814a6ff56.png",
+        "full_name": "Angharad Jane James",
+        "nationality": "Wales"
+      }
+    },
+    "ls:62750": {
+      "sportscore": {
+        "source_player_id": "4ec6911bde7e661742d0c704ba2f1ce1",
+        "photo": "https://img.thesports.com/football/player/4ec6911bde7e661742d0c704ba2f1ce1.png",
+        "full_name": "Miyabi Moriya",
+        "nationality": "Japan"
+      }
+    },
+    "ls:56750": {
+      "sportscore": {
+        "source_player_id": "26180e187058538277cae60decb340f5",
+        "photo": "https://img.thesports.com/football/player/26180e187058538277cae60decb340f5.png",
+        "full_name": "Nuria Rábano",
+        "nationality": "Spain"
+      }
+    },
+    "ls:51203": {
+      "sportscore": {
+        "source_player_id": "7cacc52d809d720fde0953dee12a87bd",
+        "photo": "https://img.thesports.com/football/player/7cacc52d809d720fde0953dee12a87bd.png",
+        "full_name": "Cloé Lacasse",
+        "nationality": "Canada"
+      }
+    },
+    "ls:47164": {
+      "sportscore": {
+        "source_player_id": "9beb40444a95467fbc44b7b1f490e5de",
+        "photo": "https://img.thesports.com/football/player/9beb40444a95467fbc44b7b1f490e5de.png",
+        "full_name": "Mina Tanaka",
+        "nationality": "Japan"
+      }
+    },
+    "ls:27607": {
+      "sportscore": {
+        "source_player_id": "148a2a8496d3e394c859686405355802",
+        "photo": "https://img.thesports.com/football/player/148a2a8496d3e394c859686405355802.png",
+        "full_name": "paige monaghan",
+        "nationality": "United States"
+      }
+    },
+    "ls:56558": {
+      "sportscore": {
+        "source_player_id": "04a2dea0b45473aa9f3dcc613dfea936",
+        "photo": "https://img.thesports.com/football/player/04a2dea0b45473aa9f3dcc613dfea936.png",
+        "full_name": "Esme Morgan",
+        "nationality": "England"
+      }
+    },
+    "ls:41809": {
+      "sportscore": {
+        "source_player_id": "06b055a1d39370c997c7226dde43abb2",
+        "photo": "https://img.thesports.com/football/player/06b055a1d39370c997c7226dde43abb2.png",
+        "full_name": "Gabrielle Carle",
+        "nationality": "Canada"
+      }
+    },
+    "ls:8120": {
+      "sportscore": {
+        "source_player_id": "86f2d87c94b8025330eac1b145b60c75",
+        "photo": "https://img.thesports.com/football/player/86f2d87c94b8025330eac1b145b60c75.png",
+        "full_name": "Lucia Di Guglielmo",
+        "nationality": "Italy"
+      }
+    },
+    "ls:1797": {
+      "sportscore": {
+        "source_player_id": "677e5bfcfbab2f859b54e083b43fc899",
+        "photo": "https://img.thesports.com/football/player/677e5bfcfbab2f859b54e083b43fc899.png",
+        "full_name": "Andi Sullivan",
+        "nationality": "United States"
+      }
+    },
+    "ls:57908": {
+      "sportscore": {
+        "source_player_id": "76f0f81792fcf5bd6a96b6ba3af1060c",
+        "photo": "https://img.thesports.com/football/player/76f0f81792fcf5bd6a96b6ba3af1060c.png",
+        "full_name": "Leicy Santos",
+        "nationality": "Colombia"
+      }
+    },
+    "ls:8113": {
+      "sportscore": {
+        "source_player_id": "448e0316fe76fa1ab9943c1cde02a24f",
+        "photo": "https://img.thesports.com/football/player/448e0316fe76fa1ab9943c1cde02a24f.png",
+        "full_name": "Sofia Cantore",
+        "nationality": "Italy"
+      }
     }
   }
 }
