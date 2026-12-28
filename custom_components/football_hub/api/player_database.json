@@ -69179,6 +69179,86 @@
         "full_name": "Justin Rennicks",
         "nationality": "United States"
       }
+    },
+    "ls:39183": {
+      "sportscore": {
+        "source_player_id": "430c8e1943d8369adf5fccea91cc5f3c",
+        "photo": "https://img.thesports.com/football/player/430c8e1943d8369adf5fccea91cc5f3c.png",
+        "full_name": "Nils Seufert",
+        "nationality": "Germany"
+      }
+    },
+    "ls:60516": {
+      "sportscore": {
+        "source_player_id": "ae2be04083885b02e794b60702b458c8",
+        "photo": "https://img.thesports.com/football/player/ae2be04083885b02e794b60702b458c8.png",
+        "full_name": "Tyler Freeman",
+        "nationality": "United States"
+      }
+    },
+    "ls:33240": {
+      "sportscore": {
+        "source_player_id": "ec862e4f54673601f71cc4459dd23d6f",
+        "photo": "https://img.thesports.com/football/player/ec862e4f54673601f71cc4459dd23d6f.png",
+        "full_name": "Amal Knight",
+        "nationality": "Jamaica"
+      }
+    },
+    "ls:79407": {
+      "sportscore": {
+        "source_player_id": "ec061542292a2032c3d22055247a0681",
+        "photo": "https://img.thesports.com/football/player/ec061542292a2032c3d22055247a0681.png",
+        "full_name": "Deshane Beckford",
+        "nationality": "Jamaica"
+      }
+    },
+    "ls:42846": {
+      "sportscore": {
+        "source_player_id": "25d74a9409bab3d911bf113fbfabdce2",
+        "photo": "https://img.thesports.com/football/player/25d74a9409bab3d911bf113fbfabdce2.png",
+        "full_name": "David Leonardo Castro",
+        "nationality": "Colombia"
+      }
+    },
+    "ls:104963": {
+      "sportscore": {
+        "source_player_id": "82fe7fa73497524f241598b29bbb4da1",
+        "photo": "https://img.thesports.com/football/player/82fe7fa73497524f241598b29bbb4da1.png",
+        "full_name": "Jackson Castro",
+        "nationality": "United States"
+      }
+    },
+    "ls:80766": {
+      "sportscore": {
+        "source_player_id": "b12f2cd8d744da55d832b53b7b30637f",
+        "photo": "https://img.thesports.com/football/player/b12f2cd8d744da55d832b53b7b30637f.png",
+        "full_name": "Ryan Carmichael",
+        "nationality": "Northern Ireland"
+      }
+    },
+    "ls:13589": {
+      "sportscore": {
+        "source_player_id": "8b5bfbb1cdd432b64cd567c1ec75b672",
+        "photo": "https://img.thesports.com/football/player/8b5bfbb1cdd432b64cd567c1ec75b672.jpg",
+        "full_name": "Sega Coulibaly",
+        "nationality": "France"
+      }
+    },
+    "ls:36257": {
+      "sportscore": {
+        "source_player_id": "39a63fa6512eef4d8ffcf98af6ca4554",
+        "photo": "https://img.thesports.com/football/player/39a63fa6512eef4d8ffcf98af6ca4554.png",
+        "full_name": "Christy Manzinga",
+        "nationality": "Democratic Republic of the Congo"
+      }
+    },
+    "ls:58512": {
+      "sportscore": {
+        "source_player_id": "428ec1368a977c8a5108a6c8256be9b1",
+        "photo": "https://img.thesports.com/football/player/428ec1368a977c8a5108a6c8256be9b1.png",
+        "full_name": "Souaibou Marou",
+        "nationality": "Cameroon"
+      }
     }
   }
 }
