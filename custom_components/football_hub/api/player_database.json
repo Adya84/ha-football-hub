@@ -48644,6 +48644,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/636422-1709364743.jpg",
         "full_name": "Nick Firmino",
         "nationality": "Brazil  United States"
+      },
+      "sportscore": {
+        "source_player_id": "e9c96c9ebc4202aeb4c2c36433573e07",
+        "photo": "https://img.thesports.com/football/player/e9c96c9ebc4202aeb4c2c36433573e07.png",
+        "full_name": "Nick Firmino",
+        "nationality": "Brazil"
       }
     },
     "ls:81662": {
@@ -48658,6 +48664,12 @@
       "transfermarkt": {
         "source_player_id": "684181",
         "photo": "https://img.a.transfermarkt.technology/portrait/header/684181-1678030102.jpg",
+        "full_name": "Jacob Greene",
+        "nationality": "United States"
+      },
+      "sportscore": {
+        "source_player_id": "d18c670b16d795d161816fd17d92f2ea",
+        "photo": "https://img.thesports.com/football/player/d18c670b16d795d161816fd17d92f2ea.jpg",
         "full_name": "Jacob Greene",
         "nationality": "United States"
       }
@@ -48684,6 +48696,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/493563-1710100225.jpg",
         "full_name": "Logan Ketterer",
         "nationality": "United States"
+      },
+      "sportscore": {
+        "source_player_id": "017d353b3f299aa3071431022b2f85e2",
+        "photo": "https://img.thesports.com/football/player/017d353b3f299aa3071431022b2f85e2.png",
+        "full_name": "Logan Ketterer",
+        "nationality": "United States"
       }
     },
     "ls:22291": {
@@ -48700,6 +48718,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/482667-1711315935.jpg",
         "full_name": "Kevon Lambert",
         "nationality": "Jamaica"
+      },
+      "sportscore": {
+        "source_player_id": "39fcea0857ad5987d205a8f4aaf6068b",
+        "photo": "https://img.thesports.com/football/player/39fcea0857ad5987d205a8f4aaf6068b.png",
+        "full_name": "Kevon Lambert",
+        "nationality": "Jamaica"
       }
     },
     "ls:13327": {
@@ -48708,12 +48732,24 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/564971-1709490028.jpg",
         "full_name": "Luis Zamudio",
         "nationality": "United States  Mexico"
+      },
+      "sportscore": {
+        "source_player_id": "12a8d49fc1f81ead0c0e1ac59044b534",
+        "photo": "https://img.thesports.com/football/player/12a8d49fc1f81ead0c0e1ac59044b534.png",
+        "full_name": "Luis Zamudio",
+        "nationality": "United States"
       }
     },
     "ls:13511": {
       "transfermarkt": {
         "source_player_id": "430863",
         "photo": "https://img.a.transfermarkt.technology/portrait/header/430863-1679145558.jpg",
+        "full_name": "Jeremy Kelly",
+        "nationality": "United States"
+      },
+      "sportscore": {
+        "source_player_id": "331f2aa80200458810667b6e53466cb3",
+        "photo": "https://img.thesports.com/football/player/331f2aa80200458810667b6e53466cb3.png",
         "full_name": "Jeremy Kelly",
         "nationality": "United States"
       }
@@ -48732,6 +48768,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/443384-1713564642.jpg",
         "full_name": "Douglas Martinez",
         "nationality": "Honduras"
+      },
+      "sportscore": {
+        "source_player_id": "1af8a6e76ec2ac6a2fb3b3b5667f33e2",
+        "photo": "https://img.thesports.com/football/player/1af8a6e76ec2ac6a2fb3b3b5667f33e2.png",
+        "full_name": "Douglas Martinez",
+        "nationality": "Honduras"
       }
     },
     "ls:13509": {
@@ -48740,6 +48782,12 @@
         "photo": "https://img.a.transfermarkt.technology/portrait/header/504146-1709401918.jpg",
         "full_name": "Sebastian Anderson",
         "nationality": "United States  Hungary"
+      },
+      "sportscore": {
+        "source_player_id": "5132ae5f43cd1ef69b7366cde2b25977",
+        "photo": "https://img.thesports.com/football/player/5132ae5f43cd1ef69b7366cde2b25977.png",
+        "full_name": "Sebastian Anderson",
+        "nationality": "United States"
       }
     },
     "ls:24909": {
@@ -48834,6 +48882,12 @@
       "transfermarkt": {
         "source_player_id": "84150",
         "photo": "https://img.a.transfermarkt.technology/portrait/header/84150-1709392773.jpg",
+        "full_name": "Rafael Czichos",
+        "nationality": "Germany"
+      },
+      "sportscore": {
+        "source_player_id": "b8c007a47f720c09b5b951896352b621",
+        "photo": "https://img.thesports.com/football/player/b8c007a47f720c09b5b951896352b621.png",
         "full_name": "Rafael Czichos",
         "nationality": "Germany"
       }
@@ -68660,6 +68714,62 @@
         "photo": "https://img.thesports.com/football/player/0781f99712245a7f79b308e6c404a3c6.png",
         "full_name": "Caelan Mccrone",
         "nationality": "Scotland"
+      }
+    },
+    "ls:8033": {
+      "sportscore": {
+        "source_player_id": "2cf21fb96b0de035fcc1418c562e26c4",
+        "photo": "https://img.thesports.com/football/player/2cf21fb96b0de035fcc1418c562e26c4.png",
+        "full_name": "Javain Brown",
+        "nationality": "Jamaica"
+      }
+    },
+    "ls:13502": {
+      "sportscore": {
+        "source_player_id": "61690cff092f71465c00a086ec5f2f0e",
+        "photo": "https://img.thesports.com/football/player/61690cff092f71465c00a086ec5f2f0e.png",
+        "full_name": "Jonathan Lewis",
+        "nationality": "United States"
+      }
+    },
+    "ls:13364": {
+      "sportscore": {
+        "source_player_id": "9113771ffb57866cee88f68ec5217755",
+        "photo": "https://img.thesports.com/football/player/9113771ffb57866cee88f68ec5217755.png",
+        "full_name": "Miguel Berry",
+        "nationality": "Spain"
+      }
+    },
+    "ls:1222": {
+      "sportscore": {
+        "source_player_id": "fef1be956d8be5d9a511de385fdda8ec",
+        "photo": "https://img.thesports.com/football/player/fef1be956d8be5d9a511de385fdda8ec.png",
+        "full_name": "Zachary Duncan",
+        "nationality": "Australia"
+      }
+    },
+    "ls:80680": {
+      "sportscore": {
+        "source_player_id": "93911bfb1998094f6f34e7a73c9746a3",
+        "photo": "https://img.thesports.com/football/player/93911bfb1998094f6f34e7a73c9746a3.png",
+        "full_name": "Eliot Goldthorp",
+        "nationality": "England"
+      }
+    },
+    "ls:32666": {
+      "sportscore": {
+        "source_player_id": "5c7cdfa5ab5d166bb66f687222eb6d33",
+        "photo": "https://img.thesports.com/football/player/5c7cdfa5ab5d166bb66f687222eb6d33.png",
+        "full_name": "Augustine Williams",
+        "nationality": "Sierra Leone"
+      }
+    },
+    "ls:22679": {
+      "sportscore": {
+        "source_player_id": "c1f520942ba534c1f38bfca04bfd8782",
+        "photo": "https://img.thesports.com/football/player/c1f520942ba534c1f38bfca04bfd8782.png",
+        "full_name": "Chituru Odunze",
+        "nationality": "United States"
       }
     }
   }
