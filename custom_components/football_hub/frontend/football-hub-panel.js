@@ -1,6 +1,6 @@
 import DOMPurify from "./football-hub-dompurify-3.5.1.js";
 
-const PANEL_VERSION = "0.10.2b1";
+const PANEL_VERSION = "0.10.2b2";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -3924,7 +3924,7 @@ class FootballHubPanel extends HTMLElement {
   _liveActionFixture(match) {
     const id = String(match.fixture_id || match.id || "");
     const live = ["LIVE", "1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT"].includes(String(match.status_short || "").toUpperCase());
-    const normalize = (value) => typeof value === "string" ? value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";
+    const normalize = (value) => typeof value === "string" ? value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/ß/g, "ss").replace(/ł/g, "l").replace(/ø/g, "o").replace(/đ/g, "d").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") : "";
     const home = normalize(match.home_team);
     const away = normalize(match.away_team);
     const kickoff = Date.parse(match.kickoff);
@@ -3933,61 +3933,131 @@ class FootballHubPanel extends HTMLElement {
   }
 
   async _lookupLiveAction(fixture) {
-    // Discover exact IDs from the documented live catalogue before slug fallback.
-    const aliases = (name) => name.replace(/^(racing|krc|kvsk|fc|afc|sc)-/, "").replace(/-(fc|afc|sc|sk)$/, "");
-    const same = (a, b) => a === b || aliases(a) === aliases(b);
-    const valid = (m) => m && typeof m.id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(m.id) &&
-      same(fixture.normalize(m.home), fixture.home) && same(fixture.normalize(m.away), fixture.away) &&
-      Math.abs(Date.parse(m.time) - fixture.kickoff) <= 5 * 60 * 1000;
+    fixture.lookupUnavailable = false;
+    const reason = (value) => { fixture.lookupReason = value; return null; };
+    const validId = (id) => typeof id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(id);
+    const canonical = (name) => {
+      const trimmed = name.replace(/^(fc|afc|sc|cf|krc|kvsk)-/, "").replace(/-(fc|afc|sc|cf|sk)$/, "");
+      const synonyms = {
+        "man-utd": "manchester-united", "man-united": "manchester-united",
+        "man-city": "manchester-city", "spurs": "tottenham-hotspur",
+        "tottenham": "tottenham-hotspur", "wolves": "wolverhampton-wanderers",
+        "psg": "paris-saint-germain", "paris-sg": "paris-saint-germain",
+        "bayern-munich": "bayern-munchen", "bayern-muenchen": "bayern-munchen",
+      };
+      return Object.prototype.hasOwnProperty.call(synonyms, trimmed) ? synonyms[trimmed] : trimmed;
+    };
+    // A worldwide short name such as Nacional is not a global alias.
+    // Resolve that specific variant only with the independently matching Porto opponent.
+    const teamScore = (a, b, opponentA, opponentB) => {
+      if (!a || !b) return 0;
+      if (a === b) return 3;
+      const x = canonical(a), y = canonical(b);
+      if (x && x === y) return 2;
+      if ([x, y].includes("nacional") && [x, y].includes("nacional-da-madeira") &&
+          canonical(opponentA) === "porto" && canonical(opponentB) === "porto") return 2;
+      // One-character spelling error in a long word, with every other token
+      // identical. Never fuzz age, gender, reserve or squad designators.
+      const xs = x.split("-"), ys = y.split("-");
+      if (xs.length !== ys.length) return 0;
+      const diffs = xs.map((v, i) => [v, ys[i]]).filter(([v,w]) => v !== w);
+      if (diffs.length !== 1) return 0;
+      const [v,w] = diffs[0];
+      if (Math.min(v.length,w.length) < 5 || !/^\p{L}+$/u.test(v) || !/^\p{L}+$/u.test(w) ||
+          /^(women|woman|ladies|reserve|reserves|youth|junior|juniors|academy|amateur|amateurs|senior|seniors|united|city|town)$/.test(v) ||
+          /^(women|woman|ladies|reserve|reserves|youth|junior|juniors|academy|amateur|amateurs|senior|seniors|united|city|town)$/.test(w) ||
+          Math.abs(v.length-w.length) > 1) return 0;
+      if (v.length === w.length) return [...v].filter((c,i) => c !== w[i]).length === 1 ? 1 : 0;
+      const [short,long] = v.length < w.length ? [v,w] : [w,v];
+      let i=0; while (i<short.length && short[i] === long[i]) i++;
+      return short.slice(i) === long.slice(i+1) ? 1 : 0;
+    };
+    const rank = (m, allowWeak = true) => {
+      if (!m || !validId(m.id) || !Number.isFinite(Date.parse(m.time)) ||
+          Math.abs(Date.parse(m.time)-fixture.kickoff) > 5*60000) return 0;
+      const h = fixture.normalize(m.home), a = fixture.normalize(m.away);
+      const hs = teamScore(h, fixture.home, a, fixture.away);
+      const as = teamScore(a, fixture.away, h, fixture.home);
+      // At most one weak spelling match; the other team must be exact.
+      return hs && as && (Math.min(hs,as) >= 2 || (allowWeak && Math.max(hs,as) === 3)) ? hs+as : 0;
+    };
+    const detailResult = (data, expectedId, minRank) => {
+      const m = data?.match;
+      if (data?.sport !== "football" || !m || rank(m, Boolean(expectedId)) < minRank ||
+          (expectedId && m.id !== expectedId) ||
+          (data.tracker != null && (data.tracker.sport !== "football" || data.tracker.id !== m.id))) return {invalid:true};
+      if (m.status !== "live") return {reason:"Match found; live tracker is not active yet."};
+      if (m.coverage_mlive !== true) return {reason:"Match found; SportScore has not confirmed live tracker coverage."};
+      return {id:m.id};
+    };
     const get = async (url) => {
+      if (Date.now() < (this._liveActionBackoffUntil || 0)) throw new Error("provider backoff");
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
       try {
-        const response = await fetch(url, {signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer", redirect: "error"});
+        const response = await fetch(url, {signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer",redirect:"error"});
+        if (response.status === 429 || response.status === 403 || response.status >= 500) {
+          this._liveActionBackoffUntil = Date.now()+120000;
+          throw new Error("provider unavailable");
+        }
         return response.ok ? await response.json() : null;
-      } finally { clearTimeout(timer); }
+      } catch (error) {
+        if (Date.now() < (this._liveActionBackoffUntil || 0)) throw error;
+        // An individual catalogue can fail without disabling the other documented paths.
+        fixture.lookupUnavailable = true;
+        return null;
+      } finally {clearTimeout(timer);}
+    };
+    const base = "https://sportscore.com";
+    const cached = (key,url) => {
+      const cache = this._liveActionCatalogues ||= new Map();
+      const now = Date.now();
+      let entry = cache.get(key);
+      if (!entry || now-entry.checked >= 60000) {
+        if (cache.size >= 8) cache.delete(cache.keys().next().value);
+        entry = {checked:now,promise:get(base+url)};
+        cache.set(key,entry);
+      }
+      return entry.promise;
+    };
+    const candidates = (data) => {
+      const unique = new Map();
+      for (const raw of Array.isArray(data?.matches) ? data.matches : []) {
+        if (!raw || typeof raw !== "object") continue;
+        const id = raw.id || (typeof raw.url === "string" ? raw.url.match(/^\/football\/match\/[^/?#]+\/([a-zA-Z0-9]{1,40})\/?$/)?.[1] : null);
+        const m = {...raw,id};
+        const score = rank(m);
+        if (score && (!unique.has(id) || score > unique.get(id).score)) unique.set(id,{id,score});
+      }
+      return [...unique.values()].sort((a,b)=>b.score-a.score);
     };
     try {
-      const now = Date.now();
-      if (!this._liveActionCatalogue || now - this._liveActionCatalogue.checked >= 60000) {
-        this._liveActionCatalogue = {checked: now, promise: get("https://sportscore.com/api/v1/football/live/").catch(() => null)};
+      const live = await cached("live","/api/v1/football/live/");
+      let found = candidates(live);
+      // Recover fixtures missing from the live-only list with a shared UTC date catalogue.
+      if (!found.length) {
+        const day = new Date(fixture.kickoff).toISOString().slice(0,10);
+        found = candidates(await cached(day,"/api/v1/fixtures/?sport=football&date="+day));
       }
-      const data = await this._liveActionCatalogue.promise;
-      const candidates = (Array.isArray(data?.matches) ? data.matches : []).map(m => ({...m, id: m.id || (typeof m.url === "string" ? m.url.match(/^\/football\/match\/[a-z0-9-]+\/([a-zA-Z0-9]{1,40})\/?$/)?.[1] : null)})).filter(valid);
-      if (candidates.length === 1) {
-        const detail = await get("https://sportscore.com/api/widget/match/?sport=football&id=" + encodeURIComponent(candidates[0].id));
-        const m = detail?.match;
-        if (detail?.sport === "football" && valid(m) && m.id === candidates[0].id &&
-            m.coverage_mlive === true && m.status === "live" &&
-            (detail.tracker == null || (detail.tracker.sport === "football" && detail.tracker.id === m.id))) return m.id;
+      if (found.length) {
+        if (found.length > 1 && found[0].score === found[1].score)
+          return reason("Multiple possible tracker matches; no automatic link.");
+        const picked = found[0];
+        const result = detailResult(await get(base+"/api/widget/match/?sport=football&id="+encodeURIComponent(picked.id)),picked.id,picked.score);
+        return result.id || reason(result.reason || "Fixture could not be independently confirmed.");
       }
-    } catch (_) { /* Preserve existing slug fallback. */ }
-    // Resolve a public match first; never embed a guessed match or a URL from the feed.
-    for (const slug of [fixture.home + "-vs-" + fixture.away, fixture.away + "-vs-" + fixture.home]) {
-      const query = new URLSearchParams({sport: "football", slug});
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
-      try {
-        const response = await fetch("https://sportscore.com/api/widget/match/?" + query, {
-          signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
-        });
-        if (response.status === 429 || response.status >= 500) return null;
-        if (!response.ok) continue;
-        const data = await response.json();
-        const match = data?.match;
-        // The documented tracker endpoint takes the exact match ID. Some
-        // valid match responses omit the optional tracker metadata.
-        const id = match?.id;
-        const tracker = data?.tracker;
-        const trackerAgrees = tracker == null || (tracker.sport === "football" && tracker.id === id);
-        if (data?.sport === "football" && match?.coverage_mlive === true && match.status === "live" &&
-            trackerAgrees && typeof id === "string" && /^[a-zA-Z0-9]{1,40}$/.test(id) &&
-            same(fixture.normalize(match.home), fixture.home) && same(fixture.normalize(match.away), fixture.away) &&
-            Math.abs(Date.parse(match.time) - fixture.kickoff) <= 5 * 60 * 1000) return id;
-      } catch (_) { /* The tracker is optional; other match data stays available. */ }
-      finally { clearTimeout(timer); }
+      // Fallback for a missing catalogue entry. Accept only strong ordered
+      // names and the exact kickoff, never a fuzzy slug or an unverified ID.
+      for (const slug of [fixture.home+"-vs-"+fixture.away, fixture.away+"-vs-"+fixture.home]) {
+        const query = new URLSearchParams({sport:"football",slug});
+        const result = detailResult(await get(base+"/api/widget/match/?"+query),null,4);
+        if (result.id) return result.id;
+        if (result.reason) return reason(result.reason);
+      }
+      return reason(fixture.lookupUnavailable ? "SportScore lookup temporarily unavailable; will retry." : "No verified SportScore fixture found yet.");
+    } catch (_) {
+      return reason("SportScore lookup temporarily unavailable; will retry.");
     }
-    return null;
   }
 
   _mountLiveAction() {
@@ -4011,13 +4081,14 @@ class FootballHubPanel extends HTMLElement {
         cache.set(fixture.key, entry);
         this._lookupLiveAction(fixture).then((id) => {
           entry.id = id;
+          entry.reason = fixture.lookupReason;
           entry.pending = false;
           entry.checked = Date.now();
           if (this.isConnected && [...(this._liveActionRequested || new Map()).values()].some((f) => f.key === fixture.key)) this._render();
         });
       }
       if (entry.pending) { host.textContent = "Finding live tracker…"; continue; }
-      if (!entry.id) { host.textContent = "Live tracker not resolved yet (coverage or lookup unavailable)."; continue; }
+      if (!entry.id) { host.textContent = entry.reason || "Live tracker not resolved yet."; continue; }
       // Keep the iframe in the panel's light DOM, outside the replaced shadow
       // content, so ordinary score updates do not reload the live animation.
       let record = frames.get(scope);
