@@ -68637,6 +68637,30 @@
         "full_name": "Rory McAllister",
         "nationality": "Scotland"
       }
+    },
+    "ls:10857": {
+      "sportscore": {
+        "source_player_id": "baa65c27b534ab0f1503f6372e5f40b9",
+        "photo": "https://img.thesports.com/football/player/baa65c27b534ab0f1503f6372e5f40b9.png",
+        "full_name": "Cillian Sheridan",
+        "nationality": "Ireland"
+      }
+    },
+    "ls:92433": {
+      "sportscore": {
+        "source_player_id": "07b6e2ba455dbd8a96fa7135446a7464",
+        "photo": "https://img.thesports.com/football/player/07b6e2ba455dbd8a96fa7135446a7464.png",
+        "full_name": "Rhys Walker",
+        "nationality": "Scotland"
+      }
+    },
+    "ls:92434": {
+      "sportscore": {
+        "source_player_id": "0781f99712245a7f79b308e6c404a3c6",
+        "photo": "https://img.thesports.com/football/player/0781f99712245a7f79b308e6c404a3c6.png",
+        "full_name": "Caelan Mccrone",
+        "nationality": "Scotland"
+      }
     }
   }
 }
