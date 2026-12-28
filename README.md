@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.10.2b2-blue)
+![Version](https://img.shields.io/badge/version-v0.10.2-blue)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -12,6 +12,16 @@ Football Hub is a football dashboard and private competition manager for Home As
 It also includes Last Man Standing (LMS) and Acca League tools, with private player links, automatic fixture checking, payments, reminders and shared public pages.
 
 ---
+
+## What's new in v0.10.2
+
+- **Improved Live Action matching:** Finds fixtures using the live and daily schedules and handles supported alternative club names, accents and spelling variants.
+- **Safer fixture linking:** Checks both clubs, kickoff time and tracker coverage; ambiguous matches remain unlinked.
+- **More efficient lookups:** Reuses shared fixture lists and backs off when the tracker service is unavailable.
+- **Last Man Standing:** Corrects matchweek separation and reconciles duplicate fixtures.
+- **Updated player database:** Includes the latest published player database snapshot.
+
+Live Action was confirmed working in Home Assistant for FC Porto vs Nacional. Tracker availability still varies by match. Update through HACS, restart Home Assistant and hard-refresh the browser.
 
 ## What's new in v0.10.1
 
@@ -25,6 +35,7 @@ This stable release includes the tested v0.10.1 beta-series improvements. Upgrad
 
 ## Contents
 
+- [What's new in v0.10.2](#whats-new-in-v0102)
 - [What's new in v0.10.1](#whats-new-in-v0101)
 - [What's new in v0.10.0](#whats-new-in-v0100)
 - [What's new in v0.9.5](#whats-new-in-v095)
@@ -111,7 +122,7 @@ Optional contribution uploads remain a maintainer test, disabled by default. Whe
 4. Open **Football Hub** in the Marketplace list and select **Install**. Complete the setup flow if it opens.
 5. Open **Football Hub** from the Home Assistant sidebar. If setup did not open automatically, follow [First-time setup](#first-time-setup).
 
-Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.10.0; enabling pre-releases is not required.
+Football Hub is currently added as a custom repository. Choose the normal **Install** option for version 0.10.2; enabling pre-releases is not required.
 
 ### Home Assistant 2026.10 or older — HACS
 
