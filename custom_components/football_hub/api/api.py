@@ -15,7 +15,7 @@ from .ls import LSClient, LSError
 from .ls_match_media import commentary, social_highlights
 from ..competitions.competitions import COMPETITIONS
 from .db1_profiles import DB1Profiles
-from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players
+from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players, _https_photo, _actor_id
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
@@ -341,6 +341,10 @@ class FootballHubAPI(FMProvider):
             profiles.kick(self._photo_hass.async_create_task)
             for player in players:
                 profiles.apply(player,role)
+        if role == "coach":
+            for coach in players:
+                self._restore_coach_photo(coach)
+            return
         records = {}
         for entry in self._v2_team_cache.values():
             data = entry[1] or {}
@@ -348,8 +352,6 @@ class FootballHubAPI(FMProvider):
                 if str(record.get("verified")) == "1" and record.get("ls_id"):
                     records["ls:" + str(record["ls_id"]).removeprefix("ls:")] = record
         for player in players:
-            if role != "player":
-                continue
             identity = str(player.get("id") or "")
             record = records.get(identity) or {}
             old = self._shared_players.get(identity) or {}
@@ -364,6 +366,53 @@ class FootballHubAPI(FMProvider):
                 if not player.get(field) and old.get(field):
                     player[field] = old[field]
 
+
+    def _restore_coach_photo(self, coach):
+        """Keep confirmed manager portraits independent of the player-only feed."""
+        identity = str(coach.get("id") or "")
+        if not re.fullmatch(r"(?:ls:[0-9]{1,12}|sportscore:[a-zA-Z0-9_-]+)", identity):
+            return
+        key = json.dumps(["coach", identity], ensure_ascii=False)
+        names = {photo_name(coach.get(k)) for k in ("name", "full_name")} - {""}
+        def matches(record):
+            return isinstance(record, dict) and bool(names & {
+                photo_name(record.get(k)) for k in ("name", "full_name", "photo_full_name")
+            } - {""})
+        if not _https_photo(coach.get("photo")):
+            coach["photo"] = None
+            # Existing DB2 caches may carry the same person as a former
+            # player or manager. Require both the verified LS ID and name.
+            candidates = set()
+            for entry in self._v2_team_cache.values():
+                data = entry[1] or {}
+                for record in [data.get("manager"), *(data.get("players") or [])]:
+                    if (matches(record) and str(record.get("verified")) in ("1", "True")
+                            and _actor_id(identity) and _actor_id(record.get("ls_id")) == identity
+                            and _https_photo(record.get("photo_url"))):
+                        candidates.add(record["photo_url"])
+            if len(candidates) == 1:
+                coach.update(photo=next(iter(candidates)), photo_source="DB2")
+            # Legacy published records sometimes contain managers under player
+            # IDs. Require the canonical LS ID AND corroborating name.
+            old = self._shared_players.get(identity) or {}
+            alternates = self._shared_alternate_photos.get(identity) or {}
+            if identity.startswith("ls:"):
+                apply_db1(coach, {identity: old} if matches(old) else {},
+                    {identity: {source: record for source, record in alternates.items()
+                                if matches(record) or (isinstance(record, dict) and not record.get("full_name") and not record.get("name") and matches(old))}})
+            # Reuse only a previously confirmed role-specific cache entry.
+            if not coach.get("photo"):
+                cached = self._photo_cache.get(key)
+                detail = self._photo_profiles.get(key)
+                if cached and _https_photo(cached[1]) and matches(detail):
+                    coach.update(photo=cached[1], photo_source=detail.get("photo_source", "DB2"))
+        if _https_photo(coach.get("photo")) and names:
+            detail = {"name": coach.get("name"), "full_name": coach.get("full_name"),
+                      "photo_source": coach.get("photo_source") or "DB2"}
+            if self._photo_cache.get(key, [None,None])[1] != coach["photo"] or self._photo_profiles.get(key) != detail:
+                self._photo_cache[key] = [0, coach["photo"], 0]
+                self._photo_profiles[key] = detail
+                self._save_photos()
 
     async def fill_leaderboard_photos(self, leaderboards):
         """Reuse the squad portrait cache and background queue for LS rankings."""
@@ -1215,8 +1264,8 @@ class FootballHubAPI(FMProvider):
         if shared:
             team = shared.get("team") or {}
             manager = shared.get("manager") or {}
-            if str(team.get("ls_id")) == str(team_id).split(":", 1)[1] and isinstance(manager, dict) and (manager.get("ls_id") or manager.get("sportscore_id")) and manager.get("name") and manager.get("verified") == 1:
-                found=[{**self._v2_profile(manager), "id": "ls:" + str(manager["ls_id"]).removeprefix("ls:") if manager.get("ls_id") else "sportscore:" + str(manager["sportscore_id"]), "career": []}]
+            if _actor_id(team.get("ls_id")) == _actor_id(team_id) and isinstance(manager, dict) and (manager.get("ls_id") or manager.get("sportscore_id")) and manager.get("name") and str(manager.get("verified")) in ("1", "True"):
+                found=[{**self._v2_profile(manager), "id": "ls:" + str(manager["ls_id"]).removeprefix("ls:") if manager.get("ls_id") else "sportscore:" + str(manager["sportscore_id"]), "career": [], "photo_source": "DB2"}]
                 await self._fill_photos(found,role="coach")
                 return found
         from .ls_mapping import competition_fixtures
@@ -1228,7 +1277,7 @@ class FootballHubAPI(FMProvider):
                 name = item.get("Pnm") or " ".join(filter(None, (item.get("Fn"), item.get("Ln")))) or item.get("Snm")
                 if name:
                     output.append({"id": f"ls:{item['Aid']}" if item.get("Aid") else None,
-                                   "name": name, "nationality": item.get("Cn") or item.get("CoNm"),
+                                   "name": name, "full_name": " ".join(str(item[k]) for k in ("Fn", "Ln") if item.get(k)) or None, "nationality": item.get("Cn") or item.get("CoNm"),
                                    "photo": None, "career": []})
             return output
         raw_id = str(team_id).split(":", 1)[1]
@@ -1241,8 +1290,12 @@ class FootballHubAPI(FMProvider):
                     shared = await self._v2_team(team_id)
                     manager = (shared or {}).get("manager") or {}
                     for coach in found:
-                        if manager.get("verified") == 1 and str(coach.get("id")) == "ls:" + str(manager.get("ls_id")):
+                        if (_actor_id(((shared or {}).get("team") or {}).get("ls_id")) == _actor_id(team_id)
+                                and str(manager.get("verified")) in ("1", "True")
+                                and _actor_id(coach.get("id")) and _actor_id(coach.get("id")) == _actor_id(manager.get("ls_id"))):
                             coach.update({k: v for k, v in self._v2_profile(manager).items() if v is not None})
+                            if coach.get("photo"):
+                                coach["photo_source"] = "DB2"
                     await self._fill_photos(found,role="coach")
                     return found
         except LSError:
