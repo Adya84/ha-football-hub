@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.10.3b1-orange)
+![Version](https://img.shields.io/badge/version-v0.10.2.3b1-orange)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -13,7 +13,7 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## What's new in v0.10.3b1 (beta)
+## What's new in v0.10.2.3b1 (beta)
 
 - A cached DB1 profile feed enriches existing player and manager identities even without a portrait. Missing portraits use a silhouette; confirmed live membership, shirt numbers and existing photos are preserved.
 - Pre-match starting XI and substitutes are collected in a bounded, separate background task from up to 75 minutes before kickoff for loaded competitions and favourite club fixtures. Existing live polling remains unchanged.
@@ -41,7 +41,7 @@ This stable release includes the tested v0.10.1 beta-series improvements. Upgrad
 
 ## Contents
 
-- [What's new in v0.10.3b1](#whats-new-in-v0103b1-beta)
+- [What's new in v0.10.2.3b1](#whats-new-in-v01023b1-beta)
 
 - [What's new in v0.10.2](#whats-new-in-v0102)
 - [What's new in v0.10.1](#whats-new-in-v0101)
