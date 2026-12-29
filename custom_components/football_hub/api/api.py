@@ -14,6 +14,7 @@ from .fm import FMProvider, FMProviderError, FM_COUNTRY_CODES, ESPN_LEAGUES
 from .ls import LSClient, LSError
 from .ls_match_media import commentary, social_highlights
 from ..competitions.competitions import COMPETITIONS
+from .db1_profiles import DB1Profiles
 from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
@@ -131,6 +132,7 @@ class FootballHubAPI(FMProvider):
         self._ls_competitions = dict(LS_COMPETITIONS)
         self._club_lookup_cache = {}
         self._photo_session = async_get_clientsession(hass)
+        self._db1_profiles = DB1Profiles(self._photo_session, Store(hass, 1, 'football_hub.db1_profiles'))
         self._photo_cache = {}
         self._photo_teams = {}
         self._photo_profiles = {}
@@ -332,8 +334,13 @@ class FootballHubAPI(FMProvider):
     def _save_photos(self):
         self._photo_store.async_delay_save(lambda: {'cache': dict(self._photo_cache), 'queue': dict(self._photo_queue), 'retry_revision': 11, 'teams': dict(self._photo_teams), 'profiles': dict(self._photo_profiles)}, 10)
 
-    async def _fill_photos(self, players, club=None, priority=0):
+    async def _fill_photos(self, players, club=None, priority=0, role="player"):
         await self._load_photos()
+        profiles=getattr(self,"_db1_profiles",None)
+        if profiles is not None:
+            profiles.kick(self._photo_hass.async_create_task)
+            for player in players:
+                profiles.apply(player,role)
         records = {}
         for entry in self._v2_team_cache.values():
             data = entry[1] or {}
@@ -341,10 +348,12 @@ class FootballHubAPI(FMProvider):
                 if str(record.get("verified")) == "1" and record.get("ls_id"):
                     records["ls:" + str(record["ls_id"]).removeprefix("ls:")] = record
         for player in players:
+            if role != "player":
+                continue
             identity = str(player.get("id") or "")
             record = records.get(identity) or {}
             old = self._shared_players.get(identity) or {}
-            if player.get("photo") and player.get("photo_source") == "DB2":
+            if player.get("photo") and player.get("photo_source") in ("DB1","DB2"):
                 pass
             elif record.get("photo_url"):
                 player["photo"] = record["photo_url"]
@@ -789,7 +798,7 @@ class FootballHubAPI(FMProvider):
 
     @staticmethod
     def _v2_profile(record):
-        return {"id": "ls:" + str(record["ls_id"]),
+        return {"id": "ls:" + str(record["ls_id"]).removeprefix("ls:") if record.get("ls_id") else None,
                 "name": record["name"], "number": record.get("shirt_number"),
                 "position": record.get("position"), "nationality": record.get("nationality"),
                 "photo": record.get("photo_url"), "height": record.get("height_cm"),
@@ -861,6 +870,10 @@ class FootballHubAPI(FMProvider):
                     finally:
                         self._v2_pending_squads.discard(raw_id)
                 self._photo_hass.async_create_task(refresh())
+        profiles=getattr(self,"_db1_profiles",None)
+        if profiles is not None:
+            profiles.kick(self._photo_hass.async_create_task)
+            for player in players:profiles.apply(player)
         enrich_ls_players(players, shared, team_id, self._shared_players, self._shared_alternate_photos)
         return [{**snapshot, "players": players}]
 
@@ -1203,7 +1216,9 @@ class FootballHubAPI(FMProvider):
             team = shared.get("team") or {}
             manager = shared.get("manager") or {}
             if str(team.get("ls_id")) == str(team_id).split(":", 1)[1] and isinstance(manager, dict) and (manager.get("ls_id") or manager.get("sportscore_id")) and manager.get("name") and manager.get("verified") == 1:
-                return [{**self._v2_profile(manager), "id": "sportscore:" + str(manager["sportscore_id"]) if manager.get("sportscore_id") else "ls:" + str(manager.get("ls_id")), "career": []}]
+                found=[{**self._v2_profile(manager), "id": "ls:" + str(manager["ls_id"]).removeprefix("ls:") if manager.get("ls_id") else "sportscore:" + str(manager["sportscore_id"]), "career": []}]
+                await self._fill_photos(found,role="coach")
+                return found
         from .ls_mapping import competition_fixtures
         def coaches(items):
             output = []
@@ -1228,6 +1243,7 @@ class FootballHubAPI(FMProvider):
                     for coach in found:
                         if manager.get("verified") == 1 and str(coach.get("id")) == "ls:" + str(manager.get("ls_id")):
                             coach.update({k: v for k, v in self._v2_profile(manager).items() if v is not None})
+                    await self._fill_photos(found,role="coach")
                     return found
         except LSError:
             pass
@@ -1248,7 +1264,7 @@ class FootballHubAPI(FMProvider):
                 if str(team.get("ID")) == raw_id:
                     found = coaches(lineup.get("Ps", []))
                     if found:
-                        await self._fill_photos(found)
+                        await self._fill_photos(found,role="coach")
                         return found
         return []
 
@@ -1261,6 +1277,7 @@ class FootballHubAPI(FMProvider):
             raw = {}
         return {"trophies": [], "league_history": [], "coach_history": [],
                 "team_colours": {key: raw[key] for key in ("firstColor", "secondColor") if raw.get(key)}}
+
 
 
 

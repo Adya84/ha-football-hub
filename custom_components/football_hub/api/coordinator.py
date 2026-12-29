@@ -24,6 +24,7 @@ from ..engine.helpers import clean_fixture, is_finished, is_not_started
 from ..engine.nuvio import match_nuvio_event, nuvio_deep_link
 from ..engine.standings import league_table
 from .api import FootballHubAPI
+from .announced import AnnouncedLineups
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -66,6 +67,9 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         self.entry = entry
         self.api = FootballHubAPI(hass, entry.data.get("api_key"))
         self._photo_task = None
+        self._announced=AnnouncedLineups(self.api,Store(hass,1,f"football_hub_announced_{entry.entry_id}"))
+        self._announced_task=None
+        self._announced_tick=0
         self._photo_tick = 0
         self._photo_discovered = {}
         self._photo_active_team = None
@@ -1016,7 +1020,9 @@ class FootballHubCoordinator(DataUpdateCoordinator):
             if str(fixture_id).startswith("espn:"):
                 continue
             events = copy.deepcopy(self._cache.get(f"live_events:{fixture_id}", []) or [])
-            lineups = copy.deepcopy(self._cache.get(f"live_lineups:{fixture_id}", []) or [])
+            announced=getattr(self,"_announced",None)
+            fixture_record=next((item for item in [*raw_live,*([selected_raw_match] if selected_raw_match else [])] if str((item.get("fixture") or {}).get("id"))==str(fixture_id)),None)
+            lineups = copy.deepcopy(self._cache.get(f"live_lineups:{fixture_id}", []) or (announced.get(fixture_id,fixture_record) if announced else []))
             if str(fixture_id).startswith("ls:"):
                 await self.api.fill_match_photos(lineups, events)
             live_details[str(fixture_id)] = {
@@ -1025,6 +1031,21 @@ class FootballHubCoordinator(DataUpdateCoordinator):
                 "statistics": self._cache.get(f"live_statistics:{fixture_id}", []),
                 "lineups": lineups,
             }
+
+        # Pre-match collection is separate from live polling and never writes its cache.
+        # Only one bounded background job at a time, after live details are handled.
+        if (getattr(self,"_announced",None) is not None
+                and monotonic() >= max(self._announced_tick,self._live_rate_limited_until)
+                and (self._announced_task is None or self._announced_task.done())):
+            self._announced_tick=monotonic()+60
+            scheduled=[]
+            for key,data in self._cache.items():
+                if key in ("fixtures","cup_fixtures") or (key.startswith("favourite:") and key.endswith(":fixtures")):
+                    if isinstance(data,list):scheduled.extend(data)
+            async def pre_match_cycle():
+                try:await self._announced.refresh(scheduled)
+                except Exception:_LOGGER.debug("Pre-match lineup collection deferred",exc_info=True)
+            self._announced_task=self.entry.async_create_background_task(self.hass,pre_match_cycle(),"football_hub_announced_lineups")
 
         primary_fixture_id = live_fixture_ids[0] if live_fixture_ids else None
 
@@ -1113,7 +1134,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         coaches = copy.deepcopy(self._cache.get("club_coach", []) or [])
         for group in squad:
             await self.api._fill_photos(group.get("players", []), (group.get("team") or {}).get("name"), 0)
-        await self.api._fill_photos(coaches, priority=0)
+        await self.api._fill_photos(coaches, priority=0, role="coach")
         self._cache["club_squad"] = squad
         self._cache["club_coach"] = coaches
         # Reapply photos every coordinator cycle, including after background
@@ -1204,6 +1225,7 @@ class FootballHubCoordinator(DataUpdateCoordinator):
         }
         self.engine.update(data)
         return data
+
 
 
 
