@@ -15,7 +15,7 @@ from .ls import LSClient, LSError
 from .ls_match_media import commentary, social_highlights
 from ..competitions.competitions import COMPETITIONS
 from .db1_profiles import DB1Profiles
-from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players, _https_photo, _actor_id
+from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players, apply_v2_metadata, _https_photo, _actor_id
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
@@ -338,6 +338,7 @@ class FootballHubAPI(FMProvider):
         await self._load_photos()
         profiles=getattr(self,"_db1_profiles",None)
         if profiles is not None:
+            await profiles.load_cached()
             profiles.kick(self._photo_hass.async_create_task)
             for player in players:
                 profiles.apply(player,role)
@@ -347,25 +348,22 @@ class FootballHubAPI(FMProvider):
             return
         records = {}
         for entry in self._v2_team_cache.values():
+            if not isinstance(entry,(tuple,list)) or len(entry)!=2:continue
             data = entry[1] or {}
+            if not isinstance(data,dict):continue
             for record in data.get("players") or []:
-                if str(record.get("verified")) == "1" and record.get("ls_id"):
-                    records["ls:" + str(record["ls_id"]).removeprefix("ls:")] = record
+                if not isinstance(record,dict) or str(record.get("verified")) not in ("1","True"):continue
+                identity=_actor_id(record.get("ls_id"))
+                if identity:records.setdefault(identity,[]).append(record)
         for player in players:
             identity = str(player.get("id") or "")
-            record = records.get(identity) or {}
-            old = self._shared_players.get(identity) or {}
-            if player.get("photo") and player.get("photo_source") in ("DB1","DB2"):
-                pass
-            elif record.get("photo_url"):
-                player["photo"] = record["photo_url"]
-                player["photo_source"] = "DB2"
-            else:
-                apply_db1(player, self._shared_players, getattr(self, "_shared_alternate_photos", {}))
-            for field in ("nationality", "height", "date_of_birth", "full_name"):
-                if not player.get(field) and old.get(field):
-                    player[field] = old[field]
-
+            rows=records.get(identity,[])
+            # Same DB1 priority everywhere (squads, events and leaderboards).
+            apply_db1(player,self._shared_players,getattr(self,"_shared_alternate_photos",{}))
+            photos={r.get("photo_url") for r in rows if _https_photo(r.get("photo_url"))}
+            if not _https_photo(player.get("photo")) and len(photos)==1:
+                player.update(photo=next(iter(photos)),photo_source="DB2",photo_provider="sportscore")
+            apply_v2_metadata(player,rows)
 
     def _restore_coach_photo(self, coach):
         """Keep confirmed manager portraits independent of the player-only feed."""
@@ -788,25 +786,35 @@ class FootballHubAPI(FMProvider):
         base = "https://football-hub-v2.graffidoodle.workers.dev"
         team = {"ls_id": raw_id, "name": name}
         lease = None
+        submitted = False
+        def defer(result,default):
+            try: delay=max(60,min(86400,int(result.get("retry_after",default))))
+            except (AttributeError,TypeError,ValueError,OverflowError): delay=default
+            self._v2_submit_next[raw_id]=time.monotonic()+delay
         try:
             async with self._photo_session.post(base + "/lock", json={"team": team}, timeout=10) as response:
-                if response.status != 200:
-                    return
                 lease = await response.json()
-            if not lease.get("acquired") or not lease.get("lock_token"):
+                if response.status != 200:
+                    defer(lease,1800)
+                    return
+            if not isinstance(lease,dict) or not lease.get("acquired") or not lease.get("lock_token"):
+                defer(lease,1800)
                 return
+            submitted=True
             async with self._photo_session.post(base + "/submit", json={"team": team, "lock_token": lease["lock_token"]}, timeout=120) as response:
-                body = await response.text()
-                _LOGGER.warning("V2 team verification: team=%s id=%s HTTP=%s response=%s", name, raw_id, response.status, body[:2000])
-                if response.status == 200:
-                    result = json.loads(body)
-                    if isinstance(result, dict):
-                        self._v2_team_cache.pop(raw_id, None)
-                        self._v2_submit_next[raw_id] = time.monotonic() + (43200 if result.get("complete") else 300)
+                result = await response.json()
+                if response.status == 200 and isinstance(result, dict):
+                    self._v2_team_cache.pop(raw_id, None)
+                    defer(result,86400 if result.get("complete") else 1800)
+                else:
+                    defer(result,1800)
         except Exception as exc:
+            defer({},1800)
             _LOGGER.debug("Shared team verification failed: %s", exc)
         finally:
-            if lease and lease.get("lock_token"):
+            # Once a submit has been dispatched the server owns the lease.
+            # Never unlock a still-processing request after a client timeout.
+            if not submitted and isinstance(lease,dict) and lease.get("lock_token"):
                 try:
                     async with self._photo_session.post(base + "/unlock", json={"team_id": lease.get("team_id"), "lock_token": lease["lock_token"]}, timeout=10):
                         pass
@@ -833,17 +841,29 @@ class FootballHubAPI(FMProvider):
                     "https://football-hub-v2.graffidoodle.workers.dev/team",
                     params={"ls_id": raw_id}, timeout=8,
                 ) as response:
+                    if response.status not in (200,404):
+                        raise ValueError("Shared team HTTP "+str(response.status))
                     data = await response.json() if response.status == 200 else None
-                if not isinstance(data, dict):
-                    data = None
-                complete = data and data.get("source") == "sportscore" and not data.get("refresh_required", True)
-                self._v2_team_cache[raw_id] = (time.time() + (43200 if complete else 60), data)
+                if data is not None and (not isinstance(data,dict) or data.get("source")!="sportscore"
+                        or not isinstance(data.get("team"),dict) or _actor_id(data["team"].get("ls_id"))!=_actor_id(team_id)
+                        or not isinstance(data.get("players"),list)):
+                    raise ValueError("Unconfirmed shared team identity")
+                complete=bool(data and not data.get("refresh_required",True))
+                ttl=43200 if complete else 60
+                if data and data.get("retry_after"):
+                    try:ttl=max(60,min(ttl,int(data["retry_after"])))
+                    except (TypeError,ValueError,OverflowError):pass
+                self._v2_team_cache[raw_id]=(time.time()+ttl,data)
                 if complete:
-                    self._v2_store.async_delay_save(lambda: {k: v for k, v in self._v2_team_cache.items() if v[0] > time.time() and v[1] and not v[1].get("refresh_required", True)}, 5)
+                    self._v2_store.async_delay_save(lambda: {k: v for k, v in self._v2_team_cache.items() if v[1] and not v[1].get("refresh_required", True)}, 5)
                 return data
-            except (Exception) as exc:
+            except Exception as exc:
                 _LOGGER.debug("Shared team database unavailable: %s", exc)
-                return None
+                stale=cached[1] if cached and isinstance(cached[1],dict) else None
+                if stale:
+                    stale={**stale,"refresh_required":False,"db2_stale":True}
+                self._v2_team_cache[raw_id]=(time.time()+60,stale)
+                return stale
 
     @staticmethod
     def _v2_profile(record):
@@ -904,7 +924,6 @@ class FootballHubAPI(FMProvider):
         shared = await self._v2_team(team_id) or {}
         if not snapshot.get("roster_stale") and (
             not shared or shared.get("refresh_required")
-            or not any(isinstance(p, dict) and p.get("photo_url") for p in shared.get("players") or [])
         ):
             # Do not wait for remote bulk discovery to finish before returning
             # the LS squad. Its lease and existing cooldown govern retries.
@@ -921,6 +940,7 @@ class FootballHubAPI(FMProvider):
                 self._photo_hass.async_create_task(refresh())
         profiles=getattr(self,"_db1_profiles",None)
         if profiles is not None:
+            await profiles.load_cached()
             profiles.kick(self._photo_hass.async_create_task)
             for player in players:profiles.apply(player)
         enrich_ls_players(players, shared, team_id, self._shared_players, self._shared_alternate_photos)
@@ -1094,6 +1114,8 @@ class FootballHubAPI(FMProvider):
         from .ls_mapping import _team
         board = await self._ls_match(fixture_id, "scoreboard")
         payload = await self._ls_match(fixture_id, "incidents")
+        event_id=str(fixture_id).removeprefix("ls:")
+        if any(doc.get("Eid") is not None and str(doc["Eid"])!=event_id for doc in (board,payload)):return []
         output = []
         def player(item):
             return {"id": "ls:" + str(item.get("Aid") or item["ID"]) if item.get("Aid") or item.get("ID") else None,
@@ -1150,6 +1172,8 @@ class FootballHubAPI(FMProvider):
         from .ls_mapping import _team
         board = await self._ls_match(fixture_id, "scoreboard")
         payload = await self._ls_match(fixture_id, "statistics")
+        event_id=str(fixture_id).removeprefix("ls:")
+        if any(doc.get("Eid") is not None and str(doc["Eid"])!=event_id for doc in (board,payload)):return []
         names = {"Fls": "Fouls", "Ofs": "Offsides", "Ycs": "Yellow Cards", "Rcs": "Red Cards",
                  "Shon": "Shots on Target", "Shof": "Shots off Target", "Shbl": "Blocked Shots",
                  "Pss": "Ball Possession", "Cos": "Corner Kicks", "Xg": "Expected Goals"}
@@ -1168,6 +1192,8 @@ class FootballHubAPI(FMProvider):
         from .ls_mapping import _team
         board = await self._ls_match(fixture_id, "scoreboard")
         payload = await self._ls_match(fixture_id, "lineups")
+        event_id=str(fixture_id).removeprefix("ls:")
+        if any(doc.get("Eid") is not None and str(doc["Eid"])!=event_id for doc in (board,payload)):return []
         output = []
         for raw in payload.get("Lu", []):
             team = (board.get("T" + str(raw.get("Tnb"))) or [{}])[0]
@@ -1175,14 +1201,14 @@ class FootballHubAPI(FMProvider):
                 continue
             starters, subs = [], []
             for p in raw.get("Ps", []):
-                pos = p.get("Pos")
-                if pos not in (1, 2, 3, 4, 5):
+                pos = str(p.get("Pos") or "")
+                if pos not in ("1","2","3","4","5"):
                     continue
                 entry = {"player": {"id": "ls:" + str(p["Aid"]) if p.get("Aid") else None,
                                     "name": p.get("Snm") or " ".join(filter(None, [p.get("Fn"), p.get("Ln")])),
                                     "number": p.get("Snu"), "pos": p.get("Pon"), "grid": p.get("Fp"),
                                     "photo": p.get("imageUrl"), "rating": None}}
-                (subs if pos == 5 else starters).append(entry)
+                (subs if pos == "5" else starters).append(entry)
             output.append({"team": _team(team), "formation": "-".join(map(str, raw.get("Fo") or [])),
                            "startXI": starters, "substitutes": subs})
         return output
@@ -1260,65 +1286,66 @@ class FootballHubAPI(FMProvider):
     async def get_coach(self, team_id):
         if not str(team_id).startswith("ls:"):
             return await super().get_coach(team_id)
-        shared = await self._v2_team(team_id)
-        if shared:
-            team = shared.get("team") or {}
-            manager = shared.get("manager") or {}
-            if _actor_id(team.get("ls_id")) == _actor_id(team_id) and isinstance(manager, dict) and (manager.get("ls_id") or manager.get("sportscore_id")) and manager.get("name") and str(manager.get("verified")) in ("1", "True"):
-                found=[{**self._v2_profile(manager), "id": "ls:" + str(manager["ls_id"]).removeprefix("ls:") if manager.get("ls_id") else "sportscore:" + str(manager["sportscore_id"]), "career": [], "photo_source": "DB2"}]
-                await self._fill_photos(found,role="coach")
-                return found
         from .ls_mapping import competition_fixtures
-        def coaches(items):
-            output = []
-            for item in items:
-                if str(item.get("PosA")) != "10" and str(item.get("Pos")) != "10" and str(item.get("Pon", "")).upper() != "COACH":
-                    continue
-                name = item.get("Pnm") or " ".join(filter(None, (item.get("Fn"), item.get("Ln")))) or item.get("Snm")
-                if name:
-                    output.append({"id": f"ls:{item['Aid']}" if item.get("Aid") else None,
-                                   "name": name, "full_name": " ".join(str(item[k]) for k in ("Fn", "Ln") if item.get(k)) or None, "nationality": item.get("Cn") or item.get("CoNm"),
-                                   "photo": None, "career": []})
-            return output
         raw_id = str(team_id).split(":", 1)[1]
+        shared=await self._v2_team(team_id) or {}
+        manager=shared.get("manager") or {}
+        valid_manager=(isinstance(manager,dict) and _actor_id((shared.get("team") or {}).get("ls_id"))==_actor_id(team_id)
+                       and str(manager.get("verified")) in ("1","True") and manager.get("name")
+                       and (manager.get("ls_id") or manager.get("sportscore_id")))
+        def coaches(items):
+            output=[]
+            for item in items:
+                if not isinstance(item,dict):continue
+                if str(item.get("PosA"))!="10" and str(item.get("Pos"))!="10" and str(item.get("Pon","")).upper()!="COACH":continue
+                name=item.get("Pnm") or " ".join(filter(None,(item.get("Fn"),item.get("Ln")))) or item.get("Snm")
+                if name:
+                    output.append({"id":_actor_id(item.get("Aid")),"name":name,
+                        "full_name":" ".join(str(item[k]) for k in ("Fn","Ln") if item.get(k)) or None,
+                        "nationality":item.get("Cn") or item.get("CoNm"),"photo":None,"career":[]})
+            return output
+        async def enrich(found):
+            # Published role-specific DB1 profile, then DB2 fallback for the
+            # same exact LS actor. Never overwrite LS's name or nationality.
+            await self._fill_photos(found,role="coach")
+            if valid_manager:
+                for coach in found:
+                    if not _actor_id(coach.get("id")) or _actor_id(manager.get("ls_id"))!=coach["id"]:continue
+                    if not _https_photo(coach.get("photo")) and _https_photo(manager.get("photo_url")):
+                        coach.update(photo=manager["photo_url"],photo_source="DB2")
+                    apply_v2_metadata(coach,[manager])
+            return found
         try:
-            raw = await self.ls.squad(raw_id)
-            if str(raw.get("ID")) == raw_id:
-                found = coaches(raw.get("Ps", []))
-                if found:
-                    await self._v2_submit_team(team_id, raw.get("Nm"))
-                    shared = await self._v2_team(team_id)
-                    manager = (shared or {}).get("manager") or {}
-                    for coach in found:
-                        if (_actor_id(((shared or {}).get("team") or {}).get("ls_id")) == _actor_id(team_id)
-                                and str(manager.get("verified")) in ("1", "True")
-                                and _actor_id(coach.get("id")) and _actor_id(coach.get("id")) == _actor_id(manager.get("ls_id"))):
-                            coach.update({k: v for k, v in self._v2_profile(manager).items() if v is not None})
-                            if coach.get("photo"):
-                                coach["photo_source"] = "DB2"
-                    await self._fill_photos(found,role="coach")
-                    return found
+            raw=await self.ls.squad(raw_id)
+            if str(raw.get("ID"))==raw_id:
+                found=coaches(raw.get("Ps",[]))
+                if found:return await enrich(found)
         except LSError:
             pass
         try:
-            raw = await self.ls.team(raw_id)
+            raw=await self.ls.team(raw_id)
         except LSError:
-            return []
-        rows = competition_fixtures(raw, 0, raw.get("CoNm", ""))
-        recent = [row for row in rows if row["fixture"]["status"]["short"] in {"FT", "AET", "PEN"}
-                  and any(str(t.get("id")) == str(team_id) for t in row["teams"].values())]
-        recent.sort(key=lambda row: row["fixture"].get("date") or "", reverse=True)
+            raw={}
+        rows=competition_fixtures(raw,0,raw.get("CoNm",""))
+        recent=[row for row in rows if row["fixture"]["status"]["short"] in {"FT","AET","PEN"}
+                and any(str(t.get("id"))==str(team_id) for t in row["teams"].values())]
+        recent.sort(key=lambda row:row["fixture"].get("date") or "",reverse=True)
         for row in recent[:3]:
-            fixture_id = row["fixture"]["id"]
-            board = await self._ls_match(fixture_id, "scoreboard")
-            payload = await self._ls_match(fixture_id, "lineups")
-            for lineup in payload.get("Lu", []):
-                team = (board.get("T" + str(lineup.get("Tnb"))) or [{}])[0]
-                if str(team.get("ID")) == raw_id:
-                    found = coaches(lineup.get("Ps", []))
+            fixture_id=row["fixture"]["id"]
+            board=await self._ls_match(fixture_id,"scoreboard")
+            payload=await self._ls_match(fixture_id,"lineups")
+            for lineup in payload.get("Lu",[]):
+                team=(board.get("T"+str(lineup.get("Tnb"))) or [{}])[0]
+                if str(team.get("ID"))==raw_id:
+                    found=coaches(lineup.get("Ps",[]))
                     if found:
-                        await self._fill_photos(found,role="coach")
-                        return found
+                        for coach in found:coach["coach_source"]="LS historical"
+                        return await enrich(found)
+        if valid_manager:
+            # No current LS authority was available. Mark the fallback stale.
+            found=[{**self._v2_profile(manager),"id":_actor_id(manager.get("ls_id")) or "sportscore:"+str(manager["sportscore_id"]),
+                    "career":[],"photo_source":"DB2","coach_source":"DB2 fallback","coach_stale":True}]
+            return await enrich(found)
         return []
 
     async def get_team_history(self, team_id):
@@ -1330,6 +1357,7 @@ class FootballHubAPI(FMProvider):
             raw = {}
         return {"trophies": [], "league_history": [], "coach_history": [],
                 "team_colours": {key: raw[key] for key in ("firstColor", "secondColor") if raw.get(key)}}
+
 
 
 
