@@ -122,10 +122,14 @@ def apply_db1(player, legacy, alternates):
     for source,r in candidates:
         if not isinstance(r,dict):continue
         photo=r.get("photo")
-        if not player.get("photo") and _https_photo(photo):
+        # Prefer independently published DB1 photos to a DB2 fallback.
+        if (not _https_photo(player.get("photo")) or player.get("photo_source")=="DB2") and _https_photo(photo):
             player.update(photo=photo,photo_source="DB1",photo_provider=source)
         for field in ("nationality","height","date_of_birth","full_name"):
-            if not player.get(field) and r.get(field):player[field]=r[field]
+            sources=player.get("profile_field_sources") or {}
+            if (player.get(field) in (None,"") or sources.get(field)=="DB2") and r.get(field):
+                player[field]=r[field]
+                player.setdefault("profile_field_sources",{})[field]="DB1"
 
 def enrich_ls_players(players, shared, team_id, legacy, alternates):
     """Only enrich canonical LS actors. Never append photo-database players."""
@@ -172,8 +176,16 @@ def enrich_ls_players(players, shared, team_id, legacy, alternates):
         photos={r["photo_url"] for r in rows if _https_photo(r.get("photo_url"))}
         if not p.get("photo") and len(photos)==1:
             p.update(photo=next(iter(photos)),photo_source="DB2",photo_provider="sportscore")
-        for field,source in (("height","height_cm"),("nationality","nationality"),("date_of_birth","date_of_birth"),("number","shirt_number")):
-            vals={str(r[source]):r[source] for r in rows if r.get(source) not in (None,"")}
-            if p.get(field) in (None,"") and len(vals)==1:p[field]=next(iter(vals.values()))
+        # Metadata is stable across appearances; club/shirt/position are not.
+        # A DB2 shirt number never becomes a current LS observation.
         apply_db1(p,legacy,alternates)
+        apply_v2_metadata(p,rows)
     return players
+
+def apply_v2_metadata(player, rows):
+    for field, source in (("height","height_cm"),("nationality","nationality"),("date_of_birth","date_of_birth")):
+        vals={str(r[source]):r[source] for r in rows if r.get(source) not in (None,"")}
+        if player.get(field) in (None,"") and len(vals)==1:
+            player[field]=next(iter(vals.values()))
+            player.setdefault("profile_field_sources",{})[field]="DB2"
+
