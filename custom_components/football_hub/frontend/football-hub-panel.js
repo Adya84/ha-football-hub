@@ -1,6 +1,6 @@
 import DOMPurify from "./football-hub-dompurify-3.5.1.js";
 
-const PANEL_VERSION = "0.10.2.3b2";
+const PANEL_VERSION = "0.10.2.3b4";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -1679,32 +1679,103 @@ class FootballHubPanel extends HTMLElement {
     finally { this._lmsRestartBusy = false; if (ownsShareLock) this._lmsShareBusy = false; }
   }
 
-  _rolloverLmsCompetition() {
+  async _rolloverLmsCompetition() {
     const competition = this._lmsCompetition;
-    if (!competition || !this._isLmsAdmin()) return;
-    const paidCount = competition.players.filter((player) => player.paid).length;
-    const buyBackCount = competition.players.reduce((total, player) => total + Number(player.buyBacks || 0), 0);
-    const currentPrize = Number(competition.carriedPrize || 0) + ((paidCount + buyBackCount) * Number(competition.entryFee ?? 5));
-    if (!window.confirm(`Rollover £${currentPrize.toFixed(2)} into a new competition? Every player will need to pay and choose again.`)) return;
-    competition.archives = competition.archives || [];
-    competition.archives.push({
-      edition: Number(competition.edition || 1),
-      completed: new Date().toISOString(),
-      prizeFund: currentPrize,
-      players: competition.players.map((player) => ({ ...player })),
-    });
-    competition.carriedPrize = currentPrize;
-    competition.edition = Number(competition.edition || 1) + 1;
-    competition.round = 1;
-    competition.roundStarted = Math.floor(Date.now() / 1000);
-    competition.deadlines = {};
-    competition.completed = false;
-    competition.winnerId = "";
-    competition.players = competition.players.map((player) => ({ ...player, alive: true, paid: false, buyBacks: 0, buyBackRounds: {}, picks: {}, results: {} }));
-    this._lmsPageView = "picks";
-    localStorage.setItem("football_hub_lms_page_view", this._lmsPageView);
-    this._saveLms();
-    this._render();
+    if (!competition || !this._isLmsAdmin() || this._lmsRolloverBusy) return;
+    if (this._lmsShareBusy || this._lmsShareSyncPending || this._lmsBuyBackPending || this._lmsAutoCheckBusy || this._lmsRestartBusy) {
+      window.alert("Competition changes are still being saved. Please wait briefly, then try Rollover again.");
+      return;
+    }
+    this._lmsRolloverBusy = true;
+    const button = this.shadowRoot?.querySelector("#lms-rollover");
+    if (button) button.disabled = true;
+    let ownsShareLock = false;
+    let savedRemotely = false;
+    try {
+      let current = competition;
+      let url, headers;
+      if (competition.shareId) {
+        this._lmsShareBusy = true;
+        ownsShareLock = true;
+        url = `${LMS_SHARE_SERVICE}/api/competitions/${encodeURIComponent(competition.shareId)}`;
+        headers = { "content-type": "application/json",
+          ...(competition.shareEditToken ? { authorization: `Bearer ${competition.shareEditToken}` } : {}),
+          ...(this._lmsAdminPassword ? { "x-admin-password": this._lmsAdminPassword } : {}),
+          ...(competition.mode === "global" ? { "x-football-hub-owner": this._globalDeveloperKey } : {}) };
+        const response = await fetch(url, { headers, cache: "no-store" });
+        const result = await response.json();
+        if (!response.ok || !result.competition || !Array.isArray(result.playerLinks)) {
+          throw new Error(result.error || "Unable to verify the hosted competition. Unlock the organiser and try again.");
+        }
+        const remote = result.competition;
+        if (Number(remote.edition || 1) !== Number(competition.edition || 1)
+          || Number(remote.round || 1) !== Number(competition.round || 1)) {
+          throw new Error("The hosted competition has moved to another round or edition. Refresh LMS before rolling over.");
+        }
+        const localPlayers = new Map(competition.players.map(player => [String(player.id), player]));
+        current = { ...competition, ...remote, players: (remote.players || []).map(player => ({
+          ...localPlayers.get(String(player.id)), ...player,
+          email: player.email || localPlayers.get(String(player.id))?.email || "",
+          pickUrl: player.pickUrl || localPlayers.get(String(player.id))?.pickUrl || "",
+        })) };
+      }
+      const prize = Number(current.carriedPrize || 0) + (current.players.filter(player => player.paid).length
+        + current.players.reduce((total, player) => total + Number(player.buyBacks || 0), 0)) * Number(current.entryFee ?? 5);
+      if (!Number.isFinite(prize) || prize < 0) throw new Error("The current prize fund is invalid. Check the entry fee and payments.");
+      if (!window.confirm(`Rollover £${prize.toFixed(2)} into a new competition? Every player will need to pay and choose again.`)) return;
+      const winner = current.completed ? current.players.find(player => player.id === current.winnerId && player.alive) : null;
+      const next = { ...current,
+        archives: [...(current.archives || []), { edition: Number(current.edition || 1), completed: new Date().toISOString(),
+          winnerId: winner?.id || "", winnerName: winner?.name || "", prizeFund: prize }],
+        carriedPrize: prize, edition: Number(current.edition || 1) + 1, round: 1,
+        roundStarted: Math.floor(Date.now() / 1000), deadlines: {}, completed: false, winnerId: "",
+        players: current.players.map(player => {
+          const clean = { ...player, alive: true, paid: false, points: 0, buyBacks: 0, buyBackRounds: {},
+            picks: {}, results: {}, currentRoundPicked: false };
+          delete clean.manualAdvancement;
+          delete clean.manualElimination;
+          return clean;
+        }),
+      };
+      for (const key of ["matchResultEmails", "resultsEmailSent", "resultsEmailPending", "nextRoundEmailSchedules", "reminderEmails", "pickReminderEmails"]) next[key] = {};
+      delete next.manualRoundHold;
+      delete next.lastManualEndSnapshot;
+      delete next.roundFixtures;
+      if (competition.shareId) {
+        // Build a fresh Round 1 payload without exposing an unconfirmed edition to the UI.
+        let payload;
+        try {
+          this._lmsCompetition = next;
+          payload = this._lmsSharePayload();
+        } finally { this._lmsCompetition = competition; }
+        payload.teamGroups = (payload.teamGroups || []).map(group => group.teams?.length ? group : ((current.teamGroups || []).find(item => item.key === group.key) || group));
+        const kickoffs = (payload.roundFixtures || []).flatMap(group => (group.fixtures || [])
+          .map(fixture => this._lmsFixtureTimestamp(fixture)).filter(time => time > next.roundStarted));
+        if (kickoffs.length) next.deadlines = payload.deadlines = { "1": Math.min(...kickoffs) };
+        const response = await fetch(url, { method: "PUT", headers, body: JSON.stringify({ competition: payload }) });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "The hosted rollover was not saved. Your previous edition is unchanged.");
+        savedRemotely = true;
+        this._lmsCompetition = next;
+        this._applyLmsPlayerLinks(result.playerLinks || []);
+        this._saveLms(false);
+      } else {
+        this._lmsCompetition = next;
+        this._saveLms(false);
+      }
+      this._lmsPageView = "picks";
+      localStorage.setItem("football_hub_lms_page_view", this._lmsPageView);
+      this._render();
+    } catch (error) {
+      window.alert(savedRemotely ? "Rollover was saved online, but the local display could not update. Refresh LMS before trying again."
+        : (error?.message || "Rollover could not be completed. Please try again."));
+    } finally {
+      if (ownsShareLock) this._lmsShareBusy = false;
+      this._lmsRolloverBusy = false;
+      if (button) button.disabled = false;
+      const currentButton = this.shadowRoot?.querySelector("#lms-rollover");
+      if (currentButton) currentButton.disabled = false;
+    }
   }
 
   async _refreshLmsRoundFixtures() {
@@ -1746,7 +1817,7 @@ class FootballHubPanel extends HTMLElement {
 
   async _maybeAutoSettleLmsRound() {
     const competition = this._lmsCompetition;
-    if (!competition || competition.completed || this._lmsAutoCheckBusy || !this._lmsDeadlineState().locked) return;
+    if (!competition || competition.completed || this._lmsAutoCheckBusy || this._lmsRolloverBusy || !this._lmsDeadlineState().locked) return;
     if (Number(competition.manualRoundHold || 0) === Number(competition.round || 0)) return;
     this._lmsAutoCheckBusy = true;
     try {
@@ -2912,7 +2983,7 @@ class FootballHubPanel extends HTMLElement {
         <section class="page-card lms-create"><div><span class="eyebrow">NEW PRIVATE GAME</span><h2>Create your competition</h2><p>Win to survive. A draw or defeat eliminates the player, and a team cannot be selected twice.</p></div><div class="lms-form"><input id="lms-name" maxlength="60" placeholder="Competition name"><label class="lms-fee-input"><span>Entry fee</span><b>£</b><input id="lms-entry-fee" type="number" min="0" step="0.50" value="5"></label></div><div class="lms-password-setup"><label><span>Administrator password</span><input id="lms-admin-password" type="password" minlength="6" autocomplete="new-password" placeholder="Create password"></label><label><span>Confirm password</span><input id="lms-admin-confirm" type="password" minlength="6" autocomplete="new-password" placeholder="Repeat password"></label><small>Use this password with the competition link to manage the same game on another device.</small></div><div class="lms-league-heading"><strong>Choose the leagues included</strong><span>Tick one or more leagues</span></div><div class="lms-league-groups">${leagueCountries.map((country) => `<fieldset><legend>${this._escape(country)}</legend>${leagueCatalogue.filter((item) => item.country === country).map((item) => `<label><input type="checkbox" class="lms-league-check" value="${this._escape(item.key)}" ${item.key === status.competition_key ? "checked" : ""}><span>${this._escape(item.name)}</span></label>`).join("")}</fieldset>`).join("")}</div><button id="lms-create" class="lms-create-button">Create competition</button><small>Football Hub will use the selected leagues for team picks and results.</small></section>
       ` : `
         <section class="page-card lms-summary"><div><span class="eyebrow">PRIVATE COMPETITION · EDITION ${Number(competition.edition || 1)}</span><h2>${this._escape(competition.name)}</h2><p>${this._escape((competition.leagues || []).map((item) => item.name).join(" · ") || competition.competitionName)} · Round ${competition.round}</p></div><div class="lms-summary-stats"><span><b>${(competition.leagues || []).length || 1}</b> leagues</span><span><b>${competition.players.length}</b> players</span><span><b>${alive}</b> remaining</span><span class="lms-picked-total"><b>${pickedThisRound}/${alive}</b> selected</span>${adminUnlocked ? `<button id="lms-admin-lock"><ha-icon icon="mdi:lock-outline"></ha-icon> Lock admin</button><button id="lms-delete" class="danger">Delete</button>` : `<span class="lms-admin-status"><ha-icon icon="mdi:shield-lock-outline"></ha-icon> ${needsAdminPassword ? "Password setup required" : "Admin locked"}</span>`}</div></section>
-        <section class="page-card lms-prize"><div><span class="eyebrow">PRIZE FUND</span><strong>£${prizeFund.toFixed(2)}</strong><small>${paidCount} entries${buyBackCount ? ` + ${buyBackCount} buy-back${buyBackCount === 1 ? "" : "s"}` : ""} × £${entryFee.toFixed(2)}${carriedPrize ? ` + £${carriedPrize.toFixed(2)} rollover` : ""}</small></div>${adminUnlocked ? `<label><span>Entry fee</span><b>£</b><input id="lms-edit-entry-fee" type="number" min="0" step="0.50" value="${entryFee.toFixed(2)}"></label>${competition.completed ? `<button id="lms-restart"><ha-icon icon="mdi:restart"></ha-icon> Restart competition</button>` : ""}<button id="lms-rollover"><ha-icon icon="mdi:cash-sync"></ha-icon> Rollover competition</button>` : `<span>${paidCount}/${competition.players.length} players paid</span>`}</section>
+        <section class="page-card lms-prize"><div><span class="eyebrow">PRIZE FUND</span><strong>£${prizeFund.toFixed(2)}</strong><small>${paidCount} entries${buyBackCount ? ` + ${buyBackCount} buy-back${buyBackCount === 1 ? "" : "s"}` : ""} × £${entryFee.toFixed(2)}${carriedPrize ? ` + £${carriedPrize.toFixed(2)} rollover` : ""}</small></div>${adminUnlocked ? `<label><span>Entry fee</span><b>£</b><input id="lms-edit-entry-fee" type="number" min="0" step="0.50" value="${entryFee.toFixed(2)}"></label>${competition.completed ? `<button id="lms-restart"><ha-icon icon="mdi:restart"></ha-icon> Restart competition</button>` : ""}<button id="lms-rollover" ${this._lmsRolloverBusy ? "disabled" : ""}><ha-icon icon="mdi:cash-sync"></ha-icon> Rollover competition</button>` : `<span>${paidCount}/${competition.players.length} players paid</span>`}</section>
         <section class="page-card lms-share"><ha-icon icon="mdi:share-variant-outline"></ha-icon><div><span class="eyebrow">SHARE THIS COMPETITION</span><strong>${competition.shareUrl ? "Public competition page is live" : "Create a read-only public page"}</strong><small>Players can view standings, picks, round fixtures, results, countdown and prize fund without Home Assistant.</small>${competition.shareUrl ? `<a href="${this._escape(competition.shareUrl)}" target="_blank" rel="noopener noreferrer">${this._escape(competition.shareUrl)}</a>` : ""}</div>${adminUnlocked ? competition.shareUrl ? `<button id="lms-copy-share"><ha-icon icon="mdi:content-copy"></ha-icon> Copy link</button><button id="lms-share-sync"><ha-icon icon="mdi:sync"></ha-icon> Update now</button>` : `<button id="lms-create-share" ${LMS_SHARE_SERVICE ? "" : "disabled"}><ha-icon icon="mdi:link-plus"></ha-icon> Generate link</button>` : ""}</section>
         <section class="page-card lms-email"><ha-icon icon="mdi:email-fast-outline"></ha-icon><div><span class="eyebrow">PLAYER EMAILS</span><strong>Send private pick links through Home Assistant</strong><small>${emailServices.length ? "Choose the email notification service configured on this Home Assistant installation." : "No compatible Home Assistant email notification service was found. Add the SMTP integration first."}</small></div>${adminUnlocked ? `<label><span>Email service</span><select id="lms-email-service"><option value="">Choose email service</option>${emailServices.map((item) => `<option value="${this._escape(item.value)}" ${item.value === selectedEmailService ? "selected" : ""}>${this._escape(item.label)} (${this._escape(item.value)})</option>`).join("")}</select></label><button id="lms-email-outstanding" ${selectedEmailService && competition.shareUrl ? "" : "disabled"}><ha-icon icon="mdi:email-sync-outline"></ha-icon> Email outstanding picks</button>` : ""}</section>
         ${competition.completed ? `<section class="page-card lms-winner"><ha-icon icon="mdi:trophy-award"></ha-icon><div><span class="eyebrow">COMPETITION COMPLETE</span><h2>${winner ? `${this._escape(winner.name)} wins!` : "No surviving player"}</h2><p>Final prize fund: £${prizeFund.toFixed(2)}</p></div></section>` : ""}
