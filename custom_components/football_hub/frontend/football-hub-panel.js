@@ -1,6 +1,6 @@
 import DOMPurify from "./football-hub-dompurify-3.5.1.js";
 
-const PANEL_VERSION = "0.10.2.3b4";
+const PANEL_VERSION = "0.10.2.3b5";
 const LIVE_COUNTRY_CODES = { ENG:"England", SCO:"Scotland", WAL:"Wales", NIR:"Northern Ireland", IRL:"Ireland", GBR:"United Kingdom", USA:"United States", BRA:"Brazil", ARG:"Argentina", ESP:"Spain", GER:"Germany", ITA:"Italy", FRA:"France", NED:"Netherlands", POR:"Portugal", BEL:"Belgium", TUR:"Türkiye", MEX:"Mexico", CAN:"Canada", AUS:"Australia", JPN:"Japan", KOR:"South Korea", CHN:"China", IND:"India", AUT:"Austria", SUI:"Switzerland", DEN:"Denmark", SWE:"Sweden", NOR:"Norway", FIN:"Finland", POL:"Poland", CZE:"Czech Republic", GRE:"Greece", CRO:"Croatia", SRB:"Serbia", UKR:"Ukraine", RUS:"Russia", ROU:"Romania", BUL:"Bulgaria", HUN:"Hungary", ISR:"Israel", KSA:"Saudi Arabia", UAE:"United Arab Emirates", QAT:"Qatar", EGY:"Egypt", MAR:"Morocco", RSA:"South Africa", NGA:"Nigeria", COL:"Colombia", CHI:"Chile", URU:"Uruguay", PAR:"Paraguay", ECU:"Ecuador", PER:"Peru", VEN:"Venezuela", INT:"International", FIFA:"International", UEFA:"Europe" };
 // Temporarily paused while fixture schedules are being corrected. Manual email
 // actions remain available to the administrator.
@@ -3875,10 +3875,30 @@ class FootballHubPanel extends HTMLElement {
     return `<div class="logo-placeholder image-fallback" style="width:${size}px;height:${size}px">${initials}<img class="team-logo" style="width:${size}px;height:${size}px" src="${this._escape(url)}" alt="${this._escape(name || "Team")}" loading="lazy"></div>`;
   }
 
-  _portrait(url, name, size = "56") {
+  _portrait(url, name, size = "56", db2Photo = "") {
     const px = Math.min(100, Math.max(16, Number(size) || 56));
     const fallback = `<span class="portrait-shadow" aria-hidden="true"></span>`;
-    return `<div class="logo-placeholder image-fallback portrait-placeholder" style="width:${px}px;height:${px}px" aria-label="${this._escape(name || "Player")}">${fallback}${url ? `<img class="team-logo" style="width:${px}px;height:${px}px" src="${this._escape(url)}" alt="${this._escape(name || "Player")}" loading="lazy">` : ""}</div>`;
+    return `<div class="logo-placeholder image-fallback portrait-placeholder" style="width:${px}px;height:${px}px" aria-label="${this._escape(name || "Player")}">${fallback}${url ? `<img class="team-logo" style="width:${px}px;height:${px}px" src="${this._escape(url)}" alt="${this._escape(name || "Player")}" loading="lazy"${db2Photo && db2Photo !== url ? ` data-db2-photo="${this._escape(db2Photo)}"` : ""}>` : ""}</div>`;
+  }
+
+  _wirePortraitFallback(image) {
+    image.addEventListener("error", () => {
+      const badge = image.closest(".squad-portrait")?.querySelector(".portrait-source");
+      const fallback = image.dataset.db2Photo;
+      delete image.dataset.db2Photo;
+      if (fallback) {
+        try {
+          const url = new URL(fallback);
+          if (url.protocol === "https:" && !url.username && !url.password && !url.hash && url.href !== image.src) {
+            image.src = url.href;
+            if (badge) { badge.textContent = "DB2"; badge.title = "Verified DB2 fallback"; }
+            return;
+          }
+        } catch (_) { /* Keep the silhouette for invalid fallback URLs. */ }
+      }
+      image.remove();
+      badge?.remove();
+    });
   }
 
   _score(value) {
@@ -5283,7 +5303,7 @@ class FootballHubPanel extends HTMLElement {
           ${clubScorers.length ? `<article class="page-card"><h2>Club top scorers</h2>${this._playerRows(clubScorers, "goals")}</article>` : ""}
           ${clubAssists.length ? `<article class="page-card"><h2>Club top assists</h2>${this._playerRows(clubAssists, "assists")}</article>` : ""}
         ` : ""}
-        ${squad.length ? `<section class="section club-flow-wide"><div class="section-title-row"><div><span class="eyebrow">FIRST TEAM</span><h3>Current squad</h3></div><span>${squad.length} players${squadRecord.roster_source === "LS" ? " · LS" : ""}</span></div>${squadRecord.roster_stale ? `<p class="notice">Showing the last confirmed LS squad; refresh pending.</p>` : ""}${squad.some((player) => !player.photo) ? `<p class="notice" style="font-size:12px; margin:0 0 12px;">Some player photographs are not yet available in either database.</p>` : ""}<div class="squad-grid">${squad.map((player) => `<article class="page-card squad-player"><span style="position:relative;display:inline-flex;flex-shrink:0">${this._portrait(player.photo, player.name, "54")}${player.photo && ["DB1","DB2","LS"].includes(player.photo_source) ? `<span title="${player.photo_source === "DB1" ? "Original verified database" : player.photo_source === "DB2" ? "New database" : "LS"}" style="position:absolute;right:-3px;bottom:-3px;background:#102438;color:#fff;border:1px solid #45617b;border-radius:4px;padding:1px 3px;font-size:9px;font-weight:700;line-height:12px">${player.photo_source}</span>` : ""}</span><div><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape([player.number ? `#${player.number}` : "", player.position, player.nationality].filter(Boolean).join(" · "))}</small><small>${this._escape([player.age ? `Age ${player.age}` : "", player.date_of_birth || "", player.height ? (() => { const raw = String(player.height).trim(); const m = raw.match(/^(\d+(?:[.,]\d+)?)\s*m\b/i); if (m) return Math.round(Number(m[1].replace(",", ".")) * 100) + " cm"; const cm = raw.match(/^(\d+(?:[.,]\d+)?)\s*(?:cm\b|$)/i); if (cm) { const n = Number(cm[1].replace(",", ".")); return Math.round(n < 3 ? n * 100 : n) + " cm"; } return raw; })() : "", money(player.transfer_value)].filter(Boolean).join(" · "))}</small>${player.injured ? `<em>Injured${player.expected_return ? ` · ${this._escape(player.expected_return)}` : ""}</em>` : ""}</div></article>`).join("")}</div></section>` : ""}
+        ${squad.length ? `<section class="section club-flow-wide"><div class="section-title-row"><div><span class="eyebrow">FIRST TEAM</span><h3>Current squad</h3></div><span>${squad.length} players${squadRecord.roster_source === "LS" ? " · LS" : ""}</span></div>${squadRecord.roster_source === "LS" ? `<p class="notice squad-photo-coverage">DB1 portraits: ${squad.filter(player => player.photo_source === "DB1" && player.photo).length} · DB2 portraits available: ${squad.filter(player => player.db2_photo || (player.photo_source === "DB2" && player.photo)).length} · DB2 currently selected: ${squad.filter(player => player.photo_source === "DB2" && player.photo).length} · DB2 matched profiles: ${squad.filter(player => player.db2_matched || player.photo_source === "DB2").length}</p>` : ""}${squadRecord.roster_stale ? `<p class="notice">Showing the last confirmed LS squad; refresh pending.</p>` : ""}${squad.some((player) => !player.photo) ? `<p class="notice" style="font-size:12px; margin:0 0 12px;">Some player photographs are not yet available in either database.</p>` : ""}<div class="squad-grid">${squad.map((player) => `<article class="page-card squad-player"><span class="squad-portrait">${this._portrait(player.photo, player.name, "54", player.db2_photo)}${player.photo && ["DB1","DB2","LS"].includes(player.photo_source) ? `<span class="portrait-source" title="${player.photo_source === "DB1" ? "Verified DB1 portrait" : player.photo_source === "DB2" ? "Verified DB2 portrait" : "LS"}">${player.photo_source}</span>` : ""}</span><div><strong>${this._escape(player.name || "Player")}</strong><small>${this._escape([player.number ? `#${player.number}` : "", player.position, player.nationality].filter(Boolean).join(" · "))}</small><small>${this._escape([player.age ? `Age ${player.age}` : "", player.date_of_birth || "", player.height ? (() => { const raw = String(player.height).trim(); const m = raw.match(/^(\d+(?:[.,]\d+)?)\s*m\b/i); if (m) return Math.round(Number(m[1].replace(",", ".")) * 100) + " cm"; const cm = raw.match(/^(\d+(?:[.,]\d+)?)\s*(?:cm\b|$)/i); if (cm) { const n = Number(cm[1].replace(",", ".")); return Math.round(n < 3 ? n * 100 : n) + " cm"; } return raw; })() : "", money(player.transfer_value)].filter(Boolean).join(" · "))}</small>${player.injured ? `<em>Injured${player.expected_return ? ` · ${this._escape(player.expected_return)}` : ""}</em>` : ""}</div></article>`).join("")}</div></section>` : ""}
           <article class="page-card ${injuries.length || sidelined.length ? "" : "no-data"}"><span class="eyebrow">AVAILABILITY</span><h2>Injuries & suspensions</h2><div class="player-list">${injuries.length ? injuries.map((item) => `<div class="player-row">${this._portrait(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(item.reason || item.type || "Unavailable")}</small></span><strong>${this._escape(item.date || item.fixture?.date?.slice?.(0, 10) || "")}</strong></div>`).join("") : ""}${sidelined.length ? `<p class="notice">${sidelined.length} additional historical sidelined records available.</p>` : ""}</div></article>
           <article class="page-card ${transfers.length ? "" : "no-data"}"><span class="eyebrow">TRANSFER CENTRE</span><h2>Recent transfers</h2><div class="player-list">${transfers.slice(0, 10).map((item) => { const fee = item.fee_display || money(item.fee_value) || item.fee || (item.on_loan ? "On loan" : item.type) || "Fee undisclosed"; return `<div class="transfer-row">${this._portrait(item.player?.photo, item.player?.name, "40")}<span class="player-name"><strong>${this._escape(item.player?.name || "Player")}</strong><small>${this._escape(`${item.teams?.out?.name || "Unknown"} → ${item.teams?.in?.name || "Unknown"}`)}</small></span><span class="transfer-meta"><strong class="transfer-fee">${this._escape(fee)}</strong><time>${this._escape(String(item.date || "").slice(0, 10))}</time></span></div>`; }).join("")}</div></article>
 
@@ -5573,7 +5593,7 @@ class FootballHubPanel extends HTMLElement {
       <aside id="football-hub-live-alerts" class="football-hub-live-alerts" aria-live="polite"></aside>
     `);
     // Attach fallback listeners before the images enter the document.
-    content.querySelectorAll("img.team-logo").forEach((image) => image.addEventListener("error", () => image.remove(), { once: true }));
+    content.querySelectorAll("img.team-logo").forEach((image) => this._wirePortraitFallback(image));
     content.querySelectorAll("img[data-hide-on-error]").forEach((image) => image.addEventListener("error", () => { image.style.display = "none"; }, { once: true }));
     this.shadowRoot.replaceChildren(style, content);
     this._mountLiveAction();
@@ -6621,6 +6641,9 @@ class FootballHubPanel extends HTMLElement {
       .club-profile-head p { margin:0; color:var(--muted); }
       .venue-image { width:100%; height:170px; object-fit:cover; border-radius:14px; margin:12px 0 16px; border:1px solid var(--line); }
       .squad-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+      .squad-portrait { position:relative; display:inline-flex; flex-shrink:0; }
+      .portrait-source { position:absolute; right:-3px; bottom:-3px; z-index:2; background:#102438; color:#fff; border:1px solid #45617b; border-radius:4px; padding:1px 3px; font-size:9px; font-weight:700; line-height:12px; }
+      .squad-photo-coverage { font-size:12px; margin:0 0 12px; }
       .squad-player { display:flex; align-items:center; gap:12px; padding:14px; }
       .image-fallback { position:relative; overflow:hidden; flex:0 0 auto; }
       .portrait-placeholder { background:#243342; overflow:hidden; position:relative; flex-shrink:0; }
