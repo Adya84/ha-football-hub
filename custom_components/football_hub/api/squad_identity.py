@@ -142,6 +142,14 @@ def enrich_ls_players(players, shared, team_id, legacy, alternates):
     # Group all plausible rows by canonical actor; conflicting pictures stay
     # absent until DB1 or a clearly verified LS ID supplies a photo.
     matched={}
+    # Older DB2 rows can be verified source records without an LS crosswalk.
+    # Count every named record, including competing linked rows, before using
+    # the narrower same-club fallback. Never persist an inferred provider ID.
+    record_names={}
+    for record in records:
+        if isinstance(record,dict):
+            for key in _aliases(record.get("name")):
+                record_names.setdefault(key,[]).append(record)
     for record in records:
         if not isinstance(record,dict) or str(record.get("verified")) not in ("1","True"):continue
         rid=_actor_id(record.get("ls_id"))
@@ -149,6 +157,7 @@ def enrich_ls_players(players, shared, team_id, legacy, alternates):
             # A conflicting explicit ID must never fall back to a name.
             matches=[p for p in players if p.get("id")==rid]
         else:
+            if record.get("ls_id") not in (None,""):continue
             name=record.get("name")
             if not isinstance(name,str) or not name.strip():continue
             names=_aliases(name)
@@ -160,11 +169,35 @@ def enrich_ls_players(players, shared, team_id, legacy, alternates):
                 pos=_position(record.get("position")); nation=_country(record.get("nationality"))
                 ppos=_position(p.get("position"));pnation=_country(p.get("nationality"))
                 number=record.get("shirt_number")
-                if pos and ppos and pos!=ppos or nation and pnation and nation!=pnation:continue
+                if nation and pnation and nation!=pnation:continue
                 if number not in (None,"") and p.get("number") not in (None,"") and str(number)!=str(p["number"]):continue
+                player_dob=str(p.get("date_of_birth") or "")[:10]
+                record_dob=str(record.get("date_of_birth") or "")[:10]
+                if player_dob and record_dob and player_dob!=record_dob:continue
                 shirt_ok=(number not in (None,"") and p.get("number") not in (None,"") and str(number)==str(p["number"])
                           and sum(str(q.get("number"))==str(number) for q in players)==1)
-                if not pos or pos!=ppos or not ((nation and nation==pnation) or shirt_ok):continue
+                standard=bool(pos and pos==ppos and ((nation and nation==pnation) or shirt_ok))
+                if not standard:
+                    # Same verified team, exact full name, unique on BOTH
+                    # rosters, verified SportScore slug and portrait, and both
+                    # positions explicitly outfield. A provider's midfield /
+                    # forward classification is not immutable identity evidence.
+                    # No initial-only names, cross-team guesses, or GK matches.
+                    words=re.findall(r"[^\W\d_]+",name,flags=re.UNICODE)
+                    full_name=bool(len(words)>=2 and all(len(w)>1 for w in words))
+                    exact=_norm(name) in {_norm(p.get("name")),_norm(p.get("photo_full_name"))}
+                    unique=all(len(record_names.get(key,[]))==1 for key in names)
+                    outfield={"defender","midfielder","forward"}
+                    slug=str(record.get("sportscore_id") or "")
+                    portrait=str(record.get("photo_url") or "")
+                    if not (shared.get("source")=="sportscore" and full_name and exact and unique and _actor_id(p.get("id"))
+                            and not any(_actor_id(r.get("ls_id"))==p["id"] for r in records if isinstance(r,dict))
+                            and pos in outfield and ppos in outfield
+                            and _norm(slug)==_norm(name)
+                            and re.fullmatch(r"https://img\.thesports\.com/football/player/[a-f0-9]{32}\.(png|jpg|jpeg|jfif|webp)",portrait)):
+                        continue
+                    # Mark the weaker match transparently, local to this squad.
+                    p["db2_match_method"]="same_club_unique_outfield"
         if len(matches)!=1:continue
         p=matches[0]
         matched.setdefault(id(p),[]).append(record)
