@@ -4,7 +4,7 @@ DOMAIN = "football_hub"
 
 NAME = "Football Hub"
 
-VERSION = "0.10.2.3b3"
+VERSION = "0.10.2.3b4"
 
 DEFAULT_SCAN_INTERVAL = 60
 
