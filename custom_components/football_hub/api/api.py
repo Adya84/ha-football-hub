@@ -15,7 +15,7 @@ from .ls import LSClient, LSError
 from .ls_match_media import commentary, social_highlights
 from ..competitions.competitions import COMPETITIONS
 from .db1_profiles import DB1Profiles
-from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players, apply_v2_metadata, _https_photo, _actor_id
+from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players, apply_v2_metadata, apply_v2_photo, _https_photo, _actor_id
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
@@ -336,6 +336,7 @@ class FootballHubAPI(FMProvider):
 
     async def _fill_photos(self, players, club=None, priority=0, role="player"):
         await self._load_photos()
+        await self._load_v2_cache()
         profiles=getattr(self,"_db1_profiles",None)
         if profiles is not None:
             await profiles.load_cached()
@@ -360,9 +361,7 @@ class FootballHubAPI(FMProvider):
             rows=records.get(identity,[])
             # Same DB1 priority everywhere (squads, events and leaderboards).
             apply_db1(player,self._shared_players,getattr(self,"_shared_alternate_photos",{}))
-            photos={r.get("photo_url") for r in rows if _https_photo(r.get("photo_url"))}
-            if not _https_photo(player.get("photo")) and len(photos)==1:
-                player.update(photo=next(iter(photos)),photo_source="DB2",photo_provider="sportscore")
+            apply_v2_photo(player,rows)
             apply_v2_metadata(player,rows)
 
     def _restore_coach_photo(self, coach):
@@ -821,18 +820,25 @@ class FootballHubAPI(FMProvider):
                 except Exception:
                     pass
 
+    async def _load_v2_cache(self):
+        """Make verified DB2 data available even before a club lookup."""
+        if self._v2_loaded:return
+        async with self._v2_team_lock:
+            if self._v2_loaded:return
+            try:
+                data=await self._v2_store.async_load()
+                self._v2_team_cache=data if isinstance(data,dict) else {}
+            except Exception:
+                self._v2_team_cache={}
+            self._v2_loaded=True
+
     async def _v2_team(self, team_id):
         """Read verified team records; failures must not break the LS fallback."""
         raw_id = str(team_id).removeprefix("ls:")
         if not raw_id.isdigit():
             return None
+        await self._load_v2_cache()
         async with self._v2_team_lock:
-            if not self._v2_loaded:
-                try:
-                    self._v2_team_cache = await self._v2_store.async_load() or {}
-                except Exception:
-                    self._v2_team_cache = {}
-                self._v2_loaded = True
             cached = self._v2_team_cache.get(raw_id)
             if cached and cached[0] > time.time():
                 return cached[1]
@@ -844,6 +850,9 @@ class FootballHubAPI(FMProvider):
                     if response.status not in (200,404):
                         raise ValueError("Shared team HTTP "+str(response.status))
                     data = await response.json() if response.status == 200 else None
+                if data is None and cached and isinstance(cached[1],dict):
+                    # A temporary empty response must not discard verified portraits.
+                    raise ValueError("Shared team temporarily unavailable")
                 if data is not None and (not isinstance(data,dict) or data.get("source")!="sportscore"
                         or not isinstance(data.get("team"),dict) or _actor_id(data["team"].get("ls_id"))!=_actor_id(team_id)
                         or not isinstance(data.get("players"),list)):
@@ -944,6 +953,9 @@ class FootballHubAPI(FMProvider):
             profiles.kick(self._photo_hass.async_create_task)
             for player in players:profiles.apply(player)
         enrich_ls_players(players, shared, team_id, self._shared_players, self._shared_alternate_photos)
+        # Players who moved clubs may already have a verified DB2 identity in
+        # another cached squad. Only exact LS IDs may fill these gaps.
+        await self._fill_photos(players)
         return [{**snapshot, "players": players}]
 
     async def _ls_competition(self, league_id):
