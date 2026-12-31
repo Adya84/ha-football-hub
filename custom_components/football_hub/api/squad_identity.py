@@ -56,6 +56,10 @@ def ls_squad(raw, team_id):
         p={"id":pid,"name":name,"number":item.get("Snu"),"position":POSITIONS.get(pos),
            "nationality":item.get("CoNm") or item.get("Cn"),"photo":None,
            "photo_full_name":" ".join(str(item.get(k)) for k in ("Fn","Ln") if item.get(k))}
+        # Pid and Aid are distinct provider namespaces. Keep Pid only as
+        # evidence that LS supplied a real roster row; never use it as an Aid.
+        roster_pid=str(item.get("Pid") or "")
+        if re.fullmatch(r"[0-9]{1,12}",roster_pid):p["ls_roster_pid"]=roster_pid
         for key, names in (("date_of_birth",("Dob","DOB","DoB","dateOfBirth","DateOfBirth")),
                            ("height",("Height","Hgt","Ht","height_cm"))):
             value=next((item[k] for k in names if item.get(k) not in (None,"")),None)
@@ -190,8 +194,12 @@ def enrich_ls_players(players, shared, team_id, legacy, alternates):
                     outfield={"defender","midfielder","forward"}
                     slug=str(record.get("sportscore_id") or "")
                     portrait=str(record.get("photo_url") or "")
-                    if not (shared.get("source")=="sportscore" and full_name and exact and unique and _actor_id(p.get("id"))
-                            and not any(_actor_id(r.get("ls_id"))==p["id"] for r in records if isinstance(r,dict))
+                    aid=_actor_id(p.get("id"))
+                    roster_pid=str(p.get("ls_roster_pid") or "")
+                    roster_identity=bool(aid or (not p.get("id") and re.fullmatch(r"[0-9]{1,12}",roster_pid)
+                            and sum(str(q.get("ls_roster_pid") or "")==roster_pid for q in players)==1))
+                    if not (shared.get("source")=="sportscore" and full_name and exact and unique and roster_identity
+                            and not (aid and any(_actor_id(r.get("ls_id"))==aid for r in records if isinstance(r,dict)))
                             and pos in outfield and ppos in outfield
                             and _norm(slug)==_norm(name)
                             and re.fullmatch(r"https://img\.thesports\.com/football/player/[a-f0-9]{32}\.(png|jpg|jpeg|jfif|webp)",portrait)):
@@ -239,3 +247,30 @@ def apply_v2_metadata(player, rows):
             player[field]=next(iter(vals.values()))
             player.setdefault("profile_field_sources",{})[field]="DB2"
 
+
+
+# Small, explicitly corroborated archive crosswalk. This is not a DB1
+# publication: exact LS public biographies confirm the archived TM rows.
+# Never use historical clubs as current membership or infer an LS ID.
+_ARCHIVE_PROFILES={
+    "ls:32222":{"name":"James Collins","nationality":"Ireland","date_of_birth":"1990-12-01","height":188,
+                "position":"Forward","photo":"https://img.a.transfermarkt.technology/portrait/header/62640-1723545151.jpg",
+                "source":"https://www.livescore.com/en/season-stats/james-collins/32222/"},
+    "ls:32223":{"name":"Will Keane","nationality":"Ireland","date_of_birth":"1993-01-11","height":188,
+                "position":"Forward","photo":"https://img.a.transfermarkt.technology/portrait/header/118535-1708003188.jpg",
+                "source":"https://www.livescore.com/en/season-stats/will-keane/32223/"},
+}
+
+def apply_archived_profile(player):
+    """Fill only absent fields after DB1 and DB2; reject conflicting identities."""
+    record=_ARCHIVE_PROFILES.get(player.get("id"))
+    if not record or _norm(record["name"]) not in _names(player):return
+    if _country(player.get("nationality")) not in ("",_country(record["nationality"])):return
+    if _position(player.get("position")) not in ("",_position(record["position"])):return
+    if player.get("date_of_birth") and str(player["date_of_birth"])[:10]!=record["date_of_birth"]:return
+    for field in ("nationality","date_of_birth","height"):
+        if player.get(field) in (None,""):
+            player[field]=record[field]
+            player.setdefault("profile_field_sources",{})[field]="Archive"
+    if not _https_photo(player.get("photo")):
+        player.update(photo=record["photo"],photo_source="Archive",photo_provider="transfermarkt")
