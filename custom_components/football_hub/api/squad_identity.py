@@ -124,6 +124,8 @@ def apply_db1(player, legacy, alternates):
         photo=r.get("photo")
         # Prefer independently published DB1 photos to a DB2 fallback.
         if (not _https_photo(player.get("photo")) or player.get("photo_source")=="DB2") and _https_photo(photo):
+            if player.get("photo_source")=="DB2" and _https_photo(player.get("photo")):
+                player.setdefault("db2_photo",player["photo"])
             player.update(photo=photo,photo_source="DB1",photo_provider=source)
         for field in ("nationality","height","date_of_birth","full_name"):
             sources=player.get("profile_field_sources") or {}
@@ -173,14 +175,29 @@ def enrich_ls_players(players, shared, team_id, legacy, alternates):
         if _https_photo(official.get("photo")):
             apply_db1(p,{}, {p.get("id"):{"sportscore":official}})
         rows=matched.get(id(p),[])
-        photos={r["photo_url"] for r in rows if _https_photo(r.get("photo_url"))}
-        if not p.get("photo") and len(photos)==1:
-            p.update(photo=next(iter(photos)),photo_source="DB2",photo_provider="sportscore")
+        apply_v2_photo(p,rows,team_match=True)
         # Metadata is stable across appearances; club/shirt/position are not.
         # A DB2 shirt number never becomes a current LS observation.
         apply_db1(p,legacy,alternates)
         apply_v2_metadata(p,rows)
     return players
+
+def apply_v2_photo(player, rows, *, team_match=False):
+    """Keep independent verified DB2 evidence even when DB1 wins display priority."""
+    if rows:
+        player["db2_matched"]=True
+    photos={r["photo_url"] for r in rows if _https_photo(r.get("photo_url"))}
+    # Current team evidence outranks conflicting cached former-team copies.
+    if team_match or not player.get("db2_photo_team"):
+        if len(photos)==1:
+            player["db2_photo"]=next(iter(photos))
+            player["db2_photo_team"]=team_match
+        elif len(photos)>1:
+            player.pop("db2_photo",None)
+            player.pop("db2_photo_team",None)
+    fallback=player.get("db2_photo")
+    if _https_photo(fallback) and not _https_photo(player.get("photo")):
+        player.update(photo=fallback,photo_source="DB2",photo_provider="sportscore")
 
 def apply_v2_metadata(player, rows):
     for field, source in (("height","height_cm"),("nationality","nationality"),("date_of_birth","date_of_birth")):
