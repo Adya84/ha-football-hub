@@ -159,4 +159,19 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([x["player"]["number"] for x in rows[0]["startXI"]],[7])
         self.assertEqual([x["player"]["number"] for x in rows[0]["substitutes"]],[22])
         self.assertEqual(await h.get_fixture_lineups("ls:99"),[])
+    def test_db2_unlinked_same_club_outfield_portrait(self):
+        row=verified(ls_id=None,name="Leon Ayinde",sportscore_id="leon-ayinde",position="Forward",nationality="Ireland",photo_url=SS)
+        player={"id":"ls:1","name":"Leon Ayinde","position":"Midfielder","number":11}
+        for changes,rows,expected in (({},[row],True),({"nationality":"England"},[row],False),
+            ({"position":"Goalkeeper"},[row],False),({},[row,dict(row)],False),
+            ({},[dict(row,ls_id="99")],False),
+            ({"date_of_birth":"2001-01-01"},[dict(row,date_of_birth="2002-01-01")],False)):
+            actor={**player,**changes}
+            identity.enrich_ls_players([actor],{"source":"sportscore","team":{"ls_id":"2880"},"players":rows},"ls:2880",{}, {})
+            self.assertEqual(bool(actor.get("photo")),expected)
+            self.assertEqual(actor["id"],"ls:1")
+            if expected:
+                self.assertEqual(actor["photo_source"],"DB2")
+                self.assertEqual(actor["position"],"Midfielder")
+                self.assertEqual(actor["db2_match_method"],"same_club_unique_outfield")
 if __name__=="__main__":unittest.main()
