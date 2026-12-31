@@ -449,7 +449,10 @@ test('automatic LMS emails are paused while fixture scheduling is corrected', ()
 test('the panel cache-busting version matches the integration release', () => {
   const source = fs.readFileSync(path.join(__dirname, '../custom_components/football_hub/__init__.py'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../custom_components/football_hub/manifest.json'), 'utf8'));
-  assert.match(source, new RegExp(`PANEL_VERSION = "${manifest.version}"`));
+  const constants = fs.readFileSync(path.join(__dirname, '../custom_components/football_hub/const.py'), 'utf8');
+  assert.match(source, /PANEL_VERSION = VERSION/);
+  assert.match(constants, new RegExp(`VERSION = "${manifest.version}"`));
+  assert.match(panelScript(), new RegExp(`PANEL_VERSION = "${manifest.version}"`));
 });
 
 test('Nuvio watch links are optional external actions and retain safe link attributes', () => {
