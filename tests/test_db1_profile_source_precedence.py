@@ -24,11 +24,11 @@ profiles_module=importlib.import_module(PACKAGE+".db1_profiles")
 # needing the HA framework, football network endpoints, or FM fallback.
 tree=ast.parse((API/"api.py").read_text())
 klass=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=="FootballHubAPI")
-methods={"_fill_photos","get_coach","get_squad","_v2_profile","_v2_submit_team","_v2_team","get_fixture_lineups"}
+methods={"_fill_photos","get_coach","get_squad","_v2_profile","_v2_submit_team","_v2_team","_load_v2_cache","get_fixture_lineups"}
 module=ModuleType(PACKAGE+".api_methods");module.__package__=PACKAGE
 module.__dict__.update({"time":time,"re":re,"asyncio":asyncio,"json":json,"_LOGGER":logging.getLogger(__name__),
                         "_actor_id":identity._actor_id,"_https_photo":identity._https_photo,
-                        "apply_db1":identity.apply_db1,"apply_v2_metadata":identity.apply_v2_metadata,
+                        "apply_db1":identity.apply_db1,"apply_v2_metadata":identity.apply_v2_metadata,"apply_v2_photo":identity.apply_v2_photo,
                         "enrich_ls_players":identity.enrich_ls_players,"LSError":type("LSError",(Exception,),{})})
 isolated=ast.ClassDef(name="Harness",bases=[],keywords=[],body=[n for n in klass.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name in methods],decorator_list=[])
 exec(compile(ast.fix_missing_locations(ast.Module(body=[isolated],type_ignores=[])),str(API/"api.py"),"exec"),module.__dict__)
@@ -60,7 +60,7 @@ async def noop(*args,**kwargs):pass
 class Tests(unittest.IsolatedAsyncioTestCase):
     def harness(self):
         h=Harness();h._load_photos=noop;h._refresh_shared_players=noop
-        h._shared_players={};h._shared_alternate_photos={};h._v2_team_cache={}
+        h._shared_players={};h._shared_alternate_photos={};h._v2_team_cache={};h._v2_loaded=True
         h._photo_hass=SimpleNamespace(async_create_task=fail_task);h._restore_coach_photo=lambda *_:None
         return h
     async def test_first_squad_uses_persisted_feed_without_http_and_no_empty_photo_refresh(self):
@@ -82,6 +82,7 @@ class Tests(unittest.IsolatedAsyncioTestCase):
                "profile_field_sources":{"height":"DB2"}}
         profiles_module.apply_profile(actor,doc)
         self.assertEqual(actor["photo"],TM)
+        self.assertEqual(actor["db2_photo"],SS)
         self.assertEqual(actor["height"],180)
         self.assertEqual((actor["name"],actor["position"],actor["number"],actor["nationality"]),("LS Name","Defender",4,"Scotland"))
     async def test_global_fallback_uses_only_unique_values_and_db1_priority(self):
@@ -91,7 +92,33 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         actors=[{"id":"ls:1"},{"id":"ls:3"}]
         await h._fill_photos(actors)
         self.assertEqual(actors[0]["photo"],TM);self.assertEqual(actors[0]["height"],181)
+        self.assertEqual(actors[0]["db2_photo"],SS);self.assertTrue(actors[0]["db2_matched"])
         self.assertNotIn("photo",actors[1]);self.assertNotIn("height",actors[1])
+    async def test_db2_cached_team_remains_available_before_squad_lookup(self):
+        h=self.harness()
+        h._v2_loaded=False;h._v2_team_lock=asyncio.Lock()
+        h._v2_store=Store({"10":[0,{"players":[verified(ls_id="1",photo_url=SS,height_cm=181)]}]})
+        actors=[{"id":"ls:1"}]
+        await h._fill_photos(actors)
+        self.assertEqual(actors[0]["photo"],SS)
+        self.assertEqual(actors[0]["photo_source"],"DB2")
+        self.assertEqual(h._v2_store.calls,1)
+    async def test_db2_squad_uses_other_cached_verified_team_without_adding_members(self):
+        h=self.harness()
+        h._v2_team_cache={"11":(0,{"players":[verified(ls_id="1",photo_url=SS),verified(ls_id="99",photo_url=SS)]})}
+        async def ls(*a):return {"team":{"id":"ls:10","name":"Club"},"players":[{"id":"ls:1","name":"Player"}]}
+        async def shared(*a):return {"team":{"ls_id":"10"},"players":[],"refresh_required":False}
+        h._ls_roster_snapshot=ls;h._v2_team=shared
+        players=(await h.get_squad("ls:10"))[0]["players"]
+        self.assertEqual(len(players),1)
+        self.assertEqual(players[0]["photo_source"],"DB2")
+        self.assertEqual(players[0]["photo"],SS)
+    def test_db2_current_team_portrait_survives_conflicting_old_team(self):
+        player={"id":"ls:1","photo":TM,"photo_source":"DB1"}
+        identity.enrich_ls_players([player],{"team":{"ls_id":"10"},"players":[verified(ls_id="1",photo_url=SS)]},"ls:10",{}, {})
+        identity.apply_v2_photo(player,[verified(ls_id="1",photo_url=TM)])
+        self.assertEqual(player["db2_photo"],SS)
+        self.assertEqual(player["photo"],TM)
     async def test_current_ls_coach_wins_over_stale_db2_manager(self):
         h=self.harness()
         async def shared(*_):return {"team":{"ls_id":"10"},"manager":verified(ls_id="99",name="Old Coach",photo_url=SS)}
