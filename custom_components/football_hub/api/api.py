@@ -15,7 +15,7 @@ from .ls import LSClient, LSError
 from .ls_match_media import commentary, social_highlights
 from ..competitions.competitions import COMPETITIONS
 from .db1_profiles import DB1Profiles
-from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players, apply_v2_metadata, apply_v2_photo, _https_photo, _actor_id
+from .squad_identity import ls_squad, db1_alternates, apply_db1, enrich_ls_players, apply_v2_metadata, apply_v2_photo, _https_photo, _actor_id, apply_archived_profile
 from .photo_matching import (normal as photo_name, name_variant, name_queries, iso_dob, photo_url, known_lookup_hint)
 from .news import CombinedNews
 from .ls_mapping import competition_fixtures, standings, fixture, player_leaders
@@ -956,6 +956,7 @@ class FootballHubAPI(FMProvider):
         # Players who moved clubs may already have a verified DB2 identity in
         # another cached squad. Only exact LS IDs may fill these gaps.
         await self._fill_photos(players)
+        for player in players:apply_archived_profile(player)
         return [{**snapshot, "players": players}]
 
     async def _ls_competition(self, league_id):
