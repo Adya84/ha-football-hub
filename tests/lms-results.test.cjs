@@ -3,11 +3,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
+const panelScript = () => fs.readFileSync(path.join(__dirname, '../custom_components/football_hub/frontend/football-hub-panel.js'), 'utf8').replace(/^import DOMPurify[^\n]*\n/, '');
 const arsenal = { id: '5795453', home_team: 'Sunderland', away_team: 'Arsenal', timestamp: 1789239600, round: '4', status: 'FT', status_short: 'FT', home_goals: 0, away_goals: 2 };
 const pending = { id: 'pending-test', home_team: 'Test Home', away_team: 'Test Away', timestamp: 1789300000, round: '4', status: 'NS', home_goals: null, away_goals: null };
 function setup(mode) {
   let Panel, requests = 0;
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../custom_components/football_hub/frontend/football-hub-panel.js'), 'utf8'), {
+  vm.runInNewContext(panelScript(), {
     HTMLElement: class {}, customElements: { get: () => false, define: (_name, value) => { Panel = value; } },
     localStorage: { setItem() {} }, queueMicrotask() {}, console,
     window: { confirm: () => true, alert: (message) => { throw new Error(message); } },
@@ -65,7 +66,7 @@ test('pulling the shared game restores Round 4 and adopts its clean player histo
     { id: 'a', name: 'Ady', alive: true, picks: { 3: 'Arsenal' }, results: { 3: 'survived' } },
     old.players[1],
   ] };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../custom_components/football_hub/frontend/football-hub-panel.js'), 'utf8'), {
+  vm.runInNewContext(panelScript(), {
     HTMLElement: class {}, customElements: { get: () => false, define: (_name, value) => { Panel = value; } },
     localStorage: { setItem() {} }, queueMicrotask() {}, console,
     fetch: async (_url, options = {}) => {
@@ -270,7 +271,7 @@ test('a Round 1 buy-back remains active when results are checked again', async (
 
 test('buy-back waits for an in-progress share refresh and is saved before showing Through', async () => {
   let Panel, patchCount = 0;
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../custom_components/football_hub/frontend/football-hub-panel.js'), 'utf8'), {
+  vm.runInNewContext(panelScript(), {
     HTMLElement: class {}, customElements: { get: () => false, define: (_name, value) => { Panel = value; } },
     localStorage: { setItem() {} }, queueMicrotask() {}, console, setTimeout,
     window: { confirm: () => true, alert: (message) => { throw new Error(message); } },
@@ -933,4 +934,61 @@ test('LMS result refresh retains finished fixtures missing from the latest provi
   assert.equal(panel._lmsLeagueCache.premier_league.fixtures.length, 3);
   assert.equal(panel._lmsLeagueCache.premier_league.fixtures.find((fixture) => fixture.id === 'older').home_goals, 2);
   assert.equal(panel._lmsResultsRefreshError, '');
+});
+
+test('local rollover can repeat, carries the pot once and clears earlier round overrides', async () => {
+  const { panel } = setup('private');
+  const competition = panel._lmsCompetition;
+  Object.assign(competition, { edition: 2, carriedPrize: 10, entryFee: 5, completed: true, manualRoundHold: 1,
+    resultsEmailSent: {1: true}, lastManualEndSnapshot: { round: 1 } });
+  Object.assign(competition.players[0], { paid: true, buyBacks: 1, points: 10, manualAdvancement: { round: 1 }, manualElimination: { round: 1 } });
+  panel._render = () => {};
+  await panel._rolloverLmsCompetition();
+  assert.equal(panel._lmsCompetition.edition, 3);
+  assert.equal(panel._lmsCompetition.carriedPrize, 20);
+  assert.equal(panel._lmsCompetition.players[0].manualAdvancement, undefined);
+  assert.equal(panel._lmsCompetition.players[0].manualElimination, undefined);
+  assert.equal(panel._lmsCompetition.manualRoundHold, undefined);
+  assert.equal(panel._lmsCompetition.players[0].points, 0);
+  assert.equal(panel._lmsCompetition.players[0].paid, false);
+  panel._lmsCompetition.players[1].paid = true;
+  await panel._rolloverLmsCompetition();
+  assert.equal(panel._lmsCompetition.edition, 4);
+  assert.equal(panel._lmsCompetition.carriedPrize, 25);
+  assert.equal(panel._lmsCompetition.archives.length, 2);
+});
+
+test('hosted rollover waits for confirmation and preserves state if rejected', async () => {
+  let Panel, reject = true, puts = 0, alerts = [];
+  const remote = { mode: 'private', edition: 3, round: 2, entryFee: 5, carriedPrize: 20,
+    players: [{ id: 'a', name: 'A', paid: true, alive: false, picks: { 1: 'Arsenal' }, results: { 1: 'eliminated' } },
+      { id: 'b', name: 'B', paid: true, alive: true, picks: {}, results: {} }], leagues: [] };
+  vm.runInNewContext(panelScript(), {
+    HTMLElement: class {}, customElements: { get: () => false, define: (_name, value) => { Panel = value; } },
+    localStorage: { setItem() {} }, queueMicrotask() {}, console,
+    window: { confirm: () => true, alert: message => alerts.push(message) },
+    fetch: async (_url, options) => {
+      if (options.method !== 'PUT') return { ok: true, json: async () => ({ competition: remote, playerLinks: [] }) };
+      puts++;
+      assert.equal(panel._lmsCompetition.edition, remote.edition, 'no optimistic local mutation');
+      const next = JSON.parse(options.body).competition;
+      assert.equal(next.edition, remote.edition + 1);
+      assert.equal(next.carriedPrize, 30);
+      assert.ok(next.players.every(player => player.alive && !player.paid && !Object.keys(player.picks).length));
+      return reject ? { ok: false, json: async () => ({ error: 'server conflict' }) } : { ok: true, json: async () => ({ playerLinks: [] }) };
+    }
+  });
+  const panel = Object.create(Panel.prototype);
+  panel._lmsCompetition = { ...remote, shareId: 'example', shareEditToken: 'test', adminPasswordHash: 'hash' };
+  panel._isLmsAdmin = () => true;
+  panel._saveLms = () => {};
+  panel._render = () => {};
+  await panel._rolloverLmsCompetition();
+  assert.equal(panel._lmsCompetition.edition, 3);
+  assert.deepEqual(alerts, ['server conflict']);
+  reject = false;
+  await panel._rolloverLmsCompetition();
+  assert.equal(panel._lmsCompetition.edition, 4);
+  assert.equal(panel._lmsCompetition.carriedPrize, 30);
+  assert.equal(puts, 2);
 });
