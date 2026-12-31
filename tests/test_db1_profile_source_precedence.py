@@ -28,7 +28,7 @@ methods={"_fill_photos","get_coach","get_squad","_v2_profile","_v2_submit_team",
 module=ModuleType(PACKAGE+".api_methods");module.__package__=PACKAGE
 module.__dict__.update({"time":time,"re":re,"asyncio":asyncio,"json":json,"_LOGGER":logging.getLogger(__name__),
                         "_actor_id":identity._actor_id,"_https_photo":identity._https_photo,
-                        "apply_db1":identity.apply_db1,"apply_v2_metadata":identity.apply_v2_metadata,"apply_v2_photo":identity.apply_v2_photo,
+                        "apply_db1":identity.apply_db1,"apply_archived_profile":identity.apply_archived_profile,"apply_v2_metadata":identity.apply_v2_metadata,"apply_v2_photo":identity.apply_v2_photo,
                         "enrich_ls_players":identity.enrich_ls_players,"LSError":type("LSError",(Exception,),{})})
 isolated=ast.ClassDef(name="Harness",bases=[],keywords=[],body=[n for n in klass.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name in methods],decorator_list=[])
 exec(compile(ast.fix_missing_locations(ast.Module(body=[isolated],type_ignores=[])),str(API/"api.py"),"exec"),module.__dict__)
@@ -174,4 +174,27 @@ class Tests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(actor["photo_source"],"DB2")
                 self.assertEqual(actor["position"],"Midfielder")
                 self.assertEqual(actor["db2_match_method"],"same_club_unique_outfield")
+    def test_actual_doncaster_roster_pid_without_aid(self):
+        raw={"ID":"2880","Nm":"Doncaster Rovers","Ps":[{"Pid":"1678277","Pnm":"Leon Ayinde","Fn":"Leon","Ln":"Ayinde","PosA":3,"Pos":3,"Snu":11}]}
+        roster=identity.ls_squad(raw,"ls:2880")
+        row=verified(ls_id=None,name="Leon Ayinde",sportscore_id="leon-ayinde",position="Forward",nationality="Ireland",photo_url=SS)
+        shared={"source":"sportscore","team":{"ls_id":"2880"},"players":[row]}
+        identity.enrich_ls_players(roster["players"],shared,"ls:2880",{}, {})
+        player=roster["players"][0]
+        self.assertIsNone(player["id"]);self.assertEqual(player["ls_roster_pid"],"1678277")
+        self.assertEqual(player["photo"],SS);self.assertEqual(player["photo_source"],"DB2")
+        self.assertEqual(player["position"],"Midfielder")
+        raw["Ps"][0].pop("Pid");roster=identity.ls_squad(raw,"ls:2880")
+        identity.enrich_ls_players(roster["players"],shared,"ls:2880",{}, {})
+        self.assertIsNone(roster["players"][0]["photo"])
+    def test_archive_fallback_is_exact_and_non_overwriting(self):
+        actor={"id":"ls:32222","name":"James Collins","nationality":"Ireland","position":"Forward"}
+        identity.apply_archived_profile(actor)
+        self.assertEqual(actor["photo_source"],"Archive");self.assertEqual(actor["height"],188)
+        self.assertEqual(actor["date_of_birth"],"1990-12-01")
+        actor={"id":"ls:32223","name":"Will Keane","photo":SS,"photo_source":"DB2"}
+        identity.apply_archived_profile(actor)
+        self.assertEqual(actor["photo"],SS);self.assertEqual(actor["photo_source"],"DB2")
+        actor={"id":"ls:32222","name":"James Collins","nationality":"Wales"}
+        identity.apply_archived_profile(actor);self.assertNotIn("photo",actor)
 if __name__=="__main__":unittest.main()
