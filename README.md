@@ -1,7 +1,7 @@
 # ⚽ Home Assistant Football Hub
 
 [![License](https://img.shields.io/badge/license-Personal%20Use-red.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-v0.10.2.3b2-orange)
+![Version](https://img.shields.io/badge/version-v0.10.2.3b3-orange)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20repository-orange)
 ![Cloud Polling](https://img.shields.io/badge/IoT--Class-Cloud%20Polling-blue)
@@ -13,7 +13,11 @@ It also includes Last Man Standing (LMS) and Acca League tools, with private pla
 
 ---
 
-## What's new in v0.10.2.3b2 (beta)
+## What's new in v0.10.2.3b3 (beta)
+
+- Loads saved DB1 profile data on the first view, before any background network refresh. Home Assistant integration diagnostics report the active profile snapshot and actual coverage.
+- Preserves LS as current squad and manager authority. Published DB1 photos and identity fields enrich existing actors, with verified DB2 records only as fallback; current lineups and shirt numbers never come from a photo database.
+- Cooperates with the database refresh cooldown, avoiding retries merely because a photo is unavailable. Keeps last confirmed data if the shared database is temporarily unreachable.
 
 - Restores confirmed manager portraits from existing sources and keeps a separate role-specific portrait cache.
 - A cached DB1 profile feed enriches existing player and manager identities even without a portrait. Missing portraits use a silhouette; confirmed live membership, shirt numbers and existing photos are preserved.
@@ -42,7 +46,7 @@ This stable release includes the tested v0.10.1 beta-series improvements. Upgrad
 
 ## Contents
 
-- [What's new in v0.10.2.3b2](#whats-new-in-v01023b2-beta)
+- [What's new in v0.10.2.3b3](#whats-new-in-v01023b3-beta)
 
 - [What's new in v0.10.2](#whats-new-in-v0102)
 - [What's new in v0.10.1](#whats-new-in-v0101)
@@ -354,6 +358,7 @@ This software is provided for personal, private and non-commercial use only. Red
 ## Disclaimer
 
 Football Hub is an independent Home Assistant integration. It is not affiliated with, endorsed by, sponsored by or officially connected to Home Assistant, HACS, FIFA, UEFA, any football data provider, association, competition, club, venue or broadcaster. All trademarks, competition names, club names, team names and logos remain the property of their respective owners.
+
 
 
 
