@@ -1020,7 +1020,13 @@ class FootballHubPanel extends HTMLElement {
     const warning = countdown.closest(".lms-deadline");
     warning?.classList.toggle("locked", state.locked);
     this.shadowRoot.querySelectorAll(".lms-pick:not(.lms-admin-recovery-select)").forEach((select) => {
-      if (state.locked) select.disabled = true;
+      const player = this._lmsCompetition?.players?.find((item) => String(item.id) === String(select.dataset.playerId));
+      select.disabled = !this._canLmsEditCurrentPick(player, state.locked);
+      const label = select.closest("label")?.querySelector("span");
+      if (label && state.locked && !select.disabled && this._lmsCompetition?.mode !== "global") {
+        label.textContent = `Round ${this._lmsCompetition.round} pick · Admin override`;
+      }
+      if (select.options?.[0]) select.options[0].textContent = select.disabled ? (state.locked ? "Picks locked" : "Administrator locked") : "Choose a team";
     });
   }
 
@@ -1261,6 +1267,16 @@ class FootballHubPanel extends HTMLElement {
     this._render();
   }
 
+  _canLmsEditCurrentPick(player, locked) {
+    const competition = this._lmsCompetition;
+    if (!competition || competition.completed || !player || !this._isLmsAdmin()) return false;
+    const result = player.results?.[String(competition.round)];
+    if (result === "eliminated-no-pick") return true;
+    if (!player.alive) return false;
+    if (locked) return competition.mode !== "global" && !result;
+    return true;
+  }
+
   _setLmsPick(playerId, team) {
     const competition = this._lmsCompetition;
     if (!this._isLmsAdmin()) return;
@@ -1268,10 +1284,14 @@ class FootballHubPanel extends HTMLElement {
     if (!player) return;
     const roundKey = String(competition.round);
     const adminRecovery = player.results?.[roundKey] === "eliminated-no-pick";
-    if (this._lmsDeadlineState().locked && !adminRecovery) return;
-    if (!player.alive && !adminRecovery) return;
-    const used = Object.entries(player.picks || {}).some(([round, picked]) => round !== roundKey && picked === team);
-    if (used) return;
+    const locked = this._lmsDeadlineState().locked;
+    if (!this._canLmsEditCurrentPick(player, locked)) return;
+    const used = team && Object.entries(player.picks || {}).some(([round, picked]) => round !== roundKey && String(picked).trim().toLowerCase() === String(team).trim().toLowerCase());
+    if (used) { this._render(); return; }
+    if (locked && !adminRecovery && (player.picks?.[roundKey] || "") !== team && !window.confirm(`Admin override: ${team ? `set ${player.name}'s Round ${roundKey} pick to ${team}` : `clear ${player.name}'s Round ${roundKey} pick`} after the deadline?`)) {
+      this._render();
+      return;
+    }
     if (adminRecovery && team) {
       player.alive = true;
       delete player.results[roundKey];
@@ -3002,7 +3022,8 @@ class FootballHubPanel extends HTMLElement {
           const pick = player.picks?.[roundKey] || "";
           const result = player.results?.[roundKey] || "";
           const groupedOptions = teamGroups.map((league) => `<optgroup label="${this._escape(league.name)} · ${this._escape(league.teams.length)} teams">${league.teams.map((team) => `<option value="${this._escape(team)}" ${pick === team ? "selected" : ""} ${used.has(team) ? "disabled" : ""}>${this._escape(team)}${used.has(team) ? " · used" : ""}</option>`).join("")}</optgroup>`).join("");
-          const pickLocked = deadline.locked || !adminUnlocked;
+          const pickLocked = !this._canLmsEditCurrentPick(player, deadline.locked);
+          const adminOverride = deadline.locked && !pickLocked && competition.mode !== "global";
           const nextRoundKey = String(Number(competition.round) + 1);
           const earlyPick = player.picks?.[nextRoundKey] || "";
           const allUsedTeams = new Set(Object.entries(player.picks || {}).filter(([round]) => round !== nextRoundKey).map(([, team]) => team));
@@ -3022,7 +3043,7 @@ class FootballHubPanel extends HTMLElement {
           const startsPaymentGroup = playerIndex === 0 || playerGroup(sortedPlayers[playerIndex - 1]) !== currentGroup;
           const statusGroupCount = sortedPlayers.filter((item) => playerGroup(item) === currentGroup).length;
           const paymentHeading = startsPaymentGroup ? `<div class="lms-payment-group-title ${currentGroup}"><ha-icon icon="${groupIcon[currentGroup]}"></ha-icon><div><strong>${groupName[currentGroup]}</strong><span>${statusGroupCount} player${statusGroupCount === 1 ? "" : "s"}</span></div></div>` : "";
-          return `${paymentHeading}<article class="page-card lms-player ${player.alive ? "alive" : "out"} ${statusClass}"><div class="lms-player-name"><ha-icon icon="${player.alive ? "mdi:shield-check-outline" : "mdi:close-octagon-outline"}"></ha-icon><div><strong>${this._escape(player.name)}</strong><span>${this._isLmsWinner(player) ? "Winner · " : ""}Round ${competition.round}</span></div><span class="lms-payment-status ${player.paid ? "paid" : "unpaid"}">${player.paid ? `£ Paid${player.buyBacks ? " + buy-back" : ""}` : "Payment due"}</span>${adminUnlocked ? `<button class="lms-toggle-paid" data-player-id="${this._escape(player.id)}">${player.paid ? "Mark unpaid" : "Mark paid"}</button>` : ""}${adminUnlocked && player.pickUrl ? `<button class="lms-copy-player-link" data-player-id="${this._escape(player.id)}"><ha-icon icon="mdi:email-fast-outline"></ha-icon> Copy pick link</button>` : ""}${adminUnlocked && canBuyBack ? `<button class="lms-buy-back" data-player-id="${this._escape(player.id)}"><ha-icon icon="mdi:account-reactivate-outline"></ha-icon> Buy back £${entryFee.toFixed(2)}</button>` : ""}${adminUnlocked && player.alive && !competition.completed ? `<button class="lms-mark-out" data-player-id="${this._escape(player.id)}">Mark Out</button>` : ""}${adminUnlocked && player.manualElimination ? `<button class="lms-undo-mark-out" data-player-id="${this._escape(player.id)}">Undo Mark Out</button>` : ""}${adminUnlocked && !player.alive ? `<button class="lms-mark-through" data-player-id="${this._escape(player.id)}">Mark Through</button>` : ""}${adminUnlocked && player.manualAdvancement && player.alive ? `<button class="lms-undo-through" data-player-id="${this._escape(player.id)}">Undo Through</button>` : ""}<span class="lms-pick-status ${statusClass}"><ha-icon icon="${statusIcon}"></ha-icon>${statusText}</span></div>${player.alive ? `<label><span>Round ${competition.round} pick</span><select class="lms-pick" data-player-id="${this._escape(player.id)}" ${pickLocked ? "disabled" : ""}><option value="">${deadline.locked ? "Picks locked" : !adminUnlocked ? "Administrator locked" : "Choose a team"}</option>${groupedOptions}</select></label>` : ""}${canPickEarly ? `<label class="lms-early-pick"><span><ha-icon icon="mdi:fast-forward-outline"></ha-icon> Through — choose Round ${Number(competition.round) + 1} early</span><select class="lms-next-pick" data-player-id="${this._escape(player.id)}" ${!adminUnlocked ? "disabled" : ""}><option value="">${!adminUnlocked ? "Administrator locked" : "Choose next-round team"}</option>${earlyOptions}</select></label>` : ""}<div class="lms-history">${Object.entries(player.picks || {}).map(([round, team]) => `<span>R${this._escape(round)} · ${this._escape(team)} · ${this._escape(player.results?.[round] || (round === nextRoundKey ? "early pick" : "pending"))}</span>`).join("") || `<span>No picks yet</span>`}</div><div class="lms-player-email"><ha-icon icon="mdi:email-lock-outline"></ha-icon><span>${this._escape(adminUnlocked ? (email || "No email added") : maskedEmail)}</span>${adminUnlocked ? `<div class="lms-player-admin-actions"><button class="lms-edit-player-email" data-player-id="${this._escape(player.id)}"><ha-icon icon="mdi:email-edit-outline"></ha-icon>${email ? "Edit email" : "Add email"}</button><button class="lms-remove-player" data-player-id="${this._escape(player.id)}"><ha-icon icon="mdi:account-remove-outline"></ha-icon>Remove player</button></div>` : `<small>Hidden until administrator unlocks</small>`}</div></article>`;
+          return `${paymentHeading}<article class="page-card lms-player ${player.alive ? "alive" : "out"} ${statusClass}"><div class="lms-player-name"><ha-icon icon="${player.alive ? "mdi:shield-check-outline" : "mdi:close-octagon-outline"}"></ha-icon><div><strong>${this._escape(player.name)}</strong><span>${this._isLmsWinner(player) ? "Winner · " : ""}Round ${competition.round}</span></div><span class="lms-payment-status ${player.paid ? "paid" : "unpaid"}">${player.paid ? `£ Paid${player.buyBacks ? " + buy-back" : ""}` : "Payment due"}</span>${adminUnlocked ? `<button class="lms-toggle-paid" data-player-id="${this._escape(player.id)}">${player.paid ? "Mark unpaid" : "Mark paid"}</button>` : ""}${adminUnlocked && player.pickUrl ? `<button class="lms-copy-player-link" data-player-id="${this._escape(player.id)}"><ha-icon icon="mdi:email-fast-outline"></ha-icon> Copy pick link</button>` : ""}${adminUnlocked && canBuyBack ? `<button class="lms-buy-back" data-player-id="${this._escape(player.id)}"><ha-icon icon="mdi:account-reactivate-outline"></ha-icon> Buy back £${entryFee.toFixed(2)}</button>` : ""}${adminUnlocked && player.alive && !competition.completed ? `<button class="lms-mark-out" data-player-id="${this._escape(player.id)}">Mark Out</button>` : ""}${adminUnlocked && player.manualElimination ? `<button class="lms-undo-mark-out" data-player-id="${this._escape(player.id)}">Undo Mark Out</button>` : ""}${adminUnlocked && !player.alive ? `<button class="lms-mark-through" data-player-id="${this._escape(player.id)}">Mark Through</button>` : ""}${adminUnlocked && player.manualAdvancement && player.alive ? `<button class="lms-undo-through" data-player-id="${this._escape(player.id)}">Undo Through</button>` : ""}<span class="lms-pick-status ${statusClass}"><ha-icon icon="${statusIcon}"></ha-icon>${statusText}</span></div>${player.alive ? `<label><span>Round ${competition.round} pick${adminOverride ? " · Admin override" : ""}</span><select class="lms-pick" data-player-id="${this._escape(player.id)}" ${pickLocked ? "disabled" : ""}><option value="">${pickLocked ? (deadline.locked ? "Picks locked" : "Administrator locked") : "Choose a team"}</option>${groupedOptions}</select></label>` : ""}${canPickEarly ? `<label class="lms-early-pick"><span><ha-icon icon="mdi:fast-forward-outline"></ha-icon> Through — choose Round ${Number(competition.round) + 1} early</span><select class="lms-next-pick" data-player-id="${this._escape(player.id)}" ${!adminUnlocked ? "disabled" : ""}><option value="">${!adminUnlocked ? "Administrator locked" : "Choose next-round team"}</option>${earlyOptions}</select></label>` : ""}<div class="lms-history">${Object.entries(player.picks || {}).map(([round, team]) => `<span>R${this._escape(round)} · ${this._escape(team)} · ${this._escape(player.results?.[round] || (round === nextRoundKey ? "early pick" : "pending"))}</span>`).join("") || `<span>No picks yet</span>`}</div><div class="lms-player-email"><ha-icon icon="mdi:email-lock-outline"></ha-icon><span>${this._escape(adminUnlocked ? (email || "No email added") : maskedEmail)}</span>${adminUnlocked ? `<div class="lms-player-admin-actions"><button class="lms-edit-player-email" data-player-id="${this._escape(player.id)}"><ha-icon icon="mdi:email-edit-outline"></ha-icon>${email ? "Edit email" : "Add email"}</button><button class="lms-remove-player" data-player-id="${this._escape(player.id)}"><ha-icon icon="mdi:account-remove-outline"></ha-icon>Remove player</button></div>` : `<small>Hidden until administrator unlocks</small>`}</div></article>`;
         }).join("") : `<div class="page-card empty">Add the players taking part in this competition.</div>`}</section>`}
       `}
     `;
