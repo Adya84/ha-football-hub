@@ -995,3 +995,52 @@ test('hosted rollover waits for confirmation and preserves state if rejected', a
   assert.equal(panel._lmsCompetition.carriedPrize, 30);
   assert.equal(puts, 2);
 });
+
+test('private LMS admin can assign a missing Round 1 pick after deadline without unlocking other players', () => {
+  const { panel } = setup('private');
+  const player = { id: 'dave', name: 'Test player', alive: true, picks: {}, results: {} };
+  panel._lmsCompetition.players = [player];
+  let saves = 0;
+  panel._saveLms = () => saves++;
+  panel._render = () => {};
+  assert.equal(panel._canLmsEditCurrentPick(player, true), true);
+  panel._setLmsPick('dave', 'Newcastle United');
+  assert.equal(player.picks['1'], 'Newcastle United');
+  assert.equal(saves, 1);
+  panel._isLmsAdmin = () => false;
+  panel._setLmsPick('dave', 'Arsenal');
+  assert.equal(player.picks['1'], 'Newcastle United');
+  assert.equal(saves, 1);
+});
+
+test('locked admin override cannot edit settled results, reuse clubs or override the global game', () => {
+  const { panel } = setup('private');
+  const player = panel._lmsCompetition.players[0];
+  panel._render = () => {};
+  panel._lmsCompetition.round = 2;
+  player.results = {1: 'survived'};
+  panel._setLmsPick(player.id, 'arsenal');
+  assert.equal(player.picks['2'], undefined);
+  player.results['2'] = 'survived';
+  panel._setLmsPick(player.id, 'Newcastle United');
+  assert.equal(player.picks['2'], undefined);
+  delete player.results['2'];
+  panel._lmsCompetition.mode = 'global';
+  panel._setLmsPick(player.id, 'Newcastle United');
+  assert.equal(player.picks['2'], undefined);
+});
+
+test('deadline countdown leaves an unlocked private administrator pick override enabled', () => {
+  const { panel } = setup('private');
+  const player = panel._lmsCompetition.players[0];
+  const countdown = { closest: () => null };
+  const label = { textContent: '' };
+  const select = { disabled: false, dataset: {playerId: player.id}, options: [{textContent: ''}], closest: () => ({querySelector: () => label}) };
+  panel.shadowRoot = { querySelector: () => countdown, querySelectorAll: () => [select] };
+  panel._updateLmsCountdown();
+  assert.equal(select.disabled, false);
+  assert.match(label.textContent, /Admin override/);
+  panel._isLmsAdmin = () => false;
+  panel._updateLmsCountdown();
+  assert.equal(select.disabled, true);
+});
